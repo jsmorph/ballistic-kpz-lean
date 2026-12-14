@@ -1,29 +1,17 @@
 module
 
+public import KPZ.FiniteCheck
 public import KPZ.Folded.Table
 
 @[expose] public section
 
 namespace KPZ.Folded.Check
 
-def every (f : ℕ → Bool) : ℕ → Bool
-  | 0 => true
-  | n+1 => f n && every f n
+open FiniteCheck
 
 def total (f : ℕ → ℕ) : ℕ → ℕ
   | 0 => 0
   | n+1 => f n + total f n
-
-theorem of_every {f : ℕ → Bool} {n : ℕ} (h : every f n = true) :
-    ∀ i, i < n → f i = true := by
-  induction n with
-  | zero => exact fun i hi => (Nat.not_lt_zero i hi).elim
-  | succ n ih =>
-    rw [every,Bool.and_eq_true] at h
-    intro i hi
-    rcases (Nat.le_of_lt_succ hi).eq_or_lt with rfl|hl
-    · exact h.1
-    · exact ih h.2 i hl
 
 theorem total_eq_sum (f : ℕ → ℕ) (n : ℕ) : total f n = ∑ i : Fin n, f i := by
   rw [Fin.sum_univ_eq_sum_range]

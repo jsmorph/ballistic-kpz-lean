@@ -91,3 +91,6 @@ import KPZ
 #print axioms KPZ.Calibration.SubsequenceLimits.intrinsic_limit
 #print axioms KPZ.Calibration.SubsequenceLimits.deviation_limit
 #print axioms KPZ.Calibration.SubsequenceLimits.flat_law
+#print axioms KPZ.Calibration.cell_pressure
+#print axioms KPZ.Tilt.Good.choice
+#print axioms KPZ.Tilt.Good.off

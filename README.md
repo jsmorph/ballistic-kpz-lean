@@ -15,7 +15,7 @@ James Stephens directed the work.  [Theorem 1.1](https://github.com/jameshstephe
 - [x] Prove [Theorem 2.1](KPZ/MeanPassageTimes.lean) on mean passage times and concentration.
 - [x] Prove [Corollary 2.2](KPZ/Scores.lean) on simultaneous interior scores, free tails, and the mean deficit.
 - [x] Prove [$v\ge 1.951157$](KPZ/SpeedBound.lean) using 2,273 states (§3).  The stronger 511,958-state bound remains open.
-- [ ] Prove the edge gap and interior differentiability (§§4–5).
+- [ ] Prove the edge gap and interior differentiability (§§4–5).  The [tilted path tests](KPZ/TiltChoice.lean) preserve a maximizing path.
 - [ ] Construct equilibrium and control deviations from the optimal direction (§§6–16).
 - [x] Prove the [pressure limit](KPZ/Pressure.lean) and bound its [inverse scale](KPZ/Quadratic.lean) by $v\sqrt{s}$ (§17).
 - [ ] Compare fluctuation scales and prove tail bounds (§§17–18).

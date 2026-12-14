@@ -76,6 +76,10 @@ The probability of exactly one ring at a specified representative and none at th
 
 Lean generates the 2,273 rows at elaboration.  The kernel checks the initial state, each transition up to a cycle symmetry, and the integer inequality in every row.  The generator computes the potential after 99 iterations.  The proof uses the largest potential among all rows representing a given state.  The resulting bound `v ≥ 1.951157` suffices for §§4 and 7.
 
+## Tilted path comparisons
+
+For slope one, write `F(r,x)` for the best score plus endpoint from site `x` through the remaining rings `r`.  The invariant in [§4](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/kpz.tex#L463-L624) has a backward formulation.  For each active offset `j` the comparison bound `a(j)` satisfies `F(r,x) ≥ a(j) + F(r,x+j)`.  At a ring of the current site, choose a maximizing move with ties resolved in the order stay, right, left.  This move survives and preserves the invariant.  At all other rings, the update preserves the same inequality.
+
 ## Pressure
 
 The [definition in §17](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/kpz.tex#L3741-L3769) uses the centered seed score.  The proof of `super_rate` applies to the mean and the logarithm of the uncentered exponential moment.  Both are nonnegative and superadditive.  Subtracting the speed term after dividing by time gives the pressure.  Jensen’s inequality and the single-site Poisson law give its two lower bounds.
@@ -83,6 +87,8 @@ The [definition in §17](https://github.com/jameshstephens/ballistic-kpz/blob/66
 Convexity follows by dividing each exponential by its expectation before applying convexity of the exponential.  The pressure vanishes at zero, so its secant slopes from zero are nondecreasing.  This gives uniqueness at every positive level and bounds the growth of the inverse scale `beta`.
 
 For any positive `ε`, summing the free score probabilities with tilt `v(z+ε)` bounds the partition function at `z` by a geometric sum times `exp(t(exp(v(z+ε)) − 1))`.  Taking the limit in time and then in `ε` gives `ψ(z) ≤ exp(vz) − 1 − vz`.  In particular `ψ(z) ≤ (vz)²` for `0 ≤ vz ≤ 1`, so `β(s) ≤ v√s` for `s ≥ 1`.
+
+In Proposition 37.1, the transition weight from a cell of possible starting sites to an endpoint cell bounds the exponential of the centered score of any path between them.  Splitting a maximizing path at one time cut and integrating over independent intervals bounds the expected weight on the whole interval.  Iteration gives `s ψ(q) ≤ log B` if the expected weights at time `s` sum to at most `B` over endpoint cells.
 
 ## GOE exponential moments
 
