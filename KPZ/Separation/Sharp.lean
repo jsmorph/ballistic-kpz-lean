@@ -9,11 +9,11 @@ namespace KPZ.Separation
 open Real Filter Topology Road
 noncomputable section
 
-def Improvement (a : PriceScales) (Λ : ℕ) : Prop :=
-  ∀ n : ℕ, ∀ x β : ℝ, Admissible a.M n x → a.K ≤ n*x →
-    price Λ a.s n x ≤ β → n*Penalty.deficit Λ x ≤ β/a.K →
-    a.K*β ≤ n*Penalty.deficit Λ ((1+1/a.K)*x) →
-    ∃ l : ℕ, 2 ≤ l ∧ (l:ℝ) ≤ a.K ∧ price Λ a.s (l*n) x ≤ β/4
+def Improvement (s : ℝ) (M : ℕ) (K : ℝ) (Λ : ℕ) : Prop :=
+  ∀ n : ℕ, ∀ x β : ℝ, Admissible M n x → K ≤ n*x →
+    price Λ s n x ≤ β → n*Penalty.deficit Λ x ≤ β/K →
+    K*β ≤ n*Penalty.deficit Λ ((1+1/K)*x) →
+    ∃ l : ℕ, 2 ≤ l ∧ (l:ℝ) ≤ K ∧ price Λ s (l*n) x ≤ β/4
 
 def Rewidth (a : PriceScales) (Λ : ℕ) : Prop :=
   ∀ n : ℕ, ∀ x y : ℝ, Admissible a.M n x → Admissible a.M (a.L*n) y →
@@ -43,7 +43,7 @@ theorem Eligible.sharp_prices (h : Eligible a Λ w i n x) (hw : Widths Λ a.f w)
     (deficit_mono hw.penalty (hw.pos _).le hu he))
 
 theorem Eligible.iteration (h : Eligible a Λ w i n x) (hw : Widths Λ a.f w)
-    (hs : Sharp a.δ w i) (himp : Improvement a Λ) :
+    (hs : Sharp a.δ w i) (himp : Improvement a.s a.M a.K Λ) :
     ∃ t m : ℕ, n ≤ m ∧ n ∣ m ∧ (m:ℝ) ≤ a.K^t*n ∧
       price Λ a.s m x ≤ (a.K * level a.f (i+2))*m ∧
       a.rate i*n/4^t ≤ (a.K * level a.f (i+2))*m ∧
@@ -118,7 +118,7 @@ theorem Eligible.resize (h : Eligible a Λ w i n x) (hw : Widths Λ a.f w)
 
 
 theorem LeastPrices.drop {N : ℕ → ℕ} {X : ℕ → ℝ}
-    (h : LeastPrices a Λ w N X) (himp : Improvement a Λ) (hr : Rewidth a Λ)
+    (h : LeastPrices a Λ w N X) (himp : Improvement a.s a.M a.K Λ) (hr : Rewidth a Λ)
     (i : ℕ) (hs : Sharp a.δ w i) :
     budget a N (i+1) ≤ budget a N i / 2 := by
   have hi := h.valid i

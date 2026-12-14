@@ -16,7 +16,7 @@ James Stephens directed the work.  [Theorem 1.1](https://github.com/jameshstephe
 - [x] Prove [Proposition 4.1](KPZ/EdgeGap.lean), including $g(a)+|a|\le v(1)<2.94<v+1$.
 - [x] Prove [Theorem 5.1](KPZ/InteriorDifferentiability.lean) on interior differentiability of $g$ and $v(p)>v(0)$ for $p\ne0$.
 - [x] Construct [stationary mean-zero slopes with current $v$](KPZ/Equilibrium/Theorem.lean) (Theorem 6.1).
-- [ ] Control deviations from the optimal direction (§§7–16).  Lean proves [Lemma 7.1](KPZ/MeshComparison.lean) and [shape separation from the price inequalities](KPZ/Separation/Diagonal.lean).
+- [ ] Control deviations from the optimal direction (§§7–16).  Lean proves [Lemma 7.1](KPZ/MeshComparison.lean).  [Theorem 8.1](KPZ/Separation/Power.lean) follows given the price floor, the width comparison, and Propositions 8.3–8.4.
 - [x] Prove the [pressure limit](KPZ/Pressure.lean) and bound its [inverse scale](KPZ/Quadratic.lean) by $v\sqrt{s}$ (§17).
 - [ ] Compare fluctuation scales and prove tail bounds (§§17–18).  Lean proves the [width inequalities](KPZ/Calibration/SpatialWidth.lean).
 - [ ] Construct limiting passage fields and stationary profiles (§§19–21).  Lean constructs [stationary heights](KPZ/Intervals/Variational.lean) and derives [first-moment bounds](KPZ/Fields/FirstMoment.lean) from the local passage estimate.
@@ -60,8 +60,10 @@ flowchart TD
     meshLower["Proved · Lemma 7.1<br/>Shape comparison and<br/>dΛ(199/200) ≥ 1/200 eventually"]:::proved
     defect["Proved · §7<br/>Additive correction and<br/>nonnegative path charges"]:::proved
     periods["Proved · §8<br/>Period charges, cancellation,<br/>and grouping of local paths"]:::proved
-    fixedPrice["Proved · Lemma 8.2, fixed Λ<br/>Price bound for long periods"]:::proved
-    direction["Open · §§8–15<br/>Local path comparisons<br/>and price inequalities"]:::pending
+    fixedPrice["Proved · Lemma 8.2(ii)<br/>Price bounds for fixed<br/>and increasing penalties"]:::proved
+    floor["Open · Lemma 8.2(i)<br/>Uniform price floor"]:::pending
+    resize["Open · Lemma 8.2(iii)<br/>Change of width"]:::pending
+    direction["Open · §§8–15<br/>Improvement and comparison<br/>at two periods"]:::pending
     separation["Conditional proof · Theorem 8.1<br/>Shape separation from<br/>the price inequalities"]:::conditional
     spread["Open · Theorem 16.1<br/>Concentration function and<br/>variance lower bound"]:::pending
     freeTail["Proved · §2<br/>Free upper tail"]:::proved
@@ -107,11 +109,12 @@ flowchart TD
     scores & count & edgeGap & meshUpper --> meshLower
     planar & mesh --> defect
     defect --> periods
-    mesh & periods --> fixedPrice
-    geometry & fixedPrice & meshLower --> direction
+    mesh & periods & meshLower --> fixedPrice
+    periods --> floor & resize
+    geometry & floor & resize --> direction
     product --> direction & scales
     profile & pressure --> width
-    direction & meshLower --> separation
+    direction & fixedPrice & meshLower & floor & resize --> separation
     separation & scores --> spread
     spread & width --> scales
     edgeGap --> far

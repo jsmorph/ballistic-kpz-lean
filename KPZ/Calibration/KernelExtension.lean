@@ -12,9 +12,9 @@ noncomputable section
 
 namespace Calibration
 
-private def startCells (t : ℝ≥0) (R : ℝ) := window 0 ⌊1+R*t⌋₊
+def startCells (t : ℝ≥0) (R : ℝ) := window 0 ⌊1+R*t⌋₊
 
-private theorem startCells_mem {t : ℝ≥0} (ht : 0 < t) {R : ℝ} {x j : ℤ}
+theorem startCells_mem {t : ℝ≥0} (ht : 0 < t) {R : ℝ} {x j : ℤ}
     (hx : x ∈ cell (cellSize t) j) (hx' : |(x : ℝ)| ≤ R*t) : j ∈ startCells t R := by
   have hm := cellSize_pos ht
   have hh := cell_index_bound hm hx one_pos (by exact_mod_cast hm)
@@ -24,7 +24,7 @@ private theorem startCells_mem {t : ℝ≥0} (ht : 0 < t) {R : ℝ} {x j : ℤ}
   rw [cast_abs_int]
   linarith
 
-private theorem cellParameter_limit {a R δ : ℝ} (ha : 0 < a) (hR : 0 < R) (hδ : 0 < δ) :
+theorem cellParameter_limit {a R δ : ℝ} (ha : 0 < a) (hR : 0 < R) (hδ : 0 < δ) :
     ∀ᶠ t : ℝ≥0 in atTop, ∀ u : ℝ, u ≤ (t : ℝ)^min (δ/2) (1/2) →
       u ≤ a*t ∧ ∀ j ∈ startCells t R, cellParameter u j ≤ (t : ℝ)^δ := by
   have ht := NNReal.tendsto_coe_atTop.mpr tendsto_id
@@ -84,7 +84,7 @@ private theorem shiftedFailure_bound {t : ℝ≥0} {q R C p δ u : ℝ} (hC : 0 
       exact mul_le_mul_of_nonneg_left (cellWeightTail_summable.sum_le_tsum _
         (fun _ _ => cellWeightTail_nonneg _)) (by positivity)
 
-private theorem cellParameter_error {t : ℝ≥0} (ht : 0 < t) {x j : ℤ}
+theorem cellParameter_error {t : ℝ≥0} (ht : 0 < t) {x j : ℤ}
     (hx : x ∈ cell (cellSize t) j) {C p u : ℝ} (hC : 0 < C) (hp : 0 < p) (hu : 1 ≤ u) :
     C * beta t * (cellParameter u j)^p ≤
       (C*2^p) * beta t * (u + log (2 + |(x : ℝ)| / spatialWidth t))^p := by

@@ -252,3 +252,9 @@ import KPZ
 #print axioms KPZ.Fields.correctedMean_convex
 #print axioms KPZ.Road.price_fixed
 #print axioms KPZ.Road.reaches_exponential
+#print axioms KPZ.Fields.cone_accuracy
+#print axioms KPZ.Response.Localized.limit_of_windows
+#print axioms KPZ.Response.width_limit_of_joint
+#print axioms KPZ.Road.price_varying
+#print axioms KPZ.Separation.LeastPrices.jump
+#print axioms KPZ.Separation.power_separation
