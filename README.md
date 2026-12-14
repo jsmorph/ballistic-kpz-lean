@@ -4,7 +4,7 @@ James Stephens directed the work.  [Theorem 1.1](https://github.com/jameshstephe
 
 ## Status
 
-[Theorem 1.1](KPZ/OnePoint.lean) remains open.  The [conditional proof](KPZ/Response/Reduction.lean) lists the missing inputs.  Checkmarks identify results verified in Lean.
+[Theorem 1.1](KPZ/OnePoint.lean) remains open.  The [conditional proof](KPZ/Response/FromKernel.lean) lists the missing inputs.  Checkmarks identify results verified in Lean.
 
 - [x] Construct the [Poisson clock law](KPZ/Clocks.lean) for each interval and prove [independence across disjoint site sets](KPZ/Independence.lean).
 - [x] Prove the [path formula](KPZ/Deposition.lean) and [stabilization and duality in law](KPZ/Height.lean) (§2).
@@ -24,7 +24,7 @@ James Stephens directed the work.  [Theorem 1.1](https://github.com/jameshstephe
 - [ ] Identify the stationary spatial law as Brownian (§§31–32).
 - [ ] Derive the GOE limit with moments in standard deviation units (§§33–36).
 - [x] Derive the [pressure error and regular variation](KPZ/Calibration/Reduction.lean) (§37) from the [local passage estimate](KPZ/Calibration/LocalKernel.lean), the standardized law and scale ratios, and the GOE upper tail.
-- [ ] Prove the Gaussian response asymptotic and doubling estimate (§§38–39).  Lean derives [doubling](KPZ/Response/Doubling.lean) and the [asymptotic](KPZ/Response/Asymptotic.lean) from Gaussian prices, joint convergence, the drift formula, stationarity, and localization.
+- [ ] Prove the Gaussian response asymptotic and doubling estimate (§§38–39).  Lean derives [doubling](KPZ/Response/Doubling.lean) and the [asymptotic](KPZ/Response/Asymptotic.lean) from Gaussian prices, joint convergence, the drift formula, stationarity, and [stationary height moment bounds](KPZ/Response/LocalizationProof.lean).
 - [x] Deduce the [fixed coefficient](KPZ/FixedCoefficient.lean) $a^3=\kappa V_*^2/8$ and transfer all moments from the intrinsic limit, regular variation, monotonicity, and the response estimates.
 
 ## Proof dependencies
@@ -65,6 +65,7 @@ flowchart TD
     floor["Proved · Lemma 8.2(i)<br/>Price ≥ 1/24120000"]:::proved
     resize["Proved · Lemma 8.2(iii)<br/>Change of width with C = 3L"]:::proved
     marks["Proved · §9<br/>Local approximation for<br/>transverse marks"]:::proved
+    sparse["Proved · §9<br/>Expected visits to marked sites<br/>at most 12(L+1)√p"]:::proved
     direction["Open · §§8–15<br/>Improvement and comparison<br/>at two periods"]:::pending
     separation["Conditional proof · Theorem 8.1<br/>Shape separation from<br/>the price inequalities"]:::conditional
     atom["Proved · §16<br/>Single-score probability<br/>in a finite box"]:::proved
@@ -82,6 +83,7 @@ flowchart TD
     intervals["Proved · §19<br/>Clock histories with independent<br/>increments on real intervals"]:::proved
     joint["Proved · §20<br/>Two-sided stationary slopes<br/>and independent future clocks"]:::proved
     stationaryH["Proved · §20<br/>Centered stationary height,<br/>variational formula, and maximizers"]:::proved
+    twoPanel["Conditional proof · §18<br/>Relative error of the mean<br/>from a two-panel bound"]:::conditional
     firstMoment["Conditional proof · §20<br/>Stationary first moments<br/>from local passage estimates"]:::conditional
     fields["Open · §§19–21<br/>Limiting passage fields,<br/>stationary profiles, and mixing"]:::pending
     exchange["Open · §§22–30<br/>Meeting and exchange estimates"]:::pending
@@ -118,7 +120,7 @@ flowchart TD
     influence & periods --> floor
     periods & planar --> resize
     periods & defect --> marks
-    geometry & floor & resize & marks --> direction
+    geometry & floor & resize & marks & sparse --> direction
     product --> direction & scales
     profile & pressure --> width
     direction & fixedPrice & meshLower & floor & resize --> separation
@@ -127,7 +129,8 @@ flowchart TD
     spread & width --> scales
     edgeGap --> far
     scores & width --> meanCost
-    scales & meanCost --> local
+    scales & meanCost --> twoPanel
+    scales & meanCost & twoPanel --> local
     clocks --> intervals
     flow & scores & intervals --> reversal
     equilibrium & intervals --> joint
@@ -147,6 +150,7 @@ flowchart TD
     prices["Open · §38<br/>Gaussian comparison of<br/>expected maxima"]:::pending
     preserve["Conditional proof · §39<br/>Preservation of prices from<br/>initial comparison and localization"]:::conditional
     covariance["Proved · §39<br/>Covariance error rate from<br/>price and sixth moment bounds"]:::proved
+    localization["Conditional proof · §39<br/>Localization from one-site<br/>stationary moments"]:::conditional
     cuts["Conditional proof · §39<br/>Gaussian covariance limit<br/>from localization in L²"]:::conditional
     doubling["Conditional proof · §39<br/>Doubling of the Gaussian response"]:::conditional
     jointLimit["Open · §39<br/>Joint convergence of gain and increment<br/>and the parabolic drift formula"]:::pending
@@ -163,7 +167,8 @@ flowchart TD
     comparison & laplace & finite --> calibration
     prices & equilibrium & scales --> preserve
     local & calibration --> excursion
-    scales & excursion --> cuts
+    stationaryH & excursion & jointLimit --> localization
+    localization --> cuts & preserve
     cuts & preserve & prices & covariance --> doubling
     calibration & brownian & fields --> jointLimit
     jointLimit & cuts --> response

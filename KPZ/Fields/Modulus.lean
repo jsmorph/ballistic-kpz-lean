@@ -66,14 +66,14 @@ private theorem loss_scale {r s A η ε : ℝ}
   linarith only [hl,mul_le_mul_of_nonneg_left (h r hr hr') hη.le,
     mul_le_mul_of_nonneg_right he hn,mul_nonneg hη.le hn]
 
-theorem WindowTail.loss_modulus (hw : WindowTail) {ε : ℝ} (hε : 0 < ε) :
+theorem WindowTail.loss_change (hw : WindowTail) {R ε : ℝ} (hR : 0 < R) (hε : 0 < ε) :
     ∃ D : ℝ, 0 < D ∧ ∀ᶠ t : ℝ≥0 in atTop, ∀ x y : ℝ,
-      |x| ≤ 1/2 → |y-x| ≤ 2*angularWidth t →
+      |x| ≤ 1/2 → |y-x| ≤ R*angularWidth t →
       loss y ≤ (1+ε) * loss x + D * (beta t / (t : ℝ)) := by
   obtain ⟨A,hA,h⟩ := hw.doubling
   let η := min (ε/A) 1
   have hη : 0 < η := lt_min (div_pos hε hA) zero_lt_one
-  let K := 2/η
+  let K := R/η
   have hK : 0 < K := by unfold K; positivity
   obtain ⟨D,hD,hd⟩ := hw.loss_multiple hK
   refine ⟨(1+ε)*D,by positivity,?_⟩
@@ -84,7 +84,7 @@ theorem WindowTail.loss_modulus (hw : WindowTail) {ε : ℝ} (hε : 0 < ε) :
   have hr' : r ≤ 1/2 := max_le hx hm
   have hh : |y| ≤ (1+η)*r := by
     have hd := mul_le_mul_of_nonneg_left (show K*angularWidth t ≤ r from le_max_right _ _) hη.le
-    rw [← mul_assoc,show η*K = 2 from mul_div_cancel₀ _ hη.ne'] at hd
+    rw [← mul_assoc,show η*K = R from mul_div_cancel₀ _ hη.ne'] at hd
     linarith only [hd,hy,abs_sub_abs_le_abs_sub y x,show |x| ≤ r from le_max_left _ _]
   apply (loss_scale h hr hr' hh hη (min_le_right _ _)
     ((le_div_iff₀ hA).mp (show η ≤ ε/A from min_le_left _ _))).trans
@@ -95,6 +95,12 @@ theorem WindowTail.loss_modulus (hw : WindowTail) {ε : ℝ} (hε : 0 < ε) :
     exact le_add_of_nonneg_right (mul_pos hD (beta_div_pos ht)).le
   · rw [show r = K * angularWidth t from h₂]
     exact he.trans (le_add_of_nonneg_left (loss_nonneg (by linarith)))
+
+theorem WindowTail.loss_modulus (hw : WindowTail) {ε : ℝ} (hε : 0 < ε) :
+    ∃ D : ℝ, 0 < D ∧ ∀ᶠ t : ℝ≥0 in atTop, ∀ x y : ℝ,
+      |x| ≤ 1/2 → |y-x| ≤ 2*angularWidth t →
+      loss y ≤ (1+ε) * loss x + D * (beta t / (t : ℝ)) :=
+  hw.loss_change (by norm_num) hε
 
 variable {t : ℝ≥0} {i j x y a b : ℤ}
 

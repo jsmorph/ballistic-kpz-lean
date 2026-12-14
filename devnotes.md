@@ -164,6 +164,12 @@ At step `k`, choose `Λ = R^k` for a fixed integer `R` with `R f² > 1`.  The lo
 
 The local estimate of §9 for nearby transverse marks uses a minimum of two roads.  The expected absolute error of approximating their signed charge difference from inputs in the box of radius 30 is at most 25β.  Conditional projection onto overlapping boxes permits removal of a strip when a route avoiding the strip approximates the cost in mean.
 
+At two marks within R boxes, the expected absolute difference between the residuals of the local approximation is at most `120600(R+1)β` when the three road prices are at most β.  Reflection centers the residual, and subdivision gives the bound for R greater than one.
+
+## Sparse lists
+
+For the [sparse-list estimate](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/kpz.tex#L1846-L1868), count sets of distinct sites that a route of length L can visit from a prescribed origin.  Weighting each step of length d by `exp(−a d)` and summing in each coordinate gives the bound `exp(aL)(9/a²)^k` for k sites and `0 < a ≤ 1`.  If joint probabilities on distinct sites are at most `p^k`, the expected maximum count is at most `12(L+1)√p`.  For `6√p ≤ 1`, take `a = max(6√p, 1/(L+1))`.  The terms after `⌊aL⌋` sum to at most `36p/a²`.  This includes p equal to zero.
+
 ## One-point concentration
 
 In a finite box B with N rings, prepending one ring at the starting site increases the optimum by at least one.  Prepending any other ring cannot decrease the optimum.  For the history law, multiplying a word’s mass by its length gives t times the mass of the word without its first letter.  Consequently `t P(M=k) ≤ Cov(N, 1{M>k}) ≤ √(t |B|)/2` for the best score M in B.  This calculation needs one insertion position and no choice of insertion time.
@@ -187,6 +193,8 @@ Inside any fixed cone of speed less than one, inaccessible pairs cost an exponen
 The local passage bound follows from two estimates.  `WindowTail` controls all pairs in a square of side twice the rounded spatial width.  `PointTail` controls one pair at speed at most 1/2 and shape cost below t^(3/4).  The window estimate implies a doubling inequality for the shape deficit.  The planar comparison then bounds every pair between two cells using four pairs of corners and the costs within each cell.  A weighted sum over cells and interior concentration cover the rest of the cone.
 
 With lower power growth of β and a fixed factor K for which `4 w(t) ≤ w(t/K)` at all large t, nested grids at both ends of the interval give the upper half of `WindowTail` from `PointTail`.  The cell pressure bound supplies the lower half.  These scale and pointwise estimates remain open.
+
+A lower bound comparing the mean cost over two consecutive panels with twice the single-panel cost gives a relative error at most `1/16` plus an additive multiple of β for shape costs below `t^(3/4)`.  The iteration uses lower power growth of β, contraction of the angular width, and the window estimate.  The lower bound and the scale estimates remain open.
 
 In Proposition 37.1, the transition weight from a cell of possible starting sites to an endpoint cell bounds the exponential of the centered score of any path between them.  Splitting a maximizing path at one time cut and integrating over independent intervals bounds the expected weight on the whole interval.  Iteration gives `s ψ(q) ≤ log B` if the expected weights at time `s` sum to at most `B` over endpoint cells.
 
@@ -219,6 +227,8 @@ Choosing the radius `⌈n^δ W(n)⌉` for both times n and 2n bounds the truncat
 For a fixed radius in width units, joint convergence of the normalized gain and Gaussian increment implies convergence of their covariance with the increment squared under the moment and localization bounds.  Letting the radius grow reduces the response asymptotic to the limiting covariances.  At unit radius the Gaussian marginal determines the limit of `V W(n)/β(n)²`.
 
 The continuum calculation uses independent Brownian input with variance rate D and the current formula `j(p) = p²/4`.  At radius k², opposite tilts of size D/k⁴ give the limiting covariance D²/2.  At D = 4√3 this yields the response asymptotic.  `Calibration.StandardLaw.flat_law_of_joint` also derives the upper width bound from the same joint convergence.  The proof of `fixed_scales` includes the limit of `W(t)/t^(2/3)`.
+
+The maximal walk inequality follows by summing bounds for increments over dyadic intervals.  The Gaussian walk has the required one-site bounds.  For stationary slopes, `Calibration.StandardLaw.flat_law_of_diffusive` requires the Lᵖ norm of each height at x to be at most `Cₚ√|x|` for every positive integer p.  Together with the local passage estimate, the scale comparison from joint convergence, and the excursion tails, these bounds give localization for both laws.
 
 ## Fixed coefficient
 

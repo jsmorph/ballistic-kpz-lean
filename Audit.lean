@@ -287,3 +287,9 @@ import KPZ
 #print axioms KPZ.Response.path_cost_tails
 #print axioms KPZ.Local.compare_near
 #print axioms KPZ.Local.transverse
+#print axioms KPZ.Lattice.candidate_count
+#print axioms KPZ.Lattice.tally_bound
+#print axioms KPZ.Local.compare_marks
+#print axioms KPZ.Fields.MeanStep.relative
+#print axioms KPZ.Response.Diffusive.localized
+#print axioms KPZ.Calibration.StandardLaw.flat_law_of_diffusive
