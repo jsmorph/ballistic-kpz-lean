@@ -351,3 +351,15 @@ import KPZ
 #print axioms KPZ.Comparison.Layers.small
 #print axioms KPZ.Fields.optimizer_tail
 #print axioms KPZ.Fields.Offers.interval
+#print axioms KPZ.Comparison.kernel_convolution
+#print axioms KPZ.Comparison.partition_refine
+#print axioms KPZ.Comparison.Layers.upper
+#print axioms KPZ.Comparison.greedy_bound
+#print axioms KPZ.Junction.Setup.saving_list
+#print axioms KPZ.Junction.Setup.local_payment
+#print axioms KPZ.Junction.Setup.localBudget_tail
+#print axioms KPZ.Fields.profile_moments
+#print axioms KPZ.Fields.stationary_intrinsic_upper
+#print axioms KPZ.Response.Diffusive.coding
+#print axioms KPZ.Calibration.StandardLaw.endpoint_mixing
+#print axioms KPZ.Calibration.StandardLaw.flat_law_of_mixed_prices

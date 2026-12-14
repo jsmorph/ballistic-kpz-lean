@@ -14,7 +14,7 @@ open Real Calibration
 
 variable {s t : ℝ≥0} {r κ : ℝ}
 
-private theorem small_exponent (hr' : r < 1) :
+theorem small_exponent (hr' : r < 1) :
     ∃ κ : ℝ, 0 < κ ∧ r * 2^κ < 1 := by
   have h : ContinuousAt (fun x : ℝ => r * 2^x) 0 := by fun_prop (disch := norm_num)
   have hh : (fun x : ℝ => r * 2^x) 0 < 1 := by simpa

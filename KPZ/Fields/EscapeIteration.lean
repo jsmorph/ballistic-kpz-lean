@@ -92,6 +92,20 @@ theorem escape_eventually (hπ : StationarySlopes ρ) (ha : AngularContraction)
   exact measureReal_mono (escape_mono _ _ (mul_le_mul_of_nonneg_right (le_max_left _ _)
     (rpow_nonneg (zero_le_one.trans hu) _))) (measure_ne_top _ _)
 
+theorem large_parameter {T t : ℝ≥0} {u P : ℝ} (hδ : 0 < δ) (hP : 1/δ ≤ P)
+    (hu : 1 ≤ u) (hr : ¬(T ≤ t ∧ u ≤ (t : ℝ)^δ)) :
+    (t : ℝ) ≤ ((T : ℝ)+1)*u^P := by
+  have hu₀ := zero_lt_one.trans_le hu
+  have hu₁ := one_le_rpow hu ((one_div_pos.mpr hδ).le.trans hP)
+  rcases le_or_gt T t with h₁|h₁
+  · have h₂ : (t : ℝ)^δ < u := lt_of_not_ge fun h' => hr ⟨h₁,h'⟩
+    have he := rpow_le_rpow (by positivity) h₂.le (by positivity : 0 ≤ 1/δ)
+    rw [← rpow_mul t.coe_nonneg,mul_one_div_cancel hδ.ne',rpow_one] at he
+    exact (he.trans (rpow_le_rpow_of_exponent_le hu hP)).trans
+      (le_mul_of_one_le_left (by positivity) (by simp))
+  exact ((NNReal.coe_le_coe.mpr h₁.le).trans (by linarith : (T : ℝ) ≤ T+1)).trans
+    (le_mul_of_one_le_right (by positivity) hu₁)
+
 theorem optimizer_tail (hπ : StationarySlopes ρ) (ha : AngularContraction)
     (hc : CenteredTail) (hg : BetaGrowth) (hs : SuperlinearLoss) :
     ∃ C p : ℝ, 0 < C ∧ 0 < p ∧ ∀ t : ℝ≥0, 1 ≤ t → ∀ x : ℤ, ∀ u : ℝ, 1 ≤ u →
@@ -105,7 +119,6 @@ theorem optimizer_tail (hπ : StationarySlopes ρ) (ha : AngularContraction)
   refine ⟨D,P,zero_lt_one.trans_le hD,hP,?_⟩
   intro t ht x u hu
   have ht₀ := zero_lt_one.trans_le ht
-  have hu₁ := one_le_rpow hu hP.le
   have hu₀ := zero_lt_one.trans_le hu
   have hv := maxSpeed_pos
   by_cases hr : T ≤ t ∧ u ≤ (t:ℝ)^δ
@@ -115,16 +128,8 @@ theorem optimizer_tail (hπ : StationarySlopes ρ) (ha : AngularContraction)
     exact measureReal_mono (escape_mono _ _ (mul_le_mul (le_max_left _ _)
       (rpow_le_rpow_of_exponent_le hu (le_max_left _ _)) (by positivity)
       (zero_le_one.trans hD))) (measure_ne_top _ _)
-  have hh : (t : ℝ) ≤ ((T : ℝ)+1)*u^P := by
-    rcases le_or_gt T t with h₁|h₁
-    · have h₂ : (t : ℝ)^δ < u := lt_of_not_ge fun h' => hr ⟨h₁,h'⟩
-      have he := rpow_le_rpow (by positivity) h₂.le (by positivity : 0 ≤ 1/δ)
-      rw [← rpow_mul t.coe_nonneg,mul_one_div_cancel hδ.ne',rpow_one] at he
-      exact (he.trans (rpow_le_rpow_of_exponent_le hu
-        ((le_max_right _ _).trans (le_max_right _ _)))).trans
-        (le_mul_of_one_le_left (by positivity) (by simp))
-    exact ((NNReal.coe_le_coe.mpr h₁.le).trans (by linarith : (T : ℝ) ≤ T+1)).trans
-      (le_mul_of_one_le_right (by positivity) hu₁)
+  have hh := large_parameter hδ (show 1/δ ≤ P from
+    (le_max_right _ _).trans (le_max_right _ _)) hu hr
   apply le_trans _ (le_mul_of_one_le_left (exp_pos _).le hD)
   apply escape_coarse hπ ht₀
   have h₁ : u ≤ u^P := by

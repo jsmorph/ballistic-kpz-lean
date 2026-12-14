@@ -103,6 +103,22 @@ theorem sum_copies (z : Point) (L m : ℕ) (f : Point → ℝ) :
 
 open MeasureTheory Filter
 
+theorem greedy_integrable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
+    [IsProbabilityMeasure μ] {Z : Point → Ω → ℝ} {M : ℝ} (hZ : ∀ y, Measurable (Z y))
+    (hb : ∀ y ω, Z y ω ≤ M) (z : Point) (L : ℕ) :
+    Integrable (fun ω => greedy z L (fun y => Z y ω)) μ := by
+  have hm : Measurable (fun ω => greedy z L (fun y => Z y ω)) :=
+    measurable_maximum (Z := Z) (fun y _ => hZ y) z L
+  apply (integrable_const (((L+1:ℕ):ℝ) * |M|)).mono_nonneg hm.aestronglyMeasurable
+    (Eventually.of_forall fun _ => maximum_nonneg _ _ _ _)
+  apply Eventually.of_forall
+  intro ω
+  apply maximum_le
+  intro S _ h
+  refine (Finset.sum_le_card_nsmul S _ |M| (fun y _ => (hb y ω).trans (le_abs_self _))).trans ?_
+  rw [nsmul_eq_mul]
+  exact mul_le_mul_of_nonneg_right (Nat.cast_le.mpr h.card) (abs_nonneg _)
+
 theorem remove_offset {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
     (Z : Point → Ω → ℝ) (z : Point) {A D : ℝ}
     (hi : ∀ L a, Integrable (fun ω => greedy z L (fun y => Z (y+a) ω)) μ)
