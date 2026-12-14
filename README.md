@@ -16,7 +16,7 @@ James Stephens directed the work.  [Theorem 1.1](https://github.com/jameshstephe
 - [x] Prove [Proposition 4.1](KPZ/EdgeGap.lean), including $g(a)+|a|\le v(1)<2.94<v+1$.
 - [x] Prove [Theorem 5.1](KPZ/InteriorDifferentiability.lean) on interior differentiability of $g$ and $v(p)>v(0)$ for $p\ne0$.
 - [x] Construct [stationary mean-zero slopes with current $v$](KPZ/Equilibrium/Theorem.lean) (Theorem 6.1).
-- [ ] Control deviations from the optimal direction (§§7–16).  Lean proves [Lemma 7.1](KPZ/MeshComparison.lean), [Lemma 8.2](KPZ/Road/Floor.lean), [Lemmas 9.1–9.2](KPZ/Local/Common.lean), [Lemma 9.3](KPZ/Savings/Theorem.lean), and [Lemmas 10.1–10.2](KPZ/Lower/Exact.lean).  The [trace estimate](KPZ/Trace/FromIntervals.lean) requires confinement and the interval bounds of §§11–12.  Lean bounds [path length at bounded cost](KPZ/Panels/Length.lean) and proves [conditional success for the trials of §12](KPZ/Trials/Conditional.lean).  [Shape separation](KPZ/Separation/Power.lean) requires Propositions 8.3–8.4 and implies [Theorem 16.1’s concentration and variance bounds](KPZ/Spread/Theorem.lean).
+- [ ] Control deviations from the optimal direction (§§7–16).  Lean proves [Lemma 7.1](KPZ/MeshComparison.lean), [Lemma 8.2](KPZ/Road/Floor.lean), [Lemmas 9.1–9.2](KPZ/Local/Common.lean), [Lemma 9.3](KPZ/Savings/Theorem.lean), and [Lemmas 10.1–10.2](KPZ/Lower/Exact.lean).  Lean bounds [path length](KPZ/Panels/Length.lean) and [excess displacement](KPZ/Panels/Excess.lean).  The [long-path price bound](KPZ/Panels/LongPrice.lean) requires a trace-tail estimate.  The [proof for the later path](KPZ/Trace/FromIntervals.lean) still requires the path construction and Lemma 12.1.  [Shape separation](KPZ/Separation/Power.lean) requires Propositions 8.3–8.4 and implies [Theorem 16.1’s concentration and variance bounds](KPZ/Spread/Theorem.lean).
 - [x] Prove the [pressure limit](KPZ/Pressure.lean) and bound its [inverse scale](KPZ/Quadratic.lean) by $v\sqrt{s}$ (§17).
 - [ ] Compare fluctuation scales and prove tail bounds (§§17–18).  Lean proves the [central mean bound](KPZ/PressureBlocks/Central.lean) assuming positive loss at slope $1/4$.  The [scale growth proof](KPZ/Fields/PriceGrowth.lean) requires angular and road estimates.  The [local passage estimate](KPZ/Fields/Relative.lean) requires two scale bounds and a centered tail estimate.
 - [ ] Construct limiting passage fields and stationary profiles (§§19–21).  Lean constructs [stationary heights](KPZ/Intervals/Variational.lean) and proves [stationary moment bounds](KPZ/Fields/Moments.lean), an [optimizer tail bound](KPZ/Fields/EscapeIteration.lean), and [gradient coupling](KPZ/Response/Coding.lean) under scale, tail, and localization hypotheses.
@@ -93,11 +93,14 @@ flowchart TD
     projection["Proved · §11<br/>Projection of short strips<br/>and a bound over all tours"]:::proved
     debit["Proved · §11<br/>Cumulative costs between<br/>contacts along a path"]:::proved
     length["Proved · §11<br/>Path length and negative costs<br/>under a positive support bound"]:::proved
-    panels["Open · §11<br/>Excess on long intervals<br/>and price lower bound"]:::pending
+    panels["Proved · §11<br/>Excess on consecutive intervals"]:::proved
+    longPrice["Conditional proof · §11<br/>Long-path price bound<br/>from a trace-tail estimate"]:::conditional
     sheared["Proved · §11<br/>Trace cover from total excess<br/>and displacement"]:::proved
     squares["Proved · §12<br/>Conditional success and<br/>connections between savings"]:::proved
     activation["Proved · §12<br/>Covariance bound for<br/>disjoint trials"]:::proved
-    access["Proved · §12<br/>Uniform cost bound for<br/>access to a trial"]:::proved
+    access["Proved · §12<br/>Access to a trial and<br/>replacement between contacts"]:::proved
+    misses["Proved · §12<br/>Frequency of failed trials<br/>on paths of bounded variation"]:::proved
+    detour["Proved · §12<br/>Comparison with routes outside<br/>the resampled region"]:::proved
     slow["Open · Lemma 12.1<br/>Frequency of slow intervals"]:::pending
     trace["Conditional proof · §13<br/>Trace tail from confinement<br/>and interval bounds"]:::conditional
     direction["Open · §§8–15<br/>Improvement and comparison<br/>at two periods"]:::pending
@@ -114,6 +117,7 @@ flowchart TD
     fixedCells["Conditional proof · §17<br/>Passages between fixed cells<br/>at the first failure"]:::conditional
     pressureBlocks["Conditional proof · §17<br/>Fixed cells and horizontal<br/>crossing from local bounds"]:::conditional
     meanBound["Conditional proof · §17<br/>Central mean estimate from<br/>positive loss at slope 1/4"]:::conditional
+    returnCost["Conditional proof · §18<br/>Saving at a fixed larger scale<br/>near contact with β"]:::conditional
     width["Proved · §17<br/>Width inequalities"]:::proved
     roadBand["Conditional proof · §17<br/>Growth on bands<br/>from road prices"]:::conditional
     contact["Conditional proof · §17<br/>Growth and angular contraction<br/>from contact estimates"]:::conditional
@@ -196,10 +200,13 @@ flowchart TD
     marks & influence --> activation
     savings & realize --> squares
     connect & debit --> access
-    length & access & activation & squares --> slow
+    squares & access & deletion & length --> misses
+    access & activation --> detour
+    misses & detour --> slow
     panels & permutation --> sheared
     sparse & signs & sheared & slow --> trace
-    geometry & floor & resize & common & trace --> direction
+    length & lower --> longPrice
+    geometry & floor & resize & common & trace & longPrice --> direction
     scores & separation --> uniformStrip
     trial & uniformStrip --> product --> barrierMoments --> scales
     count --> cutProduct
@@ -207,6 +214,7 @@ flowchart TD
     cutProduct & dual --> pressureBlocks
     attach & pressureBlocks --> fixedCells
     fixedCells & barrierMoments & separation --> meanBound --> contact
+    pressureBlocks & meanBound --> returnCost --> scales
     profile & pressure --> width
     direction & fixedPrice & meshLower & floor & resize --> separation
     paths & clocks --> atom

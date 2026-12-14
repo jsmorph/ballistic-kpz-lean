@@ -14,10 +14,10 @@ noncomputable section
 open Witness Real
 open scoped Witness
 
-variable {n k : ℕ} {D : Box} {w i j x y d : ℤ} {z a b : ℝ} {S U : Set ℤ}
+variable {n k : ℕ} {D : Box} {w i j x y d : ℤ} {z a b C : ℝ} {S U : Set ℤ}
 
-def LocalBound (n : ℕ) (w : ℤ) (z : ℝ) :=
-  ∀ (D : Box) (i j : ℤ), meanFree D n z (cell w i) (cell w j) ≤ factor 1
+def LocalBound (n : ℕ) (w : ℤ) (z : ℝ) (C : ℝ := 1) :=
+  ∀ (D : Box) (i j : ℤ), meanFree D n z (cell w i) (cell w j) ≤ factor C
 
 def LineBound (n : ℕ) (l : ℤ) (z : ℝ) :=
   ∀ (D : Box) (x y : ℤ), x+l = y ∨ y+l = x → meanFree D n z {x} {y} ≤ factor (-4)
@@ -30,18 +30,18 @@ theorem meanFree_mono {S' U' : Set ℤ} (hS : S ⊆ S') (hU : U ⊆ U') :
   rintro m k ⟨t,ht,rfl,x,hx,y,hy,hl⟩
   exact Visit.weight ⟨t,ht,rfl,x,hS hx,y,hU hy,hl⟩ _
 
-theorem LocalBound.from_line (h : LocalBound n w z) (hw : 0 < w) (D : Box)
-    (x j : ℤ) : meanFree D n z {x} (cell w j) ≤ factor 1 :=
+theorem LocalBound.from_line (h : LocalBound n w z C) (hw : 0 < w) (D : Box)
+    (x j : ℤ) : meanFree D n z {x} (cell w j) ≤ factor C :=
   (meanFree_mono (Set.singleton_subset_iff.mpr (cell_index hw x)) Set.Subset.rfl).trans (h D _ j)
 
-theorem LocalBound.to_line (h : LocalBound n w z) (hw : 0 < w) (D : Box)
-    (i x : ℤ) : meanFree D n z (cell w i) {x} ≤ factor 1 :=
+theorem LocalBound.to_line (h : LocalBound n w z C) (hw : 0 < w) (D : Box)
+    (i x : ℤ) : meanFree D n z (cell w i) {x} ≤ factor C :=
   (meanFree_mono Set.Subset.rfl (Set.singleton_subset_iff.mpr (cell_index hw x))).trans (h D i _)
 
-theorem LocalBound.chain (h : LocalBound n w z) (hw : 0 < w) (hz : 0 ≤ z)
+theorem LocalBound.chain (h : LocalBound n w z C) (hw : 0 < w) (hz : 0 ≤ z)
     (hz' : z*speed ≤ 1) {l : ℤ} (hl : 0 < l) (ha : LineBound n l z)
     (hs : (∀ y ∈ cell w j, x+k*l ≤ y) ∨ (∀ y ∈ cell w j, y+k*l ≤ x)) :
-    meanFree D n z {x} (cell w j) ≤ factor (1-3*k) := by
+    meanFree D n z {x} (cell w j) ≤ factor (C-3*k) := by
   induction k generalizing x with
   | zero => simpa using h.from_line hw D x j
   | succ k ih =>
@@ -70,10 +70,10 @@ theorem LocalBound.chain (h : LocalBound n w z) (hw : 0 < w) (hz : 0 ≤ z)
     rw [← factor_add,← factor_add,Nat.cast_succ]
     exact factor_mono (by linarith)
 
-theorem LocalBound.separated (h : LocalBound n w z) (hw : 0 < w) (hz : 0 ≤ z)
+theorem LocalBound.separated (h : LocalBound n w z C) (hw : 0 < w) (hz : 0 ≤ z)
     (hz' : z*speed ≤ 1) (hd : 0 < d) (ha : LineBound n (d*w) z)
     (hs : i+1+k*d ≤ j ∨ j+1+k*d ≤ i) :
-    meanFree D n z (cell w i) (cell w j) ≤ factor (3-3*k) := by
+    meanFree D n z (cell w i) (cell w j) ≤ factor (1+2*C-3*k) := by
   obtain ⟨x,h₁,h₂⟩ : ∃ x, (∀ u ∈ cell w i, ∀ v ∈ cell w j, Intervenes u x v) ∧
       ((∀ y ∈ cell w j, x+k*(d*w) ≤ y) ∨ (∀ y ∈ cell w j, y+k*(d*w) ≤ x)) := by
     rcases hs with hs|hs
@@ -92,15 +92,15 @@ theorem LocalBound.separated (h : LocalBound n w z) (hw : 0 < w) (hz : 0 ≤ z)
   rw [← factor_add,← factor_add]
   exact factor_mono (by linarith)
 
-theorem LocalBound.decay (h : LocalBound n w z) (hw : 0 < w) (hz : 0 ≤ z)
+theorem LocalBound.decay_with (h : LocalBound n w z C) (hC : 0 ≤ C) (hw : 0 < w) (hz : 0 ≤ z)
     (hz' : z*speed ≤ 1) (hd : 0 < d) (ha : LineBound n (d*w) z)
     (D : Box) (i j : ℤ) :
     meanFixed D n z (cell w i) (cell w j) ≤
-      factor (9-3*(1/(d:ℝ))*|(j:ℝ)-i|) := by
+      factor (7+2*C-3*(1/(d:ℝ))*|(j:ℝ)-i|) := by
   apply (meanFixed_le_free _ _ _ _ _).trans
   by_cases he : i = j
   · subst j
-    exact (h D _ _).trans (factor_mono (by simp))
+    exact (h D _ _).trans (factor_mono (by simp; linarith))
   have hd₀ : 0 < (d:ℝ) := by exact_mod_cast hd
   have hd₁ : 1 ≤ (d:ℝ) := by exact_mod_cast (show 1 ≤ d by omega)
   have he₁ : 1 ≤ |(j:ℝ)-i| := by
@@ -117,6 +117,14 @@ theorem LocalBound.decay (h : LocalBound n w z) (hw : 0 < w) (hz : 0 ≤ z)
   field_simp
   unfold k
   linarith
+
+theorem LocalBound.decay (h : LocalBound n w z) (hw : 0 < w) (hz : 0 ≤ z)
+    (hz' : z*speed ≤ 1) (hd : 0 < d) (ha : LineBound n (d*w) z)
+    (D : Box) (i j : ℤ) :
+    meanFixed D n z (cell w i) (cell w j) ≤
+      factor (9-3*(1/(d:ℝ))*|(j:ℝ)-i|) := by
+  simpa only [show (7:ℝ)+2*1 = 9 by norm_num] using
+    h.decay_with zero_le_one hw hz hz' hd ha D i j
 
 end
 end KPZ.PressureBlocks

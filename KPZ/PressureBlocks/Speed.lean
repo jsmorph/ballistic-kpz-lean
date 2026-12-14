@@ -15,11 +15,9 @@ open scoped Witness
 
 variable {w : ℤ} {n : ℕ} {z p b : ℝ}
 
-theorem RowBound.mean (h : RowBound n w z (z*p*w) b) (hw : 0 < w) (hz : 0 ≤ z)
+theorem RowBound.tilt_exp (h : RowBound n w z (z*p*w) b) (hw : 0 < w) (hz : 0 ≤ z)
     (hp : 0 ≤ p) (k : ℕ) :
-    z*tiltMean p (k*n:ℕ) ≤ k*(z*speed*n+b) := by
-  rw [← exp_le_exp]
-  apply (tiltMean_jensen _ _ hz).trans
+    (∫ ω, exp (z*tilted p 0 ω) ∂clocks (k*n:ℕ)) ≤ exp (k*(z*speed*n+b)) := by
   rw [← ENNReal.ofReal_le_ofReal_iff (exp_pos _).le,
     ofReal_integral_eq_lintegral_ofReal (tilted_exp_integrable _ _ _ hz)
       (Eventually.of_forall fun _ => (exp_pos _).le)]
@@ -42,6 +40,12 @@ theorem RowBound.mean (h : RowBound n w z (z*p*w) b) (hw : 0 < w) (hz : 0 ≤ z)
   rw [← hl.lintegral_comp (f := F) .of_discrete]
   apply le_trans _ (h.iterate hw hz hp D k 0)
   exact lintegral_mono fun r => value_entry (cell_zero hw)
+
+theorem RowBound.mean (h : RowBound n w z (z*p*w) b) (hw : 0 < w) (hz : 0 ≤ z)
+    (hp : 0 ≤ p) (k : ℕ) :
+    z*tiltMean p (k*n:ℕ) ≤ k*(z*speed*n+b) := by
+  rw [← exp_le_exp]
+  exact (tiltMean_jensen _ _ hz).trans (h.tilt_exp hw hz hp k)
 
 theorem RowBound.speed_bound (h : RowBound n w z (z*p*w) b) (hw : 0 < w)
     (hn : 0 < n) (hz : 0 ≤ z) (hp : 0 ≤ p) :

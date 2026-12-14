@@ -62,31 +62,37 @@ theorem tilt_cost {t : ℝ≥0} {r : ℝ} (ht : 0 < t) (hr : 0 ≤ r) (x y : ℤ
   apply h.trans
   linarith only [tiltMean_le p t,mul_le_mul_of_nonneg_left hZ hb.le]
 
+theorem tilt_width {a t : ℝ} (ha : 0 < a) (ht : 0 < t) :
+    tiltSpeed (a/(t*width (a/t))) ≤ speed + a/t := by
+  let v := width (a/t)
+  have hp := div_pos ha ht
+  have hv : 0 < v := width_pos hp
+  rw [tiltSpeed_eq]
+  apply dual_le_of_interior
+  intro x hx
+  have he : a/(t*v) * v = a/t := by
+    rw [← div_div,div_mul_cancel₀ _ hv.ne']
+  rcases le_or_gt x v with h|h
+  · exact add_le_add (profile_upper hx.le)
+      ((mul_le_mul_of_nonneg_left h (by positivity)).trans he.le)
+  have hx' := (le_abs_self x).trans hx.le
+  have hu : a/t ≤ loss 1 := by
+    by_contra! hu
+    have hv' : v = 1 := width_one hu.le
+    linarith
+  have hl : loss v = a/t := loss_width hp.le hu
+  have hs := (div_le_div_iff₀ hv (hv.trans h)).mp (loss_secant hv h.le hx')
+  rw [hl,← he,mul_right_comm] at hs
+  have hh := le_of_mul_le_mul_right hs hv
+  rw [loss] at hh
+  change profile x + a/(t*v)*x ≤ _
+  linarith
+
 namespace Failure
 
 variable {α ρ : ℝ} (F : Failure α ρ)
 
-theorem dual_bound : tiltSpeed (F.a/F.W) ≤ speed + F.a/F.t := by
-  rw [tiltSpeed_eq]
-  apply dual_le_of_interior
-  intro x hx
-  have hp := div_pos F.a_pos F.W_pos
-  have he : F.a/F.W * F.v = F.a/F.t := by
-    rw [W,← div_div,div_mul_cancel₀ _ F.v_pos.ne']
-  rcases le_or_gt x F.v with h|h
-  · exact add_le_add (profile_upper hx.le)
-      ((mul_le_mul_of_nonneg_left h hp.le).trans he.le)
-  have hx' := (le_abs_self x).trans hx.le
-  have hv : F.a/F.t ≤ loss 1 := by
-    by_contra! hv
-    have hv' : F.v = 1 := width_one hv.le
-    linarith
-  have hl : loss F.v = F.a/F.t := loss_width F.price_pos.le hv
-  have hs := (div_le_div_iff₀ F.v_pos (F.v_pos.trans h)).mp (loss_secant F.v_pos h.le hx')
-  rw [hl,← he,mul_right_comm] at hs
-  have hh := le_of_mul_le_mul_right hs F.v_pos
-  rw [loss] at hh
-  linarith [F.price_pos]
+theorem dual_bound : tiltSpeed (F.a/F.W) ≤ speed + F.a/F.t := tilt_width F.a_pos F.t_pos
 
 theorem off_axis {s : ℕ} (hs : 0 < s) (hs' : s < F.m) (hk : exp 1 ≤ F.K) (x y : ℤ) :
     (clocks s).real (offer s x y (9*F.a)) * |(y:ℝ)-x| ≤ 12*F.W := by

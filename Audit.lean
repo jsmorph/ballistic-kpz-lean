@@ -478,3 +478,16 @@ import KPZ
 #print axioms KPZ.PressureBlocks.Failure.impossible
 #print axioms KPZ.PressureBlocks.dyadic_centers
 #print axioms KPZ.PressureBlocks.mean_bound
+#print axioms KPZ.Panels.payment_from_cuts
+#print axioms KPZ.Panels.long_price_uniform
+#print axioms KPZ.Panels.long_price
+#print axioms KPZ.Access.splice
+#print axioms KPZ.Access.gain_sum
+#print axioms KPZ.Access.replace
+#print axioms KPZ.Access.Ends.integral
+#print axioms KPZ.Access.Ends.Fixed.increasing
+#print axioms KPZ.Access.slow_payment
+#print axioms KPZ.Access.missed_prob
+#print axioms KPZ.Access.missed_bound
+#print axioms KPZ.Panels.excess_bound
+#print axioms KPZ.PressureBlocks.Dyad.Setup.return_saving
