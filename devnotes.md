@@ -178,6 +178,17 @@ Integration over thresholds gives the bound for nonnegative weights.  For depend
 
 For independent weights in [0,B], the maximum on distinct sites has variance at most `(L+1)B²` in the sum metric.  For a function decreasing under deletion, replace one coordinate at a time by its independent copy in the second factor of the second moment.  Exchangeability removes the value at the deleted coordinate from the first factor.  The expected product of the remaining differences is bounded by the expected squared deletion loss.  At most L+1 coordinates on a maximizing route can have positive deletion loss.  Chebyshev and Borel–Cantelli at lengths `2^k−1` give the simultaneous estimate at fixed mesh for all large lengths, with twice the leading constant and arbitrary positive slack.
 
+For a tail at most `M/u^(2k+2)`, retaining only values above A gives the upper bound `2√M/A^k` on the tail integral.  A junction candidate of each sign minimizes a local cost among 32 independent parallel roads.  The resulting field has a tail of order 32.
+
+## Comparison with increasing chains
+
+[Baslingker, Spivak, and Virág](https://arxiv.org/abs/2611.24341) compare greedy lattice animals to last-passage times.  The special case needed here has bounded weights at each fixed mesh.  Section 13 takes the length limit first.  In §9, repeating the optimizing tour in m disjoint translated boxes of radius L costs at most `m(4L+1)` in the sum metric.  Translation invariance and a bound `An+D` at all large lengths n thus give the bound `A(4L+1)` at every L.  This permits an additive error depending on the fixed mesh.
+
+- [x] Remove the additive error by replication.
+- [ ] Prove the lower bound for directed chains by inserting one high site near a straight segment at a time.  Compare with the [shape estimate for last passage percolation](https://arxiv.org/abs/2611.24319).
+- [ ] Bound the sum over ordered refinements on the lattice.
+- [ ] Compare the two bounds for independent bounded site weights.
+
 ## One-point concentration
 
 In a finite box B with N rings, prepending one ring at the starting site increases the optimum by at least one.  Prepending any other ring cannot decrease the optimum.  For the history law, multiplying a word’s mass by its length gives t times the mass of the word without its first letter.  Consequently `t P(M=k) ≤ Cov(N, 1{M>k}) ≤ √(t |B|)/2` for the best score M in B.  This calculation needs one insertion position and no choice of insertion time.
@@ -202,7 +213,7 @@ The local passage bound follows from two estimates.  `WindowTail` controls all p
 
 With lower power growth of β and a fixed factor K for which `4 w(t) ≤ w(t/K)` at all large t, nested grids at both ends of the interval give the upper half of `WindowTail` from `PointTail`.  The cell pressure bound supplies the lower half.  These scale and pointwise estimates remain open.
 
-A lower bound comparing the mean cost over two consecutive panels with twice the single-panel cost gives a relative error at most `1/16` plus an additive multiple of β for shape costs below `t^(3/4)`.  The iteration uses lower power growth of β, contraction of the angular width, and the window estimate.  The two-panel bound follows from the window estimate and the centered tail for a fixed pair with speed at most 1/2.  Under the two scale bounds, the same tail and a mean bound within 32 spatial widths imply the window estimate.  The scale bounds, the centered tail, and the central mean estimate remain open.
+A lower bound comparing the mean cost over two consecutive panels with twice the single-panel cost gives a relative error at most `1/16` plus an additive multiple of β for shape costs below `t^(3/4)`.  The iteration uses lower power growth of β, contraction of the angular width, and the window estimate.  The two-panel bound follows from the window estimate and the centered tail for a fixed pair with speed at most 1/2.  Under the two scale bounds, the same tail and a mean bound within 32 spatial widths imply the window estimate.  A second comparison uses independent bridges of one fixed duration s on every panel.  It takes the duration T to `2(T−s)` and doubles the displacement.  Induction from s to t at a fixed large ratio t/s bounds the central mean.  The scale bounds and the centered tail remain open.
 
 In Proposition 37.1, the transition weight from a cell of possible starting sites to an endpoint cell bounds the exponential of the centered score of any path between them.  Splitting a maximizing path at one time cut and integrating over independent intervals bounds the expected weight on the whole interval.  Iteration gives `s ψ(q) ≤ log B` if the expected weights at time `s` sum to at most `B` over endpoint cells.
 
@@ -221,6 +232,8 @@ If β grows at least as a positive power, the pressure bounds control second mom
 Independent Gumbel perturbations express the logarithm of the sum of exponentials as an expected maximum up to a common additive constant.  The two-group Taylor bound includes a cubic remainder, also when one group is empty.
 
 A finite difference of two perturbed maxima transfers the mixed correlation estimate to the linear term.  Independence cancels the Gaussian increment against the other increments.  The cubic Taylor bound and a bound on the change in curvature give the error in replacing a single increment with the quadratic coefficient held fixed over a block.
+
+Rounding the observation sites and summing the single-increment replacements gives the Gaussian price comparison from mixed correlations, control of block sums of squared increments, and diffusive moment bounds.  `Calibration.StandardLaw.flat_law_of_blocks` uses these estimates in the deduction of Theorem 1.1.
 
 The expected maximum of three shifted coordinates and zero controls the product of their three clipped residuals.  On a cubic grid of prices, a diagonal difference of the maximum bounds indicators of the lower orthants.  Summation cancels the interior terms.  Passing to the limit gives an error of at most `24 H² ε` on the triple product for clipping level `H` and uniform price error `ε`.  Introducing an independent copy bounds the effect of clipping on the covariance of the first coordinate with the squared difference of the other two.  For sixth moments bounded by `K`, the total covariance error is at most `384 H² ε + 128 K/H³`.
 

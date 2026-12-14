@@ -319,3 +319,14 @@ import KPZ
 #print axioms KPZ.Response.MixedAt.smooth_difference
 #print axioms KPZ.Response.PriceList.Gap.taylor
 #print axioms KPZ.Response.PriceList.Gap.step_estimate
+#print axioms KPZ.Lattice.RangeBound.sparse_power
+#print axioms KPZ.Lattice.RangeBound.sparse_high
+#print axioms KPZ.Lattice.remove_offset
+#print axioms KPZ.Junction.Setup.light_tail
+#print axioms KPZ.Junction.Setup.light_range
+#print axioms KPZ.Fields.bridge_comparison
+#print axioms KPZ.Fields.central_mean
+#print axioms KPZ.Fields.local_of_growth
+#print axioms KPZ.Response.compare_on_grid
+#print axioms KPZ.Response.gaussian_prices
+#print axioms KPZ.Calibration.StandardLaw.flat_law_of_blocks
