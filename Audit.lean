@@ -344,3 +344,10 @@ import KPZ
 #print axioms KPZ.Response.MixedPrices.variance_rate
 #print axioms KPZ.Comparison.mean_bonus
 #print axioms KPZ.Calibration.StandardLaw.flat_law_of_mixing
+#print axioms KPZ.Junction.Setup.upRight_saving
+#print axioms KPZ.Junction.Setup.saving_tail
+#print axioms KPZ.Junction.Setup.saving_diagonal_indep
+#print axioms KPZ.Comparison.Layers.lower
+#print axioms KPZ.Comparison.Layers.small
+#print axioms KPZ.Fields.optimizer_tail
+#print axioms KPZ.Fields.Offers.interval

@@ -182,6 +182,8 @@ For a tail at most `M/u^(2k+2)`, retaining only values above A gives the upper b
 
 The first common vertex of the two selected roads defines the junction.  Translation invariance gives equal means of the residual potential at any two prescribed junctions.  A path chosen after observing the environment has nonnegative expected corrected cost between them whenever the cost is integrable.  For junctions separated by at least J in time, a list of intermediate sites within a fixed distance of the joining line gives connections in a common corridor if the absolute slope is at most ν and `(1−ν)J ≥ 100002`.
 
+For a fixed mesh, the savings variable on a square is nonnegative and bounded.  The map `(i,j) ↦ (A(i+j),B(i−j))` gives independent copies when both spacings exceed the dependence range.  For A sufficiently large relative to B, the square size, and the minimum separation of junctions, every increasing chain admits the required connections.  Nonnegativity of the expected cost gives a linear bound on the expected maximum along a chain.  Bounding the largest of the independent copies by this maximum gives the inverse-square tail.
+
 ## Comparison with increasing chains
 
 [Baslingker, Spivak, and Virág](https://arxiv.org/abs/2611.24341) compare greedy lattice animals to last-passage times.  The special case needed here has bounded weights at each fixed mesh.  Section 13 takes the length limit first.  In §9, repeating the optimizing tour in m disjoint translated boxes of radius L costs at most `m(4L+1)` in the sum metric.  Translation invariance and a bound `An+D` at all large lengths n thus give the bound `A(4L+1)` at every L.  This permits an additive error depending on the fixed mesh.
@@ -190,8 +192,10 @@ For a segment with horizontal span H and vertical span Y, the lower estimate use
 
 At each dyadic weight the conditional distribution below that level and an independent Bernoulli variable reproduce the site law.  A marked point inside an open rectangle divides it into two open rectangles.  The mark contributes the full new weight while both subrectangles retain their old scores.  The random choice of the mark depends only on the new layer.
 
+For a weight w with conditional probability p, set `s³ = 8192 p w²` and `r = min(1,s)`.  The lower bound for the mean on an open rectangle is `min(1,T)(H−4(Y−H)²/H)/65536 − w/8`, where T sums the squared s values up to that weight.  If `r²H` lies between `2048w` and `4096w`, a mark occurs in the band with probability at least one half.  Its expected gain pays for both subrectangle errors, the detour, and the increase in the coefficient.  Bisection gives the same bound without the additive error on all longer rectangles.  On shorter rectangles the old estimate suffices.  Applying this to squares gives T below one whenever the linear growth coefficient for increasing chains is less than 1/65536.
+
 - [x] Remove the additive error by replication.
-- [ ] Prove the lower bound for directed chains by inserting one high site near a straight segment at a time.  Compare with the [shape estimate for last passage percolation](https://arxiv.org/abs/2611.24319).
+- [x] Prove the lower bound for directed chains by inserting one high site near a straight segment at a time.  Compare with the [shape estimate for last passage percolation](https://arxiv.org/abs/2611.24319).
 - [ ] Bound the sum over ordered refinements on the lattice.
 - [ ] Compare the two bounds for independent bounded site weights.
 
@@ -220,6 +224,8 @@ The local passage bound follows from two estimates.  `WindowTail` controls all p
 With lower power growth of β and a fixed factor K for which `4 w(t) ≤ w(t/K)` at all large t, nested grids at both ends of the interval give the upper half of `WindowTail` from `PointTail`.  The cell pressure bound supplies the lower half.  These scale and pointwise estimates remain open.
 
 The bridge comparison uses independent bridges of a fixed duration s at each split, taking T to `2(T−s)` and doubling the displacement.  The centered tail for a fixed pair at speed at most 1/2, angular contraction, and lower power growth of β imply a mean bound near the center by induction from s to t at a fixed large ratio t/s.  This gives the window estimate.  Reusing the bridge comparison at small s/t bounds the absolute error of the mean by any fixed positive multiple of the shape cost plus a corresponding multiple of β when the shape cost is below `t^(3/4)`.  This replaces a separate iteration with rounded endpoints.  The two scale bounds and the centered tail remain open.  The relative estimate extends to all slopes below any fixed speed less than one.  For §20, convex secants give the change in the shape cost at a cut under the superlinear growth assumption on the loss.
+
+A large displacement of a stationary optimizer forces a large displacement on a longer interval or an atypical passage cost in one of the two pieces.  Summation over annuli and iteration up to a final rough bound give `P(max |y−x| > C W(t) u^p) ≤ C exp(−u)` for every terminal site x and t,u at least one, with the maximum over all starting sites y attaining the optimum.  This uses the two scale bounds, the centered tail, and superlinear loss.
 
 In Proposition 37.1, the transition weight from a cell of possible starting sites to an endpoint cell bounds the exponential of the centered score of any path between them.  Splitting a maximizing path at one time cut and integrating over independent intervals bounds the expected weight on the whole interval.  Iteration gives `s ψ(q) ≤ log B` if the expected weights at time `s` sum to at most `B` over endpoint cells.
 

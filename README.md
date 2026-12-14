@@ -16,10 +16,10 @@ James Stephens directed the work.  [Theorem 1.1](https://github.com/jameshstephe
 - [x] Prove [Proposition 4.1](KPZ/EdgeGap.lean), including $g(a)+|a|\le v(1)<2.94<v+1$.
 - [x] Prove [Theorem 5.1](KPZ/InteriorDifferentiability.lean) on interior differentiability of $g$ and $v(p)>v(0)$ for $p\ne0$.
 - [x] Construct [stationary mean-zero slopes with current $v$](KPZ/Equilibrium/Theorem.lean) (Theorem 6.1).
-- [ ] Control deviations from the optimal direction (§§7–16).  Lean proves [Lemma 7.1](KPZ/MeshComparison.lean), [Lemma 8.2](KPZ/Road/Floor.lean), [Lemmas 9.1–9.2](KPZ/Local/Common.lean), the [sparse-list bounds](KPZ/Lattice/Simultaneous.lean), and [junction connections](KPZ/Junction/Connections.lean).  [Shape separation](KPZ/Separation/Power.lean) requires Propositions 8.3–8.4 and implies [Theorem 16.1’s concentration and variance bounds](KPZ/Spread/Theorem.lean).
+- [ ] Control deviations from the optimal direction (§§7–16).  Lean proves [Lemma 7.1](KPZ/MeshComparison.lean), [Lemma 8.2](KPZ/Road/Floor.lean), [Lemmas 9.1–9.2](KPZ/Local/Common.lean), [sparse-list bounds](KPZ/Lattice/Simultaneous.lean), and the [inverse-square tail for savings](KPZ/Junction/SavingTail.lean).  [Shape separation](KPZ/Separation/Power.lean) requires Propositions 8.3–8.4 and implies [Theorem 16.1’s concentration and variance bounds](KPZ/Spread/Theorem.lean).
 - [x] Prove the [pressure limit](KPZ/Pressure.lean) and bound its [inverse scale](KPZ/Quadratic.lean) by $v\sqrt{s}$ (§17).
 - [ ] Compare fluctuation scales and prove tail bounds (§§17–18).  Lean proves the [width inequalities](KPZ/Calibration/SpatialWidth.lean) and reduces the [local passage estimate](KPZ/Fields/Relative.lean) to two scale bounds and a centered tail estimate.
-- [ ] Construct limiting passage fields and stationary profiles (§§19–21).  Lean constructs [stationary heights](KPZ/Intervals/Variational.lean) and derives [first-moment bounds](KPZ/Fields/FirstMoment.lean) from the local passage estimate.
+- [ ] Construct limiting passage fields and stationary profiles (§§19–21).  Lean constructs [stationary heights](KPZ/Intervals/Variational.lean) and proves [first-moment bounds](KPZ/Fields/FirstMoment.lean) and an [optimizer tail bound](KPZ/Fields/EscapeIteration.lean) under scale and tail hypotheses.
 - [ ] Prove the meeting and exchange estimates (§§22–30).
 - [ ] Identify the stationary spatial law as Brownian (§§31–32).
 - [ ] Derive the GOE limit with moments in standard deviation units (§§33–36).
@@ -75,6 +75,8 @@ flowchart TD
     bands["Proved · §9 comparison<br/>Lattice count and cost of<br/>a detour near a line"]:::proved
     offsets["Proved · §9<br/>Removal of the additive error<br/>by repeating translated lists"]:::proved
     layer["Proved · §9 comparison<br/>Independent layers and<br/>gain from a marked site"]:::proved
+    savings["Proved · §9<br/>Increasing chains of savings<br/>and inverse-square tail"]:::proved
+    directed["Proved · §9 comparison<br/>Lower bound for chains<br/>by dyadic insertion"]:::proved
     greedy["Open · §§9, 13<br/>Comparison with<br/>up-right chains"]:::pending
     direction["Open · §§8–15<br/>Improvement and comparison<br/>at two periods"]:::pending
     separation["Conditional proof · Theorem 8.1<br/>Shape separation from<br/>the price inequalities"]:::conditional
@@ -97,6 +99,7 @@ flowchart TD
     twoPanel["Conditional proof · §18<br/>Relative error of the mean<br/>using the same bridges"]:::conditional
     firstMoment["Conditional proof · §20<br/>Stationary first moments<br/>from local passage estimates"]:::conditional
     cutGap["Conditional proof · §20<br/>Optimizer displacement<br/>from superlinear loss and scales"]:::conditional
+    escape["Conditional proof · §20<br/>Tail bound for all<br/>maximizing starting sites"]:::conditional
     fields["Open · §§19–21<br/>Limiting passage fields,<br/>stationary profiles, and mixing"]:::pending
     exchange["Open · §§22–30<br/>Meeting and exchange estimates"]:::pending
     brownian["Open · §§31–32<br/>Brownian spatial law<br/>and variance rate V∗"]:::pending
@@ -136,9 +139,10 @@ flowchart TD
     switch --> common
     sparse --> deletion
     switch & bits --> light
-    offsets & bands & layer --> greedy
-    light & defect --> junction --> connect
-    geometry & floor & resize & common & deletion & connect & greedy --> direction
+    bands & layer --> directed
+    directed & offsets --> greedy
+    light & defect --> junction --> connect --> savings
+    geometry & floor & resize & common & deletion & savings & greedy --> direction
     product --> scales
     profile & pressure --> width
     direction & fixedPrice & meshLower & floor & resize --> separation
@@ -155,7 +159,7 @@ flowchart TD
     joint & reversal --> stationaryH
     stationaryH & local --> firstMoment
     scales & local & far --> cutGap
-    cutGap & firstMoment --> fields
+    cutGap & firstMoment --> escape --> fields
     fields --> exchange --> brownian
 
     matrix["Proved<br/>GOE matrix model and<br/>uniqueness of any edge limit"]:::proved
