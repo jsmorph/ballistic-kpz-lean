@@ -231,3 +231,13 @@ import KPZ
 #print axioms KPZ.Separation.PriceControl.width_bound
 #print axioms KPZ.Separation.power_of_prices
 #print axioms KPZ.Road.Admissible.round_down
+#print axioms KPZ.Road.price_group
+#print axioms KPZ.Road.Rule.integral_short_defect
+#print axioms KPZ.Separation.widths_exist
+#print axioms KPZ.Separation.LeastPrices.drop
+#print axioms KPZ.Separation.least_prices
+#print axioms KPZ.Separation.initial_budget
+#print axioms KPZ.Fields.first_moment
+#print axioms KPZ.Fields.planar_ae
+#print axioms KPZ.Response.Localized.second_error
+#print axioms KPZ.Response.Localized.cut

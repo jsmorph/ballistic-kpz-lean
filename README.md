@@ -19,7 +19,7 @@ James Stephens directed the work.  [Theorem 1.1](https://github.com/jameshstephe
 - [ ] Control deviations from the optimal direction (§§7–16).  Lean proves [Lemma 7.1](KPZ/MeshComparison.lean) and [shape separation from the price inequalities](KPZ/Separation/Diagonal.lean).
 - [x] Prove the [pressure limit](KPZ/Pressure.lean) and bound its [inverse scale](KPZ/Quadratic.lean) by $v\sqrt{s}$ (§17).
 - [ ] Compare fluctuation scales and prove tail bounds (§§17–18).  Lean proves the [width inequalities](KPZ/Calibration/SpatialWidth.lean).
-- [ ] Construct limiting passage fields and stationary profiles (§§19–21).  Lean constructs [stationary slopes with independent future clocks](KPZ/Intervals/Future.lean) and proves [score reversal](KPZ/Intervals/Symmetry.lean) on countable interval families.
+- [ ] Construct limiting passage fields and stationary profiles (§§19–21).  Lean constructs [stationary heights](KPZ/Intervals/Variational.lean) and derives [first-moment bounds](KPZ/Fields/FirstMoment.lean) from the local passage estimate.
 - [ ] Prove the meeting and exchange estimates (§§22–30).
 - [ ] Identify the stationary spatial law as Brownian (§§31–32).
 - [ ] Derive the GOE limit with moments in standard deviation units (§§33–36).
@@ -59,6 +59,7 @@ flowchart TD
     meshUpper["Proved · Lemma 7.1, upper bounds<br/>Comparison with Poisson speeds"]:::proved
     meshLower["Proved · Lemma 7.1<br/>Shape comparison and<br/>dΛ(199/200) ≥ 1/200 eventually"]:::proved
     defect["Proved · §7<br/>Additive correction and<br/>nonnegative path charges"]:::proved
+    periods["Proved · §8<br/>Period charges, cancellation,<br/>and grouping of local paths"]:::proved
     direction["Open · §§8–15<br/>Local path comparisons<br/>and price inequalities"]:::pending
     separation["Conditional proof · Theorem 8.1<br/>Shape separation from<br/>the price inequalities"]:::conditional
     spread["Open · Theorem 16.1<br/>Concentration function and<br/>variance lower bound"]:::pending
@@ -73,6 +74,7 @@ flowchart TD
     intervals["Proved · §19<br/>Clock histories with independent<br/>increments on real intervals"]:::proved
     joint["Proved · §20<br/>Two-sided stationary slopes<br/>and independent future clocks"]:::proved
     stationaryH["Proved · §20<br/>Centered stationary height,<br/>variational formula, and maximizers"]:::proved
+    firstMoment["Conditional proof · §20<br/>Stationary first moments<br/>from local passage estimates"]:::conditional
     fields["Open · §§19–21<br/>Limiting passage fields,<br/>stationary profiles, and mixing"]:::pending
     exchange["Open · §§22–30<br/>Meeting and exchange estimates"]:::pending
     brownian["Open · §§31–32<br/>Brownian spatial law<br/>and variance rate V∗"]:::pending
@@ -102,7 +104,8 @@ flowchart TD
     mesh & dual --> meshUpper
     scores & count & edgeGap & meshUpper --> meshLower
     planar & mesh --> defect
-    geometry & defect & meshLower --> direction
+    defect --> periods
+    geometry & periods & meshLower --> direction
     product --> direction & scales
     profile & pressure --> width
     direction & meshLower --> separation
@@ -114,7 +117,8 @@ flowchart TD
     flow & scores & intervals --> reversal
     equilibrium & intervals --> joint
     joint & reversal --> stationaryH
-    scales & stationaryH & local & far --> fields
+    stationaryH & local --> firstMoment
+    scales & firstMoment & far --> fields
     fields --> exchange --> brownian
 
     matrix["Proved<br/>GOE matrix model and<br/>uniqueness of any edge limit"]:::proved

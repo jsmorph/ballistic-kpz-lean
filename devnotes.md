@@ -140,7 +140,13 @@ For any finite set of real endpoints, the consecutive intervals carry independen
 
 To include stationary slopes, start at the first endpoint of a finite partition with the stationary law of Theorem 6.1.  Invariance under evolution makes these laws consistent under refinement, including when the initial time moves earlier.  At each deterministic time the state and the entire future clock process have product law.  Pinning the height at the origin and subtracting `vt` gives centered increments.  Over a fixed interval the reversed kernel realizes the variational maximum.  The set of maximizing starts is finite almost surely by the path depth bound.  Maximizing paths split at deterministic cuts.  Their maximizing sites transform with space and time translations and with spatial reflection.
 
+For the stationary height, `Fields.first_moment` assumes the local passage estimate at speeds up to 0.99.  It bounds the sum of the expected maximum absolute spatial increment over radius `R W(t)` and the expected absolute time increment over duration `t` by `C(1+R)β(t)`.  The proof uses stationarity and independence to absorb the contribution from inaccessible pairs into the expected spatial maximum.
+
 ## Shape separation
+
+The local paths use a site at every layer, with a stay in place of any return through a crossing.  Each move depends on bits and auxiliary inputs within distance ten of both nominal endpoints in scaled coordinates.  Translation by one period preserves the input law.  The offsets of the corrected charge at the two endpoints therefore cancel in expectation.  Grouping `k` periods gives the price inequality `b(kn,w) ≤ k b(n,w)`.
+
+For each positive level below the gap, continuity gives a width.  Convexity of the deficit bounds consecutive width ratios from below.  Rounding to multiples of the admissibility modulus gives a width in the required interval.  Under Lemma 8.2’s upper estimates, a least admissible length exists and the first budget grows at most as `(1+log Λ)²`.  At a sharp step the improvement and rewidth estimates imply a budget decrease by at least a factor of two.  The argument tracks divisibility of the lengths and the number of iterations before the first admissible change of width.
 
 The [counting argument in §8](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/kpz.tex#L1560-L1591) uses the price floor, the factor of two decrease on sharp steps, and the upper bound after an exceptional step with many sharp steps ahead.  Induction at the last price jump bounds the number of sharp steps in terms of the initial price and the number of exceptions.  Each exception decreases the sum of two consecutive logarithmic widths by at least `log(1+δ)`.
 

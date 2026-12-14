@@ -46,8 +46,8 @@ theorem evolution_translate (a : ℤ) (f : Heights) (ω : Slice) (i : ℤ) :
   simp_rw [evolve_translate]
   exact (boxes (Equiv.addRight a)).iSup_comp (g := fun B => evolve 1 f (ω B) (i+a))
 
-theorem gain_translate (V t : ℝ≥0) (a : ℤ) :
-    gain walk t 0 ∘ shiftSample a =ᵐ[sampleLaw V t] gain walk t a := by
+theorem gain_translate_ae (μ : Measure Heights) (t : ℝ≥0) (a : ℤ) :
+    gain walk t 0 ∘ shiftSample a =ᵐ[μ.prod (clocks t)] gain walk t a := by
   have h := (relabel_clocks (Equiv.addRight a) t).quasiMeasurePreserving.ae (regular_ae t)
   filter_upwards [Measure.quasiMeasurePreserving_snd.ae h] with p hp
   have he : (fun i => walk i (translate a p.1)) =
@@ -58,6 +58,10 @@ theorem gain_translate (V t : ℝ≥0) (a : ℤ) :
   rw [he,evolution_add _ hp]
   simp only [evolution_translate,zero_add]
   ring
+
+theorem gain_translate (V t : ℝ≥0) (a : ℤ) :
+    gain walk t 0 ∘ shiftSample a =ᵐ[sampleLaw V t] gain walk t a :=
+  gain_translate_ae (walkLaw V) t a
 
 theorem boxes_window (a : ℤ) (R : ℕ) :
     boxes (Equiv.addRight a) (window 0 R) = window a R := by
