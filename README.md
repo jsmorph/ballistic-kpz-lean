@@ -14,7 +14,7 @@ James Stephens directed the work.  [Theorem 1.1](https://github.com/jameshstephe
 - [x] Prove [Theorem 2.1](KPZ/MeanPassageTimes.lean) on passage times and [Corollary 2.2](KPZ/Scores.lean) on interior scores, free tails, and the mean deficit.
 - [x] Prove [$v\ge 1.951157$](KPZ/SpeedBound.lean) using 2,273 states (§3).  The stronger 511,958-state bound remains open.
 - [x] Prove [Proposition 4.1](KPZ/EdgeGap.lean), including $g(a)+|a|\le v(1)<2.94<v+1$.
-- [ ] Prove interior differentiability (§5).  Lean proves [the formula for $v(p)$](KPZ/TiltDual.lean) and the [ordered witness bound](KPZ/Witness/Many.lean).
+- [ ] Prove interior differentiability (§5).  Lean proves [the formula for $v(p)$](KPZ/TiltDual.lean), [independence in disjoint strips](KPZ/GridIndep.lean), [time compression](KPZ/Compression/Cubic.lean), and the [ordered witness bound](KPZ/Witness/Many.lean).
 - [x] Construct [stationary mean-zero slopes with current $v$](KPZ/Equilibrium/Theorem.lean) (Theorem 6.1).
 - [ ] Control deviations from the optimal direction (§§7–16).
 - [x] Prove the [pressure limit](KPZ/Pressure.lean) and bound its [inverse scale](KPZ/Quadratic.lean) by $v\sqrt{s}$ (§17).
@@ -44,6 +44,7 @@ flowchart TD
     flow["Proved · §6<br/>Gradient evolution, symmetries,<br/>and tightness"]:::proved
     edgeGap["Proved · Proposition 4.1<br/>Strict gap at the edge"]:::proved
     dual["Proved · §5<br/>Dual formula for v(p)<br/>and supporting lines"]:::proved
+    trial["Proved · §5<br/>Strip independence, short<br/>crossings, and time compression"]:::proved
     count["Proved · §5<br/>Ordered witness count"]:::proved
     geometry["Open · §5<br/>Interior differentiability"]:::pending
     equilibrium["Proved · Theorem 6.1<br/>Stationary mean-zero slopes<br/>and current v"]:::proved
@@ -69,7 +70,8 @@ flowchart TD
     shape & speed --> profile
     profile & freeTail --> scores
     scores --> dual
-    dual & count --> geometry
+    clocks --> trial & count
+    dual & trial & count --> geometry
     speed --> equilibrium
     geometry & edgeGap --> direction
     product --> direction & scales

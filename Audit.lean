@@ -133,3 +133,14 @@ import KPZ
 #print axioms KPZ.RegularLoss.scaled_loss
 #print axioms KPZ.regularLoss_of_scaled_loss
 #print axioms KPZ.RegularLoss.spatial_ratio
+#print axioms KPZ.collapse_grid
+#print axioms KPZ.part_grid
+#print axioms KPZ.grid_iIndep
+#print axioms KPZ.stripProb_eq
+#print axioms KPZ.crossingChance_eq
+#print axioms KPZ.Compression.comparison
+#print axioms KPZ.Compression.cubic_comparison
+#print axioms KPZ.Witness.Pieces.many
+#print axioms KPZ.KernelEstimates.crossing
+#print axioms KPZ.Calibration.finite_pressure_rpow
+#print axioms KPZ.Short.rare_lower

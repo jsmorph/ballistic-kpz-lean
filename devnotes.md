@@ -86,8 +86,13 @@ The tilted maximum uses the real score `k + p x`.  Independent continuation give
 
 For the opposite bound in [§5](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/kpz.tex#L649-L674), sum the early-hit estimate over all integer displacements and nonnegative scores.  Adding a positive error to the exponent leaves a summable factor in both indices.  Taking the time limit and sending the error and exponential parameter to zero gives the dual formula for every tilt.
 
+The grid law is a finite product of independent interval laws.  Concatenating the ordered histories gives the clock law for the full duration.  A moving strip selects a finite set of sites on each interval.  Two strips with disjoint site sets at every interval read independent histories, even when their time intervals overlap.  The proof extends to any pairwise disjoint family.
+
+For interval lengths changed from `tᵢ` to `uᵢ`, the likelihood has second moment `exp(∑ |Dᵢ| (uᵢ−tᵢ)²/tᵢ)`, where `Dᵢ` is the site set in interval `i`.  For `n ≥ s³`, `|Dᵢ| ≤ C s`, `uᵢ = 1`, and `tᵢ = 1 − γs/n ≥ 1/2`, the factor is at most `exp(2 C γ²)`.
+
 For any tests on independent time intervals that persist under extension, split at the first witness.  Independence of the remaining intervals gives a bound of `p^d` for an ordered list of `d` tests of individual probability at most `p`.  The itinerary and multiplicity counts give a bound of `196^N` on the number of lists for `N` pieces.
 
+- [x] Prove that strip crossings of length at most `Cs` have probability tending to one for every fixed `C`.
 - [ ] Exclude fast crossings of a strip using disjoint trials and the tilted mean bound.
 - [ ] Bound the first length with low crossing probability using Poisson time compression.
 - [ ] Apply the witness count to exclude a corner of the profile.
@@ -113,6 +118,8 @@ For `d(x) = v − g(x)`, the width at level `u` is the last point of `[0,1]` wit
 In Proposition 37.1, the transition weight from a cell of possible starting sites to an endpoint cell bounds the exponential of the centered score of any path between them.  Splitting a maximizing path at one time cut and integrating over independent intervals bounds the expected weight on the whole interval.  Iteration gives `s ψ(q) ≤ log B` if the expected weights at time `s` sum to at most `B` over endpoint cells.
 
 The upper inequality follows from lower power growth of β, a positive probability of reaching all sites of a cell near the predicted height, and an exponential bound on the range of paths with small deficit.  Prepending an independent interval bounds nearby cells.  The range estimate makes the contribution from distant cells summable.  The resulting factor grows at most linearly in duration, so the logarithmic error is at most `C log(2T)`.
+
+The same logarithmic error follows if the weights decay as `exp(−a|j|ʳ)` outside a polynomial number of cells, for any fixed positive `r`.  At cell size `⌈W(n)⌉`, the near-direction and far-direction bounds in §20 imply the crossing hypothesis.  Those bounds remain open.
 
 ## GOE exponential moments
 

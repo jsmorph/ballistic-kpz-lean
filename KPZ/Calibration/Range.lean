@@ -61,15 +61,14 @@ private theorem weighted_square (a b : ℝ) : exp a ≤ exp (-b) * exp (2*a) + e
   rw [← exp_add]
   exact (exp_monotone (by linarith : a ≤ -b+2*a)).trans (le_add_of_nonneg_right (exp_pos _).le)
 
-theorem distant_bound {m : ℕ} (hm : 0 < m) {n N : ℝ≥0} {C u b z : ℝ}
-    (hC : 0 ≤ C) (hu : 0 ≤ u) (hz : 0 ≤ z) (hb : 2*b ≤ u) (hb' : b ≤ z*u)
-    {j : ℤ} (hj : C * (N + u + u) < |(j : ℝ)| - 1)
-    (hp : (clocks (N*n)).real (excessRange m n N C u) ≤ C * exp (-u)) :
+theorem cell_bound_outside {m : ℕ} (hm : 0 < m) {n N : ℝ≥0} {C u b z : ℝ}
+    (hC : 0 ≤ C) (hz : 0 ≤ z) (hb : 2*b ≤ u) (hb' : b ≤ z*u) {j : ℤ}
+    {E : Set Slice} (he : MeasurableSet E) (hp : (clocks (N*n)).real E ≤ C * exp (-u))
+    (hcost : ∀ {ω : Slice} {x y : ℤ} {k : ℕ}, ω ∉ E → x ∈ cell m 0 → y ∈ cell m j →
+      passageScore x y ω = ↑k → u ≤ (speed * (N*n : ℝ≥0) - (k : ℝ)) / beta n) :
     CellBound m (z/beta n) (N*n) j
       (exp (-b) * (1 + C + cellMGF m (2*z/beta n) (N*n))) := by
-  let E := excessRange m n N C u
   let G := cellWeight m 0 (2*z/beta n) (N*n)
-  have he : MeasurableSet E := excessRange_measurable _ _ _ _ _
   have hG : Integrable G (clocks (N*n)) :=
     cellWeight_integrable hm _ (div_nonneg (by positivity) (beta_pos n).le) _
   have hI : Integrable (E.indicator fun _ => exp b) (clocks (N*n)) :=
@@ -109,10 +108,19 @@ theorem distant_bound {m : ℕ} (hm : 0 < m) {n N : ℝ≥0} {C u b z : ℝ}
   rw [Set.indicator_of_notMem h,add_zero]
   apply le_trans _ (le_mul_of_one_le_right (exp_pos _).le
     (le_add_of_nonneg_right (show 0 ≤ G ω from (exp_pos _).le)))
-  have hr := range_cost hm hC hu hx hy hk hj h
+  have hr := hcost h hx hy hk
   rw [exp_le_exp,div_mul_eq_mul_div,mul_div_assoc]
   rw [← neg_sub,neg_div,mul_neg,neg_le_neg_iff]
   exact hb'.trans (mul_le_mul_of_nonneg_left hr hz)
+
+theorem distant_bound {m : ℕ} (hm : 0 < m) {n N : ℝ≥0} {C u b z : ℝ}
+    (hC : 0 ≤ C) (hu : 0 ≤ u) (hz : 0 ≤ z) (hb : 2*b ≤ u) (hb' : b ≤ z*u)
+    {j : ℤ} (hj : C * (N + u + u) < |(j : ℝ)| - 1)
+    (hp : (clocks (N*n)).real (excessRange m n N C u) ≤ C * exp (-u)) :
+    CellBound m (z/beta n) (N*n) j
+      (exp (-b) * (1 + C + cellMGF m (2*z/beta n) (N*n))) := by
+  exact cell_bound_outside hm hC hz hb hb' (excessRange_measurable _ _ _ _ _) hp
+    (fun h hx hy hk => range_cost hm hC hu hx hy hk hj h)
 
 theorem RangeControl.far {m : ℝ≥0 → ℕ} (h : RangeControl m) {z : ℝ} (hz : 0 < z) :
     ∃ a C : ℝ, 0 < a ∧ 1 ≤ C ∧ ∀ᶠ n in atTop, 0 < m n → ∀ N : ℝ≥0, 1 ≤ N →
