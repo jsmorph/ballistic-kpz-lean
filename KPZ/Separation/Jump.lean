@@ -74,6 +74,42 @@ theorem LeastPrices.jump (h : LeastPrices a Λ w N X) (hl : Λ₀ ≤ Λ)
   unfold jumpFactor
   linarith only [h₂]
 
+def PriceData (a : PriceScales) (b C D : ℝ) : Prop :=
+  ∀ᶠ Λ : ℕ in atTop, ∃ w N X, LeastPrices a Λ w N X ∧
+    PriceControl (Sharp a.δ w) (budget a N) b C D
+
+theorem controlled_prices {b : ℝ} (hb : 0 < b)
+    (hf : ∀ᶠ Λ : ℕ in atTop,
+      ∀ n x, Admissible a.M n x → a.H/2 ≤ n*x → b ≤ price Λ a.s n x)
+    (hr : ∀ᶠ Λ : ℕ in atTop, Rewidth a Λ)
+    (hi : ∀ᶠ Λ : ℕ in atTop, Improvement a.s a.M a.K Λ)
+    (hp : TwoPeriods a.s a.M Λ₀) :
+    ∃ C D : ℝ, 1 ≤ C ∧ 0 ≤ D ∧ PriceData a b C D := by
+  obtain ⟨T,ht⟩ := hp.uniform a.bounds a.error_pos
+  refine ⟨jumpFactor T,duration T,jumpFactor_ge T,duration_nonneg T,?_⟩
+  filter_upwards [hf,hr,hi,widths_exist a.factor a.small,eventually_ge_atTop Λ₀]
+    with Λ hf' hr' hi' hw hΛ
+  obtain ⟨w,hw⟩ := hw
+  obtain ⟨N,X,h⟩ := least_prices (a := a) hw
+    (fun _ _ hx he => price_fixed hw.penalty a.params hx he)
+  exact ⟨w,N,X,h,hb,jumpFactor_ge T,duration_nonneg T,h.budget_floor hf',
+    h.drop hi' hr',h.jump hΛ ht⟩
+
+theorem power_of_data {b C D : ℝ} (hd : PriceData a b C D) : PowerSeparated := by
+  apply power_of_prices (C := C) (D := D) (b := b)
+    a.spacing.pos a.factor a.small (level_pos a.factor 1)
+    (mul_pos (by norm_num : (0:ℝ) < 2) (a.rate_pos 0))
+  have hv := initial_budget a (by
+    filter_upwards [price_varying a.params (minWidth_pos a 0) (level_pos a.factor 1)]
+      with Λ h n hn hn' x hx he
+    exact h n x hx he hn hn')
+  filter_upwards [hd,hv] with Λ h hv'
+  obtain ⟨w,N,X,h,hp⟩ := h
+  refine ⟨w,budget a N,⟨hp,h.pos,h.anti,h.upper 0,?_⟩,hv' _ _ _ h⟩
+  intro i
+  rw [h.value,level,level,pow_succ,pow_one]
+  ring
+
 theorem power_of_comparisons {b : ℝ} (hb : 0 < b)
     (hf : ∀ᶠ Λ : ℕ in atTop,
       ∀ n x, Admissible a.M n x → a.H/2 ≤ n*x → b ≤ price Λ a.s n x)
@@ -81,24 +117,8 @@ theorem power_of_comparisons {b : ℝ} (hb : 0 < b)
     (hi : ∀ᶠ Λ : ℕ in atTop, Improvement a.s a.M a.K Λ)
     (hp : TwoPeriods a.s a.M Λ₀) :
     PowerSeparated := by
-  obtain ⟨T,ht⟩ := hp.uniform a.bounds a.error_pos
-  apply power_of_prices (C := jumpFactor T) (D := duration T) (b := b)
-    a.spacing.pos a.factor a.small (level_pos a.factor 1)
-    (mul_pos (by norm_num : (0:ℝ) < 2) (a.rate_pos 0))
-  have hv := initial_budget a (by
-    filter_upwards [price_varying a.params (minWidth_pos a 0) (level_pos a.factor 1)]
-      with Λ h n hn hn' x hx he
-    exact h n x hx he hn hn')
-  filter_upwards [hf,hv,hr,hi,widths_exist a.factor a.small,
-    eventually_ge_atTop Λ₀] with Λ hf' hv' hr' hi' hw hΛ
-  obtain ⟨w,hw⟩ := hw
-  obtain ⟨N,X,h⟩ := least_prices (a := a) hw
-    (fun _ _ hx he => price_fixed hw.penalty a.params hx he)
-  refine ⟨w,budget a N,⟨⟨hb,jumpFactor_ge T,duration_nonneg T,h.budget_floor hf',
-    h.drop hi' hr',h.jump hΛ ht⟩,h.pos,h.anti,h.upper 0,?_⟩,hv' _ _ _ h⟩
-  intro i
-  rw [h.value,level,level,pow_succ,pow_one]
-  ring
+  obtain ⟨_,_,_,_,hd⟩ := controlled_prices hb hf hr hi hp
+  exact power_of_data hd
 
 end
 end KPZ.Separation

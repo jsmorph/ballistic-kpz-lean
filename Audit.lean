@@ -375,3 +375,13 @@ import KPZ
 #print axioms KPZ.Calibration.StandardLaw.flat_law_of_growth
 #print axioms KPZ.Savings.pair_sparse
 #print axioms KPZ.Savings.pair_eventual
+#print axioms KPZ.Tests.repeated_test
+#print axioms KPZ.Fields.Contact.from_roads
+#print axioms KPZ.Response.flat_oscillation
+#print axioms KPZ.Savings.saving_grid
+#print axioms KPZ.Savings.Grid.allowance_eventual
+#print axioms KPZ.Savings.list_bound
+#print axioms KPZ.Savings.saving_list_eventual
+#print axioms KPZ.Savings.compression
+#print axioms KPZ.Response.IntrinsicCoding.transfer
+#print axioms KPZ.Separation.price_parameters

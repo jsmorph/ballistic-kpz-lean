@@ -16,9 +16,9 @@ James Stephens directed the work.  [Theorem 1.1](https://github.com/jameshstephe
 - [x] Prove [Proposition 4.1](KPZ/EdgeGap.lean), including $g(a)+|a|\le v(1)<2.94<v+1$.
 - [x] Prove [Theorem 5.1](KPZ/InteriorDifferentiability.lean) on interior differentiability of $g$ and $v(p)>v(0)$ for $p\ne0$.
 - [x] Construct [stationary mean-zero slopes with current $v$](KPZ/Equilibrium/Theorem.lean) (Theorem 6.1).
-- [ ] Control deviations from the optimal direction (§§7–16).  Lean proves [Lemma 7.1](KPZ/MeshComparison.lean), [Lemma 8.2](KPZ/Road/Floor.lean), [Lemmas 9.1–9.2](KPZ/Local/Common.lean), the [tail](KPZ/Junction/SavingTail.lean) and [list](KPZ/Junction/Transfer.lean) bounds for savings, the [comparison with increasing chains](KPZ/Comparison/Independent.lean), and [uniform integrability of the local tests](KPZ/Tests/Uniform.lean).  [Shape separation](KPZ/Separation/Power.lean) requires Propositions 8.3–8.4 and implies [Theorem 16.1’s concentration and variance bounds](KPZ/Spread/Theorem.lean).
+- [ ] Control deviations from the optimal direction (§§7–16).  Lean proves [Lemma 7.1](KPZ/MeshComparison.lean), [Lemma 8.2](KPZ/Road/Floor.lean), [Lemmas 9.1–9.2](KPZ/Local/Common.lean), [Lemma 9.3](KPZ/Savings/Theorem.lean), and the [repeated-test inequality](KPZ/Tests/Repeated.lean).  [Shape separation](KPZ/Separation/Power.lean) requires Propositions 8.3–8.4 and implies [Theorem 16.1’s concentration and variance bounds](KPZ/Spread/Theorem.lean).
 - [x] Prove the [pressure limit](KPZ/Pressure.lean) and bound its [inverse scale](KPZ/Quadratic.lean) by $v\sqrt{s}$ (§17).
-- [ ] Compare fluctuation scales and prove tail bounds (§§17–18).  Lean proves the [width inequalities](KPZ/Calibration/SpatialWidth.lean), derives [scale growth from contact estimates](KPZ/Fields/Regularity.lean), and reduces the [local passage estimate](KPZ/Fields/Relative.lean) to two scale bounds and a centered tail estimate.
+- [ ] Compare fluctuation scales and prove tail bounds (§§17–18).  Lean proves the [width inequalities](KPZ/Calibration/SpatialWidth.lean), derives [scale growth from contact and road estimates](KPZ/Fields/PriceGrowth.lean), and reduces the [local passage estimate](KPZ/Fields/Relative.lean) to two scale bounds and a centered tail estimate.
 - [ ] Construct limiting passage fields and stationary profiles (§§19–21).  Lean constructs [stationary heights](KPZ/Intervals/Variational.lean) and proves [stationary moment bounds](KPZ/Fields/Moments.lean), an [optimizer tail bound](KPZ/Fields/EscapeIteration.lean), and [gradient coupling](KPZ/Response/Coding.lean) under scale, tail, and localization hypotheses.
 - [ ] Prove the meeting and exchange estimates (§§22–30).
 - [ ] Identify the stationary spatial law as Brownian (§§31–32).
@@ -83,7 +83,9 @@ flowchart TD
     permutation["Proved · §9<br/>Lattice permutation and<br/>variation of separated sites"]:::proved
     collisions["Proved · §9<br/>Collision cost above cutoff A<br/>in mean and almost surely"]:::proved
     tests["Proved · §10<br/>Local tests, measurable choice,<br/>and uniform integrability"]:::proved
-    compression["Open · Lemma 9.3<br/>Savings along curves<br/>after a change of coordinates"]:::pending
+    compression["Proved · Lemma 9.3<br/>Savings along curves<br/>after a change of coordinates"]:::proved
+    repeated["Proved · §10<br/>Buffer costs and<br/>repeated-test inequality"]:::proved
+    hull["Open · §10<br/>Attainable prices and<br/>local support estimates"]:::pending
     direction["Open · §§8–15<br/>Improvement and comparison<br/>at two periods"]:::pending
     separation["Conditional proof · Theorem 8.1<br/>Shape separation from<br/>the price inequalities"]:::conditional
     atom["Proved · §16<br/>Single-score probability<br/>in a finite box"]:::proved
@@ -92,6 +94,7 @@ flowchart TD
     pressure["Proved · §17<br/>Pressure and β(s) ≤ v√s"]:::proved
     product["Open · External<br/>Product inequalities"]:::pending
     width["Proved · §17<br/>Width inequalities"]:::proved
+    roadBand["Conditional proof · §17<br/>Growth on bands<br/>from road prices"]:::conditional
     contact["Conditional proof · §17<br/>Growth and angular contraction<br/>from contact estimates"]:::conditional
     scales["Open · §§17–18<br/>Scale comparisons<br/>and fluctuation bounds"]:::pending
     far["Proved · §20<br/>Score deficit for speeds above 0.99"]:::proved
@@ -110,6 +113,8 @@ flowchart TD
     increments["Conditional proof · §20<br/>Stationary moments<br/>in space and time"]:::conditional
     coding["Conditional proof · §21<br/>Coupling flat and<br/>stationary gradients"]:::conditional
     endpoint["Conditional proof · §21<br/>Covariance decay for<br/>endpoint tests"]:::conditional
+    flatMotion["Conditional proof · §32<br/>Free displacement and<br/>flat height oscillation"]:::conditional
+    flatTransfer["Conditional proof · §32<br/>Flat and stationary profiles<br/>on expanding windows"]:::conditional
     fields["Open · §§19–21<br/>Limiting passage fields,<br/>stationary profiles, and mixing"]:::pending
     exchange["Open · §§22–30<br/>Meeting and exchange estimates"]:::pending
     brownian["Open · §§31–32<br/>Brownian spatial law<br/>and variance rate V∗"]:::pending
@@ -155,15 +160,17 @@ flowchart TD
     light & defect --> junction --> connect --> savings
     savings & greedy --> payment
     savings --> tests
+    tests & mesh & connect --> repeated --> hull
     deletion & savings --> collisions
     payment & permutation & collisions --> compression
-    geometry & floor & resize & common & compression & tests --> direction
+    geometry & floor & resize & common & compression & hull --> direction
     product --> scales
     profile & pressure --> width
     direction & fixedPrice & meshLower & floor & resize --> separation
     paths & clocks --> atom
     separation & scores & atom --> spread
-    spread & width --> contact --> scales
+    width & separation --> roadBand
+    spread & width & roadBand --> contact --> scales
     edgeGap --> far
     scores & width --> meanCost
     scales & meanCost --> bridges --> twoPanel
@@ -201,7 +208,10 @@ flowchart TD
     target["Open · Theorem 1.1<br/>Flat GOE limit at scale ∛t<br/>with all fixed moments"]:::goal
 
     matrix --> edge
-    brownian --> comparison & mixed
+    scales & cutGap --> flatMotion
+    flatMotion & coding --> flatTransfer
+    flatTransfer & brownian --> mixed
+    brownian --> comparison
     increments & localization & local --> coding --> endpoint
     endpoint & mixed & calibration & jointLimit --> blocks
     blocks & stationaryH --> prices

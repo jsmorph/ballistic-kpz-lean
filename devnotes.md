@@ -204,15 +204,19 @@ For the change of coordinates in Lemma 9.3, take `m = ⌊F⌋`.  The permutation
 
 For a nonzero offset k of maximum norm at most D in an independent grid, the field of minima at x and x+k has dependence range D.  The inverse-square bound gives a fourth-power tail for the minima.  The sparse-list estimate gives a bound of order `(L+1)/A` for their contribution above A, both in mean and eventually almost surely.
 
+Retain strict local maxima over the fixed neighborhood.  For each discarded site, some neighbor has value at least as large.  The minimum at that offset equals the discarded value, even for ties.  The sum of the bounds for all nonzero offsets therefore controls the discarded values.  For the retained sites, the permuted grid has the original independent law.  In `Savings.compression`, C depends only on the spacings, box size, and multiplicity.  The second constant also depends on F, the tolerance, and the Lipschitz bound for the shear.  Both estimates are uniform in the setup and the cutoff.  At each fixed mesh the almost-sure bound holds simultaneously over all sufficiently large lengths and all nonnegative variation budgets.
+
 - [x] Remove the additive error by replication.
 - [x] Prove the lower bound for directed chains by inserting one high site near a straight segment at a time.  Compare with the [shape estimate for last passage percolation](https://arxiv.org/abs/2611.24319).
 - [x] Bound the sum over ordered refinements on the lattice.
 - [x] Compare the two bounds for independent bounded site weights.
-- [ ] Prove the compression estimate for savings in Lemma 9.3.
+- [x] Prove the compression estimate for savings in Lemma 9.3.
 
 ## Local tests
 
 The maximum in §10 ranges over endpoints in a fixed box.  Finiteness gives a measurable selection of a maximizing displacement and its cost.  The inverse-square tail for the savings and a backup path through the junctions give uniform integrability of the test and the selected cost.  Integrating above A gives the bound `2M/A` for both.
+
+The choice of each new trial depends on the previous displacements.  A translated trial on fresh layers has the prescribed law and is independent of the previous choices.  A maximum over the possible end positions and a twelfth-moment bound give a buffer cost of order `(T+1)^(1/12)` in the second moment norm.  In `Tests.repeated_test`, padding the two outer junctions to deterministic layers costs a bounded amount at fixed mesh.  Apply the tilted mean bound and pass to the limit in the number of trials.  A supporting line to the mesh shape at the mean velocity gives the repeated-test inequality.
 
 ## One-point concentration
 
@@ -232,7 +236,7 @@ For any positive `ε`, summing the free score probabilities with tilt `v(z+ε)` 
 
 For `d(x) = v − g(x)`, the width at level `u` is the last point of `[0,1]` with `d(x) ≤ u`.  Convexity gives monotonicity of `W(t) = t width(β(t)/t)` and of `β(t)/W(t)`.  Regular variation of `d` with index two is equivalent to the parabolic limit at the angular width.  Together with regular variation of β at index one third, this would give index two thirds for W.
 
-For the dyadic envelope a in §17, a strict increase in `log aᵢ − α i log 2` implies that aᵢ equals β at that scale.  An angular drop near each such contact bounds the increase before the next scale with a prescribed drop.  Initial power growth and growth on bands starting at those scales give bounded gaps between contacts.  Monotonicity then gives lower power growth of β and contraction of the angular width.  The anti-concentration estimate in §16 gives the initial exponent assuming a bound on the mean deficit by the envelope.  The mean bound, angular drop, and band growth remain open.
+For the dyadic envelope a in §17, a strict increase in `log aᵢ − α i log 2` implies that aᵢ equals β at that scale.  An angular drop near each such contact bounds the increase before the next scale with a prescribed drop.  Initial power growth and growth on bands starting at those scales give bounded gaps between contacts.  Monotonicity then gives lower power growth of β and contraction of the angular width.  The anti-concentration estimate in §16 gives the initial exponent assuming a bound on the mean deficit by the envelope.  The band estimate follows from the upper and lower road bounds and the price comparisons.  The proof uses the price count on an interval of scales and allows an arbitrarily large ratio between consecutive price scales.  The mean bound, angular drop, road bounds, and Propositions 8.3–8.4 remain open.
 
 Inside any fixed cone of speed less than one, inaccessible pairs cost an exponentially small error in the mean.  The upper score bound gives a lower bound on the mean cost in terms of the shape deficit.  The planar exchange inequality for pairs gives discrete convexity after adding an exponentially small multiple of the squared displacement.
 
@@ -251,6 +255,10 @@ In Proposition 37.1, the transition weight from a cell of possible starting site
 The upper inequality follows from lower power growth of β, a positive probability of reaching all sites of a cell near the predicted height, and an exponential bound on the range of paths with small deficit.  Prepending an independent interval bounds nearby cells.  The range estimate makes the contribution from distant cells summable.  The resulting factor grows at most linearly in duration, so the logarithmic error is at most `C log(2T)`.
 
 The same logarithmic error follows if the weights decay as `exp(−a|j|ʳ)` outside a polynomial number of cells, for any fixed positive `r`.  At cell size `⌈W(n)⌉`, the near-direction and far-direction bounds in §20 imply the crossing hypothesis.  Those bounds remain open.
+
+## Comparison on expanding windows
+
+For §32, cut a free path at geometric times chosen so the last time equals the prescribed horizon.  A bound on the endpoint at the last cut and iteration of the displacement estimate give a fourth-moment bound on flat oscillations under the scale and centered-tail hypotheses.  Combining this bound with gradient coupling gives `Response.IntrinsicCoding.transfer`.  For sufficiently small δ and a suitable positive b, the L² error on a window of radius `n^b W(n)` is at most `C β(n) n^(−2δ)` when `n^(1+ζ) ≤ N ≤ n²`.  This also uses diffusive moments and width bounds.
 
 ## GOE exponential moments
 
