@@ -41,7 +41,8 @@ If the next ring at site `i` reduces the cost by `dᵢ`, the reductions are nonn
 - [x] Pass to the infinite system and compare the mean at different displacements.
 - [x] Bound the free score above its speed.
 - [x] Prove the horizontal mean and the doubling estimate.
-- [ ] Sum the doubling errors and prove the lower tail of the free score.
+- [x] Prove Theorem 2.1, including both inequalities for the mean and the probability bound.
+- [ ] Complete the bounds on scores in Corollary 2.2.
 
 The survival probability decreases as the box grows.  Any box containing one successful word gives an integrable bound.  Dominated convergence gives the infinite-volume mean, and the two tail bounds pass to the limit.
 
@@ -54,6 +55,10 @@ Subadditivity for the free target gives an upper bound on the mean time to reach
 The [curve split in §2](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/kpz.tex#L291-L341) has an exact discrete form.  A decision word of displacement `2x` and score at least `2k` splits into a prefix and a suffix with at least `k` stays each.  Move a window from that prefix to that suffix.  A jump can cross either boundary alone.  Two stays can cross the two boundaries together.  Each move preserves at least `k` stays inside and outside, and changes the displacement by at most one.  The starting and ending displacements sum to `2x`, so some window has displacement `x`.
 
 In a box of size `N`, use a uniformly sampled word with `NT` rings.  The exponential bounds apply to each window of `Nm` rings with time parameter `m`.  Each of the three pieces from the split lies inside such a window with endpoints at multiples of `N`, increasing its duration by at most two.  The union bound over windows, starting sites, displacements, and scores gives a history satisfying all the tests.  The result is `μ(x,k) ≤ μ(2x,2k)/2 + 520√(r log(2r))`.
+
+[Fekete’s lemma](https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/Analysis/Subadditive.lean) gives a limiting shape along each ray after rounding to the lattice and adding four to absorb the rounding error.  Lipschitz continuity of the mean makes the limit independent of the approximating sequence.  For `r ≥ 2`, doubling the target multiplies `√(r log(2r))` by at most `7/4`.  Thus the normalized errors sum to at most eight times the first error.
+
+For a fixed target, any path that first succeeds during a new interval uses a last ring at the target or one of its neighbors.  This gives a Lipschitz bound of three on the arrival probability for nonnegative times.  Its extension by zero to negative times defines the [Stieltjes measure](https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/MeasureTheory/Measure/Stieltjes.lean) `hittingLaw`.  Theorem 2.1 uses this marginal law.  Its expectation equals the integral of the survival probability.
 
 ## Pressure
 

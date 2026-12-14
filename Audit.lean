@@ -52,3 +52,11 @@ import KPZ
 #print axioms KPZ.passes.half
 #print axioms KPZ.exists_passing
 #print axioms KPZ.mu_double
+#print axioms KPZ.arrival_lipschitz
+#print axioms KPZ.hitting_mean
+#print axioms KPZ.hitting_concentration
+#print axioms KPZ.shape_limit
+#print axioms KPZ.shape_convex
+#print axioms KPZ.shape_smul
+#print axioms KPZ.mean_shape
+#print axioms KPZ.mean_passage_times
