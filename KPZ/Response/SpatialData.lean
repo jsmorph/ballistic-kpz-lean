@@ -1,7 +1,7 @@
 module
 
 public import KPZ.Response.LocalGain
-public import KPZ.Response.IndependentProducts
+public import KPZ.IndependentProducts
 public import KPZ.Independence
 
 @[expose] public section

@@ -1,6 +1,7 @@
 module
 
 public import KPZ.Separation.Jump
+public import KPZ.Road.Rewidth
 
 @[expose] public section
 
@@ -29,16 +30,10 @@ def PriceFloor (s : ℝ) (M : ℕ) : Prop :=
   ∃ b K : ℝ, 0 < b ∧ ∀ᶠ Λ : ℕ in atTop, ∀ n w, Admissible M n w →
     K ≤ n*w → b ≤ price Λ s n w
 
-def ChangeWidth (s : ℝ) (M : ℕ) : Prop :=
-  ∀ h : ℝ, 0 < h → h < 1/4 → ∃ L : ℕ, ∃ C K : ℝ, 2 ≤ L ∧ (L:ℝ) ≤ C ∧
-    ∀ Λ : ℕ, 0 < Λ → ∀ n w u, Admissible M n w → Admissible M (L*n) u →
-      K ≤ n*w → (w/2 ≤ u ∧ u ≤ (1-h)*w ∨ u = w) →
-      price Λ s (L*n) u ≤ C*price Λ s n w
-
-/-- Theorem 8.1 given the price floor, the width comparison and Propositions 8.3–8.4.
+/-- Theorem 8.1 given the price floor and Propositions 8.3–8.4.
 Only the improvement at factor 1/4 is needed. -/
 theorem power_separation (hs : Parameters s M)
-    (hf : PriceFloor s M) (hr : ChangeWidth s M)
+    (hf : PriceFloor s M)
     (hi : ∃ K : ℝ, 200 ≤ K ∧ ∀ᶠ Λ : ℕ in atTop, Improvement s M K Λ)
     (hp : TwoPeriods s M Λ₀) :
     PowerSeparated := by
@@ -50,7 +45,7 @@ theorem power_separation (hs : Parameters s M)
   have hd' : δ/100 < 1/4 := by
     rw [div_lt_iff₀ (by norm_num),show δ = 1/(100*K) from rfl,div_lt_iff₀ (by positivity)]
     linarith
-  obtain ⟨L,C,V,hL,hC,hr⟩ := hr (δ/100) (by positivity) hd'
+  obtain ⟨L,C,V,hL,hC,hr⟩ := price_rewidth hs (by positivity) hd'
   obtain ⟨m,f,hm,hf,hf',ht,hg⟩ := choose_discount hK hL hC
   obtain ⟨H,h₁,h₂,h₃,h₄,h₅⟩ := ((eventually_ge_atTop (2*K)).and
     ((eventually_ge_atTop (10*M/δ)).and ((eventually_ge_atTop (2*(1000/s))).and

@@ -16,7 +16,7 @@ James Stephens directed the work.  [Theorem 1.1](https://github.com/jameshstephe
 - [x] Prove [Proposition 4.1](KPZ/EdgeGap.lean), including $g(a)+|a|\le v(1)<2.94<v+1$.
 - [x] Prove [Theorem 5.1](KPZ/InteriorDifferentiability.lean) on interior differentiability of $g$ and $v(p)>v(0)$ for $p\ne0$.
 - [x] Construct [stationary mean-zero slopes with current $v$](KPZ/Equilibrium/Theorem.lean) (Theorem 6.1).
-- [ ] Control deviations from the optimal direction (§§7–16).  Lean proves [Lemma 7.1](KPZ/MeshComparison.lean).  [Theorem 8.1](KPZ/Separation/Power.lean) follows given the price floor, the width comparison, and Propositions 8.3–8.4.
+- [ ] Control deviations from the optimal direction (§§7–16).  Lean proves [Lemma 7.1](KPZ/MeshComparison.lean).  [Theorem 8.1](KPZ/Separation/Power.lean) follows from the price floor and Propositions 8.3–8.4.
 - [x] Prove the [pressure limit](KPZ/Pressure.lean) and bound its [inverse scale](KPZ/Quadratic.lean) by $v\sqrt{s}$ (§17).
 - [ ] Compare fluctuation scales and prove tail bounds (§§17–18).  Lean proves the [width inequalities](KPZ/Calibration/SpatialWidth.lean).
 - [ ] Construct limiting passage fields and stationary profiles (§§19–21).  Lean constructs [stationary heights](KPZ/Intervals/Variational.lean) and derives [first-moment bounds](KPZ/Fields/FirstMoment.lean) from the local passage estimate.
@@ -24,7 +24,7 @@ James Stephens directed the work.  [Theorem 1.1](https://github.com/jameshstephe
 - [ ] Identify the stationary spatial law as Brownian (§§31–32).
 - [ ] Derive the GOE limit with moments in standard deviation units (§§33–36).
 - [x] Derive the [pressure error and regular variation](KPZ/Calibration/Reduction.lean) (§37) from the [local passage estimate](KPZ/Calibration/LocalKernel.lean), the standardized law and scale ratios, and the GOE upper tail.
-- [ ] Prove the Gaussian response asymptotic and doubling estimate (§§38–39).  Lean derives [doubling](KPZ/Response/Doubling.lean) from Gaussian prices, stationarity, width, and localization bounds.
+- [ ] Prove the Gaussian response asymptotic and doubling estimate (§§38–39).  Lean derives [doubling](KPZ/Response/Doubling.lean) and the [asymptotic](KPZ/Response/Asymptotic.lean) from Gaussian prices, joint convergence, the drift formula, stationarity, and localization.
 - [x] Deduce the [fixed coefficient](KPZ/FixedCoefficient.lean) $a^3=\kappa V_*^2/8$ and transfer all moments from the intrinsic limit, regular variation, monotonicity, and the response estimates.
 
 ## Proof dependencies
@@ -61,8 +61,9 @@ flowchart TD
     defect["Proved · §7<br/>Additive correction and<br/>nonnegative path charges"]:::proved
     periods["Proved · §8<br/>Period charges, cancellation,<br/>and grouping of local paths"]:::proved
     fixedPrice["Proved · Lemma 8.2(ii)<br/>Price bounds for fixed<br/>and increasing penalties"]:::proved
+    influence["Proved · Lemma 8.2(i)<br/>Uniform vacancy bound and<br/>covariance inequality"]:::proved
     floor["Open · Lemma 8.2(i)<br/>Uniform price floor"]:::pending
-    resize["Open · Lemma 8.2(iii)<br/>Change of width"]:::pending
+    resize["Proved · Lemma 8.2(iii)<br/>Change of width with C = 3L"]:::proved
     direction["Open · §§8–15<br/>Improvement and comparison<br/>at two periods"]:::pending
     separation["Conditional proof · Theorem 8.1<br/>Shape separation from<br/>the price inequalities"]:::conditional
     spread["Open · Theorem 16.1<br/>Concentration function and<br/>variance lower bound"]:::pending
@@ -110,7 +111,9 @@ flowchart TD
     planar & mesh --> defect
     defect --> periods
     mesh & periods & meshLower --> fixedPrice
-    periods --> floor & resize
+    bits --> influence
+    influence & periods --> floor
+    periods & planar --> resize
     geometry & floor & resize --> direction
     product --> direction & scales
     profile & pressure --> width
@@ -141,7 +144,8 @@ flowchart TD
     covariance["Proved · §39<br/>Covariance error rate from<br/>price and sixth moment bounds"]:::proved
     cuts["Conditional proof · §39<br/>Gaussian covariance limit<br/>from localization in L²"]:::conditional
     doubling["Conditional proof · §39<br/>Doubling of the Gaussian response"]:::conditional
-    response["Open · §39<br/>Response asymptotic"]:::pending
+    jointLimit["Open · §39<br/>Joint convergence of gain and increment<br/>and the parabolic drift formula"]:::pending
+    response["Conditional proof · §39<br/>Response asymptotic and<br/>continuum covariance D²/2"]:::conditional
     coefficient["Conditional proof · §39<br/>Fixed coefficient a³ = κ V∗² / 8<br/>and transfer of all moments"]:::conditional
     target["Open · Theorem 1.1<br/>Flat GOE limit at scale ∛t<br/>with all fixed moments"]:::goal
 
@@ -155,7 +159,8 @@ flowchart TD
     prices & equilibrium & scales --> preserve
     scales --> cuts
     cuts & preserve & prices & covariance --> doubling
-    calibration & brownian & scales --> response
+    calibration & brownian & fields --> jointLimit
+    jointLimit & cuts --> response
     calibration & response & doubling & scales --> coefficient
     coefficient --> target
 

@@ -6,13 +6,8 @@ public import Mathlib.Probability.Independence.Basic
 
 namespace KPZ
 
-open MeasureTheory Filter Topology Real
-open scoped NNReal
+open MeasureTheory ProbabilityTheory
 noncomputable section
-
-namespace Response
-
-open ProbabilityTheory
 
 variable {A B C D : Type*} [MeasurableSpace A] [MeasurableSpace B]
   [MeasurableSpace C] [MeasurableSpace D]
@@ -46,8 +41,6 @@ theorem independent_products (h : IndepFun X Y μ) (h' : IndepFun U V ν)
     (hY.prodMap hV).aemeasurable,← Measure.map_prod_map _ _ hX hU,
     ← Measure.map_prod_map _ _ hY hV]
   exact ht.map_eq
-
-end Response
 
 end
 end KPZ

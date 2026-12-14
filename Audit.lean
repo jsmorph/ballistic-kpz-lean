@@ -258,3 +258,14 @@ import KPZ
 #print axioms KPZ.Road.price_varying
 #print axioms KPZ.Separation.LeastPrices.jump
 #print axioms KPZ.Separation.power_separation
+#print axioms KPZ.Fields.WindowTail.doubling
+#print axioms KPZ.Fields.WindowTail.cell_shape
+#print axioms KPZ.Road.price_rewidth
+#print axioms KPZ.Road.bit_indep_setBit
+#print axioms KPZ.Road.covariance_count
+#print axioms KPZ.Road.covariance_floor
+#print axioms KPZ.Road.vacant_probability
+#print axioms KPZ.Response.Brownian.continuum_covariance
+#print axioms KPZ.Response.JointLimits.response_asymptotic
+#print axioms KPZ.Calibration.StandardLaw.fixed_scales
+#print axioms KPZ.Calibration.StandardLaw.flat_law_of_joint
