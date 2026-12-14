@@ -230,6 +230,14 @@ In `Hull.max_support` the inequality `h u − a ≤ K` on the attainable region 
 
 For any prescribed strip and fixed endpoints, the attainable costs form a finite set.  A path minimizes cost if it satisfies every feasible rational threshold.  The first such path in a fixed enumeration is measurable and depends only on the strip, the two endpoint boxes, and bounded time padding.  For speeds below ν in absolute value, the straight connector stays in the same strip for every sufficiently long duration.  The selected cost then satisfies the connector bound even on failure of the test at the preferred price.
 
+The [local lower bound](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/kpz.tex#L2171-L2178) uses the support inequality on the attainable region.  The expectation bound and a lower comparison near the supporting line control the upper tail of a local test.  A finite grid of test locations and short connections cover every pair of available cuts.  In `Lower.exact_lower` the probability bound applies to an event determined by the padded box.  The linear price changes by at most `|h|+|K|` per endpoint when passing from tile indices to exact scaled coordinates.  The same rounding bound puts the selected path of Lemma 10.1 inside the exact tube.
+
+## Large savings on the trace
+
+For [§13](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/kpz.tex#L2761-L2788), δ is positive and r is the largest integer between A and H for which `P(Y ≥ r) ≥ r^(−2−2δ)`, or zero for an empty set.  For weights between A and H that exceed 2r, the square root of the upper tail at u is at most `(max(A,u)/2)^(−1−δ)`.  Integration gives `2^(1+δ) (1+1/δ) A^(−δ)`.  This argument avoids dyadic levels.  The sparse-list bound controls these weights and the one-site tail controls weights above H in a deterministic tube.
+
+The remaining weights belong to [A,2r].  For at most `1+N/(Kr)` signs, the expected maximum divided by N has leading terms of order `1/K` and `1/F` under the curve bound.  The fixed-mesh term tends to zero.  In `Trace.savings_small` the order of choices is the tube cutoff factor, F and K, the cover tolerances including δ, the threshold A, the mesh, then the path duration N.  The hypotheses `InTube` and `Covered` remain to be proved for the later path.
+
 ## One-point concentration
 
 In a finite box B with N rings, prepending one ring at the starting site increases the optimum by at least one.  Prepending any other ring cannot decrease the optimum.  For the history law, multiplying a word’s mass by its length gives t times the mass of the word without its first letter.  Consequently `t P(M=k) ≤ Cov(N, 1{M>k}) ≤ √(t |B|)/2` for the best score M in B.  This calculation needs one insertion position and no choice of insertion time.
@@ -241,6 +249,8 @@ Power separation with exponent B gives this inequality at radius `⌈2t^(1−κ)
 ## Signed barriers
 
 The §17 argument can use independence of fresh clocks.  The observations in the departure neighborhoods of reachable sites determine the revealed region on every coherent completion.  Given the local repair estimate, failure at the next threshold forces failure for every completion agreeing on the remaining clocks.  Independence and iteration in `Barrier.barrier` bound the failure probability by `p^k + e/(1−p) + e`, where p bounds failure at one step and e bounds exceptions to repair and return.  The proof of `Barrier.bound_of_shape` derives repair and return from five uniform bounds on passage scores and displacements.  Assuming positive loss at speed 1/4 and the size constraints in `Barrier.Parameters`, the probability of a failure in a vertical strip is at most `C (n+1)² #strip exp(−m^(1/8))`.  This includes the bound on unit-step range.
+
+The resulting bounds in `Barrier.signed_barrier` and `Barrier.signed_barrier_strip` apply to integer time cuts for every fixed finite moment.  The tail estimate includes an error of arbitrarily high inverse polynomial order.  The full exponential tail for every threshold in the signed barrier lemma remains open.
 
 ## Pressure
 
@@ -271,6 +281,10 @@ In Proposition 37.1, the transition weight from a cell of possible starting site
 The upper inequality follows from lower power growth of β, a positive probability of reaching all sites of a cell near the predicted height, and an exponential bound on the range of paths with small deficit.  Prepending an independent interval bounds nearby cells.  The range estimate makes the contribution from distant cells summable.  The resulting factor grows at most linearly in duration, so the logarithmic error is at most `C log(2T)`.
 
 The same logarithmic error follows if the weights decay as `exp(−a|j|ʳ)` outside a polynomial number of cells, for any fixed positive `r`.  At cell size `⌈W(n)⌉`, the near-direction and far-direction bounds in §20 imply the crossing hypothesis.  Those bounds remain open.
+
+## Poisson insertion
+
+For the [clock calculation in §26](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/kpz.tex#L8995-L9110), a marked ring separates a history into two parts.  The sum over all such marks gives a measure of mass t on pairs of histories.  The finite-word probabilities and integration in the splitting time identify this measure with the integral of the two independent clock laws.  A pathwise sum of changes at successive rings telescopes.  A uniform linear bound on path depth with a random intercept of all finite moments justifies summation over the lattice in `Response.Marks.Controlled.generator`.  The two observables for exchange require separate proofs of the hypotheses.
 
 ## Comparison on expanding windows
 

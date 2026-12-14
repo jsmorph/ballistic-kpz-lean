@@ -16,11 +16,11 @@ James Stephens directed the work.  [Theorem 1.1](https://github.com/jameshstephe
 - [x] Prove [Proposition 4.1](KPZ/EdgeGap.lean), including $g(a)+|a|\le v(1)<2.94<v+1$.
 - [x] Prove [Theorem 5.1](KPZ/InteriorDifferentiability.lean) on interior differentiability of $g$ and $v(p)>v(0)$ for $p\ne0$.
 - [x] Construct [stationary mean-zero slopes with current $v$](KPZ/Equilibrium/Theorem.lean) (Theorem 6.1).
-- [ ] Control deviations from the optimal direction (§§7–16).  Lean proves [Lemma 7.1](KPZ/MeshComparison.lean), [Lemma 8.2](KPZ/Road/Floor.lean), [Lemmas 9.1–9.2](KPZ/Local/Common.lean), [Lemma 9.3](KPZ/Savings/Theorem.lean), [Lemma 10.1](KPZ/Realize/Theorem.lean) with [local path selection](KPZ/Realize/Fallback.lean), and the [cost of choosing signs](KPZ/Entropy/Signs.lean) (§13).  [Shape separation](KPZ/Separation/Power.lean) requires Propositions 8.3–8.4 and implies [Theorem 16.1’s concentration and variance bounds](KPZ/Spread/Theorem.lean).
+- [ ] Control deviations from the optimal direction (§§7–16).  Lean proves [Lemma 7.1](KPZ/MeshComparison.lean), [Lemma 8.2](KPZ/Road/Floor.lean), [Lemmas 9.1–9.2](KPZ/Local/Common.lean), [Lemma 9.3](KPZ/Savings/Theorem.lean), and [Lemmas 10.1–10.2](KPZ/Lower/Exact.lean).  The [large-savings estimate](KPZ/Trace/Savings.lean) requires a tube bound and covers of the path trace.  [Shape separation](KPZ/Separation/Power.lean) requires Propositions 8.3–8.4 and implies [Theorem 16.1’s concentration and variance bounds](KPZ/Spread/Theorem.lean).
 - [x] Prove the [pressure limit](KPZ/Pressure.lean) and bound its [inverse scale](KPZ/Quadratic.lean) by $v\sqrt{s}$ (§17).
 - [ ] Compare fluctuation scales and prove tail bounds (§§17–18).  Lean proves the [width inequalities](KPZ/Calibration/SpatialWidth.lean), derives [scale growth from contact and road estimates](KPZ/Fields/PriceGrowth.lean), and reduces the [local passage estimate](KPZ/Fields/Relative.lean) to two scale bounds and a centered tail estimate.
 - [ ] Construct limiting passage fields and stationary profiles (§§19–21).  Lean constructs [stationary heights](KPZ/Intervals/Variational.lean) and proves [stationary moment bounds](KPZ/Fields/Moments.lean), an [optimizer tail bound](KPZ/Fields/EscapeIteration.lean), and [gradient coupling](KPZ/Response/Coding.lean) under scale, tail, and localization hypotheses.
-- [ ] Prove the meeting and exchange estimates (§§22–30).
+- [ ] Prove the meeting and exchange estimates (§§22–30).  Lean proves the [Poisson insertion formula](KPZ/Response/MarkTime.lean) and [integrated generator identity](KPZ/Response/MarkGenerator.lean) for observables with controlled growth and dependence.
 - [ ] Identify the stationary spatial law as Brownian (§§31–32).
 - [ ] Derive the GOE limit with moments in standard deviation units (§§33–36).
 - [x] Derive the [pressure error and regular variation](KPZ/Calibration/Reduction.lean) (§37) from the [local passage estimate](KPZ/Calibration/LocalKernel.lean), the standardized law and scale ratios, and the GOE upper tail.
@@ -89,6 +89,10 @@ flowchart TD
     realize["Proved · Lemma 10.1<br/>Paths near a given line<br/>and local selection"]:::proved
     entropy["Proved · §9<br/>Entropy and exponential bound<br/>for independent weights"]:::proved
     signs["Proved · §13<br/>Cost of choosing signs<br/>after observing the savings"]:::proved
+    lower["Proved · Lemma 10.2<br/>Local price lower bound<br/>and measurable test"]:::proved
+    panels["Open · §11<br/>Path length and variation<br/>on long intervals"]:::pending
+    slow["Open · Lemma 12.1<br/>Frequency of slow intervals"]:::pending
+    trace["Conditional proof · §13<br/>Large savings from tube<br/>and curve bounds"]:::conditional
     direction["Open · §§8–15<br/>Improvement and comparison<br/>at two periods"]:::pending
     separation["Conditional proof · Theorem 8.1<br/>Shape separation from<br/>the price inequalities"]:::conditional
     atom["Proved · §16<br/>Single-score probability<br/>in a finite box"]:::proved
@@ -97,6 +101,7 @@ flowchart TD
     pressure["Proved · §17<br/>Pressure and β(s) ≤ v√s"]:::proved
     uniformStrip["Conditional proof · §17<br/>Uniform passage estimates<br/>from a positive shape gap"]:::conditional
     product["Conditional proof · §17<br/>Geometric failure bound by<br/>revealing reachable sites"]:::conditional
+    barrierMoments["Conditional proof · §17<br/>Barrier moments for integer<br/>time cuts and vertical strips"]:::conditional
     width["Proved · §17<br/>Width inequalities"]:::proved
     roadBand["Conditional proof · §17<br/>Growth on bands<br/>from road prices"]:::conditional
     contact["Conditional proof · §17<br/>Growth and angular contraction<br/>from contact estimates"]:::conditional
@@ -120,6 +125,7 @@ flowchart TD
     flatMotion["Conditional proof · §32<br/>Free displacement and<br/>flat height oscillation"]:::conditional
     flatTransfer["Conditional proof · §32<br/>Flat and stationary profiles<br/>on expanding windows"]:::conditional
     fields["Open · §§19–21<br/>Limiting passage fields,<br/>stationary profiles, and mixing"]:::pending
+    insertion["Proved · §26<br/>Poisson insertion and<br/>integrated generator identity"]:::proved
     exchange["Open · §§22–30<br/>Meeting and exchange estimates"]:::pending
     brownian["Open · §§31–32<br/>Brownian spatial law<br/>and variance rate V∗"]:::pending
 
@@ -169,10 +175,12 @@ flowchart TD
     payment & permutation & collisions --> compression
     deletion --> entropy
     entropy & compression --> signs
-    hull --> realize
-    geometry & floor & resize & common & signs & realize --> direction
+    hull --> realize --> lower --> panels
+    realize & panels --> slow
+    sparse & signs & panels & slow --> trace
+    geometry & floor & resize & common & trace --> direction
     scores & separation --> uniformStrip
-    trial & uniformStrip --> product --> scales
+    trial & uniformStrip --> product --> barrierMoments --> scales
     profile & pressure --> width
     direction & fixedPrice & meshLower & floor & resize --> separation
     paths & clocks --> atom
@@ -190,7 +198,8 @@ flowchart TD
     stationaryH & local --> firstMoment
     scales & local & far --> cutGap
     cutGap & firstMoment --> escape --> increments --> fields
-    fields --> exchange --> brownian
+    clocks & intervals & paths --> insertion
+    fields & insertion --> exchange --> brownian
 
     matrix["Proved<br/>GOE matrix model and<br/>uniqueness of any edge limit"]:::proved
     edge["Open · External<br/>Nondegenerate GOE edge limit"]:::pending
