@@ -78,5 +78,50 @@ theorem split_real (m n : ℕ) (A B : Set (List X)) :
   exact (split_ticks μ m n).measureReal_preimage (s := A ×ˢ B)
     MeasurableSet.of_discrete.nullMeasurableSet
 
+theorem take_ticks {m n : ℕ} (h : m ≤ n) :
+    MeasurePreserving (List.take m) (ticks μ n) (ticks μ m) := by
+  have h₁ : MeasurePreserving Prod.fst ((ticks μ m).prod (ticks μ (n-m))) (ticks μ m) :=
+    ⟨measurable_fst,by rw [Measure.map_fst_prod,measure_univ,one_smul]⟩
+  have hp := h₁.comp (split_ticks μ m (n-m))
+  rw [Nat.add_sub_of_le h] at hp
+  exact hp
+
+theorem drop_ticks {m n : ℕ} (h : m ≤ n) :
+    MeasurePreserving (List.drop m) (ticks μ n) (ticks μ (n-m)) := by
+  have h₁ : MeasurePreserving Prod.snd ((ticks μ m).prod (ticks μ (n-m))) (ticks μ (n-m)) :=
+    ⟨measurable_snd,by rw [Measure.map_snd_prod,measure_univ,one_smul]⟩
+  have hp := h₁.comp (split_ticks μ m (n-m))
+  rw [Nat.add_sub_of_le h] at hp
+  exact hp
+
+theorem prefix_independent {m n : ℕ} (h : m ≤ n) (A B : Set (List X))
+    (hA : ∀ w : List X, w.take m ∈ A ↔ w ∈ A) :
+    (ticks μ n).real {w | w ∈ A ∧ w.drop m ∈ B} =
+    (ticks μ n).real A * (ticks μ (n-m)).real B := by
+  have hp := split_real μ m (n-m) A B
+  have ht := (take_ticks μ h).measureReal_preimage (s := A)
+    MeasurableSet.of_discrete.nullMeasurableSet
+  have he : List.take m ⁻¹' A = A := Set.ext hA
+  rw [he] at ht
+  rw [Nat.add_sub_of_le h,← ht] at hp
+  simp_rw [hA] at hp
+  exact hp
+
+omit [Countable X] [DiscreteMeasurableSpace X] [IsProbabilityMeasure μ] in
+theorem ticks_zero : ticks μ 0 = Measure.dirac [] := by
+  rw [ticks,Measure.pi_of_empty,Measure.map_dirac' .of_discrete,List.ofFn_zero]
+
+omit [IsProbabilityMeasure μ] in
+theorem ticks_one : MeasurePreserving (fun x => [x]) μ (ticks μ 1) := by
+  have h := (ofFn_ticks μ 1).comp
+    (measurePreserving_piUnique (fun _ : Fin 1 => μ)).symm
+  simpa [Function.comp_def,List.ofFn_succ,MeasurableEquiv.piUnique] using h
+
+theorem cons_ticks (n : ℕ) :
+    MeasurePreserving (fun p : X × List X => p.1 :: p.2)
+      (μ.prod (ticks μ n)) (ticks μ (n+1)) := by
+  rw [Nat.add_comm n]
+  exact (append_ticks μ 1 n).comp ((ticks_one μ).prod (MeasurePreserving.id _))
+
 end
 end KPZ.Witness

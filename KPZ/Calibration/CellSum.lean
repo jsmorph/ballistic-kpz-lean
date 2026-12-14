@@ -16,12 +16,6 @@ private def tailMass (a : ℝ) := ∑' j : ℤ, exp (-(a*|(j : ℝ)|))
 
 private theorem tailMass_nonneg (a : ℝ) : 0 ≤ tailMass a := tsum_nonneg fun _ => (exp_pos _).le
 
-private theorem summable_tail {a : ℝ} (ha : 0 < a) :
-    Summable (fun j : ℤ => exp (-(a*|(j : ℝ)|))) := by
-  have h := summable_geometric_of_lt_one (exp_pos (-a)).le (exp_lt_one_iff.mpr (by linarith))
-  rw [summable_int_iff_summable_nat_and_neg]
-  constructor <;> simpa [← exp_nat_mul,mul_comm] using h
-
 private theorem cell_sum {a D T : ℝ} (ha : 0 < a) (hD : 0 ≤ D) (hT : 1 ≤ T) :
     ∃ f : ℤ → ℝ, Summable f ∧ (∑' j, f j) ≤ (2*D + 1 + tailMass a)*T ∧
       (∀ j : ℤ, |(j : ℝ)| ≤ D*T → 1 ≤ f j) ∧ (∀ j : ℤ, exp (-(a*|(j : ℝ)|)) ≤ f j) := by
@@ -34,7 +28,7 @@ private theorem cell_sum {a D T : ℝ} (ha : 0 < a) (hD : 0 ≤ D) (hT : 1 ≤ T
     calc
       _ = ∑ _j ∈ S, (1 : ℝ) := Finset.sum_congr rfl fun j hj => ite_eq_left hj
       _ = _ := by simp
-  have hs := summable_tail ha
+  have hs := summable_exp_abs ha
   refine ⟨fun j => g j + exp (-(a*|(j : ℝ)|)),hg.add hs,?_,?_,?_⟩
   · rw [hg.tsum_add hs,he]
     unfold S

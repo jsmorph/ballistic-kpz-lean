@@ -1,6 +1,7 @@
 module
 
 public import KPZ.Calibration.Cells
+public import KPZ.Series
 
 @[expose] public section
 
@@ -11,29 +12,6 @@ open scoped NNReal
 noncomputable section
 
 namespace Calibration
-
-private theorem integral_le_series {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
-    {f : Ω → ℝ} {g : ℤ → Ω → ℝ} {b : ℤ → ℝ}
-    (hf : Integrable f μ) (hf' : ∀ ω, 0 ≤ f ω)
-    (hg : ∀ j, Integrable (g j) μ) (hg' : ∀ j ω, 0 ≤ g j ω)
-    (hb : Summable b) (hu : ∀ j, (∫ ω, g j ω ∂μ) ≤ b j)
-    (h : ∀ᵐ ω ∂μ, ∃ j, f ω ≤ g j ω) : (∫ ω, f ω ∂μ) ≤ ∑' j, b j := by
-  have hb' (j) := (integral_nonneg (hg' j)).trans (hu j)
-  rw [← ENNReal.ofReal_le_ofReal_iff (tsum_nonneg hb'),
-    ofReal_integral_eq_lintegral_ofReal hf (Eventually.of_forall hf'),
-    ENNReal.ofReal_tsum_of_nonneg hb' hb]
-  have hm (j) := (hg j).aemeasurable.ennreal_ofReal
-  apply le_trans (b := ∫⁻ ω, ∑' j, ENNReal.ofReal (g j ω) ∂μ)
-  · apply lintegral_mono_ae
-    filter_upwards [h] with ω hω
-    obtain ⟨j,hj⟩ := hω
-    exact (ENNReal.ofReal_le_ofReal hj).trans (le_tsum (fun k => ENNReal.ofReal (g k ω)) j)
-  rw [lintegral_tsum hm]
-  apply tsum_le_tsum
-  intro j
-  dsimp only
-  rw [← ofReal_integral_eq_lintegral_ofReal (hg j) (Eventually.of_forall (hg' j))]
-  exact ENNReal.ofReal_le_ofReal (hu j)
 
 def CellBound (m : ℕ) (q : ℝ) (s : ℝ≥0) (j : ℤ) (b : ℝ) : Prop :=
   ∃ F : Slice → ℝ, Integrable F (clocks s) ∧ (∀ ω, 0 ≤ F ω) ∧

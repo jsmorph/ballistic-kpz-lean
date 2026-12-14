@@ -119,3 +119,17 @@ import KPZ
 #print axioms KPZ.Equilibrium.Limit.growth_upper
 #print axioms KPZ.Calibration.StandardLaw.flat_law
 #print axioms KPZ.Witness.append_ticks
+#print axioms KPZ.tiltSpeed_eq
+#print axioms KPZ.tiltSpeed_max
+#print axioms KPZ.tiltMean_support
+#print axioms KPZ.tiltSpeed_of_no_corner
+#print axioms KPZ.Equilibrium.Limit.stationary
+#print axioms KPZ.stationary_slopes
+#print axioms KPZ.Witness.ordered_le
+#print axioms KPZ.Witness.few_witnesses
+#print axioms KPZ.width_scales
+#print axioms KPZ.spatialWidth_ratio
+#print axioms KPZ.angularWidth_loss
+#print axioms KPZ.RegularLoss.scaled_loss
+#print axioms KPZ.regularLoss_of_scaled_loss
+#print axioms KPZ.RegularLoss.spatial_ratio

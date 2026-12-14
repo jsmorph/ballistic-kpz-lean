@@ -11,14 +11,14 @@ James Stephens directed the work.  [Theorem 1.1](https://github.com/jameshstephe
 - [x] Bound [path depth](KPZ/Depth.lean), prove finiteness of all moments, and prove $h_0(t)/t\to v$ [in probability and in $L^1$](KPZ/LawOfLargeNumbers.lean), with $v\le 3e$.
 - [x] Define the [Gaussian matrix edge law](KPZ/GOE.lean) and prove uniqueness of its limit.
 - [ ] Prove existence and nondegeneracy of the GOE limit.
-- [x] Prove [Theorem 2.1](KPZ/MeanPassageTimes.lean) on mean passage times and concentration.
-- [x] Prove [Corollary 2.2](KPZ/Scores.lean) on simultaneous interior scores, free tails, and the mean deficit.
+- [x] Prove [Theorem 2.1](KPZ/MeanPassageTimes.lean) on passage times and [Corollary 2.2](KPZ/Scores.lean) on interior scores, free tails, and the mean deficit.
 - [x] Prove [$v\ge 1.951157$](KPZ/SpeedBound.lean) using 2,273 states (§3).  The stronger 511,958-state bound remains open.
 - [x] Prove [Proposition 4.1](KPZ/EdgeGap.lean), including $g(a)+|a|\le v(1)<2.94<v+1$.
-- [ ] Prove interior differentiability (§5).  [One-sided derivatives and supporting lines](KPZ/Support/Contact.lean) are proved.
-- [ ] Construct equilibrium and control deviations from the optimal direction (§§6–16).  The [time averages](KPZ/Equilibrium/Tightness.lean) are tight.
+- [ ] Prove interior differentiability (§5).  Lean proves [the formula for $v(p)$](KPZ/TiltDual.lean) and the [ordered witness bound](KPZ/Witness/Many.lean).
+- [x] Construct [stationary mean-zero slopes with current $v$](KPZ/Equilibrium/Theorem.lean) (Theorem 6.1).
+- [ ] Control deviations from the optimal direction (§§7–16).
 - [x] Prove the [pressure limit](KPZ/Pressure.lean) and bound its [inverse scale](KPZ/Quadratic.lean) by $v\sqrt{s}$ (§17).
-- [ ] Compare fluctuation scales and prove tail bounds (§§17–18).
+- [ ] Compare fluctuation scales and prove tail bounds (§§17–18).  Lean proves the [width inequalities](KPZ/Calibration/SpatialWidth.lean).
 - [ ] Construct limiting passage fields and stationary profiles (§§19–21).
 - [ ] Prove the meeting and exchange estimates (§§22–30).
 - [ ] Identify the stationary spatial law as Brownian (§§31–32).
@@ -43,12 +43,15 @@ flowchart TD
     tilt["Proved · §4<br/>Tilted moment bound<br/>5,329 states"]:::proved
     flow["Proved · §6<br/>Gradient evolution, symmetries,<br/>and tightness"]:::proved
     edgeGap["Proved · Proposition 4.1<br/>Strict gap at the edge"]:::proved
+    dual["Proved · §5<br/>Dual formula for v(p)<br/>and supporting lines"]:::proved
+    count["Proved · §5<br/>Ordered witness count"]:::proved
     geometry["Open · §5<br/>Interior differentiability"]:::pending
-    equilibrium["Open · §6<br/>Equilibrium at zero mean slope"]:::pending
+    equilibrium["Proved · Theorem 6.1<br/>Stationary mean-zero slopes<br/>and current v"]:::proved
     direction["Open · §§7–16<br/>Path comparisons and<br/>directional separation"]:::pending
     freeTail["Proved · §2<br/>Free upper tail"]:::proved
     pressure["Proved · §17<br/>Pressure and β(s) ≤ v√s"]:::proved
     product["Open · External<br/>Product inequalities and<br/>finite-size comparison"]:::pending
+    width["Proved · §17<br/>Width inequalities"]:::proved
     scales["Open · §§17–18<br/>Scale comparisons<br/>and fluctuation bounds"]:::pending
     fields["Open · §§19–21<br/>Limiting passage fields,<br/>stationary profiles, and mixing"]:::pending
     exchange["Open · §§22–30<br/>Meeting and exchange estimates"]:::pending
@@ -65,10 +68,13 @@ flowchart TD
     freeTail --> pressure
     shape & speed --> profile
     profile & freeTail --> scores
-    scores --> geometry & equilibrium
+    scores --> dual
+    dual & count --> geometry
+    speed --> equilibrium
     geometry & edgeGap --> direction
     product --> direction & scales
-    direction & pressure --> scales
+    profile & pressure --> width
+    direction & width --> scales
     scales & equilibrium --> fields
     fields --> exchange --> brownian
 

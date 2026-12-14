@@ -84,11 +84,21 @@ The kernel checks positivity and the weighted transition inequality on 5,329 sta
 
 The tilted maximum uses the real score `k + p x`.  Independent continuation gives superadditivity of its mean.  The depth bound gives exponential integrability, and the mean divided by time converges to its supremum.  Corollary 2.2 applied at `⌊at⌋` gives `g(a)+pa ≤ v(p)` for each interior direction.  Continuity gives the inequality at the endpoints.  At slope one Jensen’s inequality and the tilted moment bound yield Proposition 4.1.
 
+For the opposite bound in [§5](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/kpz.tex#L649-L674), sum the early-hit estimate over all integer displacements and nonnegative scores.  Adding a positive error to the exponent leaves a summable factor in both indices.  Taking the time limit and sending the error and exponential parameter to zero gives the dual formula for every tilt.
+
+For any tests on independent time intervals that persist under extension, split at the first witness.  Independence of the remaining intervals gives a bound of `p^d` for an ordered list of `d` tests of individual probability at most `p`.  The itinerary and multiplicity counts give a bound of `196^N` on the number of lists for `N` pieces.
+
+- [ ] Exclude fast crossings of a strip using disjoint trials and the tilted mean bound.
+- [ ] Bound the first length with low crossing probability using Poisson time compression.
+- [ ] Apply the witness count to exclude a corner of the profile.
+
 ## Gradient evolution
 
 The [identity in §6](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/kpz.tex#L967-L1014) is `B Uᵢ = Uᵢᵀ B`, where `B` assigns each site its height after a prospective ring.  For almost every clock history, a finite box determines each output height for all initial profiles.  This proves continuity in the product topology.  Pinning an initial height at zero recovers heights from gradients up to an additive constant.  Composition, translation, and reflection therefore pass to the gradient laws.
 
 Average the laws at `n²` grid points with spacing `1/n`.  A ring at one of two neighboring sites during a unit interval controls the corresponding sign of the gradient through the height increase there.  Summing over the grid telescopes, bounding the first moment of each coordinate uniformly.  This gives tightness and a weak subsequential limit with both spatial symmetries.  Truncating the height increase gives the upper bound `vt` on its expectation in the limit.
+
+The time averages converge along a subsequence to a stationary law.  On bounded functions of finitely many slopes, the expected effect of an extra interval of length at most `1/n` vanishes uniformly, since a change requires a ring at one of finitely many sites.  Reflection gives zero mean slope.  Applying a maximizing flat path to the pinned initial profile then gives a lower bound on the mean current by the flat mean.  Additivity and the mean speed limit give equality with `vt`.
 
 ## Pressure
 
@@ -97,6 +107,8 @@ The [definition in §17](https://github.com/jameshstephens/ballistic-kpz/blob/66
 Convexity follows by dividing each exponential by its expectation before applying convexity of the exponential.  The pressure vanishes at zero, so its secant slopes from zero are nondecreasing.  This gives uniqueness at every positive level and bounds the growth of the inverse scale `beta`.
 
 For any positive `ε`, summing the free score probabilities with tilt `v(z+ε)` bounds the partition function at `z` by a geometric sum times `exp(t(exp(v(z+ε)) − 1))`.  Taking the limit in time and then in `ε` gives `ψ(z) ≤ exp(vz) − 1 − vz`.  In particular `ψ(z) ≤ (vz)²` for `0 ≤ vz ≤ 1`, so `β(s) ≤ v√s` for `s ≥ 1`.
+
+For `d(x) = v − g(x)`, the width at level `u` is the last point of `[0,1]` with `d(x) ≤ u`.  Convexity gives monotonicity of `W(t) = t width(β(t)/t)` and of `β(t)/W(t)`.  Regular variation of `d` with index two is equivalent to the parabolic limit at the angular width.  Together with regular variation of β at index one third, this would give index two thirds for W.
 
 In Proposition 37.1, the transition weight from a cell of possible starting sites to an endpoint cell bounds the exponential of the centered score of any path between them.  Splitting a maximizing path at one time cut and integrating over independent intervals bounds the expected weight on the whole interval.  Iteration gives `s ψ(q) ≤ log B` if the expected weights at time `s` sum to at most `B` over endpoint cells.
 
