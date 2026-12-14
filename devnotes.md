@@ -107,7 +107,9 @@ For the witness count, divide each unit interval into `d` equal parts.  In a fix
 
 ## Penalized layers
 
-The bit at a site is one when the clock history of that site in the layer is nonempty.  The product of the pushforward laws gives independent layers.  Relabelling the sites commutes with taking these bits.
+The bit at a site is one when the clock history of that site in the layer is nonempty.  The product of the pushforward laws gives independent layers.  The single-site law assigns probability `1 − exp(−τ)` to one.  Independence on disjoint site sets gives independence within a layer.  Relabelling the sites commutes with taking these bits.
+
+Appending paths and translating the second block prove superadditivity of the point-to-point mean for reachable endpoints.  Replacing one layer changes either maximum by at most `1 + Λ`.  For a bounded measurable function of independent layers with change at most `c`, integrating out all but one layer gives a function with range in an interval of radius `c`.  Induction using Hoeffding’s lemma bounds the centered exponential moment by `exp(n c² t²/2)`.  Summing the bounds at `t` and `−t` handles absolute deviations.
 
 - [ ] Prove the planar path comparison, shape convergence, and concentration estimates for the penalized graph.
 - [ ] Compare the penalized speed with the Poisson speed uniformly over bounded tilts.
@@ -121,6 +123,8 @@ Average the laws at `n²` grid points with spacing `1/n`.  A ring at one of two 
 The time averages converge along a subsequence to a stationary law.  On bounded functions of finitely many slopes, the expected effect of an extra interval of length at most `1/n` vanishes uniformly, since a change requires a ring at one of finitely many sites.  Reflection gives zero mean slope.  Applying a maximizing flat path to the pinned initial profile then gives a lower bound on the mean current by the flat mean.  Additivity and the mean speed limit give equality with `vt`.
 
 Applying the prospective-height identity to a finite product of updates gives reversal of the prospective score matrix.  The finite-depth bound identifies each matrix entry on the line.  Intersecting the sets of full measure proves the identity simultaneously on every countable family of specified intervals.
+
+For any finite set of real endpoints, the consecutive intervals carry independent clock histories.  Joining adjacent histories preserves their law.  Refining a partition therefore preserves each finite joint distribution.  The projective limit defines histories on all real intervals, including intervals before time zero.
 
 ## Pressure
 
@@ -147,6 +151,8 @@ If β grows at least as a positive power, the pressure bounds control second mom
 ## Prices and covariance
 
 The expected maximum of three shifted coordinates and zero controls the product of their three clipped residuals.  On a cubic grid of prices, a diagonal difference of the maximum bounds indicators of the lower orthants.  Summation cancels the interior terms.  Passing to the limit gives an error of at most `24 H² ε` on the triple product for clipping level `H` and uniform price error `ε`.  Introducing an independent copy bounds the effect of clipping on the covariance of the first coordinate with the squared difference of the other two.  For sixth moments bounded by `K`, the total covariance error is at most `384 H² ε + 128 K/H³`.
+
+With an independent second interval, each realization fixes prices on a finite set of sites.  Keeping the largest price at each repeated site reduces the three-coordinate test to a comparison on that set.  Integrating over the second interval preserves the error bound.  In the units of §39, a price error `C t^(−e) A` and sixth moments at most `K t^(3δ) A⁶` give covariance error at most `(384 C + 128 K) t^(−δ) A³` for `5δ ≤ e`, by taking `H = t^(2δ) A`.
 
 ## Fixed coefficient
 

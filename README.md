@@ -16,15 +16,15 @@ James Stephens directed the work.  [Theorem 1.1](https://github.com/jameshstephe
 - [x] Prove [Proposition 4.1](KPZ/EdgeGap.lean), including $g(a)+|a|\le v(1)<2.94<v+1$.
 - [x] Prove [Theorem 5.1](KPZ/InteriorDifferentiability.lean) on interior differentiability of $g$ and $v(p)>v(0)$ for $p\ne0$.
 - [x] Construct [stationary mean-zero slopes with current $v$](KPZ/Equilibrium/Theorem.lean) (Theorem 6.1).
-- [ ] Control deviations from the optimal direction (§§7–16).
+- [ ] Control deviations from the optimal direction (§§7–16).  Lean proves [superadditivity of the penalized mean](KPZ/Penalty/Mean.lean) and the [bounded differences inequality](KPZ/Differences.lean).
 - [x] Prove the [pressure limit](KPZ/Pressure.lean) and bound its [inverse scale](KPZ/Quadratic.lean) by $v\sqrt{s}$ (§17).
 - [ ] Compare fluctuation scales and prove tail bounds (§§17–18).  Lean proves the [width inequalities](KPZ/Calibration/SpatialWidth.lean).
-- [ ] Construct limiting passage fields and stationary profiles (§§19–21).  Lean proves [score reversal](KPZ/Reversal/Scores.lean) on countable families of interval histories.
+- [ ] Construct limiting passage fields and stationary profiles (§§19–21).  Lean constructs a [joint clock law for real intervals](KPZ/Intervals/Process.lean) and proves [score reversal](KPZ/Reversal/Scores.lean) on countable families.
 - [ ] Prove the meeting and exchange estimates (§§22–30).
 - [ ] Identify the stationary spatial law as Brownian (§§31–32).
 - [ ] Derive the GOE limit with moments in standard deviation units (§§33–36).
 - [x] Derive the [pressure error and regular variation](KPZ/Calibration/Reduction.lean) (§37) from the [local passage estimate](KPZ/Calibration/LocalKernel.lean), the standardized law and scale ratios, and the GOE upper tail.
-- [ ] Prove the Gaussian response asymptotic and doubling estimate (§§38–39).  Lean proves the [covariance bound from comparisons of expected maxima](KPZ/Response/CovarianceTail.lean).
+- [ ] Prove the Gaussian response asymptotic and doubling estimate (§§38–39).  Lean proves the [covariance error rate](KPZ/Response/PriceRate.lean) from bounds on prices and sixth moments.
 - [x] Deduce the [fixed coefficient](KPZ/FixedCoefficient.lean) $a^3=\kappa V_*^2/8$ and transfer all moments from the intrinsic limit, regular variation, monotonicity, and the response estimates.
 
 ## Proof dependencies
@@ -51,7 +51,9 @@ flowchart TD
     freeFast["Proved · §5<br/>Fast crossings between<br/>arbitrary grid times"]:::proved
     geometry["Proved · Theorem 5.1<br/>Interior differentiability<br/>and strict tilt bound"]:::proved
     equilibrium["Proved · Theorem 6.1<br/>Stationary mean-zero slopes<br/>and current v"]:::proved
-    bits["Proved · §7<br/>Clock coupling for bit layers"]:::proved
+    bits["Proved · §7<br/>Independent bits from<br/>Poisson clocks"]:::proved
+    graphMean["Proved · §7<br/>Penalized path maxima and<br/>superadditivity of the mean"]:::proved
+    differences["Proved · §7<br/>Bounded differences on<br/>independent layers"]:::proved
     direction["Open · §§7–16<br/>Path comparisons and<br/>directional separation"]:::pending
     freeTail["Proved · §2<br/>Free upper tail"]:::proved
     pressure["Proved · §17<br/>Pressure and β(s) ≤ v√s"]:::proved
@@ -61,6 +63,7 @@ flowchart TD
     far["Proved · §20<br/>Score deficit for speeds above 0.99"]:::proved
     local["Open · §20<br/>Local passage estimate"]:::pending
     reversal["Proved · §19<br/>Reversal of score matrices<br/>on countable interval families"]:::proved
+    intervals["Proved · §19<br/>Clock histories on<br/>all real intervals"]:::proved
     fields["Open · §§19–21<br/>Limiting passage fields,<br/>stationary profiles, and mixing"]:::pending
     exchange["Open · §§22–30<br/>Meeting and exchange estimates"]:::pending
     brownian["Open · §§31–32<br/>Brownian spatial law<br/>and variance rate V∗"]:::pending
@@ -84,14 +87,16 @@ flowchart TD
     freeFast & count & dual --> geometry
     speed --> equilibrium
     clocks --> bits
-    geometry & edgeGap & bits --> direction
+    bits --> graphMean
+    geometry & edgeGap & graphMean & differences --> direction
     product --> direction & scales
     profile & pressure --> width
     direction & width --> scales
     edgeGap --> far
     scales --> local
     flow & scores --> reversal
-    scales & equilibrium & local & far & reversal --> fields
+    clocks --> intervals
+    scales & equilibrium & local & far & reversal & intervals --> fields
     fields --> exchange --> brownian
 
     matrix["Proved<br/>GOE matrix model and<br/>uniqueness of any edge limit"]:::proved
@@ -103,7 +108,7 @@ flowchart TD
     finite["Conditional proof · Proposition 37.1<br/>Logarithmic pressure error"]:::conditional
     calibration["Conditional proof · §37<br/>GOE law at the intrinsic scale<br/>and regular variation of index 1/3"]:::conditional
     prices["Open · §38<br/>Gaussian comparison of<br/>expected maxima"]:::pending
-    covariance["Proved · §39<br/>Covariance bound from<br/>price and sixth moment bounds"]:::proved
+    covariance["Proved · §39<br/>Covariance error rate from<br/>price and sixth moment bounds"]:::proved
     response["Open · §39<br/>Response asymptotic<br/>and doubling bound"]:::pending
     coefficient["Conditional proof · §39<br/>Fixed coefficient a³ = κ V∗² / 8<br/>and transfer of all moments"]:::conditional
     target["Open · Theorem 1.1<br/>Flat GOE limit at scale ∛t<br/>with all fixed moments"]:::goal

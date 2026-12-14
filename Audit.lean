@@ -170,3 +170,11 @@ import KPZ
 #print axioms KPZ.Penalty.relabel_layer
 #print axioms KPZ.Response.PricesClose.residual_triple
 #print axioms KPZ.Response.PricesClose.covariance
+#print axioms KPZ.Intervals.process_partition
+#print axioms KPZ.Penalty.layer_independent
+#print axioms KPZ.Penalty.layer_one
+#print axioms KPZ.Penalty.gain_change
+#print axioms KPZ.Penalty.mean_append
+#print axioms KPZ.absolute_differences
+#print axioms KPZ.Response.PriceComparison.independent_triple
+#print axioms KPZ.Response.PricesClose.covariance_rate
