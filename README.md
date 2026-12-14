@@ -16,10 +16,10 @@ James Stephens directed the work.  [Theorem 1.1](https://github.com/jameshstephe
 - [x] Prove [Proposition 4.1](KPZ/EdgeGap.lean), including $g(a)+|a|\le v(1)<2.94<v+1$.
 - [x] Prove [Theorem 5.1](KPZ/InteriorDifferentiability.lean) on interior differentiability of $g$ and $v(p)>v(0)$ for $p\ne0$.
 - [x] Construct [stationary mean-zero slopes with current $v$](KPZ/Equilibrium/Theorem.lean) (Theorem 6.1).
-- [ ] Control deviations from the optimal direction (§§7–16).  Lean proves [superadditivity of the penalized mean](KPZ/Penalty/Mean.lean) and the [bounded differences inequality](KPZ/Differences.lean).
+- [ ] Control deviations from the optimal direction (§§7–16).  Lean proves the [penalized shape limit](KPZ/Penalty/Shape.lean) and [tilted speed in $L^1$](KPZ/MeshSpeed.lean).
 - [x] Prove the [pressure limit](KPZ/Pressure.lean) and bound its [inverse scale](KPZ/Quadratic.lean) by $v\sqrt{s}$ (§17).
 - [ ] Compare fluctuation scales and prove tail bounds (§§17–18).  Lean proves the [width inequalities](KPZ/Calibration/SpatialWidth.lean).
-- [ ] Construct limiting passage fields and stationary profiles (§§19–21).  Lean constructs a [joint clock law for real intervals](KPZ/Intervals/Process.lean) and proves [score reversal](KPZ/Reversal/Scores.lean) on countable families.
+- [ ] Construct limiting passage fields and stationary profiles (§§19–21).  Lean constructs a [clock law with independent increments on real intervals](KPZ/Intervals/Independent.lean) and proves [score reversal](KPZ/Reversal/Scores.lean) on countable families.
 - [ ] Prove the meeting and exchange estimates (§§22–30).
 - [ ] Identify the stationary spatial law as Brownian (§§31–32).
 - [ ] Derive the GOE limit with moments in standard deviation units (§§33–36).
@@ -54,6 +54,7 @@ flowchart TD
     bits["Proved · §7<br/>Independent bits from<br/>Poisson clocks"]:::proved
     graphMean["Proved · §7<br/>Penalized path maxima and<br/>superadditivity of the mean"]:::proved
     differences["Proved · §7<br/>Bounded differences on<br/>independent layers"]:::proved
+    mesh["Proved · §7<br/>Concave penalized shape and<br/>tilted speed in L¹"]:::proved
     direction["Open · §§7–16<br/>Path comparisons and<br/>directional separation"]:::pending
     freeTail["Proved · §2<br/>Free upper tail"]:::proved
     pressure["Proved · §17<br/>Pressure and β(s) ≤ v√s"]:::proved
@@ -63,7 +64,7 @@ flowchart TD
     far["Proved · §20<br/>Score deficit for speeds above 0.99"]:::proved
     local["Open · §20<br/>Local passage estimate"]:::pending
     reversal["Proved · §19<br/>Reversal of score matrices<br/>on countable interval families"]:::proved
-    intervals["Proved · §19<br/>Clock histories on<br/>all real intervals"]:::proved
+    intervals["Proved · §19<br/>Clock histories with independent<br/>increments on real intervals"]:::proved
     fields["Open · §§19–21<br/>Limiting passage fields,<br/>stationary profiles, and mixing"]:::pending
     exchange["Open · §§22–30<br/>Meeting and exchange estimates"]:::pending
     brownian["Open · §§31–32<br/>Brownian spatial law<br/>and variance rate V∗"]:::pending
@@ -88,7 +89,8 @@ flowchart TD
     speed --> equilibrium
     clocks --> bits
     bits --> graphMean
-    geometry & edgeGap & graphMean & differences --> direction
+    graphMean & differences --> mesh
+    geometry & edgeGap & mesh --> direction
     product --> direction & scales
     profile & pressure --> width
     direction & width --> scales
@@ -108,6 +110,7 @@ flowchart TD
     finite["Conditional proof · Proposition 37.1<br/>Logarithmic pressure error"]:::conditional
     calibration["Conditional proof · §37<br/>GOE law at the intrinsic scale<br/>and regular variation of index 1/3"]:::conditional
     prices["Open · §38<br/>Gaussian comparison of<br/>expected maxima"]:::pending
+    preserve["Conditional proof · §39<br/>Preservation of prices from<br/>initial comparison and localization"]:::conditional
     covariance["Proved · §39<br/>Covariance error rate from<br/>price and sixth moment bounds"]:::proved
     response["Open · §39<br/>Response asymptotic<br/>and doubling bound"]:::pending
     coefficient["Conditional proof · §39<br/>Fixed coefficient a³ = κ V∗² / 8<br/>and transfer of all moments"]:::conditional
@@ -120,7 +123,8 @@ flowchart TD
     tail --> laplace
     pressure & comparison & tail & local & far --> finite
     comparison & laplace & finite --> calibration
-    prices & calibration & covariance --> response
+    prices & equilibrium & scales --> preserve
+    preserve & prices & calibration & covariance --> response
     calibration & response & scales --> coefficient
     coefficient --> target
 

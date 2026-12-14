@@ -178,3 +178,16 @@ import KPZ
 #print axioms KPZ.absolute_differences
 #print axioms KPZ.Response.PriceComparison.independent_triple
 #print axioms KPZ.Response.PricesClose.covariance_rate
+#print axioms KPZ.Intervals.clock_law
+#print axioms KPZ.Intervals.concat
+#print axioms KPZ.Intervals.partition_law
+#print axioms KPZ.Penalty.shape_concave
+#print axioms KPZ.Penalty.shape_limit
+#print axioms KPZ.Penalty.mean_uniform
+#print axioms KPZ.Penalty.maxError_mean_bound
+#print axioms KPZ.Penalty.mesh_speed
+#print axioms KPZ.Penalty.mesh_interior_probability
+#print axioms KPZ.Response.gain_split
+#print axioms KPZ.Response.PriceComparison.preserve
+#print axioms KPZ.Penalty.rational_velocity
+#print axioms KPZ.Penalty.shape_sup
