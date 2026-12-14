@@ -13,7 +13,8 @@ The [research draft](https://github.com/jameshstephens/ballistic-kpz/blob/664382
 - [x] State Theorem 1.1 with the paper’s Gaussian matrix convention.
 - [x] Prove the fixed-scale deduction and identify the remaining probabilistic estimates.
 - [x] Prove existence of the pressure and its inverse scale.
-- [ ] Bound the pressure by a quadratic near zero and compare the intrinsic scales.
+- [x] Bound the pressure by a quadratic near zero.
+- [ ] Compare the intrinsic scales.
 - [ ] Prove the GOE identification, the scale ratios, and the response estimates.
 
 Section 3 cites two verification programs.  Neither file appears in the source revision.  The text specifies the state update and the integer recursion.
@@ -37,14 +38,23 @@ The [remaining-time proof in §2](https://github.com/jameshstephens/ballistic-kp
 If the next ring at site `i` reduces the cost by `dᵢ`, the reductions are nonnegative and sum to one before the hit.  Convexity gives `exp(z dᵢ) ≤ 1 + (exp z − 1)dᵢ`.  Summing over words gives the exponent `t(exp z − 1) − z μ` for hitting by time `t` when `z ≥ 0` and for missing by time `t` when `z ≤ 0`, where `μ` is the initial cost.  The one-sided bounds at distance `u` from the mean are `exp(−u²/(4(μ+u)))`.
 
 - [x] Prove the finite-box estimates.
-- [ ] Pass to the infinite system and compare the mean at different displacements.
-- [ ] Bound the free score above its speed.
+- [x] Pass to the infinite system and compare the mean at different displacements.
+- [x] Bound the free score above its speed.
+- [ ] Prove the mean shape error and the lower tail of the free score.
+
+The survival probability decreases as the box grows.  Any box containing one successful word gives an integrable bound.  Dominated convergence gives the infinite-volume mean, and the two tail bounds pass to the limit.
+
+For subadditivity, let `F(r)` be the expected time still needed to reach the final target after history `r`.  The sum of its decreases over a finite set of sites is at most one.  Before the intermediate target is reached, the finite-box cost `b` of reaching it has total decrease one.  For any positive `ε`, the bounded difference `F − (1+ε)b` therefore has a strictly positive average increase before the intermediate target.  Its supremum can be approached on the target, where translating the second path bounds the remaining time.  Taking the limit over boxes proves subadditivity.
+
+Subadditivity for the free target gives an upper bound on the mean time to reach `nk`.  At time `n(μ + ε)`, with `μ` the mean for level `k`, the late bound gives an exponentially small probability of missing level `nk`.  The speed bound on the expected score then yields `k ≤ vμ`.  The early bound gives the free upper tail.
 
 ## Pressure
 
 The [definition in §17](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/kpz.tex#L3741-L3769) uses the centered seed score.  The proof of `super_rate` applies to the mean and the logarithm of the uncentered exponential moment.  Both are nonnegative and superadditive.  Subtracting the speed term after dividing by time gives the pressure.  Jensen’s inequality and the single-site Poisson law give its two lower bounds.
 
 Convexity follows by dividing each exponential by its expectation before applying convexity of the exponential.  The pressure vanishes at zero, so its secant slopes from zero are nondecreasing.  This gives uniqueness at every positive level and bounds the growth of the inverse scale `beta`.
+
+For any positive `ε`, summing the free score probabilities with tilt `v(z+ε)` bounds the partition function at `z` by a geometric sum times `exp(t(exp(v(z+ε)) − 1))`.  Taking the limit in time and then in `ε` gives `ψ(z) ≤ exp(vz) − 1 − vz`.  In particular `ψ(z) ≤ (vz)²` for `0 ≤ vz ≤ 1`, so `β(s) ≤ v√s` for `s ≥ 1`.
 
 ## Fixed coefficient
 

@@ -12,11 +12,11 @@ James Stephens directed the work.  [Theorem 1.1](https://github.com/jameshstephe
 - [x] Prove $h_0(t)/t\to v$ [in probability and in $L^1$](KPZ/LawOfLargeNumbers.lean), with $1\le v\le 3e$.
 - [x] Define the [Gaussian matrix edge law](KPZ/GOE.lean) and prove uniqueness of its limit.
 - [ ] Prove existence and nondegeneracy of the GOE limit.
-- [x] Prove the [mean hitting time formula](KPZ/PassageMean.lean) and [tail bounds](KPZ/PassageTail.lean) in finite boxes (§2).
-- [ ] Prove infinite-volume concentration and the quantitative shape estimate (§2).
+- [x] Prove [hitting-time bounds](KPZ/PassageLimit.lean), [subadditivity](KPZ/Targets.lean), and the [free upper tail](KPZ/FreeTail.lean) (§2).
+- [ ] Prove the quantitative shape estimate and interior score bounds (§2).
 - [ ] Prove the speed bound, edge gap, and interior differentiability (§§3–5).
 - [ ] Construct equilibrium and control deviations from the optimal direction (§§6–16).
-- [x] Prove the [pressure limit](KPZ/Pressure.lean) and construct its [inverse scale](KPZ/Inverse.lean) (§17).
+- [x] Prove the [pressure limit](KPZ/Pressure.lean) and bound its [inverse scale](KPZ/Quadratic.lean) by $v\sqrt{s}$ (§17).
 - [ ] Compare fluctuation scales and prove tail bounds (§§17–18).
 - [ ] Construct limiting passage fields and stationary profiles (§§19–21).
 - [ ] Prove the meeting and exchange estimates (§§22–30).
@@ -33,13 +33,14 @@ James Stephens directed the work.  [Theorem 1.1](https://github.com/jameshstephe
 flowchart TD
     clocks["Proved · §2<br/>Independent Poisson histories"]:::proved
     paths["Proved · §2<br/>Path formula, duality,<br/>depth bound, and moments"]:::proved
-    box["Proved · §2<br/>Mean hitting times and<br/>tail bounds in finite boxes"]:::proved
+    box["Proved · §2<br/>Hitting times in finite boxes<br/>and on the infinite line"]:::proved
     speed["Proved · §2<br/>Law of large numbers<br/>1 ≤ v ≤ 3e"]:::proved
-    shape["Open · §2<br/>Infinite-volume concentration<br/>and quantitative shape"]:::pending
+    shape["Open · §2<br/>Quantitative shape and<br/>interior score bounds"]:::pending
     geometry["Open · §§3–5<br/>Sharper speed bound, edge gap<br/>and differentiability"]:::pending
     equilibrium["Open · §6<br/>Equilibrium at zero mean slope"]:::pending
     direction["Open · §§7–16<br/>Path comparisons and<br/>directional separation"]:::pending
-    pressure["Proved · §17<br/>Pressure and inverse scale"]:::proved
+    freeTail["Proved · §2<br/>Free upper tail"]:::proved
+    pressure["Proved · §17<br/>Pressure and β(s) ≤ v√s"]:::proved
     product["Open · External<br/>Product inequalities and<br/>finite-size comparison"]:::pending
     scales["Open · §§17–18<br/>Scale comparisons<br/>and fluctuation bounds"]:::pending
     fields["Open · §§19–21<br/>Limiting passage fields,<br/>stationary profiles, and mixing"]:::pending
@@ -48,8 +49,9 @@ flowchart TD
 
     clocks --> paths & box
     paths --> speed & shape
-    box --> shape
-    speed --> pressure & geometry
+    box --> shape & freeTail
+    speed --> freeTail & geometry
+    freeTail --> pressure
     shape --> geometry & equilibrium
     geometry --> direction
     product --> direction & scales

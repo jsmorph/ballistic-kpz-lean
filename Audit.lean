@@ -32,3 +32,17 @@ import KPZ
 #print axioms KPZ.Target.Feasible.sum_drop
 #print axioms KPZ.Target.Feasible.early_tail
 #print axioms KPZ.Target.Feasible.late_tail
+#print axioms KPZ.Target.Reachable.cost_limit
+#print axioms KPZ.Target.Reachable.early_tail
+#print axioms KPZ.Target.Reachable.late_tail
+#print axioms KPZ.Target.Reachable.subadd
+#print axioms KPZ.mu_subadd
+#print axioms KPZ.mu_even
+#print axioms KPZ.mu_lipschitz
+#print axioms KPZ.freeMean_subadd
+#print axioms KPZ.free_speed
+#print axioms KPZ.free_upper
+#print axioms KPZ.flat_upper
+#print axioms KPZ.pressure_poisson
+#print axioms KPZ.pressure_quadratic
+#print axioms KPZ.beta_upper
