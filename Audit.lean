@@ -436,3 +436,10 @@ import KPZ
 #print axioms KPZ.Lower.exact_fallback
 #print axioms KPZ.Lower.exact_lower
 #print axioms KPZ.Response.Marks.Controlled.generator
+#print axioms KPZ.Panels.cover_event
+#print axioms KPZ.Activation.harris
+#print axioms KPZ.Activation.opportunity_eq_one
+#print axioms KPZ.Activation.family_bound
+#print axioms KPZ.Barrier.mean_of_success
+#print axioms KPZ.PressureBlocks.cut_product
+#print axioms KPZ.Response.Experiment.merger_sum
