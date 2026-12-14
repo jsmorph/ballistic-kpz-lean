@@ -40,13 +40,20 @@ If the next ring at site `i` reduces the cost by `dᵢ`, the reductions are nonn
 - [x] Prove the finite-box estimates.
 - [x] Pass to the infinite system and compare the mean at different displacements.
 - [x] Bound the free score above its speed.
-- [ ] Prove the mean shape error and the lower tail of the free score.
+- [x] Prove the horizontal mean and the doubling estimate.
+- [ ] Sum the doubling errors and prove the lower tail of the free score.
 
 The survival probability decreases as the box grows.  Any box containing one successful word gives an integrable bound.  Dominated convergence gives the infinite-volume mean, and the two tail bounds pass to the limit.
 
 For subadditivity, let `F(r)` be the expected time still needed to reach the final target after history `r`.  The sum of its decreases over a finite set of sites is at most one.  Before the intermediate target is reached, the finite-box cost `b` of reaching it has total decrease one.  For any positive `ε`, the bounded difference `F − (1+ε)b` therefore has a strictly positive average increase before the intermediate target.  Its supremum can be approached on the target, where translating the second path bounds the remaining time.  Taking the limit over boxes proves subadditivity.
 
 Subadditivity for the free target gives an upper bound on the mean time to reach `nk`.  At time `n(μ + ε)`, with `μ` the mean for level `k`, the late bound gives an exponentially small probability of missing level `nk`.  The speed bound on the expected score then yields `k ≤ vμ`.  The early bound gives the free upper tail.
+
+## Doubling the target
+
+The [curve split in §2](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/kpz.tex#L291-L341) has an exact discrete form.  A decision word of displacement `2x` and score at least `2k` splits into a prefix and a suffix with at least `k` stays each.  Move a window from that prefix to that suffix.  A jump can cross either boundary alone.  Two stays can cross the two boundaries together.  Each move preserves at least `k` stays inside and outside, and changes the displacement by at most one.  The starting and ending displacements sum to `2x`, so some window has displacement `x`.
+
+In a box of size `N`, use a uniformly sampled word with `NT` rings.  The exponential bounds apply to each window of `Nm` rings with time parameter `m`.  Each of the three pieces from the split lies inside such a window with endpoints at multiples of `N`, increasing its duration by at most two.  The union bound over windows, starting sites, displacements, and scores gives a history satisfying all the tests.  The result is `μ(x,k) ≤ μ(2x,2k)/2 + 520√(r log(2r))`.
 
 ## Pressure
 

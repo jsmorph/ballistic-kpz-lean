@@ -13,7 +13,7 @@ James Stephens directed the work.  [Theorem 1.1](https://github.com/jameshstephe
 - [x] Define the [Gaussian matrix edge law](KPZ/GOE.lean) and prove uniqueness of its limit.
 - [ ] Prove existence and nondegeneracy of the GOE limit.
 - [x] Prove [hitting-time bounds](KPZ/PassageLimit.lean), [subadditivity](KPZ/Targets.lean), and the [free upper tail](KPZ/FreeTail.lean) (§2).
-- [ ] Prove the quantitative shape estimate and interior score bounds (§2).
+- [ ] Deduce the shape estimate and interior score bounds from the [doubling estimate](KPZ/ShapeError.lean) (§2).
 - [ ] Prove the speed bound, edge gap, and interior differentiability (§§3–5).
 - [ ] Construct equilibrium and control deviations from the optimal direction (§§6–16).
 - [x] Prove the [pressure limit](KPZ/Pressure.lean) and bound its [inverse scale](KPZ/Quadratic.lean) by $v\sqrt{s}$ (§17).
@@ -35,6 +35,7 @@ flowchart TD
     paths["Proved · §2<br/>Path formula, duality,<br/>depth bound, and moments"]:::proved
     box["Proved · §2<br/>Hitting times in finite boxes<br/>and on the infinite line"]:::proved
     speed["Proved · §2<br/>Law of large numbers<br/>1 ≤ v ≤ 3e"]:::proved
+    split["Proved · §2<br/>Exact path split and<br/>doubling estimate for μ"]:::proved
     shape["Open · §2<br/>Quantitative shape and<br/>interior score bounds"]:::pending
     geometry["Open · §§3–5<br/>Sharper speed bound, edge gap<br/>and differentiability"]:::pending
     equilibrium["Open · §6<br/>Equilibrium at zero mean slope"]:::pending
@@ -48,8 +49,9 @@ flowchart TD
     brownian["Open · §§31–32<br/>Brownian spatial law<br/>and variance rate V∗"]:::pending
 
     clocks --> paths & box
-    paths --> speed & shape
-    box --> shape & freeTail
+    paths --> speed & split
+    box --> split & freeTail
+    split --> shape
     speed --> freeTail & geometry
     freeTail --> pressure
     shape --> geometry & equilibrium

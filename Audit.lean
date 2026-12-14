@@ -46,3 +46,9 @@ import KPZ
 #print axioms KPZ.pressure_poisson
 #print axioms KPZ.pressure_quadratic
 #print axioms KPZ.beta_upper
+#print axioms KPZ.mu_horizontal
+#print axioms KPZ.half_exists
+#print axioms KPZ.Path.half
+#print axioms KPZ.passes.half
+#print axioms KPZ.exists_passing
+#print axioms KPZ.mu_double
