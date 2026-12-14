@@ -62,21 +62,31 @@ theorem reward_decrease (i : S) (x : S → ℝ) :
     simp [trim,i.prop,erase]
   exact le_of_eq (trim_other i x he)
 
+theorem reward_drop (x : S → ℝ) {T : Finset Point}
+    (ht : T ⊆ S) (h : Tour z L T) (he : maximum S z L (trim S B x) = ∑ y ∈ T, trim S B x y)
+    (i : S) : reward S z L B x - reward S z L B (erase i x) ≤
+      if i.val ∈ T then trim S B x i.val else 0 := by
+  rw [reward,he]
+  apply le_trans (sub_le_sub_left (h.le_maximum ht (trim S B (erase i x))) _)
+  rw [← Finset.sum_sub_distrib]
+  have hv (y : Point) (_ : y ∈ T) :
+      trim S B x y - trim S B (erase i x) y ≤ if y = i.val then trim S B x y else 0 := by
+    split
+    · exact sub_le_self _ (trim_nonneg _ _)
+    next hy => rw [trim_other i x hy,sub_self]
+  apply (Finset.sum_le_sum hv).trans
+  simp
+
 theorem reward_loss (hB : 0 ≤ B) (x : S → ℝ) :
     ∑ i, loss (reward S z L B) i x ≤ (L+1)*B^2 := by
   obtain ⟨T,ht,h,he⟩ := maximum_achieved S z L (trim S B x)
   let d (y : Point) := if y ∈ T then B else 0
   have hd (i : S) : reward S z L B x - reward S z L B (erase i x) ≤ d i := by
-    rw [reward,he]
-    apply le_trans (sub_le_sub_left (h.le_maximum ht (trim S B (erase i x))) _)
-    rw [← Finset.sum_sub_distrib]
-    have hv (y : Point) (_ : y ∈ T) :
-        trim S B x y - trim S B (erase i x) y ≤ if y = i.val then B else 0 := by
-      split
-      · exact (sub_le_self _ (trim_nonneg _ _)).trans (trim_upper hB _ _)
-      next hy => rw [trim_other i x hy,sub_self]
-    apply (Finset.sum_le_sum hv).trans
-    simp [d]
+    apply (reward_drop x ht h he i).trans
+    unfold d
+    split
+    · exact trim_upper hB _ _
+    exact le_rfl
   calc
     _ ≤ ∑ i : S, (d i.val)^2 := Finset.sum_le_sum fun i _ =>
       pow_le_pow_left₀ (sub_nonneg.mpr (reward_decrease i x)) (hd i) 2

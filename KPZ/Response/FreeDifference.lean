@@ -17,12 +17,15 @@ open Fields Intervals Calibration
 
 variable {t N n K : ℝ≥0} {R A B E : ℝ}
 
-private theorem free_replacement (ht : 0 < t) (hN : t ≤ N) (x : ℤ)
+theorem free_replacement (ht : 0 < t) (hN : t ≤ N) (x : ℤ)
     (hx : |(x:ℝ)| ≤ A) (hr : R * (maxSpeed * spatialWidth t) ≤ A) :
     ∀ᵐ ξ ∂process, FreeCut t N R ξ → Window t A E (ξ (0,t)) →
       (seed 0 (ξ (0,N)) : ℝ) - seed x (ξ (0,N)) ≤ 2 * E := by
-  filter_upwards [seed_extend t.coe_nonneg (NNReal.coe_le_coe.mpr hN)] with ξ h
-  rintro ⟨y,k,hy,hk,he⟩ hw
+  filter_upwards [cut_depth 0 N,cut_depth t N,seed_extend t.coe_nonneg (NNReal.coe_le_coe.mpr hN)]
+    with ξ h₀ hd h hcut hw
+  obtain ⟨w,hw'⟩ := freeEnd_exists (h₀ 0)
+  obtain ⟨y,k,r,hy,hk,hr',he'⟩ := hcut w hw'
+  have he := he'.trans (Nat.add_le_add_left ((passageScore_eq.mp hr').le_seed (hd y)) k)
   have hy' : |(y:ℝ)| ≤ A := by
     rw [← radius_mul ht]
     exact (mul_le_mul_of_nonneg_right hy (mul_pos maxSpeed_pos (spatialWidth_pos ht)).le).trans hr
@@ -64,7 +67,7 @@ private theorem freeDrop_le (ht : 0 < t) (hN : t ≤ N) (x : ℤ)
   exact not_lt.mpr ((hξ (by_contra fun e => hn (.inl e))
     (by_contra fun e => hn (.inr e))).trans he) h
 
-private theorem geometric_cover (hn : 1 ≤ n) (hN : n ≤ N) (hK : 2 ≤ K) :
+theorem geometric_cover (hn : 1 ≤ n) (hN : n ≤ N) (hK : 2 ≤ K) :
     ∃ k : ℕ, ∃ t : ℝ≥0, n ≤ t ∧ t ≤ K*n ∧ K^k*t = N ∧ (k:ℝ) ≤ N := by
   have hn₀ := zero_lt_one.trans_le hn
   have hk : 1 < K := lt_of_lt_of_le (by norm_num) hK

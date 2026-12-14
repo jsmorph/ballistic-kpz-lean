@@ -4,7 +4,7 @@ James Stephens directed the work.  [Theorem 1.1](https://github.com/jameshstephe
 
 ## Status
 
-[Theorem 1.1](KPZ/OnePoint.lean) remains open.  The [conditional proof](KPZ/Response/FromFlatStep.lean) lists the missing inputs.  Checkmarks identify results verified in Lean.
+[Theorem 1.1](KPZ/OnePoint.lean) remains open.  The [conditional proof](KPZ/Response/FromExchange.lean) lists the missing inputs.  Checkmarks identify results verified in Lean.
 
 - [x] Construct the [Poisson clock law](KPZ/Clocks.lean) for each interval and prove [independence across disjoint site sets](KPZ/Independence.lean).
 - [x] Prove the [path formula](KPZ/Deposition.lean) and [stabilization and duality in law](KPZ/Height.lean) (§2).
@@ -16,7 +16,7 @@ James Stephens directed the work.  [Theorem 1.1](https://github.com/jameshstephe
 - [x] Prove [Proposition 4.1](KPZ/EdgeGap.lean), including $g(a)+|a|\le v(1)<2.94<v+1$.
 - [x] Prove [Theorem 5.1](KPZ/InteriorDifferentiability.lean) on interior differentiability of $g$ and $v(p)>v(0)$ for $p\ne0$.
 - [x] Construct [stationary mean-zero slopes with current $v$](KPZ/Equilibrium/Theorem.lean) (Theorem 6.1).
-- [ ] Control deviations from the optimal direction (§§7–16).  Lean proves [Lemma 7.1](KPZ/MeshComparison.lean), [Lemma 8.2](KPZ/Road/Floor.lean), [Lemmas 9.1–9.2](KPZ/Local/Common.lean), [Lemma 9.3](KPZ/Savings/Theorem.lean), and the [support criterion](KPZ/Hull/Lower.lean) for local tests.  [Shape separation](KPZ/Separation/Power.lean) requires Propositions 8.3–8.4 and implies [Theorem 16.1’s concentration and variance bounds](KPZ/Spread/Theorem.lean).
+- [ ] Control deviations from the optimal direction (§§7–16).  Lean proves [Lemma 7.1](KPZ/MeshComparison.lean), [Lemma 8.2](KPZ/Road/Floor.lean), [Lemmas 9.1–9.2](KPZ/Local/Common.lean), [Lemma 9.3](KPZ/Savings/Theorem.lean), the [support criterion](KPZ/Hull/Lower.lean) for local tests, and the [cost of choosing signs](KPZ/Entropy/Signs.lean) (§13).  [Shape separation](KPZ/Separation/Power.lean) requires Propositions 8.3–8.4 and implies [Theorem 16.1’s concentration and variance bounds](KPZ/Spread/Theorem.lean).
 - [x] Prove the [pressure limit](KPZ/Pressure.lean) and bound its [inverse scale](KPZ/Quadratic.lean) by $v\sqrt{s}$ (§17).
 - [ ] Compare fluctuation scales and prove tail bounds (§§17–18).  Lean proves the [width inequalities](KPZ/Calibration/SpatialWidth.lean), derives [scale growth from contact and road estimates](KPZ/Fields/PriceGrowth.lean), and reduces the [local passage estimate](KPZ/Fields/Relative.lean) to two scale bounds and a centered tail estimate.
 - [ ] Construct limiting passage fields and stationary profiles (§§19–21).  Lean constructs [stationary heights](KPZ/Intervals/Variational.lean) and proves [stationary moment bounds](KPZ/Fields/Moments.lean), an [optimizer tail bound](KPZ/Fields/EscapeIteration.lean), and [gradient coupling](KPZ/Response/Coding.lean) under scale, tail, and localization hypotheses.
@@ -24,7 +24,7 @@ James Stephens directed the work.  [Theorem 1.1](https://github.com/jameshstephe
 - [ ] Identify the stationary spatial law as Brownian (§§31–32).
 - [ ] Derive the GOE limit with moments in standard deviation units (§§33–36).
 - [x] Derive the [pressure error and regular variation](KPZ/Calibration/Reduction.lean) (§37) from the [local passage estimate](KPZ/Calibration/LocalKernel.lean), the standardized law and scale ratios, and the GOE upper tail.
-- [ ] Prove the Gaussian response asymptotic and doubling estimate (§§38–39).  Lean derives [doubling](KPZ/Response/Doubling.lean) and the [asymptotic](KPZ/Response/Asymptotic.lean) using [Gaussian price comparison](KPZ/Response/Replacement.lean), joint convergence, the drift formula, stationarity, and height moments.  The [reduction](KPZ/Response/FromFlatStep.lean) derives mixed correlations from a bound on first differences of second moments for flat profiles.
+- [ ] Prove the Gaussian response asymptotic and doubling estimate (§§38–39).  Lean derives [doubling](KPZ/Response/Doubling.lean) and the [asymptotic](KPZ/Response/Asymptotic.lean) using [Gaussian price comparison](KPZ/Response/Replacement.lean), joint convergence, the drift formula, stationarity, and height moments.  The [reduction](KPZ/Response/FromExchange.lean) derives mixed correlations from scalar exchange and a common-endpoint bound for flat data.
 - [x] Deduce the [fixed coefficient](KPZ/FixedCoefficient.lean) $a^3=\kappa V_*^2/8$ and transfer all moments from the intrinsic limit, regular variation, monotonicity, and the response estimates.
 
 ## Proof dependencies
@@ -86,13 +86,15 @@ flowchart TD
     compression["Proved · Lemma 9.3<br/>Savings along curves<br/>after a change of coordinates"]:::proved
     repeated["Proved · §10<br/>Buffer costs and<br/>repeated-test inequality"]:::proved
     hull["Proved · §10<br/>Convex attainable region<br/>and support criterion"]:::proved
+    entropy["Proved · §9<br/>Entropy and exponential bound<br/>for independent weights"]:::proved
+    signs["Proved · §13<br/>Cost of choosing signs<br/>after observing the savings"]:::proved
     direction["Open · §§8–15<br/>Improvement and comparison<br/>at two periods"]:::pending
     separation["Conditional proof · Theorem 8.1<br/>Shape separation from<br/>the price inequalities"]:::conditional
     atom["Proved · §16<br/>Single-score probability<br/>in a finite box"]:::proved
     spread["Proved · Theorem 16.1<br/>Concentration and variance<br/>assuming shape separation"]:::proved
     freeTail["Proved · §2<br/>Free upper tail"]:::proved
     pressure["Proved · §17<br/>Pressure and β(s) ≤ v√s"]:::proved
-    product["Conditional proof · §17<br/>Geometric failure bound from<br/>repair and return estimates"]:::conditional
+    product["Conditional proof · §17<br/>Geometric failure bound from<br/>uniform passage estimates"]:::conditional
     width["Proved · §17<br/>Width inequalities"]:::proved
     roadBand["Conditional proof · §17<br/>Growth on bands<br/>from road prices"]:::conditional
     contact["Conditional proof · §17<br/>Growth and angular contraction<br/>from contact estimates"]:::conditional
@@ -163,7 +165,9 @@ flowchart TD
     tests & mesh & connect --> repeated --> hull
     deletion & savings --> collisions
     payment & permutation & collisions --> compression
-    geometry & floor & resize & common & compression & hull --> direction
+    deletion --> entropy
+    entropy & compression --> signs
+    geometry & floor & resize & common & signs & hull --> direction
     trial --> product --> scales
     profile & pressure --> width
     direction & fixedPrice & meshLower & floor & resize --> separation
@@ -194,7 +198,9 @@ flowchart TD
     calibration["Conditional proof · §37<br/>GOE law at the intrinsic scale<br/>and regular variation of index 1/3"]:::conditional
     gumbel["Proved · §38<br/>Gumbel perturbation identity<br/>and cubic Taylor error"]:::proved
     replace["Conditional proof · §38<br/>Error of replacing one<br/>Gaussian increment"]:::conditional
-    steps["Open · §32<br/>Differences of second moments<br/>for flat profiles"]:::pending
+    endProb["Open · §32<br/>Common rightmost endpoint"]:::pending
+    scalar["Open · §32<br/>Scalar exchange inequality"]:::pending
+    steps["Conditional proof · §32<br/>Differences of second moments<br/>for flat profiles"]:::conditional
     mixed["Conditional proof · §§32, 38<br/>Mixed price correlations"]:::conditional
     blocks["Conditional proof · §38<br/>Variance rate and block sums<br/>of squared increments"]:::conditional
     prices["Conditional proof · §38<br/>Gaussian comparison of<br/>expected maxima"]:::conditional
@@ -211,7 +217,8 @@ flowchart TD
     matrix --> edge
     scales & cutGap --> flatMotion
     flatMotion & coding --> flatTransfer
-    exchange --> steps
+    exchange --> endProb & scalar
+    endProb & scalar & flatMotion --> steps
     flatTransfer & steps & jointLimit --> mixed
     brownian --> comparison
     increments & localization & local --> coding --> endpoint

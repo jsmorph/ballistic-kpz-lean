@@ -397,3 +397,15 @@ import KPZ
 #print axioms KPZ.Response.WindowTransfer.no_gap
 #print axioms KPZ.Response.LongStep.mixed_prices
 #print axioms KPZ.Calibration.StandardLaw.flat_law_of_step
+#print axioms KPZ.Entropy.tensor
+#print axioms KPZ.Entropy.exp_ratio_bound
+#print axioms KPZ.Entropy.SelfBound.cumulant
+#print axioms KPZ.Entropy.sign_bound
+#print axioms KPZ.Lattice.IndependentOn.moment_maximum
+#print axioms KPZ.Savings.compression_choices
+#print axioms KPZ.Savings.sign_mean
+#print axioms KPZ.Barrier.bound_of_shape
+#print axioms KPZ.Barrier.clip_connect
+#print axioms KPZ.Response.ExchangeAt.step
+#print axioms KPZ.Response.ScalarExchange.step
+#print axioms KPZ.Calibration.StandardLaw.flat_law_of_exchange

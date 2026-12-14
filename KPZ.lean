@@ -2,9 +2,9 @@ module
 
 public import KPZ.InteriorDifferentiability
 public import KPZ.Local.Common
-public import KPZ.Lattice.Power
 public import KPZ.Fields.PriceGrowth
-public import KPZ.Savings.Theorem
+public import KPZ.Entropy.Signs
 public import KPZ.Hull.Lower
-public import KPZ.Barrier.Iteration
-public import KPZ.Response.FromFlatStep
+public import KPZ.Barrier.Projection
+public import KPZ.Barrier.Potential
+public import KPZ.Response.FromExchange

@@ -212,6 +212,12 @@ Retain strict local maxima over the fixed neighborhood.  For each discarded site
 - [x] Compare the two bounds for independent bounded site weights.
 - [x] Prove the compression estimate for savings in Lemma 9.3.
 
+## Choice among finitely many curves
+
+In the [finite-choice argument](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/kpz.tex#L1982-L2006), let `P_S f` denote the average over the coordinates in S.  The difference between the expectations of `f log(P_S f)` and `f log(P_{S∪{i}} f)` is at most the expectation of `f log(f/fᵢ) − f + fᵢ`, where fᵢ deletes coordinate i.  The tangent inequality for log leaves the term `(fᵢ/P_{S∪{i}} f)(P_S f − P_{S∪{i}} f)`.  Swapping coordinate i with a fresh copy proves that its mean is zero.  The sum over the coordinates gives the entropy bound.
+
+Each site on a maximizing tour contributes at most its weight to the loss under deletion.  For the maximum S in units of the weight bound this gives `log E exp(tS) ≤ (exp(t)−1) E S`.  In §13, the same collision cost bounds the discarded weights for every choice of signs.  Taking the maximum after permuting the sites adds at most `2r k log 2` per class for k signs and weights in [A,2r].  The bound in `Savings.sign_mean` uses `log 2 ≤ 1`.
+
 ## Local tests
 
 The maximum in §10 ranges over endpoints in a fixed box.  Finiteness gives a measurable selection of a maximizing displacement and its cost.  The inverse-square tail for the savings and a backup path through the junctions give uniform integrability of the test and the selected cost.  Integrating above A gives the bound `2M/A` for both.
@@ -230,7 +236,7 @@ Power separation with exponent B gives this inequality at radius `⌈2t^(1−κ)
 
 ## Signed barriers
 
-The §17 argument can use independence of fresh clocks.  The observations in the departure neighborhoods of reachable sites determine the revealed region on every coherent completion.  Given the local repair estimate, failure at the next threshold forces failure for every completion agreeing on the remaining clocks.  Independence and iteration in `Barrier.barrier` bound the failure probability by `p^k + e/(1−p) + e`, where p bounds failure at one step and e bounds exceptions to repair and return.  The two geometric estimates remain open.
+The §17 argument can use independence of fresh clocks.  The observations in the departure neighborhoods of reachable sites determine the revealed region on every coherent completion.  Given the local repair estimate, failure at the next threshold forces failure for every completion agreeing on the remaining clocks.  Independence and iteration in `Barrier.barrier` bound the failure probability by `p^k + e/(1−p) + e`, where p bounds failure at one step and e bounds exceptions to repair and return.  The proof of `Barrier.bound_of_shape` derives repair and return from five uniform bounds on passage scores and displacements.  The probability estimate for their joint failure remains open.
 
 ## Pressure
 
@@ -267,6 +273,8 @@ The same logarithmic error follows if the weights decay as `exp(−a|j|ʳ)` outs
 For §32, cut a free path at geometric times chosen so the last time equals the prescribed horizon.  A bound on the endpoint at the last cut and iteration of the displacement estimate give a fourth-moment bound on flat oscillations under the scale and centered-tail hypotheses.  Combining this bound with gradient coupling gives `Response.IntrinsicCoding.transfer`.  For sufficiently small δ and a suitable positive b, the L² error on a window of radius `n^b W(n)` is at most `C β(n) n^(−2δ)` when `n^(1+ζ) ≤ N ≤ n²`.  This also uses diffusive moments and width bounds.
 
 For a flat field H and a priced maximum U, write `F(s) = E (U − H(s))²`.  On replacing U by a singleton H(j), the difference of first differences of F equals −2 times the expected product of the price gap and the height increment.  Summation, transfer to equilibrium, and control of the omitted short interval give the mixed correlations.  The reduction `Calibration.StandardLaw.flat_law_of_step` requires the first-difference estimate on expanding windows.
+
+The exchange comparison uses singleton references with right endpoints at distances m through 2m−1.  The responses sum to half the difference between two second moments.  Flat oscillation bounds this difference.  Averaging the exchange inequalities thus avoids a separate bound on the total mass in §32.  The proof `Calibration.StandardLaw.flat_law_of_exchange` assumes the scalar exchange inequality and a common rightmost endpoint with high probability.
 
 ## GOE exponential moments
 

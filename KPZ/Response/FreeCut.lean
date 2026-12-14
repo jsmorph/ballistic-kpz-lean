@@ -1,6 +1,7 @@
 module
 
 public import KPZ.Fields.EscapeStep
+public import KPZ.Response.Rightmost
 
 @[expose] public section
 
@@ -16,10 +17,23 @@ open Fields Intervals Calibration
 
 variable {t N M : ℝ≥0} {a b : ℝ} {α A E F G D c R : ℝ}
 
-/-- A free optimal path with a bounded displacement at time t. -/
+/-- Every optimal terminal site can be reached by an optimizer with
+bounded displacement at the cut. -/
 def FreeCut (t N : ℝ≥0) (R : ℝ) (ξ : Timeline) : Prop :=
-  ∃ y : ℤ, ∃ k : ℕ, Fields.radius t y ≤ R ∧ passageScore 0 y (ξ (0,t)) = ↑k ∧
-    seed 0 (ξ (0,N)) ≤ k + seed y (ξ (t,N))
+  ∀ w, FreeEnd 0 w (ξ (0,N)) →
+    ∃ y : ℤ, ∃ k l : ℕ, Fields.radius t y ≤ R ∧ passageScore 0 y (ξ (0,t)) = ↑k ∧
+      passageScore y w (ξ (t,N)) = ↑l ∧ seed 0 (ξ (0,N)) ≤ k + l
+
+theorem freeCut_measurable (t N : ℝ≥0) (R : ℝ) : MeasurableSet {ξ | FreeCut t N R ξ} := by
+  simp only [FreeCut,Set.ofPred_forall,imp_iff_or_not,Set.ofPred_or,Set.ofPred_exists,
+    Set.ofPred_and]
+  refine MeasurableSet.iInter fun w => MeasurableSet.union ?_
+    (((freeEnd_measurable 0 w).preimage (measurable_pi_apply _)).compl)
+  refine MeasurableSet.iUnion fun y => MeasurableSet.iUnion fun k =>
+    MeasurableSet.iUnion fun l => (MeasurableSet.const _).inter ?_
+  exact ((passageScore_measurable 0 y k).preimage (measurable_pi_apply _)).inter
+    (((passageScore_measurable y w l).preimage (measurable_pi_apply _)).inter
+      (measurableSet_le ((measurable_seed 0).comp (measurable_pi_apply _)) measurable_const))
 
 theorem cut_law (h : b-a = (t : ℝ)) :
     MeasurePreserving (fun ξ : Timeline => ξ (a,b)) process (clocks t) := by
@@ -42,15 +56,23 @@ theorem seed_extend (hab : a ≤ b) (hb : b ≤ N) :
   rw [hj] at h₄ ⊢
   simpa [he,hs] using continue_path p h₁ h₂ (h₃ _) (h₄ x)
 
+theorem cut_join {d : ℝ} (hab : a ≤ b) (hbd : b ≤ d) :
+    ∀ᵐ ξ ∂process, ∀ x y z (k l : ℕ), passageScore x y (ξ (a,b)) = ↑k →
+      passageScore y z (ξ (b,d)) = ↑l →
+      ∃ n : ℕ, passageScore x z (ξ (a,d)) = ↑n ∧ k+l ≤ n := by
+  filter_upwards [concat hab hbd,cut_consistent a b,cut_consistent b d,cut_depth a d]
+    with ξ hj h₁ h₂ hd x y z k l hk hl
+  rw [hj] at hd ⊢
+  exact passage_join h₁ h₂ (hd x) hk hl
+
 theorem free_terminal (ht : 0 < t) (hc : 0 < c) (hα : α ≤ 1/2) (hE : 0 ≤ E)
     (hd : E ≤ D * beta t) (hr : 1 + 2*D/lowerFactor c ≤ R) :
     ∀ᵐ ξ ∂process, Slab t c α E (ξ (0,t)) → FreeCut t t R ξ := by
-  filter_upwards [cut_depth 0 t] with ξ hξ h
-  obtain ⟨B,w,hp,hs⟩ := (hξ 0).attained
-  let y := endpoint 0 w
-  obtain ⟨k,hk,h₁⟩ := score_above ((Reversal.score_threshold (hξ 0) (y := y)).mpr
-    ⟨B,w,hp,rfl,hs.ge⟩)
-  refine ⟨y,k,?_,hk,h₁.trans (Nat.le_add_right _ _)⟩
+  filter_upwards [cut_depth 0 t,cut_depth t t] with ξ hξ hd' h y hk
+  unfold FreeEnd at hk
+  obtain ⟨l,hl,_⟩ := score_above ((Reversal.score_threshold (hd' y) (y := y)).mpr
+    ⟨∅,Leg.wait _ _⟩)
+  refine ⟨y,_,l,?_,hk,hl,Nat.le_add_right _ _⟩
   obtain ⟨hy,h₂⟩ := h.lower ht hc hα hE (y := y) (by simp [hk])
   have h₃ := (abs_le.mp (AccuratePair.iff.mp
     (h.2.2.origin (y := 0) (by simp; positivity))).2).2
@@ -61,8 +83,7 @@ theorem free_terminal (ht : 0 < t) (hc : 0 < c) (hα : α ≤ 1/2) (hE : 0 ≤ E
   rw [div_le_div_iff₀ (beta_pos _) (lowerFactor_pos hc)]
   rw [Q0,score0_eq hk] at h₂
   rw [Q0] at h₃
-  linarith only [hd,h₂,h₃,score0_le_seed (hξ 0) 0,
-    (Nat.cast_le.mpr h₁ : (seed 0 (ξ (0,t)) : ℝ) ≤ k)]
+  linarith only [hd,h₂,h₃,score0_le_seed (hξ 0) 0]
 
 theorem free_step (ht : 0 < t) (hM : maxSpeed ≤ M) (hN : (M+1)*t ≤ N)
     (hc : 0 < c) (hα : α ≤ 1/2) (hE : 0 ≤ E)
@@ -78,8 +99,8 @@ theorem free_step (ht : 0 < t) (hM : maxSpeed ≤ M) (hN : (M+1)*t ≤ N)
     NNReal.coe_le_coe.mpr (le_mul_of_one_le_left ht.le (by simp))
   filter_upwards [concat t.coe_nonneg hts,cut_depth 0 t,cut_depth t s,
     cut_depth 0 s,cut_consistent 0 t,cut_consistent t s,
-    seed_extend hts (NNReal.coe_le_coe.mpr hN)] with ξ hj h₁ h₂ h₃ h₄ h₅ he h hm hb
-  rintro ⟨z,m,hz,hq,hseed⟩
+    cut_join hts (NNReal.coe_le_coe.mpr hN)] with ξ hj h₁ h₂ h₃ h₄ h₅ he h hm hb hcut w hw'
+  obtain ⟨z,m,n,hz,hq,hn,hseed⟩ := hcut w hw'
   change passageScore 0 z (ξ (0,s)) = ↑m at hq
   rw [hj] at h₃ hq
   obtain ⟨y,k,l,hk,hl,heq⟩ := passage_split h₁ h₂ h₄ h₅ (h₃ 0) hq
@@ -90,9 +111,9 @@ theorem free_step (ht : 0 < t) (hM : maxSpeed ≤ M) (hN : (M+1)*t ≤ N)
     ring
   have h₆ := h.radius_pair hm hb ht hM hc hα hE hgap hw
     (y := y) (by simp [hk]) hQ hD hd
-  refine ⟨y,k,by linarith only [h₆,hz,hr],hk,hseed.trans ?_⟩
-  rw [heq,add_assoc]
-  exact Nat.add_le_add_left (he y z l hl) k
+  obtain ⟨r,hr',hle⟩ := he y z w l n hl hn
+  refine ⟨y,k,r,by linarith only [h₆,hz,hr],hk,hr',?_⟩
+  omega
 
 end Response
 
