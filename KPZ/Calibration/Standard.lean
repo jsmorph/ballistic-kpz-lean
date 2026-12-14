@@ -65,18 +65,17 @@ private theorem scaledHeight_one (n : ℝ≥0) : scaledHeight 1 n = fluctuation 
   funext ω
   simp [scaledHeight,fluctuation]
 
-private theorem tilted_one (hg : BetaGrowth) :
+private theorem tilted_one :
     ∀ᶠ t in atTop, (∫ ω, exp (fluctuation beta t ω) ∂clocks t) ≤ exp 1 := by
-  filter_upwards [hg.normalized,eventually_gt_atTop 0] with t he ht
+  filter_upwards [eventually_gt_atTop 0] with t ht
   have h := scaledHeight_exp 1 1 t
   simp only [one_mul,scaledHeight_one] at h
   rw [h]
   apply le_trans (centeredMGF_le (one_div_pos.mpr (beta_pos t)).le ht)
   rw [mul_comm]
-  exact (congrArg exp he).le
+  exact exp_monotone (normalizedPressure_le ht)
 
-theorem StandardLaw.bounded_ratio (h : StandardLaw ν) (hν : GOERightTail (ν : Measure ℝ))
-    (hg : BetaGrowth) :
+theorem StandardLaw.bounded_ratio_of_tail (h : StandardLaw ν) (hν : GOERightTail (ν : Measure ℝ)) :
     ∃ C : ℝ, ∀ᶠ t in atTop, sigma t / beta t ∈ Set.Icc 0 C := by
   let c := 1 / √(lawVariance ν)
   let p := (∫ x, aboveOne (c*x) ∂(ν : Measure ℝ)) / 2
@@ -87,7 +86,7 @@ theorem StandardLaw.bounded_ratio (h : StandardLaw ν) (hν : GOERightTail (ν :
   have hl := (tendstoInDistribution_iff_forall_integral_rclike_tendsto ℝ
     hw.forall_aemeasurable hw.aemeasurable_limit).mp hw aboveOne
   refine ⟨log (exp 1 / p),?_⟩
-  filter_upwards [hl.eventually (lt_mem_nhds (half_lt_self hpos)),tilted_one hg,
+  filter_upwards [hl.eventually (lt_mem_nhds (half_lt_self hpos)),tilted_one,
     h.sigma_pos hν] with t ht hle hs
   have hb := beta_pos t
   refine ⟨(div_pos hs hb).le,(le_log_iff_exp_le (div_pos (exp_pos _) hp)).mpr ?_⟩
@@ -108,6 +107,11 @@ theorem StandardLaw.bounded_ratio (h : StandardLaw ν) (hν : GOERightTail (ν :
   apply exp_monotone
   apply div_le_div_of_nonneg_right _ hb.le
   exact ((one_lt_div hs).mp hx).le
+
+theorem StandardLaw.bounded_ratio (h : StandardLaw ν) (hν : GOERightTail (ν : Measure ℝ))
+    (_hg : BetaGrowth) :
+    ∃ C : ℝ, ∀ᶠ t in atTop, sigma t / beta t ∈ Set.Icc 0 C := by
+  exact h.bounded_ratio_of_tail hν
 
 theorem StandardLaw.slab {n : ℕ → ℝ≥0} (h : StandardLaw ν) (hν : GOERightTail (ν : Measure ℝ))
     (hn : Tendsto n atTop atTop) {r : ℝ}

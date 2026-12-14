@@ -14,7 +14,7 @@ James Stephens directed the work.  [Theorem 1.1](https://github.com/jameshstephe
 - [x] Prove [Theorem 2.1](KPZ/MeanPassageTimes.lean) on passage times and [Corollary 2.2](KPZ/Scores.lean) on interior scores, free tails, and the mean deficit.
 - [x] Prove [$v\ge 1.951157$](KPZ/SpeedBound.lean) using 2,273 states (§3).  The stronger 511,958-state bound remains open.
 - [x] Prove [Proposition 4.1](KPZ/EdgeGap.lean), including $g(a)+|a|\le v(1)<2.94<v+1$.
-- [ ] Prove interior differentiability (§5).  Lean proves [the formula for $v(p)$](KPZ/TiltDual.lean), [independence in disjoint strips](KPZ/GridIndep.lean), [time compression](KPZ/Compression/Cubic.lean), and the [ordered witness bound](KPZ/Witness/Many.lean).
+- [ ] Prove interior differentiability (§5).  Lean proves [the dual formula](KPZ/TiltDual.lean) and [excludes corners](KPZ/Witness/NoCorner.lean) given the crossing estimates.
 - [x] Construct [stationary mean-zero slopes with current $v$](KPZ/Equilibrium/Theorem.lean) (Theorem 6.1).
 - [ ] Control deviations from the optimal direction (§§7–16).
 - [x] Prove the [pressure limit](KPZ/Pressure.lean) and bound its [inverse scale](KPZ/Quadratic.lean) by $v\sqrt{s}$ (§17).
@@ -23,7 +23,7 @@ James Stephens directed the work.  [Theorem 1.1](https://github.com/jameshstephe
 - [ ] Prove the meeting and exchange estimates (§§22–30).
 - [ ] Identify the stationary spatial law as Brownian (§§31–32).
 - [ ] Derive the GOE limit with moments in standard deviation units (§§33–36).
-- [x] Derive [the pressure error](KPZ/Calibration/FinitePressure.lean) and [regular variation](KPZ/Calibration/Identification.lean) (§37) from the open estimates on growth, crossings, path range, subsequential laws, and the GOE upper tail.
+- [x] Derive the [pressure error and regular variation](KPZ/Calibration/Reduction.lean) (§37) from the [local passage estimate](KPZ/Calibration/LocalKernel.lean), the standardized law and scale ratios, and the GOE upper tail.
 - [ ] Prove the Gaussian response asymptotic and doubling estimate (§§38–39).
 - [x] Deduce the [fixed coefficient](KPZ/FixedCoefficient.lean) $a^3=\kappa V_*^2/8$ and transfer all moments from the intrinsic limit, regular variation, monotonicity, and the response estimates.
 
@@ -46,7 +46,10 @@ flowchart TD
     dual["Proved · §5<br/>Dual formula for v(p)<br/>and supporting lines"]:::proved
     trial["Proved · §5<br/>Strip independence, short<br/>crossings, and time compression"]:::proved
     count["Proved · §5<br/>Ordered witness count"]:::proved
-    geometry["Open · §5<br/>Interior differentiability"]:::pending
+    fast["Open · Lemma 5.2<br/>Fast crossings at fixed times"]:::pending
+    records["Conditional proof · §5<br/>Rare lengths and extension<br/>to mesh times"]:::conditional
+    freeFast["Open · Lemma 5.3<br/>Fast crossings at arbitrary times"]:::pending
+    geometry["Conditional proof · Theorem 5.1<br/>Exclusion of corners"]:::conditional
     equilibrium["Proved · Theorem 6.1<br/>Stationary mean-zero slopes<br/>and current v"]:::proved
     direction["Open · §§7–16<br/>Path comparisons and<br/>directional separation"]:::pending
     freeTail["Proved · §2<br/>Free upper tail"]:::proved
@@ -54,6 +57,8 @@ flowchart TD
     product["Open · External<br/>Product inequalities and<br/>finite-size comparison"]:::pending
     width["Proved · §17<br/>Width inequalities"]:::proved
     scales["Open · §§17–18<br/>Scale comparisons<br/>and fluctuation bounds"]:::pending
+    far["Proved · §20<br/>Score deficit for speeds above 0.99"]:::proved
+    local["Open · §20<br/>Local passage estimate"]:::pending
     fields["Open · §§19–21<br/>Limiting passage fields,<br/>stationary profiles, and mixing"]:::pending
     exchange["Open · §§22–30<br/>Meeting and exchange estimates"]:::pending
     brownian["Open · §§31–32<br/>Brownian spatial law<br/>and variance rate V∗"]:::pending
@@ -71,13 +76,18 @@ flowchart TD
     profile & freeTail --> scores
     scores --> dual
     clocks --> trial & count
-    dual & trial & count --> geometry
+    scores & dual & trial --> fast
+    fast & trial --> records
+    records & fast --> freeFast
+    freeFast & count & dual --> geometry
     speed --> equilibrium
     geometry & edgeGap --> direction
     product --> direction & scales
     profile & pressure --> width
     direction & width --> scales
-    scales & equilibrium --> fields
+    edgeGap --> far
+    scales --> local
+    scales & equilibrium & local & far --> fields
     fields --> exchange --> brownian
 
     matrix["Proved<br/>GOE matrix model and<br/>uniqueness of any edge limit"]:::proved
@@ -98,8 +108,8 @@ flowchart TD
     airy & edge --> comparison
     edge --> tail
     tail --> laplace
-    pressure & scales --> finite
-    comparison & laplace & finite & scales --> calibration
+    pressure & comparison & tail & local & far --> finite
+    comparison & laplace & finite --> calibration
     prices & calibration --> response
     calibration & response & scales --> coefficient
     coefficient --> target

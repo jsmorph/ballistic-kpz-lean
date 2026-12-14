@@ -28,6 +28,27 @@ def scaledHeight (T n : ℝ≥0) (ω : Slice) :=
 
 theorem beta_pos (n : ℝ≥0) : 0 < beta n := zero_lt_one.trans_le (beta_one_le n)
 
+theorem normalizedPressure_mono {n : ℝ≥0} {x y : ℝ} (hx : 0 ≤ x) (hxy : x ≤ y) :
+    normalizedPressure x n ≤ normalizedPressure y n :=
+  mul_le_mul_of_nonneg_left (pressure_mono (div_nonneg hx (beta_pos _).le)
+    (div_nonneg (hx.trans hxy) (beta_pos _).le)
+    (div_le_div_of_nonneg_right hxy (beta_pos _).le)) n.coe_nonneg
+
+theorem normalizedPressure_le {n : ℝ≥0} (hn : 0 < n) :
+    normalizedPressure 1 n ≤ 1 := by
+  obtain ⟨hp,he⟩ := tilt_spec hn
+  have hh : 1 / beta n ≤ tilt n := by
+    have hu := one_div_le_one_div_of_le (one_div_pos.mpr hp) (le_max_right 1 (1 / tilt n))
+    rwa [one_div_one_div] at hu
+  apply le_trans (mul_le_mul_of_nonneg_left (pressure_mono (one_div_pos.mpr
+    (beta_pos n)).le hp.le hh) n.coe_nonneg)
+  rw [he,mul_div_cancel₀ _ (NNReal.coe_pos.mpr hn).ne']
+
+def BoundedPressure (z : ℝ) : Prop := ∃ C : ℝ, ∀ᶠ n in atTop, normalizedPressure z n ≤ C
+
+theorem bounded_pressure_one : BoundedPressure 1 :=
+  ⟨1,(eventually_gt_atTop 0).mono fun _ ht => normalizedPressure_le ht⟩
+
 theorem BetaGrowth.tendsto (h : BetaGrowth) : Tendsto beta atTop atTop := by
   obtain ⟨c,η,hc,hη,h⟩ := h
   have ht := ((tendsto_rpow_atTop hη).comp (NNReal.tendsto_coe_atTop.mpr tendsto_id)).const_mul_atTop hc
@@ -97,12 +118,12 @@ theorem scaledHeight_exp_integrable {z : ℝ} (hz : 0 ≤ z) (T n : ℝ≥0) :
   simp only [mul_sub,exp_sub]
   exact hi.div_const _
 
-theorem BetaGrowth.scaledHeight_second (h : BetaGrowth) {z : ℝ} (hz : 0 ≤ z)
+theorem scaledHeight_second_of_bounded {z : ℝ} (hz : 0 ≤ z) (h : BoundedPressure (2*z))
     {T : ℝ≥0} (hT : 0 < T) :
     ∃ C : ℝ, ∀ᶠ n in atTop,
       Integrable (fun ω => exp (z * scaledHeight T n ω)^2) (clocks (T*n)) ∧
       (∫ ω, exp (z * scaledHeight T n ω)^2 ∂clocks (T*n)) ≤ C := by
-  obtain ⟨B,hB⟩ := h.bounded_pressure (show 0 ≤ 2*z by positivity)
+  obtain ⟨B,hB⟩ := h
   refine ⟨exp (T*B),?_⟩
   filter_upwards [hB,eventually_gt_atTop 0] with n hb hn
   simp only [sq,← exp_add,← two_mul,← mul_assoc]
@@ -113,17 +134,33 @@ theorem BetaGrowth.scaledHeight_second (h : BetaGrowth) {z : ℝ} (hz : 0 ≤ z)
   rw [NNReal.coe_mul,mul_comm,mul_assoc]
   exact mul_le_mul_of_nonneg_left hb T.coe_nonneg
 
+theorem BetaGrowth.scaledHeight_second (h : BetaGrowth) {z : ℝ} (hz : 0 ≤ z)
+    {T : ℝ≥0} (hT : 0 < T) :
+    ∃ C : ℝ, ∀ᶠ n in atTop,
+      Integrable (fun ω => exp (z * scaledHeight T n ω)^2) (clocks (T*n)) ∧
+      (∫ ω, exp (z * scaledHeight T n ω)^2 ∂clocks (T*n)) ≤ C := by
+  exact scaledHeight_second_of_bounded hz (h.bounded_pressure (by positivity)) hT
+
+theorem log_mgf_limit_of_bounded {ν : Measure ℝ} [IsProbabilityMeasure ν]
+    (hν : GOERightTail ν) {T : ℝ≥0} (hT : 0 < T) {c z : ℝ} (hc : 0 ≤ c) (hz : 0 ≤ z)
+    (hb : BoundedPressure (2*z))
+    {ι : Type*} {l : Filter ι} [l.NeBot] {n : ι → ℝ≥0} (hn : Tendsto n l atTop)
+    (hw : TendstoInDistribution (fun i => scaledHeight T (n i)) l (fun x => c*x)
+      (fun i => clocks (T*n i)) ν) :
+    Tendsto (fun i => slabLogMGF z T (n i)) l (𝓝 (log (∫ x, exp ((z*c)*x) ∂ν))) := by
+  obtain ⟨C,hC⟩ := scaledHeight_second_of_bounded hz hb hT
+  have hm := weak_mean (hw.continuous_comp (g := fun x => exp (z*x)) (by fun_prop))
+    (hn.eventually hC)
+  simp only [Function.comp_apply,scaledHeight_exp,← mul_assoc] at hm
+  exact hm.log (hν.mgf_pos (mul_nonneg hz hc)).ne'
+
 theorem BetaGrowth.log_mgf_limit (h : BetaGrowth) {ν : Measure ℝ} [IsProbabilityMeasure ν]
     (hν : GOERightTail ν) {T : ℝ≥0} (hT : 0 < T) {c z : ℝ} (hc : 0 ≤ c) (hz : 0 ≤ z)
     {ι : Type*} {l : Filter ι} [l.NeBot] {n : ι → ℝ≥0} (hn : Tendsto n l atTop)
     (hw : TendstoInDistribution (fun i => scaledHeight T (n i)) l (fun x => c*x)
       (fun i => clocks (T*n i)) ν) :
     Tendsto (fun i => slabLogMGF z T (n i)) l (𝓝 (log (∫ x, exp ((z*c)*x) ∂ν))) := by
-  obtain ⟨C,hC⟩ := h.scaledHeight_second hz hT
-  have hm := weak_mean (hw.continuous_comp (g := fun x => exp (z*x)) (by fun_prop))
-    (hn.eventually hC)
-  simp only [Function.comp_apply,scaledHeight_exp,← mul_assoc] at hm
-  exact hm.log (hν.mgf_pos (mul_nonneg hz hc)).ne'
+  exact log_mgf_limit_of_bounded hν hT hc hz (h.bounded_pressure (by positivity)) hn hw
 
 end Calibration
 

@@ -144,3 +144,15 @@ import KPZ
 #print axioms KPZ.KernelEstimates.crossing
 #print axioms KPZ.Calibration.finite_pressure_rpow
 #print axioms KPZ.Short.rare_lower
+#print axioms KPZ.grid_prefix_integral
+#print axioms KPZ.Compression.cubic_rare
+#print axioms KPZ.Records.ready_records
+#print axioms KPZ.Records.extension
+#print axioms KPZ.Witness.Grid.no_fine_scale
+#print axioms KPZ.Witness.no_corner
+#print axioms KPZ.far_direction
+#print axioms KPZ.LocalKernel.estimates_of_fixed
+#print axioms KPZ.Calibration.StandardLaw.pressure_of_kernel
+#print axioms KPZ.Calibration.StandardLaw.flat_law_of_local
+#print axioms KPZ.trial_misses
+#print axioms KPZ.stripProb_shift

@@ -16,7 +16,7 @@ namespace Calibration
 
 variable {m : ℝ≥0 → ℕ} {z : ℝ}
 
-private theorem local_estimates (hg : BetaGrowth) (hx : Crossing m) (hz : 0 < z) :
+private theorem local_estimates (hb : BoundedPressure (2*z)) (hx : Crossing m) (hz : 0 < z) :
     ∃ K P : ℝ, 0 < K ∧ 0 < P ∧ ∀ᶠ n in atTop, 0 < m n ∧ ∀ N : ℝ≥0, 1 ≤ N →
       cellMGF (m n) (z/beta n) (N*n) ≤ K * centeredMGF (z/beta n) ((N+1)*n) ∧
       cellMGF (m n) (2*z/beta n) (N*n) ≤ K * exp (P*(N+1)) ∧
@@ -25,7 +25,7 @@ private theorem local_estimates (hg : BetaGrowth) (hx : Crossing m) (hz : 0 < z)
   obtain ⟨A,hA,h₁⟩ := hx.bound hz.le
   obtain ⟨B,hB,h₂⟩ := hx.bound hz'
   obtain ⟨L,hL,h₃⟩ := hx.lower hz
-  obtain ⟨Q,h₄⟩ := hg.bounded_pressure hz'
+  obtain ⟨Q,h₄⟩ := hb
   let P := max L Q
   have hP := hL.trans_le (le_max_left L Q)
   refine ⟨max A B,P,hA.trans_le (le_max_left _ _),hP,?_⟩
@@ -76,11 +76,11 @@ def DistantCells (m : ℝ≥0 → ℕ) (z r : ℝ) : Prop :=
 theorem RangeControl.distant (hr : RangeControl m) (hz : 0 < z) : DistantCells m z 1 := by
   simpa only [DistantCells,Real.rpow_one] using hr.far hz
 
-theorem pressure_comparison_rpow (hg : BetaGrowth) (hx : Crossing m) (hz : 0 < z)
+theorem pressure_comparison_at (hb : BoundedPressure (2*z)) (hx : Crossing m) (hz : 0 < z)
     {r : ℝ} (hr : 0 < r) (hd : DistantCells m z r) :
     ∃ B : ℝ, 0 < B ∧ ∀ᶠ n in atTop, ∀ N : ℝ≥0, 1 ≤ N →
       N * normalizedPressure z n ≤ log (B * ((N : ℝ)+1)^r⁻¹) + slabLogMGF z (N+1) n := by
-  obtain ⟨K,P,hK,hP,he⟩ := local_estimates hg hx hz
+  obtain ⟨K,P,hK,hP,he⟩ := local_estimates hb hx hz
   obtain ⟨a,C,ha,hC,hf⟩ := hd
   have hc := zero_lt_one.trans_le hC
   let D := max (4*C) (4*P/a)
@@ -121,6 +121,12 @@ theorem pressure_comparison_rpow (hg : BetaGrowth) (hx : Crossing m) (hz : 0 < z
     L * (1+C+K) * ((N : ℝ)+1)^r⁻¹ * Y by ring,
     log_mul (by positivity) hY.ne']
 
+theorem pressure_comparison_rpow (hg : BetaGrowth) (hx : Crossing m) (hz : 0 < z)
+    {r : ℝ} (hr : 0 < r) (hd : DistantCells m z r) :
+    ∃ B : ℝ, 0 < B ∧ ∀ᶠ n in atTop, ∀ N : ℝ≥0, 1 ≤ N →
+      N * normalizedPressure z n ≤ log (B * ((N : ℝ)+1)^r⁻¹) + slabLogMGF z (N+1) n := by
+  exact pressure_comparison_at (hg.bounded_pressure (by positivity)) hx hz hr hd
+
 theorem pressure_comparison (hg : BetaGrowth) (hx : Crossing m)
     (hr : RangeControl m) (hz : 0 < z) :
     ∃ B : ℝ, 0 < B ∧ ∀ᶠ n in atTop, ∀ N : ℝ≥0, 1 ≤ N →
@@ -128,12 +134,12 @@ theorem pressure_comparison (hg : BetaGrowth) (hx : Crossing m)
   simpa only [inv_one,Real.rpow_one] using
     pressure_comparison_rpow hg hx hz zero_lt_one (hr.distant hz)
 
-theorem finite_pressure_rpow (hg : BetaGrowth) (hx : Crossing m)
-    (hd : ∀ z : ℝ, 0 < z → ∃ r : ℝ, 0 < r ∧ DistantCells m z r) : FinitePressure := by
-  intro z hz
-  obtain ⟨r,hr,hr'⟩ := hd z hz
-  obtain ⟨B,hB,hcomp⟩ := pressure_comparison_rpow hg hx hz hr hr'
-  obtain ⟨Q,hQ⟩ := hg.bounded_pressure hz.le
+theorem finite_pressure_at (hb : BoundedPressure (2*z)) (hx : Crossing m)
+    (hz : 0 < z) {r : ℝ} (hr : 0 < r) (hd : DistantCells m z r) :
+    ∃ C : ℝ, 0 < C ∧ ∀ᶠ n in atTop, ∀ T : ℝ≥0, 2 ≤ T →
+      T * normalizedPressure z n - slabLogMGF z T n ≤ C * log (2*T) := by
+  obtain ⟨B,hB,hcomp⟩ := pressure_comparison_at hb hx hz hr hd
+  obtain ⟨Q,hQ⟩ := hb
   let D := |Q| + |log B|
   have hD : 0 ≤ D := by unfold D; positivity
   refine ⟨r⁻¹ + 2*D,by positivity,?_⟩
@@ -142,6 +148,7 @@ theorem finite_pressure_rpow (hg : BetaGrowth) (hx : Crossing m)
   have h1 : 1 ≤ T := (by norm_num : (1 : ℝ≥0) ≤ 2).trans hT
   have hN : 1 ≤ T-1 := by rw [le_tsub_iff_right h1]; norm_num; exact hT
   have ht := NNReal.coe_pos.mpr (zero_lt_one.trans_le h1)
+  have hq' := (normalizedPressure_mono hz.le (by linarith : z ≤ 2*z)).trans hq
   have he := hn (T-1) hN
   rw [tsub_add_cancel_of_le h1,← NNReal.coe_one,← NNReal.coe_add,tsub_add_cancel_of_le h1,
     NNReal.coe_sub h1,NNReal.coe_one,log_mul hB.ne' (by positivity),log_rpow ht] at he
@@ -155,6 +162,12 @@ theorem finite_pressure_rpow (hg : BetaGrowth) (hx : Crossing m)
   have hu := mul_le_mul_of_nonneg_left hl hD
   have hd : Q + log B ≤ D := add_le_add (le_abs_self _) (le_abs_self _)
   linarith [mul_le_mul_of_nonneg_left hlog (inv_pos.mpr hr).le]
+
+theorem finite_pressure_rpow (hg : BetaGrowth) (hx : Crossing m)
+    (hd : ∀ z : ℝ, 0 < z → ∃ r : ℝ, 0 < r ∧ DistantCells m z r) : FinitePressure := by
+  intro z hz
+  obtain ⟨r,hr,hr'⟩ := hd z hz
+  exact finite_pressure_at (hg.bounded_pressure (by positivity)) hx hz hr hr'
 
 theorem finite_pressure (hg : BetaGrowth) (hx : Crossing m) (hr : RangeControl m) :
     FinitePressure := by

@@ -94,8 +94,12 @@ For any tests on independent time intervals that persist under extension, split 
 
 - [x] Prove that strip crossings of length at most `Cs` have probability tending to one for every fixed `C`.
 - [ ] Exclude fast crossings of a strip using disjoint trials and the tilted mean bound.
-- [ ] Bound the first length with low crossing probability using Poisson time compression.
-- [ ] Apply the witness count to exclude a corner of the profile.
+- [x] Deduce the upper bound on the first rare length from the fast-strip estimate.
+- [x] Extend a crossing to coarser mesh times given the connecting paths.
+- [ ] Bound the probability of a missing mesh connection.
+- [x] Exclude a corner assuming the crossing estimates.
+
+For the witness count, divide each unit interval into `d` equal parts.  In a fixed box `B` up to integer time `n`, the probability of two or more rings in any one part is at most `n |B|²/d` after summing over all the parts.  On the complement, the cuts in the proof separate the witnesses.  Filling unused parts with empty histories rounds each test to a block of whole units.  The proof sends `d` to infinity before enlarging the box.
 
 ## Gradient evolution
 
@@ -136,6 +140,8 @@ The theorem `fixed_coefficient` assumes these three estimates and convergence in
 The implication `Calibration.SubsequenceLimits.flat_law` specializes the scale to β.  The centered exponential bound gives uniform bounds for even moments of the normalized height.  Weak convergence then gives convergence of every fixed moment, and the GOE right tail precludes zero variance.  The proof still assumes existence of the GOE limit and its right tail, lower power growth and a centered exponential bound, the subsequential laws, the finite-time upper pressure estimate, and the two response estimates.
 
 The shorter reduction `Calibration.StandardLaw.flat_law` uses the GOE law with moments at the standard deviation scale and convergence of standard deviation ratios.  The pressure bound and a positive GOE right tail bound the ratio of the standard deviation to β.  The logarithmic pressure error rules out a subsequential ratio of zero.  Calibration determines the remaining possible limits.  This proof replaces the centered exponential bound and the subsequential-law assumption by the two standard-deviation hypotheses.
+
+In `Calibration.StandardLaw.flat_law_of_local`, the remaining passage estimate concerns starts in a single cell and absolute velocities up to 0.99.  Translation and a union bound add the spatial logarithm from §20.  Beyond that range, the exponential estimate of §4 gives a linear deficit.  These estimates bound the contribution of distant cells.  At times when β increases by a factor of at least two over a factor of 64 in time, the pressure bound forces the standard deviation to exceed a positive multiple of β.  At the other times the ratio of the standard deviation to β increases by the assumed scale ratios.  Together these facts give lower power growth and the logarithmic pressure estimate.
 
 ## Sources
 
