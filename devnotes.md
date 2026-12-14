@@ -82,9 +82,13 @@ For slope one, write `F(r,x)` for the best score plus endpoint from site `x` thr
 
 The kernel checks positivity and the weighted transition inequality on 5,329 states.  The proof sums over histories in a finite box, counting the tilted value only when the box contains a window of radius `depth + 3` about the starting point.  This condition passes to every continuation because a decision consumes at least one unit of depth.  The window contains all seven clocks in the transition inequality.  Poisson summation gives the exponential moment bound.  At almost every clock history the window condition holds for every large box.  Fatou’s lemma gives the bound on the line.
 
+The tilted maximum uses the real score `k + p x`.  Independent continuation gives superadditivity of its mean.  The depth bound gives exponential integrability, and the mean divided by time converges to its supremum.  Corollary 2.2 applied at `⌊at⌋` gives `g(a)+pa ≤ v(p)` for each interior direction.  Continuity gives the inequality at the endpoints.  At slope one Jensen’s inequality and the tilted moment bound yield Proposition 4.1.
+
 ## Gradient evolution
 
 The [identity in §6](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/kpz.tex#L967-L1014) is `B Uᵢ = Uᵢᵀ B`, where `B` assigns each site its height after a prospective ring.  For almost every clock history, a finite box determines each output height for all initial profiles.  This proves continuity in the product topology.  Pinning an initial height at zero recovers heights from gradients up to an additive constant.  Composition, translation, and reflection therefore pass to the gradient laws.
+
+Average the laws at `n²` grid points with spacing `1/n`.  A ring at one of two neighboring sites during a unit interval controls the corresponding sign of the gradient through the height increase there.  Summing over the grid telescopes, bounding the first moment of each coordinate uniformly.  This gives tightness and a weak subsequential limit with both spatial symmetries.  Truncating the height increase gives the upper bound `vt` on its expectation in the limit.
 
 ## Pressure
 
@@ -111,6 +115,8 @@ The [final step in §39](https://github.com/jameshstephens/ballistic-kpz/blob/66
 The theorem `fixed_coefficient` assumes these three estimates and convergence in law and moments at the intrinsic scale.  It proves the limit of the response divided by time and the formula for the constant.  The implication `flat_law_of_intrinsic` also assumes the existence of a nondegenerate GOE edge law.  Both statements quantify over a scale and response.  The inputs for the deposition model remain open.
 
 The implication `Calibration.SubsequenceLimits.flat_law` specializes the scale to β.  The centered exponential bound gives uniform bounds for even moments of the normalized height.  Weak convergence then gives convergence of every fixed moment, and the GOE right tail precludes zero variance.  The proof still assumes existence of the GOE limit and its right tail, lower power growth and a centered exponential bound, the subsequential laws, the finite-time upper pressure estimate, and the two response estimates.
+
+The shorter reduction `Calibration.StandardLaw.flat_law` uses the GOE law with moments at the standard deviation scale and convergence of standard deviation ratios.  The pressure bound and a positive GOE right tail bound the ratio of the standard deviation to β.  The logarithmic pressure error rules out a subsequential ratio of zero.  Calibration determines the remaining possible limits.  This proof replaces the centered exponential bound and the subsequential-law assumption by the two standard-deviation hypotheses.
 
 ## Sources
 

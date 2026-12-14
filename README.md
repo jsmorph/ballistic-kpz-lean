@@ -4,19 +4,19 @@ James Stephens directed the work.  [Theorem 1.1](https://github.com/jameshstephe
 
 ## Status
 
-[Theorem 1.1](KPZ/OnePoint.lean) remains open.  The [conditional proof](KPZ/Calibration/Moments.lean) lists the missing inputs.  Checkmarks identify results verified in Lean.
+[Theorem 1.1](KPZ/OnePoint.lean) remains open.  The [conditional proof](KPZ/Calibration/Reduction.lean) lists the missing inputs.  Checkmarks identify results verified in Lean.
 
 - [x] Construct the [Poisson clock law](KPZ/Clocks.lean) for each interval and prove [independence across disjoint site sets](KPZ/Independence.lean).
 - [x] Prove the [path formula](KPZ/Deposition.lean) and [stabilization and duality in law](KPZ/Height.lean) (§2).
-- [x] Bound [path depth](KPZ/Depth.lean) and prove finiteness of all height moments.
-- [x] Prove $h_0(t)/t\to v$ [in probability and in $L^1$](KPZ/LawOfLargeNumbers.lean), with $v\le 3e$.
+- [x] Bound [path depth](KPZ/Depth.lean), prove finiteness of all moments, and prove $h_0(t)/t\to v$ [in probability and in $L^1$](KPZ/LawOfLargeNumbers.lean), with $v\le 3e$.
 - [x] Define the [Gaussian matrix edge law](KPZ/GOE.lean) and prove uniqueness of its limit.
 - [ ] Prove existence and nondegeneracy of the GOE limit.
 - [x] Prove [Theorem 2.1](KPZ/MeanPassageTimes.lean) on mean passage times and concentration.
 - [x] Prove [Corollary 2.2](KPZ/Scores.lean) on simultaneous interior scores, free tails, and the mean deficit.
 - [x] Prove [$v\ge 1.951157$](KPZ/SpeedBound.lean) using 2,273 states (§3).  The stronger 511,958-state bound remains open.
-- [ ] Prove the edge gap and interior differentiability (§§4–5).  The [tilted exponential moment](KPZ/TiltReflection.lean) is proved.
-- [ ] Construct equilibrium and control deviations from the optimal direction (§§6–16).  The [gradient evolution](KPZ/Equilibrium/Symmetry.lean) preserves spatial symmetries.
+- [x] Prove [Proposition 4.1](KPZ/EdgeGap.lean), including $g(a)+|a|\le v(1)<2.94<v+1$.
+- [ ] Prove interior differentiability (§5).  [One-sided derivatives and supporting lines](KPZ/Support/Contact.lean) are proved.
+- [ ] Construct equilibrium and control deviations from the optimal direction (§§6–16).  The [time averages](KPZ/Equilibrium/Tightness.lean) are tight.
 - [x] Prove the [pressure limit](KPZ/Pressure.lean) and bound its [inverse scale](KPZ/Quadratic.lean) by $v\sqrt{s}$ (§17).
 - [ ] Compare fluctuation scales and prove tail bounds (§§17–18).
 - [ ] Construct limiting passage fields and stationary profiles (§§19–21).
@@ -41,8 +41,9 @@ flowchart TD
     scores["Proved · Corollary 2.2<br/>Interior scores, free lower tail<br/>and mean deficit"]:::proved
     cycle["Proved · §3, first row<br/>v ≥ 1.951157"]:::proved
     tilt["Proved · §4<br/>Tilted moment bound<br/>5,329 states"]:::proved
-    flow["Proved · §6<br/>Gradient evolution and<br/>spatial symmetries"]:::proved
-    geometry["Open · §§4–5<br/>Edge gap and differentiability"]:::pending
+    flow["Proved · §6<br/>Gradient evolution, symmetries,<br/>and tightness"]:::proved
+    edgeGap["Proved · Proposition 4.1<br/>Strict gap at the edge"]:::proved
+    geometry["Open · §5<br/>Interior differentiability"]:::pending
     equilibrium["Open · §6<br/>Equilibrium at zero mean slope"]:::pending
     direction["Open · §§7–16<br/>Path comparisons and<br/>directional separation"]:::pending
     freeTail["Proved · §2<br/>Free upper tail"]:::proved
@@ -60,12 +61,12 @@ flowchart TD
     speed --> freeTail & cycle
     paths --> tilt & flow
     flow --> equilibrium
-    cycle & tilt --> geometry
+    cycle & tilt & scores --> edgeGap
     freeTail --> pressure
     shape & speed --> profile
     profile & freeTail --> scores
     scores --> geometry & equilibrium
-    geometry --> direction
+    geometry & edgeGap --> direction
     product --> direction & scales
     direction & pressure --> scales
     scales & equilibrium --> fields

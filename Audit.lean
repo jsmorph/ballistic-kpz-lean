@@ -107,3 +107,15 @@ import KPZ
 #print axioms KPZ.Calibration.Crossing.lower
 #print axioms KPZ.Calibration.RangeControl.far
 #print axioms KPZ.Calibration.finite_pressure_estimate
+#print axioms KPZ.tilt_limit
+#print axioms KPZ.tiltMean_le
+#print axioms KPZ.dual_le_tiltSpeed
+#print axioms KPZ.edge_gap
+#print axioms KPZ.contact_left
+#print axioms KPZ.contact_right
+#print axioms KPZ.differentiability_of_no_corner
+#print axioms KPZ.Equilibrium.tight_average
+#print axioms KPZ.Equilibrium.exists_limit
+#print axioms KPZ.Equilibrium.Limit.growth_upper
+#print axioms KPZ.Calibration.StandardLaw.flat_law
+#print axioms KPZ.Witness.append_ticks
