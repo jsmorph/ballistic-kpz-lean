@@ -22,23 +22,29 @@ theorem Limit.zero_slope (h : Limit π φ) (i : ℤ) :
   simp only [Equilibrium.reflect,show 2*i-1-i+1 = i by omega,Int.cast_neg,integral_neg] at he
   linarith
 
-theorem Limit.centered_pin (h : Limit π φ) (i : ℤ) :
-    Integrable (fun y => (pin y i : ℝ)) (π : Measure Profile) ∧
-    (∫ y, (pin y i : ℝ) ∂(π : Measure Profile)) = 0 := by
+theorem centered_pin {μ : Measure Profile}
+    (hi : ∀ j, Integrable (fun y => (y j : ℝ)) μ)
+    (hz : ∀ j, (∫ y, (y j : ℝ) ∂μ) = 0) (i : ℤ) :
+    Integrable (fun y => (pin y i : ℝ)) μ ∧ (∫ y, (pin y i : ℝ) ∂μ) = 0 := by
   induction i using Int.induction_on with
   | zero => simp
   | succ n ih =>
-    have hi := h.integrable_slope (n+1)
+    have hi := hi (n+1)
     simp only [pin_succ,Int.cast_add]
-    exact ⟨ih.1.add hi,by rw [integral_add ih.1 hi,ih.2,h.zero_slope,add_zero]⟩
+    exact ⟨ih.1.add hi,by rw [integral_add ih.1 hi,ih.2,hz,add_zero]⟩
   | pred n ih =>
     have he (y : Profile) : pin y (-n-1) = pin y (-n) - y (-n) := by
       have hp := pin_succ y (-n-1)
       rw [sub_add_cancel] at hp
       omega
-    have hi := h.integrable_slope (-n)
+    have hi := hi (-n)
     simp only [he,Int.cast_sub]
-    exact ⟨ih.1.sub hi,by rw [integral_sub ih.1 hi,ih.2,h.zero_slope,sub_zero]⟩
+    exact ⟨ih.1.sub hi,by rw [integral_sub ih.1 hi,ih.2,hz,sub_zero]⟩
+
+theorem Limit.centered_pin (h : Limit π φ) (i : ℤ) :
+    Integrable (fun y => (pin y i : ℝ)) (π : Measure Profile) ∧
+    (∫ y, (pin y i : ℝ) ∂(π : Measure Profile)) = 0 :=
+  Equilibrium.centered_pin h.integrable_slope h.zero_slope i
 
 theorem optimal_flat {ω : Slice} (hω : Regular ω) (i : ℤ) :
     ∃ j, ∀ f : Profile, f j + (height i ω : ℤ) ≤ flow f ω i := by

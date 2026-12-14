@@ -191,3 +191,16 @@ import KPZ
 #print axioms KPZ.Response.PriceComparison.preserve
 #print axioms KPZ.Penalty.rational_velocity
 #print axioms KPZ.Penalty.shape_sup
+#print axioms KPZ.Intervals.reversal
+#print axioms KPZ.Intervals.noise_law
+#print axioms KPZ.Intervals.state_advance
+#print axioms KPZ.Intervals.state_future
+#print axioms KPZ.Penalty.gain_monge
+#print axioms KPZ.Penalty.world_independent
+#print axioms KPZ.Penalty.Weak.Bounded.integral_nonneg
+#print axioms KPZ.Penalty.cut_tilt
+#print axioms KPZ.Penalty.partition_bound
+#print axioms KPZ.Penalty.V_upper
+#print axioms KPZ.Penalty.shape_upper
+#print axioms KPZ.Response.covariance_ends_error
+#print axioms KPZ.Response.covariance_outer

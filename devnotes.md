@@ -115,6 +115,10 @@ The shifted block reward adds `Λ` per layer, so every path earns a nonnegative 
 
 The expected maximum absolute error over the `2n+1` endpoints is at most `(1+Λ) √(2n log(6n))`.  The tilted maximum differs from the maximum of the tilted means by at most that random error.  The latter deterministic maximum is superadditive.  Its limiting rate equals `V Λ p` by the supremum formula.  This proves [the mesh speed limit](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/kpz.tex#L1073-L1085) in `L¹`.  The same bound gives `L¹` convergence to the shape along arbitrary sequences of attainable endpoints in a compact interior velocity interval.
 
+Each crossing of two diagonals gives a common vertex.  Returning along the other half earns at most the stay reward.  Paths with oppositely ordered endpoints meet at a vertex and can exchange their remaining edges there.  Maximizing the total reward after the exchange gives the quadrangle inequality.
+
+For [Lemma 7.1](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/kpz.tex#L1088-L1168), split a path at the first jump from an empty site.  The preceding part lifts to a Poisson path.  For each possible cut, the histories before the jump and the bit layers after it are independent.  Summing the point weights from §5 over displacement and score gives a factor `K ≤ 2(1+(1+v)/ε)²`.  The exponential moment of the tilted maximum over `n` layers is at most `K(A+KB)ⁿ`, with `A = exp((exp(z v(p)+ε)−1)τ)` and `B = 2 exp(z(|p|−Λ))`.  The geometric sum over cut times proves the bound by induction, avoiding a count of complete jump records.  For `z = 100 log(Λ)/Λ` and `ε = z²`, the correction `KB` is at most `z² τ` eventually, uniformly on bounded tilts.  Jensen’s inequality and support lines give the two upper estimates.
+
 - [ ] Prove the planar path comparison, shape convergence, and concentration estimates for the penalized graph.
 - [ ] Compare the penalized speed with the Poisson speed uniformly over bounded tilts.
 
@@ -128,7 +132,9 @@ The time averages converge along a subsequence to a stationary law.  On bounded 
 
 Applying the prospective-height identity to a finite product of updates gives reversal of the prospective score matrix.  The finite-depth bound identifies each matrix entry on the line.  Intersecting the sets of full measure proves the identity simultaneously on every countable family of specified intervals.
 
-For any finite set of real endpoints, the consecutive intervals carry independent clock histories.  Joining adjacent histories preserves their law.  Refining a partition therefore preserves each finite joint distribution.  The projective limit defines histories on all real intervals, including intervals before time zero.  Its increments on disjoint intervals are independent.  Concatenation holds almost surely at each fixed cut.
+For any finite set of real endpoints, the consecutive intervals carry independent clock histories.  Joining adjacent histories preserves their law.  Refining a partition therefore preserves each finite joint distribution.  The projective limit defines histories on all real intervals, including intervals before time zero.  Its increments on disjoint intervals are independent.  Concatenation holds almost surely at each fixed cut.  The finite partitions determine the joint law uniquely.  Reversing each history and reflecting all times gives a common reversed clock process.
+
+To include stationary slopes, start at the first endpoint of a finite partition with the stationary law of Theorem 6.1.  Invariance under evolution makes these laws consistent under refinement, including when the initial time moves earlier.  At each deterministic time the state and the entire future clock process have product law.
 
 ## Pressure
 
@@ -159,6 +165,8 @@ The expected maximum of three shifted coordinates and zero controls the product 
 With an independent second interval, each realization fixes prices on a finite set of sites.  Keeping the largest price at each repeated site reduces the three-coordinate test to a comparison on that set.  Integrating over the second interval preserves the error bound.  In the units of §39, a price error `C t^(−e) A` and sixth moments at most `K t^(3δ) A⁶` give covariance error at most `(384 C + 128 K) t^(−δ) A³` for `5δ ≤ e`, by taking `H = t^(2δ) A`.
 
 For an anchored initial profile, stationarity and the price comparison on radius `r+D` give a price comparison after evolution on radius `r`.  The error is `3ε + 4(2r+1)δ` if `ε` bounds the initial discrepancy and `δ` bounds the expected loss from restricting initial sites to distance `D` under each law.  Both input bounds remain open.
+
+The comparison at the two ends of a spatial interval uses independent increments on the two outer pieces.  The covariance error for approximate localization follows by Hölder’s inequality from the `L²` error of the gain and `L⁴` errors of the height differences.
 
 ## Fixed coefficient
 
