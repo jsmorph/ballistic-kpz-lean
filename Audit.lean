@@ -443,3 +443,10 @@ import KPZ
 #print axioms KPZ.Barrier.mean_of_success
 #print axioms KPZ.PressureBlocks.cut_product
 #print axioms KPZ.Response.Experiment.merger_sum
+#print axioms KPZ.Panels.sort_walks
+#print axioms KPZ.Activation.Squares.conditional
+#print axioms KPZ.Activation.saving_trial
+#print axioms KPZ.Activation.count_le
+#print axioms KPZ.Activation.block
+#print axioms KPZ.PressureBlocks.LocalBound.fixed_large
+#print axioms KPZ.PressureBlocks.LocalBound.crossing

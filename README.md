@@ -16,7 +16,7 @@ James Stephens directed the work.  [Theorem 1.1](https://github.com/jameshstephe
 - [x] Prove [Proposition 4.1](KPZ/EdgeGap.lean), including $g(a)+|a|\le v(1)<2.94<v+1$.
 - [x] Prove [Theorem 5.1](KPZ/InteriorDifferentiability.lean) on interior differentiability of $g$ and $v(p)>v(0)$ for $p\ne0$.
 - [x] Construct [stationary mean-zero slopes with current $v$](KPZ/Equilibrium/Theorem.lean) (Theorem 6.1).
-- [ ] Control deviations from the optimal direction (§§7–16).  Lean proves [Lemma 7.1](KPZ/MeshComparison.lean), [Lemma 8.2](KPZ/Road/Floor.lean), [Lemmas 9.1–9.2](KPZ/Local/Common.lean), [Lemma 9.3](KPZ/Savings/Theorem.lean), and [Lemmas 10.1–10.2](KPZ/Lower/Exact.lean).  The [resampling bound](KPZ/Activation/Family.lean) controls disjoint trials in §12.  The [large-savings estimate](KPZ/Trace/Savings.lean) requires a tube bound and covers of the path trace.  [Shape separation](KPZ/Separation/Power.lean) requires Propositions 8.3–8.4 and implies [Theorem 16.1’s concentration and variance bounds](KPZ/Spread/Theorem.lean).
+- [ ] Control deviations from the optimal direction (§§7–16).  Lean proves [Lemma 7.1](KPZ/MeshComparison.lean), [Lemma 8.2](KPZ/Road/Floor.lean), [Lemmas 9.1–9.2](KPZ/Local/Common.lean), [Lemma 9.3](KPZ/Savings/Theorem.lean), and [Lemmas 10.1–10.2](KPZ/Lower/Exact.lean).  In §12, the [conditional success estimate](KPZ/Activation/Savings.lean) requires connecting paths.  The [expected trial count](KPZ/Activation/Block.lean) follows from a covariance bound.  The [large-savings estimate](KPZ/Trace/Savings.lean) requires a tube bound and covers of the path trace.  [Shape separation](KPZ/Separation/Power.lean) requires Propositions 8.3–8.4 and implies [Theorem 16.1’s concentration and variance bounds](KPZ/Spread/Theorem.lean).
 - [x] Prove the [pressure limit](KPZ/Pressure.lean) and bound its [inverse scale](KPZ/Quadratic.lean) by $v\sqrt{s}$ (§17).
 - [ ] Compare fluctuation scales and prove tail bounds (§§17–18).  Lean proves a [product bound at a variable time cut](KPZ/PressureBlocks/Cut.lean) and the [width inequalities](KPZ/Calibration/SpatialWidth.lean), derives [scale growth from contact and road estimates](KPZ/Fields/PriceGrowth.lean), and reduces the [local passage estimate](KPZ/Fields/Relative.lean) to two scale bounds and a centered tail estimate.
 - [ ] Construct limiting passage fields and stationary profiles (§§19–21).  Lean constructs [stationary heights](KPZ/Intervals/Variational.lean) and proves [stationary moment bounds](KPZ/Fields/Moments.lean), an [optimizer tail bound](KPZ/Fields/EscapeIteration.lean), and [gradient coupling](KPZ/Response/Coding.lean) under scale, tail, and localization hypotheses.
@@ -92,6 +92,7 @@ flowchart TD
     lower["Proved · Lemma 10.2<br/>Local price lower bound<br/>and measurable test"]:::proved
     panels["Open · §11<br/>Path length and variation<br/>on long intervals"]:::pending
     sheared["Proved · §11<br/>Trace cover from total excess<br/>and displacement"]:::proved
+    squares["Conditional proof · §12<br/>Success probability given<br/>connections between savings"]:::conditional
     activation["Proved · §12<br/>Covariance bound for<br/>disjoint trials"]:::proved
     slow["Open · Lemma 12.1<br/>Frequency of slow intervals"]:::pending
     trace["Conditional proof · §13<br/>Large savings from tube<br/>and curve bounds"]:::conditional
@@ -105,6 +106,7 @@ flowchart TD
     product["Conditional proof · §17<br/>Geometric failure bound by<br/>revealing reachable sites"]:::conditional
     barrierMoments["Conditional proof · §18<br/>Barrier moments for integer<br/>time cuts and vertical strips"]:::conditional
     cutProduct["Proved · §17<br/>Product bound at a variable<br/>Poisson time cut"]:::proved
+    pressureBlocks["Conditional proof · §17<br/>Fixed cells and horizontal<br/>crossing from local bounds"]:::conditional
     width["Proved · §17<br/>Width inequalities"]:::proved
     roadBand["Conditional proof · §17<br/>Growth on bands<br/>from road prices"]:::conditional
     contact["Conditional proof · §17<br/>Growth and angular contraction<br/>from contact estimates"]:::conditional
@@ -181,13 +183,15 @@ flowchart TD
     entropy & compression --> signs
     hull --> realize --> lower --> panels
     marks & influence --> activation
-    realize & panels & activation --> slow
+    savings & realize --> squares
+    panels & activation & squares --> slow
     panels & permutation --> sheared
     sparse & signs & sheared & slow --> trace
     geometry & floor & resize & common & trace --> direction
     scores & separation --> uniformStrip
     trial & uniformStrip --> product --> barrierMoments --> scales
-    count --> cutProduct --> scales
+    count --> cutProduct
+    cutProduct & dual --> pressureBlocks --> scales
     profile & pressure --> width
     direction & fixedPrice & meshLower & floor & resize --> separation
     paths & clocks --> atom

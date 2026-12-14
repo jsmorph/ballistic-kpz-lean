@@ -10,5 +10,8 @@ public import KPZ.Response.MarkGenerator
 public import KPZ.Panels.Cover
 public import KPZ.Activation.Family
 public import KPZ.Barrier.Mean
-public import KPZ.PressureBlocks.Cut
+public import KPZ.PressureBlocks.Mass
 public import KPZ.Response.MergerWeight
+public import KPZ.Panels.Sort
+public import KPZ.Activation.Block
+public import KPZ.Activation.Savings
