@@ -218,6 +218,8 @@ The maximum in §10 ranges over endpoints in a fixed box.  Finiteness gives a me
 
 The choice of each new trial depends on the previous displacements.  A translated trial on fresh layers has the prescribed law and is independent of the previous choices.  A maximum over the possible end positions and a twelfth-moment bound give a buffer cost of order `(T+1)^(1/12)` in the second moment norm.  In `Tests.repeated_test`, padding the two outer junctions to deterministic layers costs a bounded amount at fixed mesh.  Apply the tilted mean bound and pass to the limit in the number of trials.  A supporting line to the mesh shape at the mean velocity gives the repeated-test inequality.
 
+In `Hull.max_support` the inequality `h u − a ≤ K` on the attainable region is equivalent to an asymptotic upper bound on the mean test maximum.  For each fixed radius factor and positive ε, the bound `(K+ε)T` holds for all sufficiently large durations T and then for a set of meshes in the ultrafilter.  The two directions use selection and repetition, respectively.  The region is closed, convex, and invariant under reflection in the cost axis.  A countable family of eventual mesh properties admits a common subsequence when the ultrafilter refines the cofinite filter.
+
 ## One-point concentration
 
 In a finite box B with N rings, prepending one ring at the starting site increases the optimum by at least one.  Prepending any other ring cannot decrease the optimum.  For the history law, multiplying a word’s mass by its length gives t times the mass of the word without its first letter.  Consequently `t P(M=k) ≤ Cov(N, 1{M>k}) ≤ √(t |B|)/2` for the best score M in B.  This calculation needs one insertion position and no choice of insertion time.
@@ -225,6 +227,10 @@ In a finite box B with N rings, prepending one ring at the starting site increas
 If a maximizing path cannot be realized in the box, it visits a boundary site.  For a total score of at least `n = ⌈vt−h⌉`, split there at score k, capped at n.  Before time `(k+2h)/v`, that prefix reaches the boundary early.  After that time, the suffix exceeds its predicted score by at least h.  The first comparison uses `T d(x/T) ≤ vs−k` whenever `f(x,k) ≤ s ≤ T`, proved by adding a vertical segment to reach T.  This avoids a time grid and a separate edge estimate.  A union bound over the two sites and n+1 scores yields failure probability `O(1/t)` when `2t d(R/(2t)) ≥ (v+3)h` and `h = C√(t log(2t))`.
 
 Power separation with exponent B gives this inequality at radius `⌈2t^(1−κ)⌉` for every `0 < κ < 1/(2B)`.  The finite-box probability bound gives the interval estimate by counting the possible integer heights.  At large times an interval about the mean of radius `t^(κ/2)/(8C)` has probability at most 1/2.  At bounded times the absence of a ring at the origin gives variance at least exp(−t).  This proves [Theorem 16.1](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/kpz.tex#L3616-L3626) under its stated shape hypothesis.
+
+## Signed barriers
+
+The §17 argument can use independence of fresh clocks.  The observations in the departure neighborhoods of reachable sites determine the revealed region on every coherent completion.  Given the local repair estimate, failure at the next threshold forces failure for every completion agreeing on the remaining clocks.  Independence and iteration in `Barrier.barrier` bound the failure probability by `p^k + e/(1−p) + e`, where p bounds failure at one step and e bounds exceptions to repair and return.  The two geometric estimates remain open.
 
 ## Pressure
 
@@ -259,6 +265,8 @@ The same logarithmic error follows if the weights decay as `exp(−a|j|ʳ)` outs
 ## Comparison on expanding windows
 
 For §32, cut a free path at geometric times chosen so the last time equals the prescribed horizon.  A bound on the endpoint at the last cut and iteration of the displacement estimate give a fourth-moment bound on flat oscillations under the scale and centered-tail hypotheses.  Combining this bound with gradient coupling gives `Response.IntrinsicCoding.transfer`.  For sufficiently small δ and a suitable positive b, the L² error on a window of radius `n^b W(n)` is at most `C β(n) n^(−2δ)` when `n^(1+ζ) ≤ N ≤ n²`.  This also uses diffusive moments and width bounds.
+
+For a flat field H and a priced maximum U, write `F(s) = E (U − H(s))²`.  On replacing U by a singleton H(j), the difference of first differences of F equals −2 times the expected product of the price gap and the height increment.  Summation, transfer to equilibrium, and control of the omitted short interval give the mixed correlations.  The reduction `Calibration.StandardLaw.flat_law_of_step` requires the first-difference estimate on expanding windows.
 
 ## GOE exponential moments
 

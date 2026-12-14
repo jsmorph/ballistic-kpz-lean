@@ -385,3 +385,15 @@ import KPZ
 #print axioms KPZ.Savings.compression
 #print axioms KPZ.Response.IntrinsicCoding.transfer
 #print axioms KPZ.Separation.price_parameters
+#print axioms KPZ.Hull.convex
+#print axioms KPZ.Hull.coercive
+#print axioms KPZ.Hull.road
+#print axioms KPZ.Hull.subsequence
+#print axioms KPZ.Hull.max_support
+#print axioms KPZ.Barrier.revealed_read
+#print axioms KPZ.Barrier.fresh_failure
+#print axioms KPZ.Barrier.barrier
+#print axioms KPZ.Response.StepVariation.mixed
+#print axioms KPZ.Response.WindowTransfer.no_gap
+#print axioms KPZ.Response.LongStep.mixed_prices
+#print axioms KPZ.Calibration.StandardLaw.flat_law_of_step
