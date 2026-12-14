@@ -16,7 +16,7 @@ James Stephens directed the work.  [Theorem 1.1](https://github.com/jameshstephe
 - [x] Prove [Proposition 4.1](KPZ/EdgeGap.lean), including $g(a)+|a|\le v(1)<2.94<v+1$.
 - [x] Prove [Theorem 5.1](KPZ/InteriorDifferentiability.lean) on interior differentiability of $g$ and $v(p)>v(0)$ for $p\ne0$.
 - [x] Construct [stationary mean-zero slopes with current $v$](KPZ/Equilibrium/Theorem.lean) (Theorem 6.1).
-- [ ] Control deviations from the optimal direction (§§7–16).  Lean proves [Lemma 7.1](KPZ/MeshComparison.lean), [Lemma 8.2](KPZ/Road/Floor.lean), and the [sparse-list bound](KPZ/Lattice/Range.lean).  [Shape separation](KPZ/Separation/Power.lean) requires Propositions 8.3–8.4 and implies [Theorem 16.1’s concentration and variance bounds](KPZ/Spread/Theorem.lean).
+- [ ] Control deviations from the optimal direction (§§7–16).  Lean proves [Lemma 7.1](KPZ/MeshComparison.lean), [Lemma 8.2](KPZ/Road/Floor.lean), [Lemmas 9.1–9.2](KPZ/Local/Common.lean), and the [sparse-list bounds](KPZ/Lattice/Simultaneous.lean).  [Shape separation](KPZ/Separation/Power.lean) requires Propositions 8.3–8.4 and implies [Theorem 16.1’s concentration and variance bounds](KPZ/Spread/Theorem.lean).
 - [x] Prove the [pressure limit](KPZ/Pressure.lean) and bound its [inverse scale](KPZ/Quadratic.lean) by $v\sqrt{s}$ (§17).
 - [ ] Compare fluctuation scales and prove tail bounds (§§17–18).  Lean proves the [width inequalities](KPZ/Calibration/SpatialWidth.lean) and reduces the [local passage estimate](KPZ/Fields/TwoPanels.lean) to two scale bounds, a mean bound near the center, and a centered tail estimate.
 - [ ] Construct limiting passage fields and stationary profiles (§§19–21).  Lean constructs [stationary heights](KPZ/Intervals/Variational.lean) and derives [first-moment bounds](KPZ/Fields/FirstMoment.lean) from the local passage estimate.
@@ -66,7 +66,9 @@ flowchart TD
     resize["Proved · Lemma 8.2(iii)<br/>Change of width with C = 3L"]:::proved
     marks["Proved · §9<br/>Local approximation for<br/>transverse marks"]:::proved
     sparse["Proved · §9<br/>Sparse-list inequality<br/>for finite-range fields"]:::proved
-    switch["Proved · §9<br/>Single-period costs<br/>and switching bounds"]:::proved
+    switch["Proved · Lemma 9.1<br/>Local costs and switches<br/>on bounded windows"]:::proved
+    common["Proved · Lemma 9.2<br/>Common potential for roads<br/>in a shared strip"]:::proved
+    deletion["Proved · §9<br/>Variance by deletion<br/>and simultaneous list bounds"]:::proved
     direction["Open · §§8–15<br/>Improvement and comparison<br/>at two periods"]:::pending
     separation["Conditional proof · Theorem 8.1<br/>Shape separation from<br/>the price inequalities"]:::conditional
     atom["Proved · §16<br/>Single-score probability<br/>in a finite box"]:::proved
@@ -122,7 +124,9 @@ flowchart TD
     periods & planar --> resize
     periods & defect --> marks
     marks & periods --> switch
-    geometry & floor & resize & switch & sparse --> direction
+    switch --> common
+    sparse --> deletion
+    geometry & floor & resize & common & deletion --> direction
     product --> direction & scales
     profile & pressure --> width
     direction & fixedPrice & meshLower & floor & resize --> separation
@@ -150,6 +154,7 @@ flowchart TD
     finite["Conditional proof · Proposition 37.1<br/>Logarithmic pressure error"]:::conditional
     calibration["Conditional proof · §37<br/>GOE law at the intrinsic scale<br/>and regular variation of index 1/3"]:::conditional
     gumbel["Proved · §38<br/>Gumbel perturbation identity<br/>and cubic Taylor error"]:::proved
+    replace["Conditional proof · §38<br/>Error of replacing one<br/>Gaussian increment"]:::conditional
     prices["Open · §38<br/>Gaussian comparison of<br/>expected maxima"]:::pending
     preserve["Conditional proof · §39<br/>Preservation of prices from<br/>initial comparison and localization"]:::conditional
     covariance["Proved · §39<br/>Covariance error rate from<br/>price and sixth moment bounds"]:::proved
@@ -163,7 +168,7 @@ flowchart TD
 
     matrix --> edge
     brownian --> comparison & prices
-    gumbel --> prices
+    gumbel --> replace --> prices
     airy & edge --> comparison
     edge --> tail
     tail --> laplace

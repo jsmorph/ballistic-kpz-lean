@@ -102,12 +102,11 @@ theorem rpow_sublinear {q a : ℝ} (hq : q < 1) (ha : 0 < a) :
   have hf := mul_le_mul_of_nonneg_left he (rpow_pos_of_pos hp q).le
   rwa [mul_one,← mul_assoc,← rpow_add hp,add_sub_cancel,rpow_one,mul_comm] at hf
 
-theorem far_lower (hw : WindowTail) :
+theorem far_lower_of_loss (hp : 0 < loss (1/4)) :
     ∃ c : ℝ, 0 < c ∧ c ≤ speed ∧ ∀ᶠ t : ℝ≥0 in atTop, ∀ u : ℝ, 1 ≤ u →
       u ≤ (t : ℝ)^(1/8 : ℝ) →
       (clocks t).real {ω | ¬FarLower t c ω} ≤ (6*(2*maxSpeed+1)+1) * exp (-u) := by
   let c := min 0.0001 (loss (1/4)/8)
-  have hp := hw.loss_pos (by norm_num : (0 : ℝ) < 1/4) (by norm_num)
   have hc : 0 < c := lt_min (by norm_num) (by positivity)
   have h₁ : c ≤ 0.0001 := min_le_left _ _
   have h₂ : c ≤ loss (1/4)/8 := min_le_right _ _
@@ -128,6 +127,12 @@ theorem far_lower (hw : WindowTail) :
     rw [one_mul] at h₀
     exact hn (far_panel ht hc (by linarith) (by linarith) he h₀ (fun h' => hh (.inr h')))
   · exact le_of_eq (by ring)
+
+theorem far_lower (hw : WindowTail) :
+    ∃ c : ℝ, 0 < c ∧ c ≤ speed ∧ ∀ᶠ t : ℝ≥0 in atTop, ∀ u : ℝ, 1 ≤ u →
+      u ≤ (t : ℝ)^(1/8 : ℝ) →
+      (clocks t).real {ω | ¬FarLower t c ω} ≤ (6*(2*maxSpeed+1)+1) * exp (-u) := by
+  exact far_lower_of_loss (hw.loss_pos (by norm_num) (by norm_num))
 
 end
 end KPZ.Fields

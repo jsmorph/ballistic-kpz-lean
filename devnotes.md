@@ -166,11 +166,17 @@ The local estimate of §9 for nearby transverse marks uses a minimum of two road
 
 At two marks within R boxes, the expected absolute difference between the residuals of the local approximation is at most `120600(R+1)β` when the three road prices are at most β.  Averaging with the reflected formula gives reflection covariance.  Subdivision gives the bound for R greater than one.  The corrected charge over one full period has expected absolute value at most `120601β`.  The supremum of the cost of switching at a common vertex of two such periods has expectation at most `1085404β`.
 
+[Lemmas 9.1 and 9.2](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/kpz.tex#L1619-L1755) use a local potential at each occurrence of a labeled road.  Within a period, the potential subtracts a linear fraction of the corrected charge from the physical charge accumulated to the vertex.  This makes the corrected charge proportional to the elapsed time.  Summing the period bounds controls all subintervals, switches, and residual differences in a finite window.  The Lean bounds use the unnormalized charge and a common upper bound on the mean prices.  Dividing by β gives the paper’s units.
+
+For a road determined by a strip and private inputs, average the potential over fresh exterior bits.  When comparing at a mark, locality permits replacement only inside the box of radius 100 around the mark.  The potential 201 periods later then agrees in both environments.  Physical charges cancel along the shared path, so two sums of 201 corrected charges bound the error at the first mark.  Interpolation gives the estimate over the whole window.
+
 ## Sparse lists
 
 For the [sparse-list estimate](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/kpz.tex#L1846-L1868), count sets of distinct sites that a route of length L can visit from a prescribed origin.  Weighting each step of length d by `exp(−a d)` and summing in each coordinate gives the bound `exp(aL)(9/a²)^k` for k sites and `0 < a ≤ 1`.  If joint probabilities on distinct sites are at most `p^k`, the expected maximum count is at most `12(L+1)√p`.  For `6√p ≤ 1`, take `a = max(6√p, 1/(L+1))`.  The terms after `⌊aL⌋` sum to at most `36p/a²`.  This includes p equal to zero.
 
 Integration over thresholds gives the bound for nonnegative weights.  For dependence range R in the maximum norm, sites of a fixed residue class modulo `R+1` in each coordinate are independent.  Summing over classes, allowing b visits per site, and using the sum of the coordinate distances in the count gives the constant `24b(R+1)²` in `Lattice.RangeBound.sparse`.
+
+For independent weights in [0,B], the maximum on distinct sites has variance at most `(L+1)B²` in the sum metric.  For a function decreasing under deletion, replace one coordinate at a time by its independent copy in the second factor of the second moment.  Exchangeability removes the value at the deleted coordinate from the first factor.  The expected product of the remaining differences is bounded by the expected squared deletion loss.  At most L+1 coordinates on a maximizing route can have positive deletion loss.  Chebyshev and Borel–Cantelli at lengths `2^k−1` give the simultaneous estimate at fixed mesh for all large lengths, with twice the leading constant and arbitrary positive slack.
 
 ## One-point concentration
 
@@ -213,6 +219,8 @@ If β grows at least as a positive power, the pressure bounds control second mom
 ## Prices and covariance
 
 Independent Gumbel perturbations express the logarithm of the sum of exponentials as an expected maximum up to a common additive constant.  The two-group Taylor bound includes a cubic remainder, also when one group is empty.
+
+A finite difference of two perturbed maxima transfers the mixed correlation estimate to the linear term.  Independence cancels the Gaussian increment against the other increments.  The cubic Taylor bound and a bound on the change in curvature give the error in replacing a single increment with the quadratic coefficient held fixed over a block.
 
 The expected maximum of three shifted coordinates and zero controls the product of their three clipped residuals.  On a cubic grid of prices, a diagonal difference of the maximum bounds indicators of the lower orthants.  Summation cancels the interior terms.  Passing to the limit gives an error of at most `24 H² ε` on the triple product for clipping level `H` and uniform price error `ε`.  Introducing an independent copy bounds the effect of clipping on the covariance of the first coordinate with the squared difference of the other two.  For sixth moments bounded by `K`, the total covariance error is at most `384 H² ε + 128 K/H³`.
 
