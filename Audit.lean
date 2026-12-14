@@ -363,3 +363,15 @@ import KPZ
 #print axioms KPZ.Response.Diffusive.coding
 #print axioms KPZ.Calibration.StandardLaw.endpoint_mixing
 #print axioms KPZ.Calibration.StandardLaw.flat_law_of_mixed_prices
+#print axioms KPZ.Fields.Contact.power_deficit
+#print axioms KPZ.Fields.Contact.initial_growth
+#print axioms KPZ.Fields.Contact.regularity
+#print axioms KPZ.Separation.PriceControl.count_interval
+#print axioms KPZ.Separation.width_count_interval
+#print axioms KPZ.Tests.test_uniform
+#print axioms KPZ.Tests.backup_fourth
+#print axioms KPZ.Savings.perm_error
+#print axioms KPZ.Savings.Cover.shorten
+#print axioms KPZ.Calibration.StandardLaw.flat_law_of_growth
+#print axioms KPZ.Savings.pair_sparse
+#print axioms KPZ.Savings.pair_eventual

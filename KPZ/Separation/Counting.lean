@@ -75,22 +75,24 @@ theorem ordinary (h : PriceControl S β b C D) {i j : ℕ} (hij : i ≤ j)
     rw [balance_exception hj]
     linarith [mul_nonneg h.threshold (log_nonneg (by norm_num : (1:ℝ) ≤ 2))]
 
-theorem count_bound (h : PriceControl S β b C D) (j : ℕ) :
-    balance S C D j ≤ log (β 0) - log b := by
+theorem count_interval (h : PriceControl S β b C D) {a j : ℕ} {K : ℝ} (ha : a ≤ j)
+    (hl : ∀ k, a ≤ k → k ≤ j →
+      log (β a) - log (β k) ≤ K ∨ ((k:ℝ) - a) * log 2 ≤ K) :
+    balance S C D j ≤ balance S C D a + K := by
   have hc := log_nonneg h.factor
   have h₂ : 0 < log 2 := log_pos (by norm_num)
   have hd := mul_nonneg h.threshold h₂.le
   induction j using Nat.strong_induction_on with
   | ind j ih =>
-    let J := (Finset.range j).filter fun i => C * β i < β (i+1)
+    let J := (Finset.Ico a j).filter fun i => C * β i < β (i+1)
     by_cases hJ : J.Nonempty
     · let i := J.max' hJ
       obtain ⟨hi,hg⟩ := Finset.mem_filter.mp (show i ∈ J from J.max'_mem hJ)
-      have hij := Finset.mem_range.mp hi
+      obtain ⟨hai,hij⟩ := Finset.mem_Ico.mp hi
       have he : ¬S i := fun hs => hg.not_ge ((h.drop i hs).trans
         (by linarith [h.pos i,mul_le_mul_of_nonneg_right h.factor (h.pos i).le]))
       have hbal := balance_exception (C := C) (D := D) he
-      have hprev := ih i hij
+      have hprev := ih i hij hai fun k hk hk' => hl k hk (hk'.trans hij.le)
       by_cases hmany : D ≤ count S j - count S i
       · have hx := h.jump i j he hij hmany
         have hl : β (i+1) ≤ C * β j := by
@@ -102,7 +104,7 @@ theorem count_bound (h : PriceControl S β b C D) (j : ℕ) :
         have ho := h.ordinary (show i+1 ≤ j from hij) (by
           intro k hk hk'
           by_contra! hlarge
-          have hm : k ∈ J := Finset.mem_filter.mpr ⟨Finset.mem_range.mpr hk',hlarge⟩
+          have hm : k ∈ J := Finset.mem_filter.mpr ⟨Finset.mem_Ico.mpr ⟨by omega,hk'⟩,hlarge⟩
           exact (Nat.not_le_of_lt hk) (J.le_max' _ hm))
         linarith
       have hm := mul_le_mul_of_nonneg_left (exceptions_mono S (show i+1 ≤ j from hij))
@@ -112,11 +114,22 @@ theorem count_bound (h : PriceControl S β b C D) (j : ℕ) :
       unfold balance at *
       rw [hcount] at hbal
       linarith
-    have ho := h.ordinary (Nat.zero_le j) (by
-      intro k _ hk
-      exact le_of_not_gt fun hg => hJ ⟨k,Finset.mem_filter.mpr ⟨Finset.mem_range.mpr hk,hg⟩⟩)
-    rw [show balance S C D 0 = 0 by simp [balance]] at ho
-    linarith [log_le_log h.positive (h.floor j)]
+    rcases hl j ha le_rfl with hfloor|hshort
+    · have ho := h.ordinary ha (by
+        intro k hk hk'
+        exact le_of_not_gt fun hg =>
+          hJ ⟨k,Finset.mem_filter.mpr ⟨Finset.mem_Ico.mpr ⟨hk,hk'⟩,hg⟩⟩)
+      linarith
+    have he := mul_le_mul_of_nonneg_left (exceptions_mono S ha)
+      (add_nonneg h₂.le (add_nonneg hd hc))
+    unfold balance exceptions at *
+    linarith only [he,hshort]
+
+theorem count_bound (h : PriceControl S β b C D) (j : ℕ) :
+    balance S C D j ≤ log (β 0) - log b := by
+  have hl (k : ℕ) := sub_le_sub_left (log_le_log h.positive (h.floor k)) (log (β 0))
+  simpa only [show balance S C D 0 = 0 by simp [balance],zero_add] using
+    h.count_interval (Nat.zero_le j) (fun k _ _ => Or.inl (hl k))
 
 end PriceControl
 

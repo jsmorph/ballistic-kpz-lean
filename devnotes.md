@@ -200,11 +200,19 @@ Changing a to `a+s²` bounds the sum for the new weights by twice the square of 
 
 For independent copies of a bounded nonnegative variable, suppose the up-right mean is eventually at most `Cm+D` on squares of side m, with C positive.  Divide the weights by `2^17 C` and round down to the nearest dyadic level, using zero below one.  The original normalized weight is at most twice the rounded one plus one.  The estimates above and replication give the bound `2^20 C(4L+1)` for every L, independent of D and the weight bound.  Splitting into residue classes gives the first inequality of `(list-y)`.
 
+For the change of coordinates in Lemma 9.3, take `m = ⌊F⌋`.  The permutation `(t,x) ↦ (m t + (x mod m), ⌊x/m⌋)` has an explicit inverse.  Exchanging axes and translating the rows by integers allows a Lipschitz shear.  The rounding error on each independent grid is at most `2m+2`.  A polygon of coordinate variations u and v that comes within distance τ of each selected site gives a tour of the permuted sites.  For sufficiently separated sites the length is at most `2(mu+v/m)+4(2m+2+mτ)`.  This argument allows any order of visits.
+
+For a nonzero offset k of maximum norm at most D in an independent grid, the field of minima at x and x+k has dependence range D.  The inverse-square bound gives a fourth-power tail for the minima.  The sparse-list estimate gives a bound of order `(L+1)/A` for their contribution above A, both in mean and eventually almost surely.
+
 - [x] Remove the additive error by replication.
 - [x] Prove the lower bound for directed chains by inserting one high site near a straight segment at a time.  Compare with the [shape estimate for last passage percolation](https://arxiv.org/abs/2611.24319).
 - [x] Bound the sum over ordered refinements on the lattice.
 - [x] Compare the two bounds for independent bounded site weights.
 - [ ] Prove the compression estimate for savings in Lemma 9.3.
+
+## Local tests
+
+The maximum in §10 ranges over endpoints in a fixed box.  Finiteness gives a measurable selection of a maximizing displacement and its cost.  The inverse-square tail for the savings and a backup path through the junctions give uniform integrability of the test and the selected cost.  Integrating above A gives the bound `2M/A` for both.
 
 ## One-point concentration
 
@@ -223,6 +231,8 @@ Convexity follows by dividing each exponential by its expectation before applyin
 For any positive `ε`, summing the free score probabilities with tilt `v(z+ε)` bounds the partition function at `z` by a geometric sum times `exp(t(exp(v(z+ε)) − 1))`.  Taking the limit in time and then in `ε` gives `ψ(z) ≤ exp(vz) − 1 − vz`.  In particular `ψ(z) ≤ (vz)²` for `0 ≤ vz ≤ 1`, so `β(s) ≤ v√s` for `s ≥ 1`.
 
 For `d(x) = v − g(x)`, the width at level `u` is the last point of `[0,1]` with `d(x) ≤ u`.  Convexity gives monotonicity of `W(t) = t width(β(t)/t)` and of `β(t)/W(t)`.  Regular variation of `d` with index two is equivalent to the parabolic limit at the angular width.  Together with regular variation of β at index one third, this would give index two thirds for W.
+
+For the dyadic envelope a in §17, a strict increase in `log aᵢ − α i log 2` implies that aᵢ equals β at that scale.  An angular drop near each such contact bounds the increase before the next scale with a prescribed drop.  Initial power growth and growth on bands starting at those scales give bounded gaps between contacts.  Monotonicity then gives lower power growth of β and contraction of the angular width.  The anti-concentration estimate in §16 gives the initial exponent assuming a bound on the mean deficit by the envelope.  The mean bound, angular drop, and band growth remain open.
 
 Inside any fixed cone of speed less than one, inaccessible pairs cost an exponentially small error in the mean.  The upper score bound gives a lower bound on the mean cost in terms of the shape deficit.  The planar exchange inequality for pairs gives discrete convexity after adding an exponentially small multiple of the squared displacement.
 
@@ -277,6 +287,8 @@ For a fixed radius in width units, joint convergence of the normalized gain and 
 The continuum calculation uses independent Brownian input with variance rate D and the current formula `j(p) = p²/4`.  At radius k², opposite tilts of size D/k⁴ give the limiting covariance D²/2.  At D = 4√3 this yields the response asymptotic.  `Calibration.StandardLaw.flat_law_of_joint` also derives the upper width bound from the same joint convergence.  The proof of `fixed_scales` includes the limit of `W(t)/t^(2/3)`.
 
 The maximal walk inequality follows by summing bounds for increments over dyadic intervals.  The Gaussian walk has the required one-site bounds.  For stationary slopes, `Calibration.StandardLaw.flat_law_of_diffusive` requires the Lᵖ norm of each height at x to be at most `Cₚ√|x|` for every positive integer p.  The width ratio from joint convergence and a moment bound at distances up to one spatial width imply this diffusive estimate.  Together with the local passage estimate and the excursion tails, the diffusive bounds give localization for both laws.
+
+Under the joint limits, the ratio of the spatial width to β has lower power growth.  With angular contraction this implies the superlinear bound for the loss.  The proof `Calibration.StandardLaw.flat_law_of_growth` now uses angular contraction, lower power growth of β, and the centered pointwise tail in place of the local passage and stationary moment assumptions.
 
 ## Fixed coefficient
 

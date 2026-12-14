@@ -25,7 +25,7 @@ theorem beta_scale_upper (ht : 0 < t) (hM : 1 ≤ M) :
 
 def slabError (C p u : ℝ) (t : ℝ≥0) := C * beta t * u^p
 
-private theorem error_sum (ht : 0 < t) (hM : 1 ≤ M) (hC : 0 < C)
+theorem error_sum (ht : 0 < t) (hM : 1 ≤ M) (hC : 0 < C)
     (hu : 1 ≤ u) (p : ℝ) :
     slabError C p u t + slabError C p u (M*t) + slabError C p u ((M+1)*t) ≤
       (2*(M+1:ℝ)*C*u^p) * beta t := by

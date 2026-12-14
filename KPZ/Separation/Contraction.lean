@@ -15,21 +15,24 @@ def Sharp (δ : ℝ) (w : ℕ → ℝ) (i : ℕ) : Prop :=
 
 variable {w β : ℕ → ℝ} {δ b C D : ℝ}
 
-theorem width_count (hδ : 0 < δ) (hw : ∀ i, 0 < w i) (hm : Antitone w)
-    (h₀ : w 0 ≤ 1) (k : ℕ) :
-    log (1+δ) * exceptions (Sharp δ w) k ≤ -2 * log (w (k+1)) := by
+theorem width_count_interval (hδ : 0 < δ) (hw : ∀ i, 0 < w i) (hm : Antitone w)
+    {a k : ℕ} (ha : a ≤ k) :
+    log (1+δ) * (exceptions (Sharp δ w) k - exceptions (Sharp δ w) a) ≤
+      2 * (log (w a) - log (w (k+1))) := by
   have hstep (i : ℕ) : log (w (i+1)) ≤ log (w i) :=
     log_le_log (hw _) (hm (Nat.le_succ _))
   have hdrop (i : ℕ) (h : ¬ w i ≤ (1+δ) * w (i+1)) :
       log (1+δ) + log (w (i+1)) ≤ log (w i) := by
     rw [← log_mul (by positivity) (hw _).ne']
     exact log_le_log (by have := hw (i+1); positivity) (lt_of_not_ge h).le
-  have he (i : ℕ) : log (1+δ) * exceptions (Sharp δ w) i ≤ -log (w i) - log (w (i+1)) := by
-    induction i with
-    | zero =>
-      rw [exceptions_zero,mul_zero]
-      linarith [log_nonpos (hw 0).le h₀,hstep 0]
-    | succ i ih =>
+  have he (i : ℕ) (hi : a ≤ i) :
+      log (1+δ) * (exceptions (Sharp δ w) i - exceptions (Sharp δ w) a) ≤
+        2 * log (w a) - log (w i) - log (w (i+1)) := by
+    induction i,hi using Nat.le_induction with
+    | base =>
+      rw [sub_self,mul_zero]
+      linarith [hstep a]
+    | succ i _ ih =>
       rw [exceptions,count_succ,Nat.cast_add,Nat.cast_one]
       rw [exceptions] at ih
       split
@@ -38,7 +41,14 @@ theorem width_count (hδ : 0 < δ) (hw : ∀ i, 0 < w i) (hm : Antitone w)
         rcases not_and_or.mp h with h|h
         · linarith [hdrop i h,hstep (i+1)]
         · linarith [hstep i,hdrop (i+1) h]
-  exact (he k).trans (by linarith [hstep k])
+  exact (he k ha).trans (by linarith [hstep k])
+
+theorem width_count (hδ : 0 < δ) (hw : ∀ i, 0 < w i) (hm : Antitone w)
+    (h₀ : w 0 ≤ 1) (k : ℕ) :
+    log (1+δ) * exceptions (Sharp δ w) k ≤ -2 * log (w (k+1)) := by
+  have h := width_count_interval hδ hw hm (Nat.zero_le k)
+  rw [exceptions_zero,sub_zero] at h
+  linarith [log_nonpos (hw 0).le h₀]
 
 def exponent (δ C D : ℝ) :=
   log 2 * log (1+δ) / (4 * (log 2 + D*log 2 + log C))
