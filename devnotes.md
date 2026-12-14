@@ -30,6 +30,16 @@ The exponential weight of a path of maximal depth after a ring at the current si
 
 Independent continuation gives superadditivity of the mean.  Splitting time into blocks of length `s` and a remainder proves convergence to the supremum of the mean rates.  The proof of the law of large numbers uses the expected squared positive part of the deficit from a deterministic level.  Adding a block and increasing that level by the mean score of the block increases this expectation by at most the second moment of the block score.  The normalized error tends to zero by choosing a block with mean rate close to the supremum.
 
+## Passage times
+
+The [remaining-time proof in §2](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/kpz.tex#L232-L275) works for a target preserved under insertion of rings.  In a finite box of size `N`, the recursion charges `1/N` for one step before the hit and averages the remaining costs over sites.  A prescribed word that hits the target bounds all truncations.  Integrating each Poisson weight in time gives `1/N^(n+1)` for a word of length `n`.  Summing over missed words identifies the limiting cost with the integral of the survival probability.
+
+If the next ring at site `i` reduces the cost by `dᵢ`, the reductions are nonnegative and sum to one before the hit.  Convexity gives `exp(z dᵢ) ≤ 1 + (exp z − 1)dᵢ`.  Summing over words gives the exponent `t(exp z − 1) − z μ` for hitting by time `t` when `z ≥ 0` and for missing by time `t` when `z ≤ 0`, where `μ` is the initial cost.  The one-sided bounds at distance `u` from the mean are `exp(−u²/(4(μ+u)))`.
+
+- [x] Prove the finite-box estimates.
+- [ ] Pass to the infinite system and compare the mean at different displacements.
+- [ ] Bound the free score above its speed.
+
 ## Pressure
 
 The [definition in §17](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/kpz.tex#L3741-L3769) uses the centered seed score.  The proof of `super_rate` applies to the mean and the logarithm of the uncentered exponential moment.  Both are nonnegative and superadditive.  Subtracting the speed term after dividing by time gives the pressure.  Jensen’s inequality and the single-site Poisson law give its two lower bounds.

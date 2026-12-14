@@ -28,3 +28,7 @@ import KPZ
 #print axioms KPZ.split_clocks
 #print axioms KPZ.clocks_iIndep
 #print axioms KPZ.sites_iIndep
+#print axioms KPZ.Target.Feasible.mean
+#print axioms KPZ.Target.Feasible.sum_drop
+#print axioms KPZ.Target.Feasible.early_tail
+#print axioms KPZ.Target.Feasible.late_tail
