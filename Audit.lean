@@ -450,3 +450,11 @@ import KPZ
 #print axioms KPZ.Activation.block
 #print axioms KPZ.PressureBlocks.LocalBound.fixed_large
 #print axioms KPZ.PressureBlocks.LocalBound.crossing
+#print axioms KPZ.Trace.Confined.in_tube
+#print axioms KPZ.Trace.NoSlow.no_frequent
+#print axioms KPZ.Trace.NoSlow.small_tail
+#print axioms KPZ.Panels.projection
+#print axioms KPZ.PressureBlocks.attach
+#print axioms KPZ.Response.Experiment.X_bound
+#print axioms KPZ.Response.Experiment.response_sum
+#print axioms KPZ.Response.Experiment.response_nonneg
