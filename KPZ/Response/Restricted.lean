@@ -27,6 +27,14 @@ theorem inside.endpoint_mem (h : inside A i w) : endpoint i w ∈ A := by
   | nil => exact h
   | cons a w ih => exact ih (show i ∈ A ∧ inside A (a.dest i) w from h).2
 
+theorem inside.cut {u v : List Move} (h : inside A i (u++v)) : endpoint i u ∈ A := by
+  induction u generalizing i with
+  | nil =>
+    cases v with
+    | nil => exact h
+    | cons a v => exact (show i ∈ A ∧ inside A (a.dest i) v from h).1
+  | cons a u ih => exact ih (show i ∈ A ∧ inside A (a.dest i) (u++v) from h).2
+
 theorem inside.restrict (h : inside A i w) (p : Path r i w) : Path (KPZ.restrict A r) i w := by
   induction p with
   | nil => exact .nil _
@@ -97,20 +105,28 @@ theorem le_restricted (t : ℝ≥0) {R : ℕ} (floor : ℝ) (x : Heights)
     apply le_trans _ (Finset.le_sup' (fun a => value t R floor r a x) hq)
     rw [value,ite_eq_left hf])
 
-theorem restricted_le (t : ℝ≥0) (R : ℕ) (floor : ℝ) (x : Heights) {ω : Slice} (hω : Regular ω) :
-    restricted t R floor x (ω (window 0 R)) ≤ max floor (gain walk t 0 (x,ω)) := by
+theorem restricted_le_of_paths (t : ℝ≥0) (R : ℕ) (floor : ℝ) (x : Heights) {u : ℝ}
+    (h : ∀ w, Path r.reverse 0 w → inside (window 0 R) 0 w →
+      walk (endpoint 0 w) x + score w - speed*t ≤ u) :
+    restricted t R floor x r ≤ max floor u := by
   apply max_le (le_max_left _ _)
   apply Finset.sup'_le
   intro q _
   unfold value
   split
-  next h =>
-    obtain ⟨w,p,_,he,hs⟩ := h
-    have hp := path_le_evolution (fun j => walk j x) hω p
-    rw [he,hs] at hp
+  next hf =>
+    obtain ⟨w,p,hi,he,hs⟩ := hf
     apply le_max_of_le_right
-    simpa only [gain,output,walk_zero,sub_zero] using sub_le_sub hp (le_refl (speed*t))
+    rw [← he,← hs]
+    exact h w p hi
   next => exact le_max_left _ _
+
+theorem restricted_le (t : ℝ≥0) (R : ℕ) (floor : ℝ) (x : Heights) {ω : Slice} (hω : Regular ω) :
+    restricted t R floor x (ω (window 0 R)) ≤ max floor (gain walk t 0 (x,ω)) := by
+  apply restricted_le_of_paths
+  intro w p _
+  have hp := path_le_evolution (fun j => walk j x) hω p
+  simpa only [gain,output,walk_zero,sub_zero] using sub_le_sub hp (le_refl (speed*t))
 
 theorem restricted_of_inside (t : ℝ≥0) {R : ℕ} (floor : ℝ) (x : Heights)
     {ω : Slice} (hω : Regular ω) {B : Box} (hB : window 0 R ⊆ B)

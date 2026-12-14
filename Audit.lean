@@ -219,3 +219,15 @@ import KPZ
 #print axioms KPZ.Penalty.integral_correction
 #print axioms KPZ.Penalty.defect_nonnegative
 #print axioms KPZ.Penalty.integral_defect
+#print axioms KPZ.Penalty.conditional_increments
+#print axioms KPZ.Intervals.maximizing_split
+#print axioms KPZ.Intervals.moveTime_law
+#print axioms KPZ.Intervals.moveSpace_law
+#print axioms KPZ.Intervals.maximizing_moveSpace
+#print axioms KPZ.Response.ends_estimate
+#print axioms KPZ.Response.restrictedSecond_error
+#print axioms KPZ.Response.cutCov_double
+#print axioms KPZ.Separation.PriceControl.count_bound
+#print axioms KPZ.Separation.PriceControl.width_bound
+#print axioms KPZ.Separation.power_of_prices
+#print axioms KPZ.Road.Admissible.round_down

@@ -16,7 +16,7 @@ James Stephens directed the work.  [Theorem 1.1](https://github.com/jameshstephe
 - [x] Prove [Proposition 4.1](KPZ/EdgeGap.lean), including $g(a)+|a|\le v(1)<2.94<v+1$.
 - [x] Prove [Theorem 5.1](KPZ/InteriorDifferentiability.lean) on interior differentiability of $g$ and $v(p)>v(0)$ for $p\ne0$.
 - [x] Construct [stationary mean-zero slopes with current $v$](KPZ/Equilibrium/Theorem.lean) (Theorem 6.1).
-- [ ] Control deviations from the optimal direction (§§7–16).  Lean proves the [penalized speed limit](KPZ/MeshSpeed.lean), [Lemma 7.1 on shape comparison](KPZ/MeshComparison.lean), and [quadrangle inequality](KPZ/Penalty/Planar.lean).
+- [ ] Control deviations from the optimal direction (§§7–16).  Lean proves [Lemma 7.1](KPZ/MeshComparison.lean) and [shape separation from the price inequalities](KPZ/Separation/Diagonal.lean).
 - [x] Prove the [pressure limit](KPZ/Pressure.lean) and bound its [inverse scale](KPZ/Quadratic.lean) by $v\sqrt{s}$ (§17).
 - [ ] Compare fluctuation scales and prove tail bounds (§§17–18).  Lean proves the [width inequalities](KPZ/Calibration/SpatialWidth.lean).
 - [ ] Construct limiting passage fields and stationary profiles (§§19–21).  Lean constructs [stationary slopes with independent future clocks](KPZ/Intervals/Future.lean) and proves [score reversal](KPZ/Intervals/Symmetry.lean) on countable interval families.
@@ -24,7 +24,7 @@ James Stephens directed the work.  [Theorem 1.1](https://github.com/jameshstephe
 - [ ] Identify the stationary spatial law as Brownian (§§31–32).
 - [ ] Derive the GOE limit with moments in standard deviation units (§§33–36).
 - [x] Derive the [pressure error and regular variation](KPZ/Calibration/Reduction.lean) (§37) from the [local passage estimate](KPZ/Calibration/LocalKernel.lean), the standardized law and scale ratios, and the GOE upper tail.
-- [ ] Prove the Gaussian response asymptotic and doubling estimate (§§38–39).  Lean proves the [covariance error rate](KPZ/Response/PriceRate.lean) from bounds on prices and sixth moments.
+- [ ] Prove the Gaussian response asymptotic and doubling estimate (§§38–39).  Lean bounds the [doubling error at finite radius](KPZ/Response/SecondPrices.lean) given price, localization, and moment bounds.
 - [x] Deduce the [fixed coefficient](KPZ/FixedCoefficient.lean) $a^3=\kappa V_*^2/8$ and transfer all moments from the intrinsic limit, regular variation, monotonicity, and the response estimates.
 
 ## Proof dependencies
@@ -59,7 +59,9 @@ flowchart TD
     meshUpper["Proved · Lemma 7.1, upper bounds<br/>Comparison with Poisson speeds"]:::proved
     meshLower["Proved · Lemma 7.1<br/>Shape comparison and<br/>dΛ(199/200) ≥ 1/200 eventually"]:::proved
     defect["Proved · §7<br/>Additive correction and<br/>nonnegative path charges"]:::proved
-    direction["Open · §§7–16<br/>Path comparisons and<br/>directional separation"]:::pending
+    direction["Open · §§8–15<br/>Local path comparisons<br/>and price inequalities"]:::pending
+    separation["Conditional proof · Theorem 8.1<br/>Shape separation from<br/>the price inequalities"]:::conditional
+    spread["Open · Theorem 16.1<br/>Concentration function and<br/>variance lower bound"]:::pending
     freeTail["Proved · §2<br/>Free upper tail"]:::proved
     pressure["Proved · §17<br/>Pressure and β(s) ≤ v√s"]:::proved
     product["Open · External<br/>Product inequalities and<br/>finite-size comparison"]:::pending
@@ -69,8 +71,8 @@ flowchart TD
     local["Open · §20<br/>Local passage estimate"]:::pending
     reversal["Proved · §19<br/>Reversal of score matrices<br/>on countable interval families"]:::proved
     intervals["Proved · §19<br/>Clock histories with independent<br/>increments on real intervals"]:::proved
-    joint["Proved · §19<br/>Two-sided stationary slopes<br/>and independent future clocks"]:::proved
-    stationaryH["Proved · §19<br/>Centered stationary height,<br/>variational formula, and maximizers"]:::proved
+    joint["Proved · §20<br/>Two-sided stationary slopes<br/>and independent future clocks"]:::proved
+    stationaryH["Proved · §20<br/>Centered stationary height,<br/>variational formula, and maximizers"]:::proved
     fields["Open · §§19–21<br/>Limiting passage fields,<br/>stationary profiles, and mixing"]:::pending
     exchange["Open · §§22–30<br/>Meeting and exchange estimates"]:::pending
     brownian["Open · §§31–32<br/>Brownian spatial law<br/>and variance rate V∗"]:::pending
@@ -103,7 +105,9 @@ flowchart TD
     geometry & defect & meshLower --> direction
     product --> direction & scales
     profile & pressure --> width
-    direction & width --> scales
+    direction & meshLower --> separation
+    separation & scores --> spread
+    spread & width --> scales
     edgeGap --> far
     scales --> local
     clocks --> intervals

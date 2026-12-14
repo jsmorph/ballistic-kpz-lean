@@ -138,7 +138,13 @@ Applying the prospective-height identity to a finite product of updates gives re
 
 For any finite set of real endpoints, the consecutive intervals carry independent clock histories.  Joining adjacent histories preserves their law.  Refining a partition therefore preserves each finite joint distribution.  The projective limit defines histories on all real intervals, including intervals before time zero.  Its increments on disjoint intervals are independent.  Concatenation holds almost surely at each fixed cut.  The finite partitions determine the joint law uniquely.  Reversing each history and reflecting all times gives a common reversed clock process.
 
-To include stationary slopes, start at the first endpoint of a finite partition with the stationary law of Theorem 6.1.  Invariance under evolution makes these laws consistent under refinement, including when the initial time moves earlier.  At each deterministic time the state and the entire future clock process have product law.  Pinning the height at the origin and subtracting `vt` gives centered increments.  Over a fixed interval the reversed kernel realizes the variational maximum.  The set of maximizing starts is finite almost surely by the path depth bound.
+To include stationary slopes, start at the first endpoint of a finite partition with the stationary law of Theorem 6.1.  Invariance under evolution makes these laws consistent under refinement, including when the initial time moves earlier.  At each deterministic time the state and the entire future clock process have product law.  Pinning the height at the origin and subtracting `vt` gives centered increments.  Over a fixed interval the reversed kernel realizes the variational maximum.  The set of maximizing starts is finite almost surely by the path depth bound.  Maximizing paths split at deterministic cuts.  Their maximizing sites transform with space and time translations and with spatial reflection.
+
+## Shape separation
+
+The [counting argument in §8](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/kpz.tex#L1560-L1591) uses the price floor, the factor of two decrease on sharp steps, and the upper bound after an exceptional step with many sharp steps ahead.  Induction at the last price jump bounds the number of sharp steps in terms of the initial price and the number of exceptions.  Each exception decreases the sum of two consecutive logarithmic widths by at least `log(1+δ)`.
+
+At step `k`, choose `Λ = R^k` for a fixed integer `R` with `R f² > 1`.  The logarithm of the initial price grows sublinearly, so the width at level `y f^k` is at most `exp(−c k)`.  The error in Lemma 7.1 is `o(f^k)`.  Comparing at this width and using monotonicity of `v−g` gives the power bound by rounding `−log |a| / c` up to an integer.  This proof still assumes the price inequalities.
 
 ## Pressure
 
@@ -172,7 +178,7 @@ For an anchored initial profile, stationarity and the price comparison on radius
 
 The comparison at the two ends of a spatial interval uses independent increments on the two outer pieces.  The covariance error for approximate localization follows by Hölder’s inequality from the `L²` error of the gain and `L⁴` errors of the height differences.
 
-For the pinned Gaussian walk, the covariance with a localized gain stays constant once the cut contains the dependence interval.  A quadratic `L²` localization estimate then makes the covariance at the true gain converge as the radius increases.  The finite-radius error is `O(A³ W/R)` when `W ≤ K A²`.  The estimate still requires the localization bound.
+For the pinned Gaussian walk, the covariance with a localized gain stays constant once the cut contains the dependence interval.  A quadratic `L²` localization estimate then makes the covariance at the true gain converge as the radius increases.  The finite-radius error is `O(A³ W/R)` when `W ≤ K A²`.  The estimate still requires the localization bound.  Splitting two consecutive intervals and replacing the endpoint increments gives the doubling estimate at finite radius under the price, moment, and localization hypotheses of `cutCov_double`.
 
 ## Fixed coefficient
 
