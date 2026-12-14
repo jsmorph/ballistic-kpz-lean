@@ -68,6 +68,10 @@ For fixed displacement `x`, subadditivity and homogeneity give the chord inequal
 
 The score `passageScore i j ω` takes values in the natural numbers with an extra bottom element for an unreachable endpoint.  Under the almost-sure depth bound, comparison with an integer level is equivalent to arrival of the corresponding target.  The two rounded levels at each site have failure probability at most `2 t^{−(A+1)}` for large times.  The union bound costs at most `3t`.  At the origin the lower estimate with `A = 1` bounds the loss in the mean due to the exceptional event by a constant.
 
+## Cycle comparison
+
+For the [finite computation in §3](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/kpz.tex#L394-L461), each residue has a representative on the line.  For each retained representative, subtract its gap from the future seed score at its site.  The largest such difference, truncated at zero, is the payoff.  If the representatives see one ring during the first interval, a path can stay or change its residue by one.  The initial payoff therefore dominates the gain plus the updated payoff on the remaining interval.  If there are zero or several rings, insertion of rings preserves the original payoff on that interval.
+
 ## Pressure
 
 The [definition in §17](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/kpz.tex#L3741-L3769) uses the centered seed score.  The proof of `super_rate` applies to the mean and the logarithm of the uncentered exponential moment.  Both are nonnegative and superadditive.  Subtracting the speed term after dividing by time gives the pressure.  Jensen’s inequality and the single-site Poisson law give its two lower bounds.
@@ -79,6 +83,8 @@ For any positive `ε`, summing the free score probabilities with tilt `v(z+ε)` 
 ## GOE exponential moments
 
 For a probability measure with `log P(X > x) ∼ −(2/3) x√x`, the event `X > q²` gives a lower bound for `log E exp(qX)` with leading term `q³/3`.  For `0 < a < 1`, the upper tail makes `exp((2a/3)(X−1)₊^{3/2})` integrable.  Young’s inequality gives a matching upper bound as `a` increases to one.  This proves the implication used in [§37](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/kpz.tex#L13175-L13294).  The GOE tail estimate remains open in Lean.
+
+If β grows at least as a positive power, the pressure bounds control second moments of the tilted exponentials.  Clipping at a fixed height transfers expectations through weak convergence.  Assuming the upper bound in Proposition 37.1, taking the slab duration to infinity then identifies every subsequential coefficient as ∛3 and gives `n ψ(z/β(n)) → z³`.  Inversion gives `β(un)/β(n) → ∛u`.  The lower inequality in Proposition 37.1 follows from the supremum formula for pressure.
 
 ## Fixed coefficient
 

@@ -76,3 +76,12 @@ import KPZ
 #print axioms KPZ.free_lower
 #print axioms KPZ.deficit_upper
 #print axioms KPZ.scores
+#print axioms KPZ.weak_mean
+#print axioms KPZ.weak_second_moment
+#print axioms KPZ.Calibration.slabLogMGF_le
+#print axioms KPZ.Calibration.BetaGrowth.log_mgf_limit
+#print axioms KPZ.Folded.payoff_step
+#print axioms KPZ.Calibration.SubsequenceLimits.pressure
+#print axioms KPZ.Calibration.SubsequenceLimits.distribution
+#print axioms KPZ.Calibration.SlabLimit.variance_rate
+#print axioms KPZ.Calibration.regular_beta
