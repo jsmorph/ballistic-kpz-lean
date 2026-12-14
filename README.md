@@ -4,7 +4,7 @@ James Stephens directed the work.  [Theorem 1.1](https://github.com/jameshstephe
 
 ## Status
 
-[Theorem 1.1](KPZ/OnePoint.lean) remains open.  The [conditional proof](KPZ/Calibration/Reduction.lean) lists the missing inputs.  Checkmarks identify results verified in Lean.
+[Theorem 1.1](KPZ/OnePoint.lean) remains open.  The [conditional proof](KPZ/Response/Reduction.lean) lists the missing inputs.  Checkmarks identify results verified in Lean.
 
 - [x] Construct the [Poisson clock law](KPZ/Clocks.lean) for each interval and prove [independence across disjoint site sets](KPZ/Independence.lean).
 - [x] Prove the [path formula](KPZ/Deposition.lean) and [stabilization and duality in law](KPZ/Height.lean) (§2).
@@ -24,7 +24,7 @@ James Stephens directed the work.  [Theorem 1.1](https://github.com/jameshstephe
 - [ ] Identify the stationary spatial law as Brownian (§§31–32).
 - [ ] Derive the GOE limit with moments in standard deviation units (§§33–36).
 - [x] Derive the [pressure error and regular variation](KPZ/Calibration/Reduction.lean) (§37) from the [local passage estimate](KPZ/Calibration/LocalKernel.lean), the standardized law and scale ratios, and the GOE upper tail.
-- [ ] Prove the Gaussian response asymptotic and doubling estimate (§§38–39).  Lean bounds the [doubling error at finite radius](KPZ/Response/SecondPrices.lean) given price, localization, and moment bounds.
+- [ ] Prove the Gaussian response asymptotic and doubling estimate (§§38–39).  Lean derives [doubling](KPZ/Response/Doubling.lean) from Gaussian prices, stationarity, width, and localization bounds.
 - [x] Deduce the [fixed coefficient](KPZ/FixedCoefficient.lean) $a^3=\kappa V_*^2/8$ and transfer all moments from the intrinsic limit, regular variation, monotonicity, and the response estimates.
 
 ## Proof dependencies
@@ -60,6 +60,7 @@ flowchart TD
     meshLower["Proved · Lemma 7.1<br/>Shape comparison and<br/>dΛ(199/200) ≥ 1/200 eventually"]:::proved
     defect["Proved · §7<br/>Additive correction and<br/>nonnegative path charges"]:::proved
     periods["Proved · §8<br/>Period charges, cancellation,<br/>and grouping of local paths"]:::proved
+    fixedPrice["Proved · Lemma 8.2, fixed Λ<br/>Price bound for long periods"]:::proved
     direction["Open · §§8–15<br/>Local path comparisons<br/>and price inequalities"]:::pending
     separation["Conditional proof · Theorem 8.1<br/>Shape separation from<br/>the price inequalities"]:::conditional
     spread["Open · Theorem 16.1<br/>Concentration function and<br/>variance lower bound"]:::pending
@@ -69,6 +70,7 @@ flowchart TD
     width["Proved · §17<br/>Width inequalities"]:::proved
     scales["Open · §§17–18<br/>Scale comparisons<br/>and fluctuation bounds"]:::pending
     far["Proved · §20<br/>Score deficit for speeds above 0.99"]:::proved
+    meanCost["Proved · §18<br/>Mean cost lower bound and<br/>convexity after correction"]:::proved
     local["Open · §20<br/>Local passage estimate"]:::pending
     reversal["Proved · §19<br/>Reversal of score matrices<br/>on countable interval families"]:::proved
     intervals["Proved · §19<br/>Clock histories with independent<br/>increments on real intervals"]:::proved
@@ -105,14 +107,16 @@ flowchart TD
     scores & count & edgeGap & meshUpper --> meshLower
     planar & mesh --> defect
     defect --> periods
-    geometry & periods & meshLower --> direction
+    mesh & periods --> fixedPrice
+    geometry & fixedPrice & meshLower --> direction
     product --> direction & scales
     profile & pressure --> width
     direction & meshLower --> separation
     separation & scores --> spread
     spread & width --> scales
     edgeGap --> far
-    scales --> local
+    scores & width --> meanCost
+    scales & meanCost --> local
     clocks --> intervals
     flow & scores & intervals --> reversal
     equilibrium & intervals --> joint
@@ -133,7 +137,8 @@ flowchart TD
     preserve["Conditional proof · §39<br/>Preservation of prices from<br/>initial comparison and localization"]:::conditional
     covariance["Proved · §39<br/>Covariance error rate from<br/>price and sixth moment bounds"]:::proved
     cuts["Conditional proof · §39<br/>Gaussian covariance limit<br/>from localization in L²"]:::conditional
-    response["Open · §39<br/>Response asymptotic<br/>and doubling bound"]:::pending
+    doubling["Conditional proof · §39<br/>Doubling of the Gaussian response"]:::conditional
+    response["Open · §39<br/>Response asymptotic"]:::pending
     coefficient["Conditional proof · §39<br/>Fixed coefficient a³ = κ V∗² / 8<br/>and transfer of all moments"]:::conditional
     target["Open · Theorem 1.1<br/>Flat GOE limit at scale ∛t<br/>with all fixed moments"]:::goal
 
@@ -146,8 +151,9 @@ flowchart TD
     comparison & laplace & finite --> calibration
     prices & equilibrium & scales --> preserve
     scales --> cuts
-    cuts & preserve & prices & calibration & covariance --> response
-    calibration & response & scales --> coefficient
+    cuts & preserve & prices & covariance --> doubling
+    calibration & brownian & scales --> response
+    calibration & response & doubling & scales --> coefficient
     coefficient --> target
 
     classDef proved fill:#e0f2eb,stroke:#21705a,color:#123c31,stroke-width:2px

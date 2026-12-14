@@ -241,3 +241,14 @@ import KPZ
 #print axioms KPZ.Fields.planar_ae
 #print axioms KPZ.Response.Localized.second_error
 #print axioms KPZ.Response.Localized.cut
+#print axioms KPZ.score_integrable
+#print axioms KPZ.Fields.inaccessible_le
+#print axioms KPZ.Separation.TwoPeriods.uniform
+#print axioms KPZ.Separation.LeastPrices.later
+#print axioms KPZ.Response.GaussianPrices.preserve
+#print axioms KPZ.Response.response_double
+#print axioms KPZ.Calibration.StandardLaw.flat_law_of_response
+#print axioms KPZ.Fields.mean_linear
+#print axioms KPZ.Fields.correctedMean_convex
+#print axioms KPZ.Road.price_fixed
+#print axioms KPZ.Road.reaches_exponential

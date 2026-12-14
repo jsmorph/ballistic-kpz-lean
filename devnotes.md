@@ -123,8 +123,8 @@ For the lower estimate, use `Λ^11` layers in time `Λ`.  A Poisson path in the 
 
 The additive correction uses the averages of minimum charges with a free endpoint.  For each edge, the differences of the averages have bounded first moments.  A common ultrafilter gives weak limits as signed measures on the compact product of bits.  The densities of the absolutely continuous parts preserve linearity and order.  The one-sided bounds give nonnegative means.  Comparison with the shape along vertical paths forces the vertical mean to vanish, and opposite moves give the two other means.  At a crossing, the smaller incoming corrected charge defines the value.  The resulting defect is nonnegative almost surely on all finite directed paths.
 
-- [ ] Prove the planar path comparison, shape convergence, and concentration estimates for the penalized graph.
-- [ ] Compare the penalized speed with the Poisson speed uniformly over bounded tilts.
+- [x] Prove the planar path comparison, shape convergence, and concentration estimates for the penalized graph.
+- [x] Bound the penalized speed from above by the Poisson speed plus a uniform error for bounded tilts.
 
 ## Gradient evolution
 
@@ -146,7 +146,11 @@ For the stationary height, `Fields.first_moment` assumes the local passage estim
 
 The local paths use a site at every layer, with a stay in place of any return through a crossing.  Each move depends on bits and auxiliary inputs within distance ten of both nominal endpoints in scaled coordinates.  Translation by one period preserves the input law.  The offsets of the corrected charge at the two endpoints therefore cancel in expectation.  Grouping `k` periods gives the price inequality `b(kn,w) ≤ k b(n,w)`.
 
+For fixed Λ, long pieces of a prescribed displacement have expected reward per unit time close to the limiting shape.  A sufficiently long period fits a box around each piece within the allowed region of dependence.  Repeating the pieces gives the fixed-Λ price estimate of Lemma 8.2.
+
 For each positive level below the gap, continuity gives a width.  Convexity of the deficit bounds consecutive width ratios from below.  Rounding to multiples of the admissibility modulus gives a width in the required interval.  Under Lemma 8.2’s upper estimates, a least admissible length exists and the first budget grows at most as `(1+log Λ)²`.  At a sharp step the improvement and rewidth estimates imply a budget decrease by at least a factor of two.  The argument tracks divisibility of the lengths and the number of iterations before the first admissible change of width.
+
+The sequential conclusion of Proposition 8.4 implies a uniform finite bound.  If no bound worked, the counterexample for each integer k would have width and both growth ratios at least k and would fail for all multipliers through k.  The resulting sequence contradicts the existence of one multiplier that works infinitely often.
 
 The [counting argument in §8](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/kpz.tex#L1560-L1591) uses the price floor, the factor of two decrease on sharp steps, and the upper bound after an exceptional step with many sharp steps ahead.  Induction at the last price jump bounds the number of sharp steps in terms of the initial price and the number of exceptions.  Each exception decreases the sum of two consecutive logarithmic widths by at least `log(1+δ)`.
 
@@ -161,6 +165,8 @@ Convexity follows by dividing each exponential by its expectation before applyin
 For any positive `ε`, summing the free score probabilities with tilt `v(z+ε)` bounds the partition function at `z` by a geometric sum times `exp(t(exp(v(z+ε)) − 1))`.  Taking the limit in time and then in `ε` gives `ψ(z) ≤ exp(vz) − 1 − vz`.  In particular `ψ(z) ≤ (vz)²` for `0 ≤ vz ≤ 1`, so `β(s) ≤ v√s` for `s ≥ 1`.
 
 For `d(x) = v − g(x)`, the width at level `u` is the last point of `[0,1]` with `d(x) ≤ u`.  Convexity gives monotonicity of `W(t) = t width(β(t)/t)` and of `β(t)/W(t)`.  Regular variation of `d` with index two is equivalent to the parabolic limit at the angular width.  Together with regular variation of β at index one third, this would give index two thirds for W.
+
+Inside any fixed cone of speed less than one, inaccessible pairs cost an exponentially small error in the mean.  The upper score bound gives a lower bound on the mean cost in terms of the shape deficit.  The planar exchange inequality for pairs gives discrete convexity after adding an exponentially small multiple of the squared displacement.
 
 In Proposition 37.1, the transition weight from a cell of possible starting sites to an endpoint cell bounds the exponential of the centered score of any path between them.  Splitting a maximizing path at one time cut and integrating over independent intervals bounds the expected weight on the whole interval.  Iteration gives `s ψ(q) ≤ log B` if the expected weights at time `s` sum to at most `B` over endpoint cells.
 
@@ -185,6 +191,8 @@ For an anchored initial profile, stationarity and the price comparison on radius
 The comparison at the two ends of a spatial interval uses independent increments on the two outer pieces.  The covariance error for approximate localization follows by Hölder’s inequality from the `L²` error of the gain and `L⁴` errors of the height differences.
 
 For the pinned Gaussian walk, the covariance with a localized gain stays constant once the cut contains the dependence interval.  A quadratic `L²` localization estimate then makes the covariance at the true gain converge as the radius increases.  The finite-radius error is `O(A³ W/R)` when `W ≤ K A²`.  The estimate still requires the localization bound.  Splitting two consecutive intervals and replacing the endpoint increments gives the doubling estimate at finite radius under the price, moment, and localization hypotheses of `cutCov_double`.
+
+Choosing the radius `⌈n^δ W(n)⌉` for both times n and 2n bounds the truncation error by a constant times `n^(−δ) β(n)³`.  The reduction `Calibration.StandardLaw.flat_law_of_response` uses the resulting doubling estimate.  Its response hypotheses are the Gaussian price comparison, stationarity, the upper width bound, localization for both initial laws, and convergence of the response divided by `β(n)³` to `24/V²`.
 
 ## Fixed coefficient
 
