@@ -12,7 +12,8 @@ The [research draft](https://github.com/jameshstephens/ballistic-kpz/blob/664382
 - [x] Establish the speed and the law of large numbers for the flat height.
 - [x] State Theorem 1.1 with the paper’s Gaussian matrix convention.
 - [x] Prove the fixed-scale deduction and identify the remaining probabilistic estimates.
-- [ ] Derive the intrinsic scale from the pressure of the deposition model.
+- [x] Prove existence of the pressure and its inverse scale.
+- [ ] Bound the pressure by a quadratic near zero and compare the intrinsic scales.
 - [ ] Prove the GOE identification, the scale ratios, and the response estimates.
 
 Section 3 cites two verification programs.  Neither file appears in the source revision.  The text specifies the state update and the integer recursion.
@@ -26,6 +27,12 @@ The exponential weight of a path of maximal depth after a ring at the current si
 ## Speed
 
 Independent continuation gives superadditivity of the mean.  Splitting time into blocks of length `s` and a remainder proves convergence to the supremum of the mean rates.  The proof of the law of large numbers uses the expected squared positive part of the deficit from a deterministic level.  Adding a block and increasing that level by the mean score of the block increases this expectation by at most the second moment of the block score.  The normalized error tends to zero by choosing a block with mean rate close to the supremum.
+
+## Pressure
+
+The [definition in §17](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/kpz.tex#L3741-L3769) uses the centered seed score.  The proof of `super_rate` applies to the mean and the logarithm of the uncentered exponential moment.  Both are nonnegative and superadditive.  Subtracting the speed term after dividing by time gives the pressure.  Jensen’s inequality and the single-site Poisson law give its two lower bounds.
+
+Convexity follows by dividing each exponential by its expectation before applying convexity of the exponential.  The pressure vanishes at zero, so its secant slopes from zero are nondecreasing.  This gives uniqueness at every positive level and bounds the growth of the inverse scale `beta`.
 
 ## Fixed coefficient
 

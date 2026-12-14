@@ -17,3 +17,11 @@ import KPZ
 #print axioms KPZ.FlatLimit.rescale
 #print axioms KPZ.fixed_coefficient
 #print axioms KPZ.flat_law_of_intrinsic
+#print axioms KPZ.pressure_limit
+#print axioms KPZ.pressure_sup
+#print axioms KPZ.centeredMGF_le
+#print axioms KPZ.pressure_lower
+#print axioms KPZ.pressure_convex
+#print axioms KPZ.pressure_inverse
+#print axioms KPZ.beta_mono
+#print axioms KPZ.beta_doubling

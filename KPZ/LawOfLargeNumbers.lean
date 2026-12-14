@@ -69,14 +69,14 @@ theorem seed_speed_L1 :
   refine tendsto_order.mpr ⟨fun a ha => Eventually.of_forall fun t =>
     ha.trans_le (integral_nonneg (fun _ => abs_nonneg _)), ?_⟩
   intro ε hε
-  obtain ⟨s,hs,hr⟩ := mean_ratio_approx (show speed - ε/2 < speed by linarith)
+  obtain ⟨s,hs,hr⟩ := ratio_approx mean_nonneg (show speed - ε/2 < speed by linarith)
   have hroot := ((NNReal.tendsto_coe_atTop.mpr tendsto_id).const_div_atTop
     (second s / s)).sqrt
   rw [sqrt_zero] at hroot
-  have hl := (((block_ratio hs).const_sub speed).add hroot).const_mul 2
+  have hl := (((block_ratio (mean s) hs).const_sub speed).add hroot).const_mul 2
   have hsmall : 2 * (speed - mean s / (s : ℝ) + 0) < ε := by linarith
   filter_upwards [eventually_gt_atTop (0 : ℝ≥0), hl.eventually (gt_mem_nhds hsmall)] with t ht h
-  have hb := ((mean_blocks s _).trans (mean_mono (block_time hs t))).trans (mean_le_speed t)
+  have hb := ((super_blocks mean_nonneg mean_superadditive s _).trans (mean_mono (block_time hs t))).trans (mean_le_speed t)
   exact lt_of_le_of_lt ((absolute_error ht _ hb).trans
     (mul_le_mul_of_nonneg_left (add_le_add_right (normalized_gap hs ht) _) (by norm_num))) h
 

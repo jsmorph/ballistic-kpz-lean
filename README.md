@@ -15,7 +15,7 @@ James Stephens directed the work.  [Theorem 1.1](https://github.com/jameshstephe
 - [ ] Bound passage times and prove the quantitative shape estimate (§2).
 - [ ] Prove the speed bound, edge gap, and interior differentiability (§§3–5).
 - [ ] Construct equilibrium and control deviations from the optimal direction (§§6–16).
-- [ ] Construct the pressure and its inverse scale (§17).
+- [x] Prove the [pressure limit](KPZ/Pressure.lean) and construct its [inverse scale](KPZ/Inverse.lean) (§17).
 - [ ] Compare fluctuation scales and prove tail bounds (§§17–18).
 - [ ] Construct limiting passage fields and stationary profiles (§§19–21).
 - [ ] Prove the meeting and exchange estimates (§§22–30).
