@@ -12,3 +12,8 @@ import KPZ
 #print axioms KPZ.goe_unique
 #print axioms KPZ.FlatLimit.mean_expansion
 #print axioms KPZ.FlatLimit.variance_expansion
+#print axioms KPZ.doubling_limit
+#print axioms KPZ.scale_limit
+#print axioms KPZ.FlatLimit.rescale
+#print axioms KPZ.fixed_coefficient
+#print axioms KPZ.flat_law_of_intrinsic

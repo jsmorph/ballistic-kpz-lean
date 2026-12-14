@@ -1,3 +1,3 @@
 module
 
-public import KPZ.OnePoint
+public import KPZ.FixedCoefficient

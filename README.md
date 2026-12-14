@@ -4,7 +4,7 @@ James Stephens directed the work.  [Theorem 1.1](https://github.com/jameshstephe
 
 ## Status
 
-Lean [proves](KPZ/LawOfLargeNumbers.lean) $h_0(t)/t \to v$ in $L^1$ and in probability, with $1\le v\le 3e$.  [Theorem 1.1](KPZ/OnePoint.lean) remains open.  Work in progress covers the fixed coefficient in §39.
+Lean [proves](KPZ/LawOfLargeNumbers.lean) $h_0(t)/t \to v$ in $L^1$ and in probability, with $1\le v\le 3e$.  The [fixed coefficient](KPZ/FixedCoefficient.lean) follows from the intrinsic limit and response estimates.  These inputs and [Theorem 1.1](KPZ/OnePoint.lean) remain open.
 
 ## Build
 

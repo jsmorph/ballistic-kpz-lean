@@ -11,7 +11,9 @@ The [research draft](https://github.com/jameshstephens/ballistic-kpz/blob/664382
 - [x] Prove stabilization, the duality in law, and integrability of every fixed moment.
 - [x] Establish the speed and the law of large numbers for the flat height.
 - [x] State Theorem 1.1 with the paper’s Gaussian matrix convention.
-- [ ] Prove the fixed-scale deduction and identify the remaining probabilistic estimates.
+- [x] Prove the fixed-scale deduction and identify the remaining probabilistic estimates.
+- [ ] Derive the intrinsic scale from the pressure of the deposition model.
+- [ ] Prove the GOE identification, the scale ratios, and the response estimates.
 
 Section 3 cites two verification programs.  Neither file appears in the source revision.  The text specifies the state update and the integer recursion.
 
@@ -24,6 +26,12 @@ The exponential weight of a path of maximal depth after a ring at the current si
 ## Speed
 
 Independent continuation gives superadditivity of the mean.  Splitting time into blocks of length `s` and a remainder proves convergence to the supremum of the mean rates.  The proof of the law of large numbers uses the expected squared positive part of the deficit from a deterministic level.  Adding a block and increasing that level by the mean score of the block increases this expectation by at most the second moment of the block score.  The normalized error tends to zero by choosing a block with mean rate close to the supremum.
+
+## Fixed coefficient
+
+The [final step in §39](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/kpz.tex#L13831-L13859) uses the response asymptotic, the doubling bound, and regular variation.  The Lean proof compares the logarithms of the response divided by time on each sequence `m * 2^k`.  The doubling bound makes the errors summable with a geometric bound uniform in the starting integer.  Regular variation makes all the limits equal.  The bound at the starting integer gives convergence through the integers.  Monotonicity of the scale extends convergence to all real times by rounding.
+
+The theorem `fixed_coefficient` assumes these three estimates and convergence in law and moments at the intrinsic scale.  It proves the limit of the response divided by time and the formula for the constant.  The implication `flat_law_of_intrinsic` also assumes the existence of a nondegenerate GOE edge law.  Both statements quantify over a scale and response.  The inputs for the deposition model remain open.
 
 ## Sources
 
