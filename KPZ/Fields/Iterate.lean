@@ -33,11 +33,12 @@ private theorem iteration {a : ℕ → ℝ} (ha : 0 ≤ a 0) {ε b : ℕ → ℝ
     rw [Finset.sum_range_succ,Finset.sum_range_succ]
     linarith only [he,h₁,h₂,h n]
 
-theorem relative_iteration {r P : ℝ} (hr : 0 < r) (hr' : r < 1) (hP : 0 < P) :
+theorem relative_iteration {r P : ℝ} (hr : 0 < r) (hr' : r < 1) (hP : 0 < P)
+    {τ : ℝ} (hτ : 0 < τ) (hτ' : τ ≤ 1/16) :
     ∃ D : ℝ, 0 < D ∧ ∀ a : ℕ → ℝ, ∀ U : ℝ, 0 ≤ a 0 → 0 ≤ U →
       (∀ n : ℕ, ∀ ε : ℝ, 0 < ε → ε ≤ 1/16 →
         (1-ε)*a n ≤ a (n+1) + U*r^n/ε^P) →
-      ∀ n : ℕ, (1-1/64)*a 0 ≤ a n + D*U := by
+      ∀ n : ℕ, (1-τ)*a 0 ≤ a n + D*U := by
   let q := √r
   have hq : 0 < q := sqrt_pos.mpr hr
   have hq' : q < 1 := (sqrt_lt_sqrt hr.le hr').trans_eq sqrt_one
@@ -46,8 +47,8 @@ theorem relative_iteration {r P : ℝ} (hr : 0 < r) (hr' : r < 1) (hP : 0 < P) :
   have hs' : s < 1 := rpow_lt_one hq.le hq' (by positivity)
   have hsP : s^P = q := by
     rw [show s = q^(1/P) from rfl,← rpow_mul hq.le,div_mul_cancel₀ _ hP.ne',rpow_one]
-  let c := (1-s)/64
-  have hc : 0 < c := div_pos (sub_pos.mpr hs') (by norm_num)
+  let c := τ*(1-s)
+  have hc : 0 < c := mul_pos hτ (sub_pos.mpr hs')
   have hd := sub_pos.mpr hq'
   refine ⟨(1-q)⁻¹/c^P,by positivity,?_⟩
   intro a U ha hU h n
@@ -56,8 +57,7 @@ theorem relative_iteration {r P : ℝ} (hr : 0 < r) (hr' : r < 1) (hP : 0 < P) :
   have hε (i : ℕ) : 0 < ε i := by unfold ε; positivity
   have hε' (i : ℕ) : ε i ≤ 1/16 := by
     apply (mul_le_of_le_one_right hc.le (pow_le_one₀ hs.le hs'.le)).trans
-    unfold c
-    linarith
+    exact (mul_le_of_le_one_right hτ.le (sub_le_self _ hs.le)).trans hτ'
   have hstep (i : ℕ) : (1-ε i)*a i ≤ a (i+1) + b i := by
     apply (h i _ (hε i) (hε' i)).trans_eq
     unfold ε b
@@ -68,7 +68,7 @@ theorem relative_iteration {r P : ℝ} (hr : 0 < r) (hr' : r < 1) (hP : 0 < P) :
     field_simp
   have hi := iteration ha (fun i => (hε i).le) (fun i => (hε' i).trans (by norm_num))
     (show ∀ i, 0 ≤ b i from fun i => by unfold b; positivity) hstep n
-  have h₁ : ∑ i ∈ Finset.range n, ε i ≤ 1/64 := by
+  have h₁ : ∑ i ∈ Finset.range n, ε i ≤ τ := by
     unfold ε
     rw [← Finset.mul_sum]
     apply (mul_le_mul_of_nonneg_left (geometric_cap hs hs' n) hc.le).trans_eq

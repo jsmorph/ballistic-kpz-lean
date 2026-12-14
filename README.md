@@ -4,7 +4,7 @@ James Stephens directed the work.  [Theorem 1.1](https://github.com/jameshstephe
 
 ## Status
 
-[Theorem 1.1](KPZ/OnePoint.lean) remains open.  The [conditional proof](KPZ/Response/FromBlocks.lean) lists the missing inputs.  Checkmarks identify results verified in Lean.
+[Theorem 1.1](KPZ/OnePoint.lean) remains open.  The [conditional proof](KPZ/Response/FromMixing.lean) lists the missing inputs.  Checkmarks identify results verified in Lean.
 
 - [x] Construct the [Poisson clock law](KPZ/Clocks.lean) for each interval and prove [independence across disjoint site sets](KPZ/Independence.lean).
 - [x] Prove the [path formula](KPZ/Deposition.lean) and [stabilization and duality in law](KPZ/Height.lean) (§2).
@@ -16,7 +16,7 @@ James Stephens directed the work.  [Theorem 1.1](https://github.com/jameshstephe
 - [x] Prove [Proposition 4.1](KPZ/EdgeGap.lean), including $g(a)+|a|\le v(1)<2.94<v+1$.
 - [x] Prove [Theorem 5.1](KPZ/InteriorDifferentiability.lean) on interior differentiability of $g$ and $v(p)>v(0)$ for $p\ne0$.
 - [x] Construct [stationary mean-zero slopes with current $v$](KPZ/Equilibrium/Theorem.lean) (Theorem 6.1).
-- [ ] Control deviations from the optimal direction (§§7–16).  Lean proves [Lemma 7.1](KPZ/MeshComparison.lean), [Lemma 8.2](KPZ/Road/Floor.lean), [Lemmas 9.1–9.2](KPZ/Local/Common.lean), and the [sparse-list bounds](KPZ/Lattice/Simultaneous.lean).  [Shape separation](KPZ/Separation/Power.lean) requires Propositions 8.3–8.4 and implies [Theorem 16.1’s concentration and variance bounds](KPZ/Spread/Theorem.lean).
+- [ ] Control deviations from the optimal direction (§§7–16).  Lean proves [Lemma 7.1](KPZ/MeshComparison.lean), [Lemma 8.2](KPZ/Road/Floor.lean), [Lemmas 9.1–9.2](KPZ/Local/Common.lean), the [sparse-list bounds](KPZ/Lattice/Simultaneous.lean), and [junction connections](KPZ/Junction/Connections.lean).  [Shape separation](KPZ/Separation/Power.lean) requires Propositions 8.3–8.4 and implies [Theorem 16.1’s concentration and variance bounds](KPZ/Spread/Theorem.lean).
 - [x] Prove the [pressure limit](KPZ/Pressure.lean) and bound its [inverse scale](KPZ/Quadratic.lean) by $v\sqrt{s}$ (§17).
 - [ ] Compare fluctuation scales and prove tail bounds (§§17–18).  Lean proves the [width inequalities](KPZ/Calibration/SpatialWidth.lean) and reduces the [local passage estimate](KPZ/Fields/Relative.lean) to two scale bounds and a centered tail estimate.
 - [ ] Construct limiting passage fields and stationary profiles (§§19–21).  Lean constructs [stationary heights](KPZ/Intervals/Variational.lean) and derives [first-moment bounds](KPZ/Fields/FirstMoment.lean) from the local passage estimate.
@@ -24,7 +24,7 @@ James Stephens directed the work.  [Theorem 1.1](https://github.com/jameshstephe
 - [ ] Identify the stationary spatial law as Brownian (§§31–32).
 - [ ] Derive the GOE limit with moments in standard deviation units (§§33–36).
 - [x] Derive the [pressure error and regular variation](KPZ/Calibration/Reduction.lean) (§37) from the [local passage estimate](KPZ/Calibration/LocalKernel.lean), the standardized law and scale ratios, and the GOE upper tail.
-- [ ] Prove the Gaussian response asymptotic and doubling estimate (§§38–39).  Lean derives [doubling](KPZ/Response/Doubling.lean) and the [asymptotic](KPZ/Response/Asymptotic.lean) using [Gaussian price comparison](KPZ/Response/Replacement.lean), joint convergence, the drift formula, stationarity, and height moments.  Price comparison still requires mixed correlations and a block estimate.
+- [ ] Prove the Gaussian response asymptotic and doubling estimate (§§38–39).  Lean derives [doubling](KPZ/Response/Doubling.lean) and the [asymptotic](KPZ/Response/Asymptotic.lean) using [Gaussian price comparison](KPZ/Response/Replacement.lean), joint convergence, the drift formula, stationarity, and height moments.  The [block estimate](KPZ/Response/FromMixing.lean) follows from mixing of endpoint increments, mixed correlations, and the limit and moment assumptions.
 - [x] Deduce the [fixed coefficient](KPZ/FixedCoefficient.lean) $a^3=\kappa V_*^2/8$ and transfer all moments from the intrinsic limit, regular variation, monotonicity, and the response estimates.
 
 ## Proof dependencies
@@ -71,8 +71,10 @@ flowchart TD
     deletion["Proved · §9<br/>Variance by deletion<br/>and simultaneous list bounds"]:::proved
     light["Proved · §9<br/>Junction candidates, finite range,<br/>and tail of order 32"]:::proved
     junction["Proved · §9<br/>Junction costs and<br/>nonnegative mean charge"]:::proved
+    connect["Proved · §9<br/>Connections between junctions<br/>in a prescribed corridor"]:::proved
     bands["Proved · §9 comparison<br/>Lattice count and cost of<br/>a detour near a line"]:::proved
     offsets["Proved · §9<br/>Removal of the additive error<br/>by repeating translated lists"]:::proved
+    layer["Proved · §9 comparison<br/>Independent layers and<br/>gain from a marked site"]:::proved
     greedy["Open · §§9, 13<br/>Comparison with<br/>up-right chains"]:::pending
     direction["Open · §§8–15<br/>Improvement and comparison<br/>at two periods"]:::pending
     separation["Conditional proof · Theorem 8.1<br/>Shape separation from<br/>the price inequalities"]:::conditional
@@ -94,6 +96,7 @@ flowchart TD
     bridges["Conditional proof · §18<br/>Central mean estimate from<br/>fixed-duration bridges"]:::conditional
     twoPanel["Conditional proof · §18<br/>Relative error of the mean<br/>using the same bridges"]:::conditional
     firstMoment["Conditional proof · §20<br/>Stationary first moments<br/>from local passage estimates"]:::conditional
+    cutGap["Conditional proof · §20<br/>Optimizer displacement<br/>from superlinear loss and scales"]:::conditional
     fields["Open · §§19–21<br/>Limiting passage fields,<br/>stationary profiles, and mixing"]:::pending
     exchange["Open · §§22–30<br/>Meeting and exchange estimates"]:::pending
     brownian["Open · §§31–32<br/>Brownian spatial law<br/>and variance rate V∗"]:::pending
@@ -133,9 +136,9 @@ flowchart TD
     switch --> common
     sparse --> deletion
     switch & bits --> light
-    offsets & bands --> greedy
-    light & defect --> junction
-    geometry & floor & resize & common & deletion & junction & greedy --> direction
+    offsets & bands & layer --> greedy
+    light & defect --> junction --> connect
+    geometry & floor & resize & common & deletion & connect & greedy --> direction
     product --> scales
     profile & pressure --> width
     direction & fixedPrice & meshLower & floor & resize --> separation
@@ -151,7 +154,8 @@ flowchart TD
     equilibrium & intervals --> joint
     joint & reversal --> stationaryH
     stationaryH & local --> firstMoment
-    scales & firstMoment & far --> fields
+    scales & local & far --> cutGap
+    cutGap & firstMoment --> fields
     fields --> exchange --> brownian
 
     matrix["Proved<br/>GOE matrix model and<br/>uniqueness of any edge limit"]:::proved
@@ -164,7 +168,8 @@ flowchart TD
     calibration["Conditional proof · §37<br/>GOE law at the intrinsic scale<br/>and regular variation of index 1/3"]:::conditional
     gumbel["Proved · §38<br/>Gumbel perturbation identity<br/>and cubic Taylor error"]:::proved
     replace["Conditional proof · §38<br/>Error of replacing one<br/>Gaussian increment"]:::conditional
-    blocks["Open · §38<br/>Mixed correlations and<br/>block sums of squared increments"]:::pending
+    mixed["Open · §38<br/>Mixed correlations and<br/>mixing of endpoint increments"]:::pending
+    blocks["Conditional proof · §38<br/>Variance rate and block sums<br/>of squared increments"]:::conditional
     prices["Conditional proof · §38<br/>Gaussian comparison of<br/>expected maxima"]:::conditional
     preserve["Conditional proof · §39<br/>Preservation of prices from<br/>initial comparison and localization"]:::conditional
     covariance["Proved · §39<br/>Covariance error rate from<br/>price and sixth moment bounds"]:::proved
@@ -177,7 +182,8 @@ flowchart TD
     target["Open · Theorem 1.1<br/>Flat GOE limit at scale ∛t<br/>with all fixed moments"]:::goal
 
     matrix --> edge
-    brownian --> comparison & blocks
+    brownian --> comparison & mixed
+    mixed & calibration & jointLimit --> blocks
     blocks & stationaryH --> prices
     gumbel --> replace --> prices
     airy & edge --> comparison

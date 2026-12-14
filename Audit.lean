@@ -336,3 +336,11 @@ import KPZ
 #print axioms KPZ.Junction.Setup.connector_nonnegative
 #print axioms KPZ.Junction.Setup.along_arm
 #print axioms KPZ.Junction.Setup.node_change
+#print axioms KPZ.Fields.relative_of_growth
+#print axioms KPZ.Fields.large_cut
+#print axioms KPZ.Fields.Slab.radius_pair
+#print axioms KPZ.Junction.Setup.connect
+#print axioms KPZ.Response.EndpointMixing.square_blocks
+#print axioms KPZ.Response.MixedPrices.variance_rate
+#print axioms KPZ.Comparison.mean_bonus
+#print axioms KPZ.Calibration.StandardLaw.flat_law_of_mixing

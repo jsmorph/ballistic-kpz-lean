@@ -34,7 +34,7 @@ theorem JointLimits.width_lower (h : JointLimits V D) (hV : 0 < V) (hD : 0 < D)
   field_simp at hn ⊢
   linarith
 
-private theorem width_cut (hg : BetaGrowth) {N : ℕ} (hN : 1 ≤ N) {x : ℝ} (hx : 1 ≤ x) :
+theorem width_cut (hg : BetaGrowth) {N : ℕ} (hN : 1 ≤ N) {x : ℝ} (hx : 1 ≤ x) :
     ∃ n : ℕ, N ≤ n ∧ x ≤ spatialWidth n ∧ spatialWidth n ≤ (N+2) * x := by
   classical
   have h : ∃ n : ℕ, N ≤ n ∧ x ≤ spatialWidth n :=

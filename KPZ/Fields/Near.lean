@@ -88,7 +88,7 @@ theorem PointTail.near (hp : PointTail) (ha : AngularContraction) : NearUpper :=
   · apply measureReal_mono _ (measure_ne_top _ _)
     intro ω hw
     by_contra he
-    have h₁ : NearTest t 0 (y-x) (C * beta t * u^p) ω :=
+    have h₁ : NearTest (1/8) t 0 (y-x) (C * beta t * u^p) ω :=
       by_contra fun hn => he (.inl hn)
     have h₂ : ConeAccurate t 0 (1/2) ((1/8)*(t : ℝ)^(3/4 : ℝ)) ω :=
       by_contra fun hn => he (.inr hn)
@@ -99,7 +99,8 @@ theorem PointTail.near (hp : PointTail) (ha : AngularContraction) : NearUpper :=
         shapeCost t 0 (y-x) / 8 + C * beta t * u^p := by
       rcases lt_or_ge (shapeCost t 0 (y-x)) ((t : ℝ)^(3/4 : ℝ)) with hv|hv
       · have hh := (abs_le.mp (h₁ hz hv)).2
-        rwa [Q0,score0_eq hk] at hh
+        rw [Q0,score0_eq hk] at hh
+        linarith only [hh]
       have h₃ := zero_lt_one.trans_le hu
       linarith [(abs_le.mp hd).2,show 0 < C * beta t * u^p by positivity]
     have h₃ := mul_le_mul_of_nonneg_left (one_le_rpow hu hp'.le) (mul_pos hK hb).le

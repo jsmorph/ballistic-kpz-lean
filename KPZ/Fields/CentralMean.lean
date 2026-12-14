@@ -67,7 +67,8 @@ private theorem central_angle (ha : AngularContraction) (hρ : 0 < ρ) :
 theorem central_step (ha : AngularContraction) (hc : CenteredTail) (hg : BetaGrowth) :
     ∃ K : ℝ≥0, 4 ≤ K ∧ ∃ H : ℝ, 1 ≤ H ∧ ∀ᶠ t : ℝ≥0 in atTop, ∀ R : ℝ, H ≤ R →
       CentralMean (t/K) R → CentralMean t R := by
-  obtain ⟨C,D,κ,ρ,hC,hD,hκ,hρ,_,h⟩ := bridge_comparison ha hc
+  obtain ⟨C,D,κ,ρ,hC,hD,hκ,hρ,_,h⟩ :=
+    bridge_comparison ha hc (1/64) (by norm_num) (by norm_num)
   obtain ⟨M,hM,hb⟩ := bridge_probability hc ha
   obtain ⟨K,hK,hk⟩ := small_bridge hg (4*D*M)
   obtain ⟨J,hJ,hj⟩ := central_angle ha hρ

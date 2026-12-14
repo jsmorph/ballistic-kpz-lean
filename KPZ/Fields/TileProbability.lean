@@ -13,7 +13,7 @@ noncomputable section
 
 open Calibration Real
 
-variable {t : ℝ≥0} {a b C p δ u P : ℝ}
+variable {t : ℝ≥0} {α a b C p δ u P : ℝ}
 
 theorem Q0_shift (t : ℝ≥0) (x y z : ℤ) (ω : Slice) :
     Q0 t x y (relabel (Equiv.addRight z) ω) = Q0 t (x+z) (y+z) ω := by
@@ -39,17 +39,17 @@ theorem central_shift (t : ℝ≥0) (j : ℤ) (e : ℝ) :
   rwa [Q0_shift,sub_add_cancel,sub_add_cancel] at he
 
 theorem nearTest_measurable (t : ℝ≥0) (x y : ℤ) (e : ℝ) :
-    MeasurableSet {ω | NearTest t x y e ω} := by
+    MeasurableSet {ω | NearTest α t x y e ω} := by
   simp only [NearTest,Set.ofPred_forall]
   exact MeasurableSet.iInter fun _ => MeasurableSet.iInter fun _ =>
     measurableSet_le (continuous_abs.measurable.comp
       ((measurable_Q0 _ _ _).sub measurable_const)) measurable_const
 
 private theorem near_shift (t : ℝ≥0) (x y : ℤ) (e : ℝ) :
-    (clocks t).real {ω | ¬NearTest t x y e ω} ≤
-      (clocks t).real {ω | ¬NearTest t 0 (y-x) e ω} := by
+    (clocks t).real {ω | ¬NearTest α t x y e ω} ≤
+      (clocks t).real {ω | ¬NearTest α t 0 (y-x) e ω} := by
   apply le_trans _ ((relabel_clocks (Equiv.addRight x) t).measureReal_preimage
-    (nearTest_measurable t 0 (y-x) e).compl.nullMeasurableSet).le
+    (nearTest_measurable (α := α) t 0 (y-x) e).compl.nullMeasurableSet).le
   apply measureReal_mono _ (measure_ne_top _ _)
   intro ω hω hh
   apply hω
@@ -57,12 +57,12 @@ private theorem near_shift (t : ℝ≥0) (x y : ℤ) (e : ℝ) :
 
 private theorem one_tile (j : ℤ) (hP : 0 ≤ P)
     (hw : (clocks t).real {ω | ¬Central t a ω} ≤ P)
-    (hp : ∀ y : ℤ, (clocks t).real {ω | ¬NearTest t 0 y a ω} ≤ P) :
-    (clocks t).real {ω | ¬Tile t j a ω} ≤ 6*P := by
+    (hp : ∀ y : ℤ, (clocks t).real {ω | ¬NearTest α t 0 y a ω} ≤ P) :
+    (clocks t).real {ω | ¬Tile α t j a ω} ≤ 6*P := by
   let m := cellSize t
   let E (i : ℤ) := {ω | ¬SmallOn (fun x y => Q0 t x y ω) (cell m i) a}
   let S := corners m 0 ×ˢ corners m j
-  let F (p : ℤ × ℤ) := {ω | ¬NearTest t p.1 p.2 a ω}
+  let F (p : ℤ × ℤ) := {ω | ¬NearTest α t p.1 p.2 a ω}
   have hS : (S.card : ℝ) ≤ 4 := by
     have h (i : ℤ) : (corners m i).card ≤ 2 :=
       (Finset.card_insert_le _ _).trans (by simp)
@@ -77,7 +77,7 @@ private theorem one_tile (j : ℤ) (hP : 0 ≤ P)
         rw [Finset.sum_const,nsmul_eq_mul]
         exact mul_le_mul_of_nonneg_right hS hP
   have hE (i : ℤ) : (clocks t).real (E i) ≤ P := (central_shift _ _ _).trans hw
-  have hs : {ω | ¬Tile t j a ω} ⊆ (E 0 ∪ E j) ∪ ⋃ p ∈ S, F p := by
+  have hs : {ω | ¬Tile α t j a ω} ⊆ (E 0 ∪ E j) ∪ ⋃ p ∈ S, F p := by
     intro ω hω
     by_contra hh
     simp only [Set.mem_union,not_or] at hh
@@ -99,10 +99,10 @@ theorem larger_error (t : ℝ≥0) {D r : ℝ} (hD : 0 < D) (hDC : D ≤ C)
     (rpow_le_rpow_of_exponent_le hu hr) (rpow_nonneg (zero_le_one.trans hu) _)
     (mul_nonneg (hD.le.trans hDC) (beta_pos t).le)
 
-theorem tile_parameters (hw : WindowTail) (hp : PointTail) :
+theorem tile_parameters (hw : WindowTail) (hp : RelativePointTail α) :
     ∃ C p δ : ℝ, 0 < C ∧ 0 < p ∧ 0 < δ ∧ ∀ᶠ t : ℝ≥0 in atTop,
       ∀ u : ℝ, 1 ≤ u → u ≤ (t : ℝ)^δ → ∀ j : ℤ,
-        (clocks t).real {ω | ¬Tile t j (C * beta t * u^p) ω} ≤ 6 * C * exp (-u) := by
+        (clocks t).real {ω | ¬Tile α t j (C * beta t * u^p) ω} ≤ 6 * C * exp (-u) := by
   obtain ⟨C,p,δ,hC,hp',hδ,h₁⟩ := hw
   obtain ⟨D,r,d,hD,_,hd,h₂⟩ := hp
   refine ⟨max C D,max p r,min δ d,lt_max_of_lt_left hC,lt_max_of_lt_left hp',
@@ -124,20 +124,20 @@ theorem tile_parameters (hw : WindowTail) (hp : PointTail) :
     exact fun _ h g => h fun hv hr => (g hv hr).trans (add_le_add le_rfl
       (larger_error t hD (le_max_right _ _) (le_max_right _ _) hu))
 
-def AllTiles (t : ℝ≥0) (C p u : ℝ) (ω : Slice) : Prop :=
-  ∀ j ∈ startCells t 2, Tile t j (C * beta t * (cellParameter u j)^p) ω
+def AllTiles (α : ℝ) (t : ℝ≥0) (C p u : ℝ) (ω : Slice) : Prop :=
+  ∀ j ∈ startCells t 2, Tile α t j (C * beta t * (cellParameter u j)^p) ω
 
-theorem all_tiles (hw : WindowTail) (hp : PointTail) :
+theorem all_tiles (hw : WindowTail) (hp : RelativePointTail α) :
     ∃ C p δ : ℝ, 0 < C ∧ 0 < p ∧ 0 < δ ∧ ∀ᶠ t : ℝ≥0 in atTop,
       ∀ u : ℝ, 1 ≤ u → u ≤ (t : ℝ)^δ →
-        (clocks t).real {ω | ¬AllTiles t C p u ω} ≤
+        (clocks t).real {ω | ¬AllTiles α t C p u ω} ≤
           (6 * C * ∑' j, cellWeightTail j) * exp (-u) := by
   obtain ⟨C,p,d,hC,hp',hd,h⟩ := tile_parameters hw hp
   refine ⟨C,p,min (d/2) (1/2),hC,hp',by positivity,?_⟩
   filter_upwards [h,cellParameter_limit zero_lt_one (by norm_num : (0 : ℝ) < 2) hd]
     with t ht hl u hu hu'
-  let F (j : ℤ) := {ω | ¬Tile t j (C * beta t * (cellParameter u j)^p) ω}
-  have hs : {ω | ¬AllTiles t C p u ω} ⊆ ⋃ j ∈ startCells t 2, F j := by
+  let F (j : ℤ) := {ω | ¬Tile α t j (C * beta t * (cellParameter u j)^p) ω}
+  have hs : {ω | ¬AllTiles α t C p u ω} ⊆ ⋃ j ∈ startCells t 2, F j := by
     intro ω hω
     by_contra he
     apply hω

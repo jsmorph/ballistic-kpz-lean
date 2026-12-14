@@ -15,17 +15,19 @@ open Real Calibration
 /-- The same bridge duration and price apply at every split between the initial
 scale and the limiting shape. -/
 def BridgeComparison : Prop :=
+  ∀ τ : ℝ, 0 < τ → τ ≤ 1/16 →
   ∃ C D κ ρ : ℝ, 0 < C ∧ 0 < D ∧ 0 < κ ∧ 0 < ρ ∧ ρ ≤ 1/4 ∧
     ∀ᶠ t : ℝ≥0 in atTop, ∀ s : ℝ≥0, 0 < s → 4*s ≤ t →
       ∀ A : ℝ, 0 ≤ A → Bridges s A → ∀ x : ℤ, |(x : ℝ)| ≤ ρ*t/2 →
-        (1-1/64)*B t x ≤ t * loss (|(x : ℝ)| / ((t : ℝ)-2*s)) +
+        (1-τ)*B t x ≤ t * loss (|(x : ℝ)| / ((t : ℝ)-2*s)) +
           D*(A + C * beta t * ((t : ℝ)/s)^κ)
 
 theorem bridge_comparison (ha : AngularContraction) (hc : CenteredTail) :
     BridgeComparison := by
+  intro τ hτ hτ'
   obtain ⟨κ,r,hκ,hr,hr',hd⟩ := bridge_decay ha
   obtain ⟨C,P,ρ,hC,hP,hρ,hρ',h⟩ := bridge_step ha hc hκ
-  obtain ⟨D,hD,hi⟩ := relative_iteration (by linarith : 0 < r) hr' hP
+  obtain ⟨D,hD,hi⟩ := relative_iteration (by linarith : 0 < r) hr' hP hτ hτ'
   obtain ⟨T,hT⟩ := eventually_atTop.mp h
   refine ⟨2*C,D,κ,ρ,by positivity,hD,hκ,hρ,hρ',?_⟩
   filter_upwards [hd,eventually_ge_atTop (2*T)]
