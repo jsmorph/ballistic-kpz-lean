@@ -27,15 +27,32 @@ theorem anchorLower_measurable (s t : ℝ≥0) (ε E : ℝ) :
       (measurableSet_le measurable_const ((measurable_Q0 _ _ _).add measurable_const)).inter
         (measurableSet_le measurable_const ((measurable_Q0 _ _ _).add measurable_const))
 
+private theorem second_endpoint (a : ℤ) (t : ℝ≥0) (b : ℝ) :
+    (clocks t).real {ω | b < |Q0 t a 0 ω - B t a|} ≤
+      (clocks t).real {ω | b < |Q0 t 0 (-a) ω - B t (-a)|} := by
+  have hm : MeasurableSet {ω | b < |Q0 t 0 (-a) ω - B t (-a)|} :=
+    measurableSet_lt measurable_const (continuous_abs.measurable.comp
+      ((measurable_Q0 _ _ _).sub measurable_const))
+  apply le_trans _ ((relabel_clocks (Equiv.addRight a) t).measureReal_preimage
+    hm.nullMeasurableSet).le
+  apply measureReal_mono _ (measure_ne_top _ _)
+  intro ω h
+  simpa [Q0_shift,B_even] using h
+
+private def anchorFactor (C : ℝ) := 2*C * ∑' j, cellWeightTail j
+
+private theorem anchorFactor_nonneg (hC : 0 < C) : 0 ≤ anchorFactor C :=
+  mul_nonneg (by positivity) (tsum_nonneg cellWeightTail_nonneg)
+
 private theorem anchor_bound {P F : ℝ}
-    (hP : 0 ≤ P) (hF : F ≤ 2*ε*B t a + E)
+    (hF : F ≤ 2*ε*B t a + E)
     (h : (clocks t).real {ω | F < |Q0 t 0 a ω - B t a|} ≤ P) :
     (clocks t).real {ω | ¬ ((1-2*ε) * B t a ≤ Q0 t 0 a ω + E ∧
-      (1-2*ε) * B t a ≤ Q0 t (-a) 0 ω + E)} ≤ 5*P := by
+      (1-2*ε) * B t a ≤ Q0 t (-a) 0 ω + E)} ≤ 2*P := by
   have h' := second_endpoint (-a) t F
   rw [B_even,neg_neg] at h'
   apply le_trans _ (((measureReal_union_le _ _).trans (add_le_add h (h'.trans h))).trans
-    (by linarith : P+P ≤ 5*P))
+    (by linarith : P+P ≤ 2*P))
   apply measureReal_mono _ (measure_ne_top _ _)
   intro ω hω
   by_contra he
@@ -54,7 +71,7 @@ theorem anchor_lower (hc : CenteredTail) (hη : 0 < η) :
           (D * beta t * ((t : ℝ)/s)^η * u^p / ε^3) ω} ≤ C * exp (-u) := by
   obtain ⟨C,p,d,hC,hp,hd,h⟩ := hc.relative
   obtain ⟨D,hD,hE⟩ := anchor_error hC hp hη
-  refine ⟨panelFactor C,D,2*p,min (d/2) (1/2),panelFactor_nonneg hC,hD,
+  refine ⟨anchorFactor C,D,2*p,min (d/2) (1/2),anchorFactor_nonneg hC,hD,
     by positivity,by positivity,?_⟩
   filter_upwards [h,hE,cellParameter_limit zero_lt_one (by norm_num : (0 : ℝ) < 2) hd]
     with t ht hE hl s hs hst u hu hu' ε hε hε'
@@ -71,23 +88,23 @@ theorem anchor_lower (hc : CenteredTail) (hη : 0 < η) :
   apply (measureReal_mono h₁ (measure_ne_top _ _)).trans
   apply (measureReal_biUnion_finset_le _ _).trans
   calc
-    _ ≤ ∑ j ∈ startCells t 2, 5*C * exp (-u) * cellWeightTail j := by
+    _ ≤ ∑ j ∈ startCells t 2, 2*C * exp (-u) * cellWeightTail j := by
       apply Finset.sum_le_sum
       intro j hj
       rw [mul_assoc _ (exp (-u)),← cellParameter_exp,mul_assoc]
       by_cases ha : |(anchor s j : ℝ)| ≤ t/2
       · have hh := ht _ (hu.trans (cellParameter_ge _ _))
           ((hl u hu').2 j hj) _ ha ε hε hε'
-        refine le_trans ?_ (anchor_bound (ε := ε) (E := E) (by positivity) ?_ hh)
+        refine le_trans ?_ (anchor_bound (ε := ε) (E := E) ?_ hh)
         · exact measureReal_mono (fun _ hw => hw.2) (measure_ne_top _ _)
         · unfold E
           linarith only [hE _ hs hst j ha u ε hu hε hε']
       · simp only [F,ha,false_and,Set.ofPred_false,measureReal_empty]
         positivity
-    _ = 5*C * exp (-u) * ∑ j ∈ startCells t 2, cellWeightTail j := by rw [Finset.mul_sum]
+    _ = 2*C * exp (-u) * ∑ j ∈ startCells t 2, cellWeightTail j := by rw [Finset.mul_sum]
     _ ≤ _ := by
-      unfold panelFactor
-      rw [mul_right_comm (5*C) (∑' j, cellWeightTail j)]
+      unfold anchorFactor
+      rw [mul_right_comm (2*C) (∑' j, cellWeightTail j)]
       exact mul_le_mul_of_nonneg_left (cellWeightTail_summable.sum_le_tsum _
         (fun _ _ => cellWeightTail_nonneg _)) (by positivity)
 

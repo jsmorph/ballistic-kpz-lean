@@ -1,6 +1,8 @@
 module
 
 public import KPZ.Fields.BridgeLower
+public import KPZ.Fields.PanelFar
+public import KPZ.Fields.Iterate
 
 @[expose] public section
 

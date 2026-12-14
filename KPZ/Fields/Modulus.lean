@@ -48,7 +48,7 @@ theorem WindowTail.loss_multiple (hw : WindowTail) {K : ℝ} (hK : 0 < K) :
   have hl := mul_le_mul_of_nonneg_right hn.le hp.le
   exact (loss_mono ⟨by positivity,hl.trans hm⟩ ⟨by positivity,hm⟩ hl).trans he
 
-private theorem loss_scale {r s A η ε : ℝ}
+theorem loss_scale {r s A η ε : ℝ}
     (h : ∀ z : ℝ, 0 < z → z ≤ 1/2 → loss (2*z) ≤ A * loss z)
     (hr : 0 < r) (hr' : r ≤ 1/2) (hs : |s| ≤ (1+η)*r)
     (hη : 0 < η) (hη' : η ≤ 1) (he : η*A ≤ ε) :

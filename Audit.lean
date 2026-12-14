@@ -290,7 +290,7 @@ import KPZ
 #print axioms KPZ.Lattice.candidate_count
 #print axioms KPZ.Lattice.tally_bound
 #print axioms KPZ.Local.compare_marks
-#print axioms KPZ.Fields.MeanStep.relative
+#print axioms KPZ.Fields.BridgeComparison.relative
 #print axioms KPZ.Response.Diffusive.localized
 #print axioms KPZ.Calibration.StandardLaw.flat_law_of_diffusive
 #print axioms KPZ.Lattice.sparse_maximum
@@ -299,7 +299,7 @@ import KPZ
 #print axioms KPZ.Local.bill_small
 #print axioms KPZ.Local.variation_small
 #print axioms KPZ.Local.switch_small
-#print axioms KPZ.Fields.CenteredTail.mean_step
+#print axioms KPZ.Fields.bridge_step
 #print axioms KPZ.Fields.local_of_centered
 #print axioms KPZ.Response.ProfileMoments.diffusive
 #print axioms KPZ.Response.integral_perturbed
@@ -330,3 +330,9 @@ import KPZ
 #print axioms KPZ.Response.compare_on_grid
 #print axioms KPZ.Response.gaussian_prices
 #print axioms KPZ.Calibration.StandardLaw.flat_law_of_blocks
+#print axioms KPZ.Comparison.band_count
+#print axioms KPZ.Comparison.band_split
+#print axioms KPZ.Junction.Setup.junction_mean
+#print axioms KPZ.Junction.Setup.connector_nonnegative
+#print axioms KPZ.Junction.Setup.along_arm
+#print axioms KPZ.Junction.Setup.node_change

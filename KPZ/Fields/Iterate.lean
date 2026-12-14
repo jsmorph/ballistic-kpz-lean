@@ -1,6 +1,6 @@
 module
 
-public import KPZ.Fields.Drift
+public import KPZ.Fields.Dyadic
 
 @[expose] public section
 

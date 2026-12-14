@@ -126,9 +126,5 @@ theorem near_mean (ha : AngularContraction) (hc : CenteredTail) (hg : BetaGrowth
   obtain ⟨D,hD,h⟩ := central_mean ha hc hg
   exact ⟨D,zero_lt_one.trans_le hD,Eventually.of_forall h⟩
 
-theorem local_of_growth (ha : AngularContraction) (hc : CenteredTail) (hg : BetaGrowth)
-    {q : ℝ} (hq : q < 1) : LocalKernel q :=
-  local_of_centered hg ha (near_mean ha hc hg) hc hq
-
 end
 end KPZ.Fields

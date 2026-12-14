@@ -1,6 +1,6 @@
 module
 
-public import KPZ.Fields.TwoPanels
+public import KPZ.Fields.Centered
 
 @[expose] public section
 

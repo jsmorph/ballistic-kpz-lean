@@ -1,6 +1,6 @@
 module
 
-public import KPZ.Fields.PanelLower
+public import KPZ.Fields.Tiles
 
 @[expose] public section
 
@@ -127,12 +127,6 @@ theorem far_lower_of_loss (hp : 0 < loss (1/4)) :
     rw [one_mul] at h₀
     exact hn (far_panel ht hc (by linarith) (by linarith) he h₀ (fun h' => hh (.inr h')))
   · exact le_of_eq (by ring)
-
-theorem far_lower (hw : WindowTail) :
-    ∃ c : ℝ, 0 < c ∧ c ≤ speed ∧ ∀ᶠ t : ℝ≥0 in atTop, ∀ u : ℝ, 1 ≤ u →
-      u ≤ (t : ℝ)^(1/8 : ℝ) →
-      (clocks t).real {ω | ¬FarLower t c ω} ≤ (6*(2*maxSpeed+1)+1) * exp (-u) := by
-  exact far_lower_of_loss (hw.loss_pos (by norm_num) (by norm_num))
 
 end
 end KPZ.Fields

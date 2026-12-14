@@ -1,6 +1,6 @@
 module
 
-public import KPZ.Fields.MeanStep
+public import KPZ.Fields.MeanBounds
 public import KPZ.Fields.WindowLower
 
 @[expose] public section
@@ -106,43 +106,6 @@ theorem CenteredTail.near (h : CenteredTail) (ha : AngularContraction) (hm : Nea
     linarith only [(abs_le.mp h₁).2,hm _ hd,he',h₄]
   · rw [← add_mul]
     exact mul_le_mul_of_nonneg_right (by unfold A; linarith) (exp_pos _).le
-
-theorem CenteredTail.point (h : CenteredTail) (hg : BetaGrowth) (ha : AngularContraction)
-    (hw : WindowTail) (hm : MeanStep) : PointTail := by
-  obtain ⟨C,p,δ,hC,hp,hδ,h⟩ := h.relative
-  obtain ⟨K,hK,hk⟩ := hm.relative hg ha hw
-  let D := 32*C + 2*K
-  have hD : 0 < D := by unfold D; positivity
-  refine ⟨D,p,δ,hD,hp,hδ,?_⟩
-  filter_upwards [h,hk,eventually_gt_atTop 0] with t h hk ht u hu hu' x
-  have hp' := NNReal.coe_pos.mpr ht
-  have hb := beta_pos t
-  by_cases hv : |(x : ℝ)| ≤ t/2
-  · have hc := h _ hu hu' _ hv (1/32) (by norm_num) (by norm_num)
-    apply le_trans _ (hc.trans (mul_le_mul_of_nonneg_right (show C ≤ D by unfold D; linarith)
-      (exp_pos _).le))
-    apply measureReal_mono _ (measure_ne_top _ _)
-    intro ω hw'
-    by_contra he
-    have hh := le_of_not_gt (show ¬1/32 * B t x + C * beta t * u^p / (1/32) <
-        |Q0 t 0 x ω - B t x| from he)
-    apply hw'
-    intro hz hs
-    have h₀ := hk x hz hs
-    have hn := shapeCost_nonneg (hz.trans (by norm_num))
-    have he' := mul_le_mul_of_nonneg_left (one_le_rpow hu hp.le) (mul_pos hK hb).le
-    unfold D
-    rw [abs_le]
-    constructor <;> linarith only [abs_le.mp hh,abs_le.mp h₀,hn,he',mul_pos hK hb]
-  · have he : {ω | ¬NearTest t 0 x (D*beta t*u^p) ω} = ∅ := by
-      apply Set.eq_empty_of_forall_notMem
-      intro ω hn
-      apply hn
-      intro hz
-      rw [Int.cast_zero,sub_zero,abs_div,abs_of_pos hp',div_le_iff₀ hp'] at hz
-      exact (hv (by linarith)).elim
-    rw [he,measureReal_empty]
-    positivity
 
 end
 end KPZ.Fields

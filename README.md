@@ -18,7 +18,7 @@ James Stephens directed the work.  [Theorem 1.1](https://github.com/jameshstephe
 - [x] Construct [stationary mean-zero slopes with current $v$](KPZ/Equilibrium/Theorem.lean) (Theorem 6.1).
 - [ ] Control deviations from the optimal direction (§§7–16).  Lean proves [Lemma 7.1](KPZ/MeshComparison.lean), [Lemma 8.2](KPZ/Road/Floor.lean), [Lemmas 9.1–9.2](KPZ/Local/Common.lean), and the [sparse-list bounds](KPZ/Lattice/Simultaneous.lean).  [Shape separation](KPZ/Separation/Power.lean) requires Propositions 8.3–8.4 and implies [Theorem 16.1’s concentration and variance bounds](KPZ/Spread/Theorem.lean).
 - [x] Prove the [pressure limit](KPZ/Pressure.lean) and bound its [inverse scale](KPZ/Quadratic.lean) by $v\sqrt{s}$ (§17).
-- [ ] Compare fluctuation scales and prove tail bounds (§§17–18).  Lean proves the [width inequalities](KPZ/Calibration/SpatialWidth.lean) and reduces the [local passage estimate](KPZ/Fields/CentralMean.lean) to two scale bounds and a centered tail estimate.
+- [ ] Compare fluctuation scales and prove tail bounds (§§17–18).  Lean proves the [width inequalities](KPZ/Calibration/SpatialWidth.lean) and reduces the [local passage estimate](KPZ/Fields/Relative.lean) to two scale bounds and a centered tail estimate.
 - [ ] Construct limiting passage fields and stationary profiles (§§19–21).  Lean constructs [stationary heights](KPZ/Intervals/Variational.lean) and derives [first-moment bounds](KPZ/Fields/FirstMoment.lean) from the local passage estimate.
 - [ ] Prove the meeting and exchange estimates (§§22–30).
 - [ ] Identify the stationary spatial law as Brownian (§§31–32).
@@ -70,6 +70,8 @@ flowchart TD
     common["Proved · Lemma 9.2<br/>Common potential for roads<br/>in a shared strip"]:::proved
     deletion["Proved · §9<br/>Variance by deletion<br/>and simultaneous list bounds"]:::proved
     light["Proved · §9<br/>Junction candidates, finite range,<br/>and tail of order 32"]:::proved
+    junction["Proved · §9<br/>Junction costs and<br/>nonnegative mean charge"]:::proved
+    bands["Proved · §9 comparison<br/>Lattice count and cost of<br/>a detour near a line"]:::proved
     offsets["Proved · §9<br/>Removal of the additive error<br/>by repeating translated lists"]:::proved
     greedy["Open · §§9, 13<br/>Comparison with<br/>up-right chains"]:::pending
     direction["Open · §§8–15<br/>Improvement and comparison<br/>at two periods"]:::pending
@@ -90,7 +92,7 @@ flowchart TD
     joint["Proved · §20<br/>Two-sided stationary slopes<br/>and independent future clocks"]:::proved
     stationaryH["Proved · §20<br/>Centered stationary height,<br/>variational formula, and maximizers"]:::proved
     bridges["Conditional proof · §18<br/>Central mean estimate from<br/>fixed-duration bridges"]:::conditional
-    twoPanel["Conditional proof · §18<br/>Two-panel estimate and<br/>relative error of the mean"]:::conditional
+    twoPanel["Conditional proof · §18<br/>Relative error of the mean<br/>using the same bridges"]:::conditional
     firstMoment["Conditional proof · §20<br/>Stationary first moments<br/>from local passage estimates"]:::conditional
     fields["Open · §§19–21<br/>Limiting passage fields,<br/>stationary profiles, and mixing"]:::pending
     exchange["Open · §§22–30<br/>Meeting and exchange estimates"]:::pending
@@ -131,8 +133,9 @@ flowchart TD
     switch --> common
     sparse --> deletion
     switch & bits --> light
-    offsets --> greedy
-    geometry & floor & resize & common & deletion & light & greedy --> direction
+    offsets & bands --> greedy
+    light & defect --> junction
+    geometry & floor & resize & common & deletion & junction & greedy --> direction
     product --> scales
     profile & pressure --> width
     direction & fixedPrice & meshLower & floor & resize --> separation

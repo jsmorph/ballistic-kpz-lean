@@ -180,9 +180,13 @@ For independent weights in [0,B], the maximum on distinct sites has variance at 
 
 For a tail at most `M/u^(2k+2)`, retaining only values above A gives the upper bound `2√M/A^k` on the tail integral.  A junction candidate of each sign minimizes a local cost among 32 independent parallel roads.  The resulting field has a tail of order 32.
 
+The first common vertex of the two selected roads defines the junction.  Translation invariance gives equal means of the residual potential at any two prescribed junctions.  A path chosen after observing the environment has nonnegative expected corrected cost between them whenever the cost is integrable.
+
 ## Comparison with increasing chains
 
 [Baslingker, Spivak, and Virág](https://arxiv.org/abs/2611.24341) compare greedy lattice animals to last-passage times.  The special case needed here has bounded weights at each fixed mesh.  Section 13 takes the length limit first.  In §9, repeating the optimizing tour in m disjoint translated boxes of radius L costs at most `m(4L+1)` in the sum metric.  Translation invariance and a bound `An+D` at all large lengths n thus give the bound `A(4L+1)` at every L.  This permits an additive error depending on the fixed mesh.
+
+For a segment with horizontal span H and vertical span Y, the lower estimate uses `H−4(Y−H)²/H`.  When this expression is positive, points in the middle half and within `sH/16` above the line are strictly inside the rectangle for `0 ≤ s ≤ 1`.  Inserting one of these points costs at most `s²H/8` in this estimate.  If `sH ≥ 32`, the band contains at least `sH²/128` lattice points.
 
 - [x] Remove the additive error by replication.
 - [ ] Prove the lower bound for directed chains by inserting one high site near a straight segment at a time.  Compare with the [shape estimate for last passage percolation](https://arxiv.org/abs/2611.24319).
@@ -213,7 +217,7 @@ The local passage bound follows from two estimates.  `WindowTail` controls all p
 
 With lower power growth of β and a fixed factor K for which `4 w(t) ≤ w(t/K)` at all large t, nested grids at both ends of the interval give the upper half of `WindowTail` from `PointTail`.  The cell pressure bound supplies the lower half.  These scale and pointwise estimates remain open.
 
-A lower bound comparing the mean cost over two consecutive panels with twice the single-panel cost gives a relative error at most `1/16` plus an additive multiple of β for shape costs below `t^(3/4)`.  The iteration uses lower power growth of β, contraction of the angular width, and the window estimate.  The two-panel bound follows from the window estimate and the centered tail for a fixed pair with speed at most 1/2.  Under the two scale bounds, the same tail and a mean bound within 32 spatial widths imply the window estimate.  A second comparison uses independent bridges of one fixed duration s on every panel.  It takes the duration T to `2(T−s)` and doubles the displacement.  Induction from s to t at a fixed large ratio t/s bounds the central mean.  The scale bounds and the centered tail remain open.
+The bridge comparison uses independent bridges of a fixed duration s at each split, taking T to `2(T−s)` and doubling the displacement.  The centered tail for a fixed pair at speed at most 1/2, angular contraction, and lower power growth of β imply a mean bound near the center by induction from s to t at a fixed large ratio t/s.  This gives the window estimate.  Reusing the bridge comparison at small s/t bounds the absolute error of the mean by one sixteenth of the shape cost plus a multiple of β when the shape cost is below `t^(3/4)`.  This replaces a separate iteration with rounded endpoints.  The two scale bounds and the centered tail remain open.
 
 In Proposition 37.1, the transition weight from a cell of possible starting sites to an endpoint cell bounds the exponential of the centered score of any path between them.  Splitting a maximizing path at one time cut and integrating over independent intervals bounds the expected weight on the whole interval.  Iteration gives `s ψ(q) ≤ log B` if the expected weights at time `s` sum to at most `B` over endpoint cells.
 
