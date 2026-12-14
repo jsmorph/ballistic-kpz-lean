@@ -84,8 +84,8 @@ theorem conditional_of_legs (hs : Spacing J P) (ht : 0 < T) (hK : 0 < K)
   · exact fun f => (hco f).connects (hfi f) hs hr' le_rfl ha.le (cost_goal ha.le hu h₂ j) hn
 
 theorem conditional_success [F.NeBot] (hs : Spacing J P) (ht : 0 < T) (hK : 0 < K)
-    (hv : 0 ≤ v) (hi : Realize.Interior F C P v) (u : ℝ) :
-    ∃ R : ℕ, v+1 ≤ (R:ℝ) ∧ ∃ δ > (0:ℝ), ∀ η > (0:ℝ), ∃ A : ℕ, ∀ᶠ n in F,
+    (hv : 0 ≤ v) (hi : Realize.Interior F C P v) :
+    ∃ R : ℕ, v+1 ≤ (R:ℝ) ∧ ∀ u : ℝ, ∃ δ > (0:ℝ), ∀ η > (0:ℝ), ∃ A : ℕ, ∀ᶠ n in F,
       ∀ r : ℕ, A ≤ r → Trace.Frequent (inputs (C n).Λ) ((C n).saving P T) δ r →
       ∀ t : ℕ, r ≤ K*t → t ≤ K*r → ∀ j : ℤ, |(j:ℝ)| ≤ v*t →
         (inputs (C n).Λ).real (failure (C n) P t R r j u) ≤ η := by
@@ -96,12 +96,13 @@ theorem conditional_success [F.NeBot] (hs : Spacing J P) (ht : 0 < T) (hK : 0 < 
   obtain ⟨R,a,ha,hlg⟩ := legs hs hb₀
     (show Realize.Interior F C P b from ⟨x,hx,by rwa [abs_of_nonneg hb₀]⟩)
   obtain ⟨L,hL⟩ := exists_nat_gt (v+1)
+  refine ⟨L+R+1,?_,fun u => ?_⟩
+  · push_cast
+    linarith [Nat.cast_nonneg (α := ℝ) R]
   obtain ⟨k,hk⟩ := exists_nat_gt (2*(a*K+u))
   have hku : 2*(a*K+u) ≤ ((k+1:ℕ):ℝ) := by push_cast; linarith only [hk]
-  refine ⟨L+R+1,?_,exponent (k+1),exponent_pos _,fun η hη =>
+  exact ⟨exponent (k+1),exponent_pos _,fun η hη =>
     conditional_of_legs hs ht hK hv hb hL.le ha (Nat.succ_pos k) hku hlg hη⟩
-  push_cast
-  linarith [Nat.cast_nonneg (α := ℝ) R]
 
 end
 end KPZ.Trials

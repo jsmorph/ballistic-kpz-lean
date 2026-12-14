@@ -467,3 +467,14 @@ import KPZ
 #print axioms KPZ.Response.Trials.Tests.bound
 #print axioms KPZ.PressureBlocks.Failure.fixed_cells
 #print axioms KPZ.Panels.length_det
+#print axioms KPZ.Access.costly_rare
+#print axioms KPZ.Access.to_start
+#print axioms KPZ.Access.from_end
+#print axioms KPZ.Panels.length_bound
+#print axioms KPZ.Panels.negative
+#print axioms KPZ.Calibration.StandardLaw.flat_law_of_trials
+#print axioms KPZ.Response.Experiment.Near.prefixes
+#print axioms KPZ.Response.Experiment.truncated_weight_bound
+#print axioms KPZ.PressureBlocks.Failure.impossible
+#print axioms KPZ.PressureBlocks.dyadic_centers
+#print axioms KPZ.PressureBlocks.mean_bound
