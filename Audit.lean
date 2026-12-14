@@ -85,3 +85,9 @@ import KPZ
 #print axioms KPZ.Calibration.SubsequenceLimits.distribution
 #print axioms KPZ.Calibration.SlabLimit.variance_rate
 #print axioms KPZ.Calibration.regular_beta
+#print axioms KPZ.Folded.drift_ten
+#print axioms KPZ.Folded.Drift.speed_bound
+#print axioms KPZ.speed_lower_ten
+#print axioms KPZ.Calibration.SubsequenceLimits.intrinsic_limit
+#print axioms KPZ.Calibration.SubsequenceLimits.deviation_limit
+#print axioms KPZ.Calibration.SubsequenceLimits.flat_law

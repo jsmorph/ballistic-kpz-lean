@@ -70,7 +70,11 @@ The score `passageScore i j ω` takes values in the natural numbers with an extr
 
 ## Cycle comparison
 
-For the [finite computation in §3](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/kpz.tex#L394-L461), each residue has a representative on the line.  For each retained representative, subtract its gap from the future seed score at its site.  The largest such difference, truncated at zero, is the payoff.  If the representatives see one ring during the first interval, a path can stay or change its residue by one.  The initial payoff therefore dominates the gain plus the updated payoff on the remaining interval.  If there are zero or several rings, insertion of rings preserves the original payoff on that interval.
+For the [finite computation in §3](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/kpz.tex#L394-L461), each residue has a representative on the line.  The payoff is the maximum over retained representatives of the future seed score at the site minus the gap, truncated at zero.  If the representatives see one ring during the first interval, a path can stay or change its residue by one.  The initial payoff therefore dominates the gain plus the updated payoff on the remaining interval.  If there are zero or several rings, insertion of rings preserves the original payoff on that interval.
+
+The probability of exactly one ring at a specified representative and none at the others in an interval of duration δ is `δ exp(−Wδ)`.  Induction on the number of intervals proves `n δ exp(−Wδ) L ≤ cap + Q E M_{nδ}` for every valid drift bound `L` with potential at most `cap`.  First sending `n` to infinity, then δ to zero, gives `L ≤ Qv`.
+
+Lean generates the 2,273 rows at elaboration.  The kernel checks the initial state, each transition up to a cycle symmetry, and the integer inequality in every row.  The generator computes the potential after 99 iterations.  The proof uses the largest potential among all rows representing a given state.  The resulting bound `v ≥ 1.951157` suffices for §§4 and 7.
 
 ## Pressure
 
@@ -91,6 +95,8 @@ If β grows at least as a positive power, the pressure bounds control second mom
 The [final step in §39](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/kpz.tex#L13831-L13859) uses the response asymptotic, the doubling bound, and regular variation.  The Lean proof compares the logarithms of the response divided by time on each sequence `m * 2^k`.  The doubling bound makes the errors summable with a geometric bound uniform in the starting integer.  Regular variation makes all the limits equal.  The bound at the starting integer gives convergence through the integers.  Monotonicity of the scale extends convergence to all real times by rounding.
 
 The theorem `fixed_coefficient` assumes these three estimates and convergence in law and moments at the intrinsic scale.  It proves the limit of the response divided by time and the formula for the constant.  The implication `flat_law_of_intrinsic` also assumes the existence of a nondegenerate GOE edge law.  Both statements quantify over a scale and response.  The inputs for the deposition model remain open.
+
+The implication `Calibration.SubsequenceLimits.flat_law` specializes the scale to β.  The centered exponential bound gives uniform bounds for even moments of the normalized height.  Weak convergence then gives convergence of every fixed moment, and the GOE right tail precludes zero variance.  The proof still assumes existence of the GOE limit and its right tail, lower power growth and a centered exponential bound, the subsequential laws, the finite-time upper pressure estimate, and the two response estimates.
 
 ## Sources
 
