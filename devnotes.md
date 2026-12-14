@@ -42,7 +42,7 @@ If the next ring at site `i` reduces the cost by `dᵢ`, the reductions are nonn
 - [x] Bound the free score above its speed.
 - [x] Prove the horizontal mean and the doubling estimate.
 - [x] Prove Theorem 2.1, including both inequalities for the mean and the probability bound.
-- [ ] Complete the bounds on scores in Corollary 2.2.
+- [x] Complete the bounds on scores in Corollary 2.2.
 
 The survival probability decreases as the box grows.  Any box containing one successful word gives an integrable bound.  Dominated convergence gives the infinite-volume mean, and the two tail bounds pass to the limit.
 
@@ -65,6 +65,8 @@ For a fixed target, any path that first succeeds during a new interval uses a la
 The law of large numbers identifies the speed in [Corollary 2.2](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/kpz.tex#L343-L391).  If `b f(0,1) > 1`, the early bound for level `⌈bt⌉` decays exponentially at every site.  The depth bound restricts the endpoints to an interval of length proportional to time with exponentially small error.  Thus `M_t / t` exceeds `b` with probability tending to zero, which proves `v ≤ 1/f(0,1)`.  The reverse bound follows from the mean free passage time.
 
 For fixed displacement `x`, subadditivity and homogeneity give the chord inequality `b(f(x,a) − |x|) ≤ a(f(x,b) − |x|)` for `0 ≤ a ≤ b`.  Taking one of the levels to be `t g(x/t)` converts errors in score to errors in time.
+
+The score `passageScore i j ω` takes values in the natural numbers with an extra bottom element for an unreachable endpoint.  Under the almost-sure depth bound, comparison with an integer level is equivalent to arrival of the corresponding target.  The two rounded levels at each site have failure probability at most `2 t^{−(A+1)}` for large times.  The union bound costs at most `3t`.  At the origin the lower estimate with `A = 1` bounds the loss in the mean due to the exceptional event by a constant.
 
 ## Pressure
 

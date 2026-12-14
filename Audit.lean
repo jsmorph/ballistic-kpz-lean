@@ -71,3 +71,8 @@ import KPZ
 #print axioms KPZ.GOERightTail.integrable_exp
 #print axioms KPZ.GOERightTail.mgf_pos
 #print axioms KPZ.GOERightTail.laplace
+#print axioms KPZ.freeMean_rate
+#print axioms KPZ.interior_scores
+#print axioms KPZ.free_lower
+#print axioms KPZ.deficit_upper
+#print axioms KPZ.scores
