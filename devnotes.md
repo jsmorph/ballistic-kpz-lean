@@ -162,9 +162,15 @@ The [counting argument in §8](https://github.com/jameshstephens/ballistic-kpz/b
 
 At step `k`, choose `Λ = R^k` for a fixed integer `R` with `R f² > 1`.  The logarithm of the initial price grows sublinearly, so the width at level `y f^k` is at most `exp(−c k)`.  The error in Lemma 7.1 is `o(f^k)`.  Comparing at this width and using monotonicity of `v−g` gives the power bound by rounding `−log |a| / c` up to an integer.  `Separation.power_separation` uses Lemma 8.2, Proposition 8.3 at factor 1/4, and Proposition 8.4.
 
+The local estimate of §9 for nearby transverse marks uses a minimum of two roads.  The expected absolute error of approximating their signed charge difference from inputs in the box of radius 30 is at most 25β.  Conditional projection onto overlapping boxes permits removal of a strip when a route avoiding the strip approximates the cost in mean.
+
 ## One-point concentration
 
 In a finite box B with N rings, prepending one ring at the starting site increases the optimum by at least one.  Prepending any other ring cannot decrease the optimum.  For the history law, multiplying a word’s mass by its length gives t times the mass of the word without its first letter.  Consequently `t P(M=k) ≤ Cov(N, 1{M>k}) ≤ √(t |B|)/2` for the best score M in B.  This calculation needs one insertion position and no choice of insertion time.
+
+If a maximizing path cannot be realized in the box, it visits a boundary site.  For a total score of at least `n = ⌈vt−h⌉`, split there at score k, capped at n.  Before time `(k+2h)/v`, that prefix reaches the boundary early.  After that time, the suffix exceeds its predicted score by at least h.  The first comparison uses `T d(x/T) ≤ vs−k` whenever `f(x,k) ≤ s ≤ T`, proved by adding a vertical segment to reach T.  This avoids a time grid and a separate edge estimate.  A union bound over the two sites and n+1 scores yields failure probability `O(1/t)` when `2t d(R/(2t)) ≥ (v+3)h` and `h = C√(t log(2t))`.
+
+Power separation with exponent B gives this inequality at radius `⌈2t^(1−κ)⌉` for every `0 < κ < 1/(2B)`.  The finite-box probability bound gives the interval estimate by counting the possible integer heights.  At large times an interval about the mean of radius `t^(κ/2)/(8C)` has probability at most 1/2.  At bounded times the absence of a ring at the origin gives variance at least exp(−t).  This proves [Theorem 16.1](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/kpz.tex#L3616-L3626) under its stated shape hypothesis.
 
 ## Pressure
 
@@ -179,6 +185,8 @@ For `d(x) = v − g(x)`, the width at level `u` is the last point of `[0,1]` wit
 Inside any fixed cone of speed less than one, inaccessible pairs cost an exponentially small error in the mean.  The upper score bound gives a lower bound on the mean cost in terms of the shape deficit.  The planar exchange inequality for pairs gives discrete convexity after adding an exponentially small multiple of the squared displacement.
 
 The local passage bound follows from two estimates.  `WindowTail` controls all pairs in a square of side twice the rounded spatial width.  `PointTail` controls one pair at speed at most 1/2 and shape cost below t^(3/4).  The window estimate implies a doubling inequality for the shape deficit.  The planar comparison then bounds every pair between two cells using four pairs of corners and the costs within each cell.  A weighted sum over cells and interior concentration cover the rest of the cone.
+
+With lower power growth of β and a fixed factor K for which `4 w(t) ≤ w(t/K)` at all large t, nested grids at both ends of the interval give the upper half of `WindowTail` from `PointTail`.  The cell pressure bound supplies the lower half.  These scale and pointwise estimates remain open.
 
 In Proposition 37.1, the transition weight from a cell of possible starting sites to an endpoint cell bounds the exponential of the centered score of any path between them.  Splitting a maximizing path at one time cut and integrating over independent intervals bounds the expected weight on the whole interval.  Iteration gives `s ψ(q) ≤ log B` if the expected weights at time `s` sum to at most `B` over endpoint cells.
 
@@ -201,6 +209,8 @@ With an independent second interval, each realization fixes prices on a finite s
 For an anchored initial profile, stationarity and the price comparison on radius `r+D` give a price comparison after evolution on radius `r`.  The error is `3ε + 4(2r+1)δ` if `ε` bounds the initial discrepancy and `δ` bounds the expected loss from restricting initial sites to distance `D` under each law.  Both input bounds remain open.
 
 The comparison at the two ends of a spatial interval uses independent increments on the two outer pieces.  The covariance error for approximate localization follows by Hölder’s inequality from the `L²` error of the gain and `L⁴` errors of the height differences.
+
+The local passage estimate bounds the score from any site of a cell with a penalty proportional to the displacement.  Splitting the interval into halves extends this bound to the farthest visited site on any path.  The estimate requires `β(t) ≤ 0.8 β(2t)` for large t, which follows from regular variation at index one third.
 
 For the pinned Gaussian walk, the covariance with a localized gain stays constant once the cut contains the dependence interval.  A quadratic `L²` localization estimate then makes the covariance at the true gain converge as the radius increases.  The finite-radius error is `O(A³ W/R)` when `W ≤ K A²`.  The estimate still requires the localization bound.  Splitting two consecutive intervals and replacing the endpoint increments gives the doubling estimate at finite radius under the price, moment, and localization hypotheses of `cutCov_double`.
 

@@ -275,3 +275,15 @@ import KPZ
 #print axioms KPZ.Spread.first_ring
 #print axioms KPZ.Spread.rings_variance
 #print axioms KPZ.Spread.atom_bound
+#print axioms KPZ.Spread.exit_through
+#print axioms KPZ.Spread.CutGap.through
+#print axioms KPZ.Spread.confinement
+#print axioms KPZ.Spread.radius_gap
+#print axioms KPZ.Spread.atom_decay
+#print axioms KPZ.Spread.Concentration.variance
+#print axioms KPZ.power_spread
+#print axioms KPZ.Separation.PowerSeparated.spread
+#print axioms KPZ.Fields.local_of_point
+#print axioms KPZ.Response.path_cost_tails
+#print axioms KPZ.Local.compare_near
+#print axioms KPZ.Local.transverse
