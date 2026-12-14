@@ -93,13 +93,24 @@ For interval lengths changed from `tᵢ` to `uᵢ`, the likelihood has second mo
 For any tests on independent time intervals that persist under extension, split at the first witness.  Independence of the remaining intervals gives a bound of `p^d` for an ordered list of `d` tests of individual probability at most `p`.  The itinerary and multiplicity counts give a bound of `196^N` on the number of lists for `N` pieces.
 
 - [x] Prove that strip crossings of length at most `Cs` have probability tending to one for every fixed `C`.
-- [ ] Exclude fast crossings of a strip using disjoint trials and the tilted mean bound.
+- [x] Exclude fast crossings of a strip using disjoint trials and the tilted mean bound.
 - [x] Deduce the upper bound on the first rare length from the fast-strip estimate.
 - [x] Extend a crossing to coarser mesh times given the connecting paths.
-- [ ] Bound the probability of a missing mesh connection.
+- [x] Bound the probability of a missing mesh connection.
 - [x] Exclude a corner assuming the crossing estimates.
 
+For strips with prescribed start and end times, the proof uses at most `s` translated trials of length `n ≤ C s³` on a grid of independent intervals of duration between one half and one.  The initial paths to those strips cost at most `η j s` at trial `j`, except on a set of probability at most `6/s⁶`.  For any bound `D` on the time at which the last trial ends, let `f` be the nonnegative difference between the limiting tilted rate times the duration and the tilted mean.  A record maximum of `f(H) + δ H/(D+1)` occurs at some `H ≥ D`.  Then `f(H−k) ≤ f(H)+δ` for every `k ≤ D`.  On each first-success event, independent continuation to this common horizon bounds the expected gain.  A success probability bounded away from zero contradicts that bound as `s` increases.
+
+The first rare length lies below `s³` by time compression and above every fixed multiple of `s` for large scales.  At a record scale, each finer mesh interval has enough disjoint crossing trials to give a summable bound on the probability of missing any connection.  The extension argument uses at most 16 connections per level.  Summing their costs bounds the change in defect when moving both ends of a path to the coarser mesh.  The grid estimates in [§5](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/kpz.tex#L625-L966) suffice for Theorem 5.1.  The draft states the two strip lemmas for real times.
+
 For the witness count, divide each unit interval into `d` equal parts.  In a fixed box `B` up to integer time `n`, the probability of two or more rings in any one part is at most `n |B|²/d` after summing over all the parts.  On the complement, the cuts in the proof separate the witnesses.  Filling unused parts with empty histories rounds each test to a block of whole units.  The proof sends `d` to infinity before enlarging the box.
+
+## Penalized layers
+
+The bit at a site is one when the clock history of that site in the layer is nonempty.  The product of the pushforward laws gives independent layers.  Relabelling the sites commutes with taking these bits.
+
+- [ ] Prove the planar path comparison, shape convergence, and concentration estimates for the penalized graph.
+- [ ] Compare the penalized speed with the Poisson speed uniformly over bounded tilts.
 
 ## Gradient evolution
 
@@ -108,6 +119,8 @@ The [identity in §6](https://github.com/jameshstephens/ballistic-kpz/blob/66438
 Average the laws at `n²` grid points with spacing `1/n`.  A ring at one of two neighboring sites during a unit interval controls the corresponding sign of the gradient through the height increase there.  Summing over the grid telescopes, bounding the first moment of each coordinate uniformly.  This gives tightness and a weak subsequential limit with both spatial symmetries.  Truncating the height increase gives the upper bound `vt` on its expectation in the limit.
 
 The time averages converge along a subsequence to a stationary law.  On bounded functions of finitely many slopes, the expected effect of an extra interval of length at most `1/n` vanishes uniformly, since a change requires a ring at one of finitely many sites.  Reflection gives zero mean slope.  Applying a maximizing flat path to the pinned initial profile then gives a lower bound on the mean current by the flat mean.  Additivity and the mean speed limit give equality with `vt`.
+
+Applying the prospective-height identity to a finite product of updates gives reversal of the prospective score matrix.  The finite-depth bound identifies each matrix entry on the line.  Intersecting the sets of full measure proves the identity simultaneously on every countable family of specified intervals.
 
 ## Pressure
 
@@ -130,6 +143,10 @@ The same logarithmic error follows if the weights decay as `exp(−a|j|ʳ)` outs
 For a probability measure with `log P(X > x) ∼ −(2/3) x√x`, the event `X > q²` gives a lower bound for `log E exp(qX)` with leading term `q³/3`.  For `0 < a < 1`, the upper tail makes `exp((2a/3)(X−1)₊^{3/2})` integrable.  Young’s inequality gives a matching upper bound as `a` increases to one.  This proves the implication used in [§37](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/kpz.tex#L13175-L13294).  The GOE tail estimate remains open in Lean.
 
 If β grows at least as a positive power, the pressure bounds control second moments of the tilted exponentials.  Clipping at a fixed height transfers expectations through weak convergence.  Assuming the upper bound in Proposition 37.1, taking the slab duration to infinity then identifies every subsequential coefficient as ∛3 and gives `n ψ(z/β(n)) → z³`.  Inversion gives `β(un)/β(n) → ∛u`.  The lower inequality in Proposition 37.1 follows from the supremum formula for pressure.
+
+## Prices and covariance
+
+The expected maximum of three shifted coordinates and zero controls the product of their three clipped residuals.  On a cubic grid of prices, a diagonal difference of the maximum bounds indicators of the lower orthants.  Summation cancels the interior terms.  Passing to the limit gives an error of at most `24 H² ε` on the triple product for clipping level `H` and uniform price error `ε`.  Introducing an independent copy bounds the effect of clipping on the covariance of the first coordinate with the squared difference of the other two.  For sixth moments bounded by `K`, the total covariance error is at most `384 H² ε + 128 K/H³`.
 
 ## Fixed coefficient
 

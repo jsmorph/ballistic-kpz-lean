@@ -14,17 +14,17 @@ James Stephens directed the work.  [Theorem 1.1](https://github.com/jameshstephe
 - [x] Prove [Theorem 2.1](KPZ/MeanPassageTimes.lean) on passage times and [Corollary 2.2](KPZ/Scores.lean) on interior scores, free tails, and the mean deficit.
 - [x] Prove [$v\ge 1.951157$](KPZ/SpeedBound.lean) using 2,273 states (§3).  The stronger 511,958-state bound remains open.
 - [x] Prove [Proposition 4.1](KPZ/EdgeGap.lean), including $g(a)+|a|\le v(1)<2.94<v+1$.
-- [ ] Prove interior differentiability (§5).  Lean proves [the dual formula](KPZ/TiltDual.lean) and [excludes corners](KPZ/Witness/NoCorner.lean) given the crossing estimates.
+- [x] Prove [Theorem 5.1](KPZ/InteriorDifferentiability.lean) on interior differentiability of $g$ and $v(p)>v(0)$ for $p\ne0$.
 - [x] Construct [stationary mean-zero slopes with current $v$](KPZ/Equilibrium/Theorem.lean) (Theorem 6.1).
 - [ ] Control deviations from the optimal direction (§§7–16).
 - [x] Prove the [pressure limit](KPZ/Pressure.lean) and bound its [inverse scale](KPZ/Quadratic.lean) by $v\sqrt{s}$ (§17).
 - [ ] Compare fluctuation scales and prove tail bounds (§§17–18).  Lean proves the [width inequalities](KPZ/Calibration/SpatialWidth.lean).
-- [ ] Construct limiting passage fields and stationary profiles (§§19–21).
+- [ ] Construct limiting passage fields and stationary profiles (§§19–21).  Lean proves [score reversal](KPZ/Reversal/Scores.lean) on countable families of interval histories.
 - [ ] Prove the meeting and exchange estimates (§§22–30).
 - [ ] Identify the stationary spatial law as Brownian (§§31–32).
 - [ ] Derive the GOE limit with moments in standard deviation units (§§33–36).
 - [x] Derive the [pressure error and regular variation](KPZ/Calibration/Reduction.lean) (§37) from the [local passage estimate](KPZ/Calibration/LocalKernel.lean), the standardized law and scale ratios, and the GOE upper tail.
-- [ ] Prove the Gaussian response asymptotic and doubling estimate (§§38–39).
+- [ ] Prove the Gaussian response asymptotic and doubling estimate (§§38–39).  Lean proves the [covariance bound from comparisons of expected maxima](KPZ/Response/CovarianceTail.lean).
 - [x] Deduce the [fixed coefficient](KPZ/FixedCoefficient.lean) $a^3=\kappa V_*^2/8$ and transfer all moments from the intrinsic limit, regular variation, monotonicity, and the response estimates.
 
 ## Proof dependencies
@@ -46,11 +46,12 @@ flowchart TD
     dual["Proved · §5<br/>Dual formula for v(p)<br/>and supporting lines"]:::proved
     trial["Proved · §5<br/>Strip independence, short<br/>crossings, and time compression"]:::proved
     count["Proved · §5<br/>Ordered witness count"]:::proved
-    fast["Open · Lemma 5.2<br/>Fast crossings at fixed times"]:::pending
-    records["Conditional proof · §5<br/>Rare lengths and extension<br/>to mesh times"]:::conditional
-    freeFast["Open · Lemma 5.3<br/>Fast crossings at arbitrary times"]:::pending
-    geometry["Conditional proof · Theorem 5.1<br/>Exclusion of corners"]:::conditional
+    fast["Proved · §5<br/>Fast crossings on equal time steps"]:::proved
+    records["Proved · §5<br/>Rare lengths and extension<br/>to mesh times"]:::proved
+    freeFast["Proved · §5<br/>Fast crossings between<br/>arbitrary grid times"]:::proved
+    geometry["Proved · Theorem 5.1<br/>Interior differentiability<br/>and strict tilt bound"]:::proved
     equilibrium["Proved · Theorem 6.1<br/>Stationary mean-zero slopes<br/>and current v"]:::proved
+    bits["Proved · §7<br/>Clock coupling for bit layers"]:::proved
     direction["Open · §§7–16<br/>Path comparisons and<br/>directional separation"]:::pending
     freeTail["Proved · §2<br/>Free upper tail"]:::proved
     pressure["Proved · §17<br/>Pressure and β(s) ≤ v√s"]:::proved
@@ -59,6 +60,7 @@ flowchart TD
     scales["Open · §§17–18<br/>Scale comparisons<br/>and fluctuation bounds"]:::pending
     far["Proved · §20<br/>Score deficit for speeds above 0.99"]:::proved
     local["Open · §20<br/>Local passage estimate"]:::pending
+    reversal["Proved · §19<br/>Reversal of score matrices<br/>on countable interval families"]:::proved
     fields["Open · §§19–21<br/>Limiting passage fields,<br/>stationary profiles, and mixing"]:::pending
     exchange["Open · §§22–30<br/>Meeting and exchange estimates"]:::pending
     brownian["Open · §§31–32<br/>Brownian spatial law<br/>and variance rate V∗"]:::pending
@@ -81,13 +83,15 @@ flowchart TD
     records & fast --> freeFast
     freeFast & count & dual --> geometry
     speed --> equilibrium
-    geometry & edgeGap --> direction
+    clocks --> bits
+    geometry & edgeGap & bits --> direction
     product --> direction & scales
     profile & pressure --> width
     direction & width --> scales
     edgeGap --> far
     scales --> local
-    scales & equilibrium & local & far --> fields
+    flow & scores --> reversal
+    scales & equilibrium & local & far & reversal --> fields
     fields --> exchange --> brownian
 
     matrix["Proved<br/>GOE matrix model and<br/>uniqueness of any edge limit"]:::proved
@@ -99,6 +103,7 @@ flowchart TD
     finite["Conditional proof · Proposition 37.1<br/>Logarithmic pressure error"]:::conditional
     calibration["Conditional proof · §37<br/>GOE law at the intrinsic scale<br/>and regular variation of index 1/3"]:::conditional
     prices["Open · §38<br/>Gaussian comparison of<br/>expected maxima"]:::pending
+    covariance["Proved · §39<br/>Covariance bound from<br/>price and sixth moment bounds"]:::proved
     response["Open · §39<br/>Response asymptotic<br/>and doubling bound"]:::pending
     coefficient["Conditional proof · §39<br/>Fixed coefficient a³ = κ V∗² / 8<br/>and transfer of all moments"]:::conditional
     target["Open · Theorem 1.1<br/>Flat GOE limit at scale ∛t<br/>with all fixed moments"]:::goal
@@ -110,7 +115,7 @@ flowchart TD
     tail --> laplace
     pressure & comparison & tail & local & far --> finite
     comparison & laplace & finite --> calibration
-    prices & calibration --> response
+    prices & calibration & covariance --> response
     calibration & response & scales --> coefficient
     coefficient --> target
 

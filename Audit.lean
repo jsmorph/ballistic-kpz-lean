@@ -156,3 +156,17 @@ import KPZ
 #print axioms KPZ.Calibration.StandardLaw.flat_law_of_local
 #print axioms KPZ.trial_misses
 #print axioms KPZ.stripProb_shift
+#print axioms KPZ.regular_horizon
+#print axioms KPZ.RegularHorizon.bound
+#print axioms KPZ.approach
+#print axioms KPZ.trial_inequality
+#print axioms KPZ.fast_strip
+#print axioms KPZ.Packing.mesh_good
+#print axioms KPZ.Records.free_records
+#print axioms KPZ.no_corner
+#print axioms KPZ.interior_differentiability
+#print axioms KPZ.score_reversal_family
+#print axioms KPZ.Penalty.bits_law
+#print axioms KPZ.Penalty.relabel_layer
+#print axioms KPZ.Response.PricesClose.residual_triple
+#print axioms KPZ.Response.PricesClose.covariance
