@@ -119,6 +119,10 @@ Each crossing of two diagonals gives a common vertex.  Returning along the other
 
 For [Lemma 7.1](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/kpz.tex#L1088-L1168), split a path at the first jump from an empty site.  The preceding part lifts to a Poisson path.  For each possible cut, the histories before the jump and the bit layers after it are independent.  Summing the point weights from §5 over displacement and score gives a factor `K ≤ 2(1+(1+v)/ε)²`.  The exponential moment of the tilted maximum over `n` layers is at most `K(A+KB)ⁿ`, with `A = exp((exp(z v(p)+ε)−1)τ)` and `B = 2 exp(z(|p|−Λ))`.  The geometric sum over cut times proves the bound by induction, avoiding a count of complete jump records.  For `z = 100 log(Λ)/Λ` and `ε = z²`, the correction `KB` is at most `z² τ` eventually, uniformly on bounded tilts.  Jensen’s inequality and support lines give the two upper estimates.
 
+For the lower estimate, use `Λ^11` layers in time `Λ`.  A Poisson path in the box of radius `10Λ` lifts whenever the box contains at most one ring per layer.  The short path estimate and the bound on multiple rings give failure probability at most `(C+442)/Λ³`.  A fallback path pays at most `Λ|x|`.  Taking expectations bounds the loss on the grid.  Concavity and the interior slope bound for `g` then give uniform error `O(√(log Λ / Λ))`.  The speed bounds of §§3–4 leave a gap greater than 0.006 at velocity 199/200, so the penalized gap eventually exceeds 1/200.
+
+The additive correction uses the averages of minimum charges with a free endpoint.  For each edge, the differences of the averages have bounded first moments.  A common ultrafilter gives weak limits as signed measures on the compact product of bits.  The densities of the absolutely continuous parts preserve linearity and order.  The one-sided bounds give nonnegative means.  Comparison with the shape along vertical paths forces the vertical mean to vanish, and opposite moves give the two other means.  At a crossing, the smaller incoming corrected charge defines the value.  The resulting defect is nonnegative almost surely on all finite directed paths.
+
 - [ ] Prove the planar path comparison, shape convergence, and concentration estimates for the penalized graph.
 - [ ] Compare the penalized speed with the Poisson speed uniformly over bounded tilts.
 
@@ -134,7 +138,7 @@ Applying the prospective-height identity to a finite product of updates gives re
 
 For any finite set of real endpoints, the consecutive intervals carry independent clock histories.  Joining adjacent histories preserves their law.  Refining a partition therefore preserves each finite joint distribution.  The projective limit defines histories on all real intervals, including intervals before time zero.  Its increments on disjoint intervals are independent.  Concatenation holds almost surely at each fixed cut.  The finite partitions determine the joint law uniquely.  Reversing each history and reflecting all times gives a common reversed clock process.
 
-To include stationary slopes, start at the first endpoint of a finite partition with the stationary law of Theorem 6.1.  Invariance under evolution makes these laws consistent under refinement, including when the initial time moves earlier.  At each deterministic time the state and the entire future clock process have product law.
+To include stationary slopes, start at the first endpoint of a finite partition with the stationary law of Theorem 6.1.  Invariance under evolution makes these laws consistent under refinement, including when the initial time moves earlier.  At each deterministic time the state and the entire future clock process have product law.  Pinning the height at the origin and subtracting `vt` gives centered increments.  Over a fixed interval the reversed kernel realizes the variational maximum.  The set of maximizing starts is finite almost surely by the path depth bound.
 
 ## Pressure
 
@@ -167,6 +171,8 @@ With an independent second interval, each realization fixes prices on a finite s
 For an anchored initial profile, stationarity and the price comparison on radius `r+D` give a price comparison after evolution on radius `r`.  The error is `3ε + 4(2r+1)δ` if `ε` bounds the initial discrepancy and `δ` bounds the expected loss from restricting initial sites to distance `D` under each law.  Both input bounds remain open.
 
 The comparison at the two ends of a spatial interval uses independent increments on the two outer pieces.  The covariance error for approximate localization follows by Hölder’s inequality from the `L²` error of the gain and `L⁴` errors of the height differences.
+
+For the pinned Gaussian walk, the covariance with a localized gain stays constant once the cut contains the dependence interval.  A quadratic `L²` localization estimate then makes the covariance at the true gain converge as the radius increases.  The finite-radius error is `O(A³ W/R)` when `W ≤ K A²`.  The estimate still requires the localization bound.
 
 ## Fixed coefficient
 

@@ -16,7 +16,7 @@ James Stephens directed the work.  [Theorem 1.1](https://github.com/jameshstephe
 - [x] Prove [Proposition 4.1](KPZ/EdgeGap.lean), including $g(a)+|a|\le v(1)<2.94<v+1$.
 - [x] Prove [Theorem 5.1](KPZ/InteriorDifferentiability.lean) on interior differentiability of $g$ and $v(p)>v(0)$ for $p\ne0$.
 - [x] Construct [stationary mean-zero slopes with current $v$](KPZ/Equilibrium/Theorem.lean) (Theorem 6.1).
-- [ ] Control deviations from the optimal direction (§§7–16).  Lean proves the [penalized speed limit](KPZ/MeshSpeed.lean), [upper bounds of Lemma 7.1](KPZ/MeshUpper.lean), and [quadrangle inequality](KPZ/Penalty/Planar.lean).
+- [ ] Control deviations from the optimal direction (§§7–16).  Lean proves the [penalized speed limit](KPZ/MeshSpeed.lean), [Lemma 7.1 on shape comparison](KPZ/MeshComparison.lean), and [quadrangle inequality](KPZ/Penalty/Planar.lean).
 - [x] Prove the [pressure limit](KPZ/Pressure.lean) and bound its [inverse scale](KPZ/Quadratic.lean) by $v\sqrt{s}$ (§17).
 - [ ] Compare fluctuation scales and prove tail bounds (§§17–18).  Lean proves the [width inequalities](KPZ/Calibration/SpatialWidth.lean).
 - [ ] Construct limiting passage fields and stationary profiles (§§19–21).  Lean constructs [stationary slopes with independent future clocks](KPZ/Intervals/Future.lean) and proves [score reversal](KPZ/Intervals/Symmetry.lean) on countable interval families.
@@ -57,7 +57,8 @@ flowchart TD
     mesh["Proved · §7<br/>Concave penalized shape and<br/>tilted speed in L¹"]:::proved
     planar["Proved · §7<br/>Planar path exchange and<br/>quadrangle inequality"]:::proved
     meshUpper["Proved · Lemma 7.1, upper bounds<br/>Comparison with Poisson speeds"]:::proved
-    meshLower["Open · Lemma 7.1, lower bound<br/>Shape comparison and gap"]:::pending
+    meshLower["Proved · Lemma 7.1<br/>Shape comparison and<br/>dΛ(199/200) ≥ 1/200 eventually"]:::proved
+    defect["Proved · §7<br/>Additive correction and<br/>nonnegative path charges"]:::proved
     direction["Open · §§7–16<br/>Path comparisons and<br/>directional separation"]:::pending
     freeTail["Proved · §2<br/>Free upper tail"]:::proved
     pressure["Proved · §17<br/>Pressure and β(s) ≤ v√s"]:::proved
@@ -69,6 +70,7 @@ flowchart TD
     reversal["Proved · §19<br/>Reversal of score matrices<br/>on countable interval families"]:::proved
     intervals["Proved · §19<br/>Clock histories with independent<br/>increments on real intervals"]:::proved
     joint["Proved · §19<br/>Two-sided stationary slopes<br/>and independent future clocks"]:::proved
+    stationaryH["Proved · §19<br/>Centered stationary height,<br/>variational formula, and maximizers"]:::proved
     fields["Open · §§19–21<br/>Limiting passage fields,<br/>stationary profiles, and mixing"]:::pending
     exchange["Open · §§22–30<br/>Meeting and exchange estimates"]:::pending
     brownian["Open · §§31–32<br/>Brownian spatial law<br/>and variance rate V∗"]:::pending
@@ -96,8 +98,9 @@ flowchart TD
     graphMean & differences --> mesh
     graphMean --> planar
     mesh & dual --> meshUpper
-    scores & edgeGap & meshUpper --> meshLower
-    geometry & planar & meshLower --> direction
+    scores & count & edgeGap & meshUpper --> meshLower
+    planar & mesh --> defect
+    geometry & defect & meshLower --> direction
     product --> direction & scales
     profile & pressure --> width
     direction & width --> scales
@@ -106,7 +109,8 @@ flowchart TD
     clocks --> intervals
     flow & scores & intervals --> reversal
     equilibrium & intervals --> joint
-    scales & joint & local & far & reversal --> fields
+    joint & reversal --> stationaryH
+    scales & stationaryH & local & far --> fields
     fields --> exchange --> brownian
 
     matrix["Proved<br/>GOE matrix model and<br/>uniqueness of any edge limit"]:::proved
@@ -120,6 +124,7 @@ flowchart TD
     prices["Open · §38<br/>Gaussian comparison of<br/>expected maxima"]:::pending
     preserve["Conditional proof · §39<br/>Preservation of prices from<br/>initial comparison and localization"]:::conditional
     covariance["Proved · §39<br/>Covariance error rate from<br/>price and sixth moment bounds"]:::proved
+    cuts["Conditional proof · §39<br/>Gaussian covariance limit<br/>from localization in L²"]:::conditional
     response["Open · §39<br/>Response asymptotic<br/>and doubling bound"]:::pending
     coefficient["Conditional proof · §39<br/>Fixed coefficient a³ = κ V∗² / 8<br/>and transfer of all moments"]:::conditional
     target["Open · Theorem 1.1<br/>Flat GOE limit at scale ∛t<br/>with all fixed moments"]:::goal
@@ -132,7 +137,8 @@ flowchart TD
     pressure & comparison & tail & local & far --> finite
     comparison & laplace & finite --> calibration
     prices & equilibrium & scales --> preserve
-    preserve & prices & calibration & covariance --> response
+    scales --> cuts
+    cuts & preserve & prices & calibration & covariance --> response
     calibration & response & scales --> coefficient
     coefficient --> target
 
