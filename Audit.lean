@@ -269,3 +269,9 @@ import KPZ
 #print axioms KPZ.Response.JointLimits.response_asymptotic
 #print axioms KPZ.Calibration.StandardLaw.fixed_scales
 #print axioms KPZ.Calibration.StandardLaw.flat_law_of_joint
+#print axioms KPZ.Fields.local_kernel
+#print axioms KPZ.Road.rule_floor
+#print axioms KPZ.Road.price_floor
+#print axioms KPZ.Spread.first_ring
+#print axioms KPZ.Spread.rings_variance
+#print axioms KPZ.Spread.atom_bound

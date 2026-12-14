@@ -1,7 +1,7 @@
 module
 
 public import KPZ.Separation.Jump
-public import KPZ.Road.Rewidth
+public import KPZ.Road.Floor
 
 @[expose] public section
 
@@ -26,18 +26,13 @@ theorem choose_discount (hK : 200 ≤ K) (hL : 2 ≤ L) (hC : (L:ℝ) ≤ C) :
   rw [lt_div_iff₀ (by positivity)] at ht hi
   exact ⟨m,f,hm.le,hf,hu,ht,by rw [mul_comm]; exact hi.le⟩
 
-def PriceFloor (s : ℝ) (M : ℕ) : Prop :=
-  ∃ b K : ℝ, 0 < b ∧ ∀ᶠ Λ : ℕ in atTop, ∀ n w, Admissible M n w →
-    K ≤ n*w → b ≤ price Λ s n w
-
-/-- Theorem 8.1 given the price floor and Propositions 8.3–8.4.
+/-- Theorem 8.1 given Propositions 8.3–8.4.
 Only the improvement at factor 1/4 is needed. -/
 theorem power_separation (hs : Parameters s M)
-    (hf : PriceFloor s M)
     (hi : ∃ K : ℝ, 200 ≤ K ∧ ∀ᶠ Λ : ℕ in atTop, Improvement s M K Λ)
     (hp : TwoPeriods s M Λ₀) :
     PowerSeparated := by
-  obtain ⟨b,U,hb,hu⟩ := hf
+  obtain ⟨b,U,hb,hu⟩ := price_floor hs
   obtain ⟨K,hK,hi⟩ := hi
   have hk : 0 < K := by linarith
   let δ := 1/(100*K)

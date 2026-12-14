@@ -16,9 +16,9 @@ James Stephens directed the work.  [Theorem 1.1](https://github.com/jameshstephe
 - [x] Prove [Proposition 4.1](KPZ/EdgeGap.lean), including $g(a)+|a|\le v(1)<2.94<v+1$.
 - [x] Prove [Theorem 5.1](KPZ/InteriorDifferentiability.lean) on interior differentiability of $g$ and $v(p)>v(0)$ for $p\ne0$.
 - [x] Construct [stationary mean-zero slopes with current $v$](KPZ/Equilibrium/Theorem.lean) (Theorem 6.1).
-- [ ] Control deviations from the optimal direction (§§7–16).  Lean proves [Lemma 7.1](KPZ/MeshComparison.lean).  [Theorem 8.1](KPZ/Separation/Power.lean) follows from the price floor and Propositions 8.3–8.4.
+- [ ] Control deviations from the optimal direction (§§7–16).  Lean proves [Lemma 7.1](KPZ/MeshComparison.lean) and [Lemma 8.2](KPZ/Road/Floor.lean).  [Theorem 8.1](KPZ/Separation/Power.lean) follows from Propositions 8.3–8.4.
 - [x] Prove the [pressure limit](KPZ/Pressure.lean) and bound its [inverse scale](KPZ/Quadratic.lean) by $v\sqrt{s}$ (§17).
-- [ ] Compare fluctuation scales and prove tail bounds (§§17–18).  Lean proves the [width inequalities](KPZ/Calibration/SpatialWidth.lean).
+- [ ] Compare fluctuation scales and prove tail bounds (§§17–18).  Lean proves the [width inequalities](KPZ/Calibration/SpatialWidth.lean) and reduces the [local passage estimate](KPZ/Fields/LocalKernel.lean) to two tail bounds.
 - [ ] Construct limiting passage fields and stationary profiles (§§19–21).  Lean constructs [stationary heights](KPZ/Intervals/Variational.lean) and derives [first-moment bounds](KPZ/Fields/FirstMoment.lean) from the local passage estimate.
 - [ ] Prove the meeting and exchange estimates (§§22–30).
 - [ ] Identify the stationary spatial law as Brownian (§§31–32).
@@ -62,10 +62,11 @@ flowchart TD
     periods["Proved · §8<br/>Period charges, cancellation,<br/>and grouping of local paths"]:::proved
     fixedPrice["Proved · Lemma 8.2(ii)<br/>Price bounds for fixed<br/>and increasing penalties"]:::proved
     influence["Proved · Lemma 8.2(i)<br/>Uniform vacancy bound and<br/>covariance inequality"]:::proved
-    floor["Open · Lemma 8.2(i)<br/>Uniform price floor"]:::pending
+    floor["Proved · Lemma 8.2(i)<br/>Price ≥ 1/24120000"]:::proved
     resize["Proved · Lemma 8.2(iii)<br/>Change of width with C = 3L"]:::proved
     direction["Open · §§8–15<br/>Improvement and comparison<br/>at two periods"]:::pending
     separation["Conditional proof · Theorem 8.1<br/>Shape separation from<br/>the price inequalities"]:::conditional
+    atom["Proved · §16<br/>Single-score probability<br/>in a finite box"]:::proved
     spread["Open · Theorem 16.1<br/>Concentration function and<br/>variance lower bound"]:::pending
     freeTail["Proved · §2<br/>Free upper tail"]:::proved
     pressure["Proved · §17<br/>Pressure and β(s) ≤ v√s"]:::proved
@@ -74,7 +75,7 @@ flowchart TD
     scales["Open · §§17–18<br/>Scale comparisons<br/>and fluctuation bounds"]:::pending
     far["Proved · §20<br/>Score deficit for speeds above 0.99"]:::proved
     meanCost["Proved · §18<br/>Mean cost lower bound and<br/>convexity after correction"]:::proved
-    local["Open · §20<br/>Local passage estimate"]:::pending
+    local["Conditional proof · §20<br/>Local passage estimate from<br/>window and pointwise tails"]:::conditional
     reversal["Proved · §19<br/>Reversal of score matrices<br/>on countable interval families"]:::proved
     intervals["Proved · §19<br/>Clock histories with independent<br/>increments on real intervals"]:::proved
     joint["Proved · §20<br/>Two-sided stationary slopes<br/>and independent future clocks"]:::proved
@@ -118,7 +119,8 @@ flowchart TD
     product --> direction & scales
     profile & pressure --> width
     direction & fixedPrice & meshLower & floor & resize --> separation
-    separation & scores --> spread
+    paths & clocks --> atom
+    separation & scores & atom --> spread
     spread & width --> scales
     edgeGap --> far
     scores & width --> meanCost
