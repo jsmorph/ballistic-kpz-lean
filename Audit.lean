@@ -1,0 +1,14 @@
+import KPZ
+
+#print axioms KPZ.word_bound
+#print axioms KPZ.height_stabilizes
+#print axioms KPZ.duality
+#print axioms KPZ.height_pow_integrable
+#print axioms KPZ.mean_speed
+#print axioms KPZ.height_speed_L1
+#print axioms KPZ.height_speed_probability
+#print axioms KPZ.GOE.largest_isGreatest
+#print axioms KPZ.GOE.measurable_edge
+#print axioms KPZ.goe_unique
+#print axioms KPZ.FlatLimit.mean_expansion
+#print axioms KPZ.FlatLimit.variance_expansion
