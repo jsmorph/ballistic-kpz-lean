@@ -80,6 +80,12 @@ Lean generates the 2,273 rows at elaboration.  The kernel checks the initial sta
 
 For slope one, write `F(r,x)` for the best score plus endpoint from site `x` through the remaining rings `r`.  The invariant in [§4](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/kpz.tex#L463-L624) has a backward formulation.  For each active offset `j` the comparison bound `a(j)` satisfies `F(r,x) ≥ a(j) + F(r,x+j)`.  At a ring of the current site, choose a maximizing move with ties resolved in the order stay, right, left.  This move survives and preserves the invariant.  At all other rings, the update preserves the same inequality.
 
+The kernel checks positivity and the weighted transition inequality on 5,329 states.  The proof sums over histories in a finite box, counting the tilted value only when the box contains a window of radius `depth + 3` about the starting point.  This condition passes to every continuation because a decision consumes at least one unit of depth.  The window contains all seven clocks in the transition inequality.  Poisson summation gives the exponential moment bound.  At almost every clock history the window condition holds for every large box.  Fatou’s lemma gives the bound on the line.
+
+## Gradient evolution
+
+The [identity in §6](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/kpz.tex#L967-L1014) is `B Uᵢ = Uᵢᵀ B`, where `B` assigns each site its height after a prospective ring.  For almost every clock history, a finite box determines each output height for all initial profiles.  This proves continuity in the product topology.  Pinning an initial height at zero recovers heights from gradients up to an additive constant.  Composition, translation, and reflection therefore pass to the gradient laws.
+
 ## Pressure
 
 The [definition in §17](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/kpz.tex#L3741-L3769) uses the centered seed score.  The proof of `super_rate` applies to the mean and the logarithm of the uncentered exponential moment.  Both are nonnegative and superadditive.  Subtracting the speed term after dividing by time gives the pressure.  Jensen’s inequality and the single-site Poisson law give its two lower bounds.
@@ -89,6 +95,8 @@ Convexity follows by dividing each exponential by its expectation before applyin
 For any positive `ε`, summing the free score probabilities with tilt `v(z+ε)` bounds the partition function at `z` by a geometric sum times `exp(t(exp(v(z+ε)) − 1))`.  Taking the limit in time and then in `ε` gives `ψ(z) ≤ exp(vz) − 1 − vz`.  In particular `ψ(z) ≤ (vz)²` for `0 ≤ vz ≤ 1`, so `β(s) ≤ v√s` for `s ≥ 1`.
 
 In Proposition 37.1, the transition weight from a cell of possible starting sites to an endpoint cell bounds the exponential of the centered score of any path between them.  Splitting a maximizing path at one time cut and integrating over independent intervals bounds the expected weight on the whole interval.  Iteration gives `s ψ(q) ≤ log B` if the expected weights at time `s` sum to at most `B` over endpoint cells.
+
+The upper inequality follows from lower power growth of β, a positive probability of reaching all sites of a cell near the predicted height, and an exponential bound on the range of paths with small deficit.  Prepending an independent interval bounds nearby cells.  The range estimate makes the contribution from distant cells summable.  The resulting factor grows at most linearly in duration, so the logarithmic error is at most `C log(2T)`.
 
 ## GOE exponential moments
 

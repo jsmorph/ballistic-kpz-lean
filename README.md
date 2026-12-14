@@ -15,15 +15,15 @@ James Stephens directed the work.  [Theorem 1.1](https://github.com/jameshstephe
 - [x] Prove [Theorem 2.1](KPZ/MeanPassageTimes.lean) on mean passage times and concentration.
 - [x] Prove [Corollary 2.2](KPZ/Scores.lean) on simultaneous interior scores, free tails, and the mean deficit.
 - [x] Prove [$v\ge 1.951157$](KPZ/SpeedBound.lean) using 2,273 states (§3).  The stronger 511,958-state bound remains open.
-- [ ] Prove the edge gap and interior differentiability (§§4–5).  The [tilted path tests](KPZ/TiltChoice.lean) preserve a maximizing path.
-- [ ] Construct equilibrium and control deviations from the optimal direction (§§6–16).
+- [ ] Prove the edge gap and interior differentiability (§§4–5).  The [tilted exponential moment](KPZ/TiltReflection.lean) is proved.
+- [ ] Construct equilibrium and control deviations from the optimal direction (§§6–16).  The [gradient evolution](KPZ/Equilibrium/Symmetry.lean) preserves spatial symmetries.
 - [x] Prove the [pressure limit](KPZ/Pressure.lean) and bound its [inverse scale](KPZ/Quadratic.lean) by $v\sqrt{s}$ (§17).
 - [ ] Compare fluctuation scales and prove tail bounds (§§17–18).
 - [ ] Construct limiting passage fields and stationary profiles (§§19–21).
 - [ ] Prove the meeting and exchange estimates (§§22–30).
 - [ ] Identify the stationary spatial law as Brownian (§§31–32).
 - [ ] Derive the GOE limit with moments in standard deviation units (§§33–36).
-- [ ] Prove the finite-time pressure bound (§37).  [Calibration and regular variation](KPZ/Calibration/Identification.lean) follow given this bound, lower power growth of $\beta$, subsequential laws, and the GOE upper tail.
+- [x] Derive [the pressure error](KPZ/Calibration/FinitePressure.lean) and [regular variation](KPZ/Calibration/Identification.lean) (§37) from the open estimates on growth, crossings, path range, subsequential laws, and the GOE upper tail.
 - [ ] Prove the Gaussian response asymptotic and doubling estimate (§§38–39).
 - [x] Deduce the [fixed coefficient](KPZ/FixedCoefficient.lean) $a^3=\kappa V_*^2/8$ and transfer all moments from the intrinsic limit, regular variation, monotonicity, and the response estimates.
 
@@ -40,6 +40,8 @@ flowchart TD
     profile["Proved · §2<br/>v = 1/f(0,1), concavity of g<br/>and chord bounds"]:::proved
     scores["Proved · Corollary 2.2<br/>Interior scores, free lower tail<br/>and mean deficit"]:::proved
     cycle["Proved · §3, first row<br/>v ≥ 1.951157"]:::proved
+    tilt["Proved · §4<br/>Tilted moment bound<br/>5,329 states"]:::proved
+    flow["Proved · §6<br/>Gradient evolution and<br/>spatial symmetries"]:::proved
     geometry["Open · §§4–5<br/>Edge gap and differentiability"]:::pending
     equilibrium["Open · §6<br/>Equilibrium at zero mean slope"]:::pending
     direction["Open · §§7–16<br/>Path comparisons and<br/>directional separation"]:::pending
@@ -56,7 +58,9 @@ flowchart TD
     box --> split & freeTail
     split --> shape
     speed --> freeTail & cycle
-    cycle --> geometry
+    paths --> tilt & flow
+    flow --> equilibrium
+    cycle & tilt --> geometry
     freeTail --> pressure
     shape & speed --> profile
     profile & freeTail --> scores
@@ -73,7 +77,7 @@ flowchart TD
     airy["Open · External<br/>Directed landscape and<br/>Airy maximum identity"]:::pending
     comparison["Open · §§33–36<br/>Flat GOE law in standard<br/>deviation units, with moments"]:::pending
     laplace["Conditional proof · §37<br/>log E exp(qξ₁) ∼ q³/3"]:::conditional
-    finite["Open · Proposition 37.1<br/>Logarithmic pressure error"]:::pending
+    finite["Conditional proof · Proposition 37.1<br/>Logarithmic pressure error"]:::conditional
     calibration["Conditional proof · §37<br/>GOE law at the intrinsic scale<br/>and regular variation of index 1/3"]:::conditional
     prices["Open · §38<br/>Gaussian comparison of<br/>expected maxima"]:::pending
     response["Open · §39<br/>Response asymptotic<br/>and doubling bound"]:::pending

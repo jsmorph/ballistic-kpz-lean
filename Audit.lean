@@ -94,3 +94,16 @@ import KPZ
 #print axioms KPZ.Calibration.cell_pressure
 #print axioms KPZ.Tilt.Good.choice
 #print axioms KPZ.Tilt.Good.off
+#print axioms KPZ.Tilt.tilt_bound
+#print axioms KPZ.Tilt.Bound.test
+#print axioms KPZ.Tilt.Bound.exponential
+#print axioms KPZ.tilted_growth
+#print axioms KPZ.profile_continuous
+#print axioms KPZ.dual_bound
+#print axioms KPZ.Equilibrium.prospective_update
+#print axioms KPZ.Equilibrium.continuous_flow
+#print axioms KPZ.Equilibrium.flow_join
+#print axioms KPZ.Equilibrium.flat_growth
+#print axioms KPZ.Calibration.Crossing.lower
+#print axioms KPZ.Calibration.RangeControl.far
+#print axioms KPZ.Calibration.finite_pressure_estimate
