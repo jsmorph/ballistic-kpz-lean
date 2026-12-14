@@ -60,3 +60,8 @@ import KPZ
 #print axioms KPZ.shape_smul
 #print axioms KPZ.mean_shape
 #print axioms KPZ.mean_passage_times
+#print axioms KPZ.speed_eq
+#print axioms KPZ.profile_max
+#print axioms KPZ.profile_concave
+#print axioms KPZ.chord_left
+#print axioms KPZ.chord_right

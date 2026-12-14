@@ -13,7 +13,7 @@ James Stephens directed the work.  [Theorem 1.1](https://github.com/jameshstephe
 - [x] Define the [Gaussian matrix edge law](KPZ/GOE.lean) and prove uniqueness of its limit.
 - [ ] Prove existence and nondegeneracy of the GOE limit.
 - [x] Prove [Theorem 2.1](KPZ/MeanPassageTimes.lean) on mean passage times and concentration.
-- [ ] Complete Corollary 2.2 on interior scores.  The [free upper tail](KPZ/FreeTail.lean) is proved.
+- [ ] Complete Corollary 2.2 on interior scores.  The [profile](KPZ/Profile.lean) and [free upper tail](KPZ/FreeTail.lean) are proved.
 - [ ] Prove the speed bound, edge gap, and interior differentiability (§§3–5).
 - [ ] Construct equilibrium and control deviations from the optimal direction (§§6–16).
 - [x] Prove the [pressure limit](KPZ/Pressure.lean) and bound its [inverse scale](KPZ/Quadratic.lean) by $v\sqrt{s}$ (§17).
@@ -37,6 +37,7 @@ flowchart TD
     speed["Proved · §2<br/>Law of large numbers<br/>1 ≤ v ≤ 3e"]:::proved
     split["Proved · §2<br/>Exact path split and<br/>doubling estimate for μ"]:::proved
     shape["Proved · Theorem 2.1<br/>Mean shape error and<br/>passage-time concentration"]:::proved
+    profile["Proved · §2<br/>v = 1/f(0,1), concavity of g<br/>and chord bounds"]:::proved
     scores["Open · Corollary 2.2<br/>Interior scores and<br/>free lower tail"]:::pending
     geometry["Open · §§3–5<br/>Sharper speed bound, edge gap<br/>and differentiability"]:::pending
     equilibrium["Open · §6<br/>Equilibrium at zero mean slope"]:::pending
@@ -55,7 +56,8 @@ flowchart TD
     split --> shape
     speed --> freeTail & geometry
     freeTail --> pressure
-    shape & freeTail --> scores
+    shape & speed --> profile
+    profile & freeTail --> scores
     scores --> geometry & equilibrium
     geometry --> direction
     product --> direction & scales
