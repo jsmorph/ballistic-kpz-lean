@@ -74,6 +74,10 @@ Convexity follows by dividing each exponential by its expectation before applyin
 
 For any positive `ε`, summing the free score probabilities with tilt `v(z+ε)` bounds the partition function at `z` by a geometric sum times `exp(t(exp(v(z+ε)) − 1))`.  Taking the limit in time and then in `ε` gives `ψ(z) ≤ exp(vz) − 1 − vz`.  In particular `ψ(z) ≤ (vz)²` for `0 ≤ vz ≤ 1`, so `β(s) ≤ v√s` for `s ≥ 1`.
 
+## GOE exponential moments
+
+For a probability measure with `log P(X > x) ∼ −(2/3) x√x`, the event `X > q²` gives a lower bound for `log E exp(qX)` with leading term `q³/3`.  For `0 < a < 1`, the upper tail makes `exp((2a/3)(X−1)₊^{3/2})` integrable.  Young’s inequality gives a matching upper bound as `a` increases to one.  This proves the implication used in [§37](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/kpz.tex#L13175-L13294).  The GOE tail estimate remains open in Lean.
+
 ## Fixed coefficient
 
 The [final step in §39](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/kpz.tex#L13831-L13859) uses the response asymptotic, the doubling bound, and regular variation.  The Lean proof compares the logarithms of the response divided by time on each sequence `m * 2^k`.  The doubling bound makes the errors summable with a geometric bound uniform in the starting integer.  Regular variation makes all the limits equal.  The bound at the starting integer gives convergence through the integers.  Monotonicity of the scale extends convergence to all real times by rounding.

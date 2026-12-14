@@ -65,3 +65,9 @@ import KPZ
 #print axioms KPZ.profile_concave
 #print axioms KPZ.chord_left
 #print axioms KPZ.chord_right
+#print axioms KPZ.point_score
+#print axioms KPZ.score_has_path
+#print axioms KPZ.interior_point
+#print axioms KPZ.GOERightTail.integrable_exp
+#print axioms KPZ.GOERightTail.mgf_pos
+#print axioms KPZ.GOERightTail.laplace

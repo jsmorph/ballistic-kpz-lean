@@ -13,7 +13,7 @@ James Stephens directed the work.  [Theorem 1.1](https://github.com/jameshstephe
 - [x] Define the [Gaussian matrix edge law](KPZ/GOE.lean) and prove uniqueness of its limit.
 - [ ] Prove existence and nondegeneracy of the GOE limit.
 - [x] Prove [Theorem 2.1](KPZ/MeanPassageTimes.lean) on mean passage times and concentration.
-- [ ] Complete Corollary 2.2 on interior scores.  The [profile](KPZ/Profile.lean) and [free upper tail](KPZ/FreeTail.lean) are proved.
+- [ ] Complete Corollary 2.2 on interior scores.  The [single-site estimate](KPZ/Interior.lean) holds for large $t$.
 - [ ] Prove the speed bound, edge gap, and interior differentiability (§§3–5).
 - [ ] Construct equilibrium and control deviations from the optimal direction (§§6–16).
 - [x] Prove the [pressure limit](KPZ/Pressure.lean) and bound its [inverse scale](KPZ/Quadratic.lean) by $v\sqrt{s}$ (§17).
@@ -22,7 +22,7 @@ James Stephens directed the work.  [Theorem 1.1](https://github.com/jameshstephe
 - [ ] Prove the meeting and exchange estimates (§§22–30).
 - [ ] Identify the stationary spatial law as Brownian (§§31–32).
 - [ ] Derive the GOE limit with moments in standard deviation units (§§33–36).
-- [ ] Identify the intrinsic scale and prove regular variation with index $1/3$ (§37).
+- [ ] Identify the intrinsic scale and prove regular variation with index $1/3$ (§37).  The [Laplace asymptotic](KPZ/Calibration/Laplace.lean) follows from the GOE tail.
 - [ ] Prove the Gaussian response asymptotic and doubling estimate (§§38–39).
 - [x] Deduce the [fixed coefficient](KPZ/FixedCoefficient.lean) $a^3=\kappa V_*^2/8$ and transfer all moments given the preceding three results and a positive, nondecreasing scale.
 - [ ] Prove Theorem 1.1 for flat ballistic deposition.
@@ -70,6 +70,7 @@ flowchart TD
     tail["Open · External<br/>GOE upper tail"]:::pending
     airy["Open · External<br/>Directed landscape and<br/>Airy maximum identity"]:::pending
     comparison["Open · §§33–36<br/>Flat GOE law in standard<br/>deviation units, with moments"]:::pending
+    laplace["Conditional proof · §37<br/>log E exp(qξ₁) ∼ q³/3"]:::conditional
     calibration["Open · §37<br/>GOE law at the intrinsic scale<br/>and regular variation of index 1/3"]:::pending
     prices["Open · §38<br/>Gaussian comparison of<br/>expected maxima"]:::pending
     response["Open · §39<br/>Response asymptotic<br/>and doubling bound"]:::pending
@@ -80,7 +81,8 @@ flowchart TD
     brownian --> comparison & prices
     airy & edge --> comparison
     edge --> tail
-    comparison & tail --> calibration
+    tail --> laplace
+    comparison & laplace --> calibration
     prices & calibration --> response
     calibration & response --> coefficient
     coefficient --> target
