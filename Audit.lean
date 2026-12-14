@@ -458,3 +458,12 @@ import KPZ
 #print axioms KPZ.Response.Experiment.X_bound
 #print axioms KPZ.Response.Experiment.response_sum
 #print axioms KPZ.Response.Experiment.response_nonneg
+#print axioms KPZ.Trials.conditional_success
+#print axioms KPZ.Trials.cheap_increasing
+#print axioms KPZ.Trials.unlikely_prob
+#print axioms KPZ.Panels.Projects.applies
+#print axioms KPZ.PressureBlocks.Failure.savings
+#print axioms KPZ.Response.Trials.select_failure
+#print axioms KPZ.Response.Trials.Tests.bound
+#print axioms KPZ.PressureBlocks.Failure.fixed_cells
+#print axioms KPZ.Panels.length_det

@@ -1,6 +1,7 @@
 module
 
 public import KPZ.Panels.Alarms
+public import KPZ.Panels.Events
 
 @[expose] public section
 
@@ -12,11 +13,11 @@ noncomputable section
 
 open Penalty Road Local Junction KPZ.Lattice Hull
 
-def Projects (c : Setup) (J P : ℕ) (κ A f ε : ℝ) (ω : Inputs) :=
+def Projects (c : Setup) (J P : ℕ) (κ A f ε : ℝ) (L₀ : ℕ) (ω : Inputs) :=
   ∃ w : Point → ℝ, (∀ x, 0 ≤ w x) ∧
     (∀ s l h, ∀ u : Piece c J P s l h ω, l ≤ h →
       κ*travel c u.a u.b ≤ u.q + f + ∑ i ∈ Finset.Icc l h, w (s,i)) ∧
-    ∀ᶠ L : ℕ in atTop, ∀ S, Tour 0 L S →
+    ∀ L ≥ L₀, ∀ S, Tour 0 L S →
       ∑ x ∈ S, w x ≤ ε*(L+1) + 3*∑ x ∈ S, high A (bill c P x ω)
 
 variable {J P R M B n : ℕ} {c : Setup} {κ K A ξ q p ε : ℝ}
@@ -79,9 +80,9 @@ theorem projects_of_alarms (hs : Spacing J P) (hR : depth P ≤ R) (hκ : 0 ≤ 
     (hξ : 0 ≤ ξ) (hA : 0 ≤ A) (hq : 0 ≤ q) (ht : (4*κ+2*A)*q ≤ ξ)
     (hm : 0 < M) (hc : 2*κ*depth P+A ≤ ξ*R)
     (hb : ∀ s ω, Screen c J P R κ ξ s ω (fun i => failsAt c J P R κ K ξ s i ω))
-    {ω : Inputs} (ha : ∀ᶠ L : ℕ in atTop, ∀ S, Tour 0 L S →
+    {L₀ : ℕ} {ω : Inputs} (ha : ∀ L ≥ L₀, ∀ S, Tour 0 L S →
       burden κ A R M * ∑ x ∈ S, bit (alarm c J P R M κ K ξ q x ω) ≤ ξ*(L+1)) :
-    Projects c J P κ A (fee κ A ξ R M) (5*ξ) ω := by
+    Projects c J P κ A (fee κ A ξ R M) (5*ξ) L₀ ω := by
   let B (s i : ℤ) := failsAt c J P R κ K ξ s i ω
   let w (x : Point) := losses c P R M κ A ξ q x.1 (B x.1) ω x.2
   refine ⟨w,fun x => ?_,fun s l h u hl =>
@@ -90,8 +91,8 @@ theorem projects_of_alarms (hs : Spacing J P) (hR : depth P ≤ R) (hκ : 0 ≤ 
     exact add_nonneg (add_nonneg (by positivity)
       (mul_nonneg (by norm_num) (high_nonneg hA _)))
       (mul_nonneg (burden_nonneg _ _ hκ hA) (bit_nonneg _))
-  · filter_upwards [ha] with L hL
-    intro S hS
+  · intro L h₀ S hS
+    have hL := ha L h₀
     have hx : (S.card:ℝ) ≤ L+1 := by exact_mod_cast hS.card
     have hu : ∑ x ∈ S, w x = S.card*(4*ξ) +
         3*∑ x ∈ S, high A (bill c P x ω) +
@@ -105,7 +106,7 @@ theorem projection {U : Ultrafilter ℕ} {C : ℕ → Setup}
     (hs : Spacing J P) (hK : Supports (U:Filter ℕ) C P κ K)
     (hκ : 0 ≤ κ) (hA : 0 ≤ A) (hε : 0 < ε) :
     ∃ f : ℝ, 0 ≤ f ∧ ∀ᶠ m in (U:Filter ℕ),
-      ∀ᵐ ω ∂inputs (C m).Λ, Projects (C m) J P κ A f ε ω := by
+      OnEvents (inputs (C m).Λ) (Projects (C m) J P κ A f ε) := by
   let ξ := ε/5
   let q := ξ / (4*κ+2*A+1)
   have hξ : 0 < ξ := by unfold ξ; positivity
@@ -135,7 +136,19 @@ theorem projection {U : Ultrafilter ℕ} {C : ℕ → Setup}
   have hw (s : ℤ) (ω : Inputs) :
       Screen (C m) J P R κ ξ s ω (fun i => failsAt (C m) J P R κ K ξ s i ω) :=
     fun i => (hm (s,i*R)).2 ω
-  filter_upwards [alarm_lists hs hp' hf hB' hprob hn hκ hA] with ω hω
+  have hm' (L : ℕ) : MeasurableSet {ω | ∀ S, Tour 0 L S →
+      burden κ A R (B*n) * ∑ x ∈ S, bit (alarm (C m) J P R (B*n) κ K ξ q x ω) ≤ ξ*(L+1)} := by
+    apply measurableSet_setOfPred.mpr
+    apply Measurable.forall
+    intro S
+    apply Measurable.forall
+    intro _
+    exact measurableSet_setOfPred.mp (measurableSet_le
+      (measurable_const.mul (Finset.measurable_fun_sum S
+        (fun x _ => bit_measurable (alarm_measurable _ _ _ _ _ _ _ _ _ x)))) measurable_const)
+  have ha := OnEvents.of_ae hm' (alarm_lists hs hp' hf hB' hprob hn hκ hA)
+  apply ha.tail.mono
+  intro L ω hω
   have he := projects_of_alarms hs hr hκ hξ.le hA hq.le ht (Nat.mul_pos hB₀ hn') hc' hw hω
   rwa [show 5*ξ = ε by unfold ξ; ring] at he
 

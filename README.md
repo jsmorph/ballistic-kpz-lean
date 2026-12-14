@@ -16,7 +16,7 @@ James Stephens directed the work.  [Theorem 1.1](https://github.com/jameshstephe
 - [x] Prove [Proposition 4.1](KPZ/EdgeGap.lean), including $g(a)+|a|\le v(1)<2.94<v+1$.
 - [x] Prove [Theorem 5.1](KPZ/InteriorDifferentiability.lean) on interior differentiability of $g$ and $v(p)>v(0)$ for $p\ne0$.
 - [x] Construct [stationary mean-zero slopes with current $v$](KPZ/Equilibrium/Theorem.lean) (Theorem 6.1).
-- [ ] Control deviations from the optimal direction (§§7–16).  Lean proves [Lemma 7.1](KPZ/MeshComparison.lean), [Lemma 8.2](KPZ/Road/Floor.lean), [Lemmas 9.1–9.2](KPZ/Local/Common.lean), [Lemma 9.3](KPZ/Savings/Theorem.lean), and [Lemmas 10.1–10.2](KPZ/Lower/Exact.lean).  The [trace estimate](KPZ/Trace/FromIntervals.lean) requires confinement and the interval bounds of §§11–12.  [Shape separation](KPZ/Separation/Power.lean) requires Propositions 8.3–8.4 and implies [Theorem 16.1’s concentration and variance bounds](KPZ/Spread/Theorem.lean).
+- [ ] Control deviations from the optimal direction (§§7–16).  Lean proves [Lemma 7.1](KPZ/MeshComparison.lean), [Lemma 8.2](KPZ/Road/Floor.lean), [Lemmas 9.1–9.2](KPZ/Local/Common.lean), [Lemma 9.3](KPZ/Savings/Theorem.lean), and [Lemmas 10.1–10.2](KPZ/Lower/Exact.lean).  The [trace estimate](KPZ/Trace/FromIntervals.lean) requires confinement and the interval bounds of §§11–12.  Lean proves [conditional success for the trials of §12](KPZ/Trials/Conditional.lean).  [Shape separation](KPZ/Separation/Power.lean) requires Propositions 8.3–8.4 and implies [Theorem 16.1’s concentration and variance bounds](KPZ/Spread/Theorem.lean).
 - [x] Prove the [pressure limit](KPZ/Pressure.lean) and bound its [inverse scale](KPZ/Quadratic.lean) by $v\sqrt{s}$ (§17).
 - [ ] Compare fluctuation scales and prove tail bounds (§§17–18).  Lean proves a [product bound at a variable time cut](KPZ/PressureBlocks/Cut.lean) and the [width inequalities](KPZ/Calibration/SpatialWidth.lean), derives [scale growth from contact and road estimates](KPZ/Fields/PriceGrowth.lean), and reduces the [local passage estimate](KPZ/Fields/Relative.lean) to two scale bounds and a centered tail estimate.
 - [ ] Construct limiting passage fields and stationary profiles (§§19–21).  Lean constructs [stationary heights](KPZ/Intervals/Variational.lean) and proves [stationary moment bounds](KPZ/Fields/Moments.lean), an [optimizer tail bound](KPZ/Fields/EscapeIteration.lean), and [gradient coupling](KPZ/Response/Coding.lean) under scale, tail, and localization hypotheses.
@@ -91,9 +91,10 @@ flowchart TD
     signs["Proved · §13<br/>Cost of choosing signs<br/>after observing the savings"]:::proved
     lower["Proved · Lemma 10.2<br/>Local price lower bound<br/>and measurable test"]:::proved
     projection["Proved · §11<br/>Projection of short strips<br/>and a bound over all tours"]:::proved
+    debit["Proved · §11<br/>Cumulative costs between<br/>contacts along a path"]:::proved
     panels["Open · §11<br/>Path length and variation<br/>on long intervals"]:::pending
     sheared["Proved · §11<br/>Trace cover from total excess<br/>and displacement"]:::proved
-    squares["Conditional proof · §12<br/>Success probability given<br/>connections between savings"]:::conditional
+    squares["Proved · §12<br/>Conditional success and<br/>connections between savings"]:::proved
     activation["Proved · §12<br/>Covariance bound for<br/>disjoint trials"]:::proved
     slow["Open · Lemma 12.1<br/>Frequency of slow intervals"]:::pending
     trace["Conditional proof · §13<br/>Trace tail from confinement<br/>and interval bounds"]:::conditional
@@ -108,6 +109,7 @@ flowchart TD
     barrierMoments["Conditional proof · §18<br/>Barrier moments for integer<br/>time cuts and vertical strips"]:::conditional
     cutProduct["Proved · §17<br/>Product bound at a variable<br/>Poisson time cut"]:::proved
     attach["Proved · §17<br/>Stopping times for<br/>attachment at both ends"]:::proved
+    fixedCells["Conditional proof · §17<br/>Passages between fixed cells<br/>at the first failure"]:::conditional
     pressureBlocks["Conditional proof · §17<br/>Fixed cells and horizontal<br/>crossing from local bounds"]:::conditional
     width["Proved · §17<br/>Width inequalities"]:::proved
     roadBand["Conditional proof · §17<br/>Growth on bands<br/>from road prices"]:::conditional
@@ -135,6 +137,7 @@ flowchart TD
     insertion["Proved · §26<br/>Poisson insertion and<br/>integrated generator identity"]:::proved
     merger["Proved · §26<br/>First merger for a priced list<br/>and a singleton"]:::proved
     priceChange["Proved · §26<br/>Second-moment response<br/>integrated over prices"]:::proved
+    selection["Proved · §30<br/>Selection and cancellation<br/>under a bounded change of law"]:::proved
     exchange["Open · §§22–30<br/>Meeting and exchange estimates"]:::pending
     brownian["Open · §§31–32<br/>Brownian spatial law<br/>and variance rate V∗"]:::pending
 
@@ -185,7 +188,7 @@ flowchart TD
     deletion --> entropy
     entropy & compression --> signs
     hull --> realize --> lower
-    lower & deletion --> projection --> panels
+    lower & deletion --> projection --> debit --> panels
     marks & influence --> activation
     savings & realize --> squares
     panels & activation & squares --> slow
@@ -197,7 +200,7 @@ flowchart TD
     count --> cutProduct
     trial --> attach
     cutProduct & dual --> pressureBlocks
-    attach & pressureBlocks --> scales
+    attach & pressureBlocks --> fixedCells --> scales
     profile & pressure --> width
     direction & fixedPrice & meshLower & floor & resize --> separation
     paths & clocks --> atom
@@ -218,7 +221,7 @@ flowchart TD
     clocks & intervals & paths --> insertion
     insertion & scores --> merger
     insertion & scores --> priceChange
-    fields & merger & priceChange --> exchange --> brownian
+    fields & merger & priceChange & selection --> exchange --> brownian
 
     matrix["Proved<br/>GOE matrix model and<br/>uniqueness of any edge limit"]:::proved
     edge["Open · External<br/>Nondegenerate GOE edge limit"]:::pending

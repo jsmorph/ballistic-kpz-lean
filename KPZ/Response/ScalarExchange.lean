@@ -40,7 +40,7 @@ private theorem average_error {x y a b S T : ℝ} (hm : 0 < m) (hq : 0 ≤ q)
   apply le_of_mul_le_mul_right _ (by positivity : 0 < (m:ℝ)/2)
   exact ((mul_le_mul_of_nonneg_left hT (abs_nonneg _)).trans h₅).trans_eq (by ring)
 
-private theorem reference_sum (N : ℝ≥0) (m : ℕ) :
+theorem reference_sum (N : ℝ≥0) (m : ℕ) :
     (∑ i ∈ Finset.range m, (Experiment.pair 0 (m+i)).response N) =
       (flatSecond N (flatLevel 0) (m+m) - flatSecond N (flatLevel 0) m) / 2 := by
   simp only [Experiment.response_eq,Experiment.pair_left,flatStep,← Finset.sum_div]
@@ -48,7 +48,7 @@ private theorem reference_sum (N : ℝ≥0) (m : ℕ) :
   simp only [Nat.cast_zero,add_zero,Nat.cast_add,Nat.cast_one,← add_assoc] at he
   exact congrArg (· / 2) he
 
-private theorem reference_admissible (hg : g ≤ m) (hr : 2*m ≤ R) {i : ℕ}
+theorem reference_admissible (hg : g ≤ m) (hr : 2*m ≤ R) {i : ℕ}
     (hi : i ∈ Finset.range m) : (Experiment.pair 0 (m+i)).Admissible R g := by
   rw [Finset.mem_range] at hi
   apply Experiment.pair_admissible
