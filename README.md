@@ -6,7 +6,7 @@ James Stephens directed the work.  [Theorem 1.1](https://github.com/jameshstephe
 
 [Theorem 1.1](KPZ/OnePoint.lean) remains open.  Each checkmark identifies a result verified in Lean.  The tasks differ in size.
 
-- [x] Construct the [Poisson clock law](KPZ/Clocks.lean) for each time interval.
+- [x] Construct the [Poisson clock law](KPZ/Clocks.lean) for each interval and prove [independence across disjoint site sets](KPZ/Independence.lean).
 - [x] Prove the [path formula](KPZ/Deposition.lean), [stabilization and duality in law](KPZ/Height.lean) (§2).
 - [x] Bound [path depth](KPZ/Depth.lean) and prove finiteness of all height moments.
 - [x] Prove $h_0(t)/t\to v$ [in probability and in $L^1$](KPZ/LawOfLargeNumbers.lean), with $1\le v\le 3e$.

@@ -25,3 +25,6 @@ import KPZ
 #print axioms KPZ.pressure_inverse
 #print axioms KPZ.beta_mono
 #print axioms KPZ.beta_doubling
+#print axioms KPZ.split_clocks
+#print axioms KPZ.clocks_iIndep
+#print axioms KPZ.sites_iIndep

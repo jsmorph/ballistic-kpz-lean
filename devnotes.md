@@ -22,6 +22,8 @@ Section 3 cites two verification programs.  Neither file appears in the source r
 
 For a duration `t` and a finite set of sites `B`, a particular ordered list of `n` rings has mass `exp (-|B| t) t^n / n!`.  This records the order needed by the height update.  The proof of `restrict_historyLaw` sums over all interleavings with the deleted sites.  [Mathlib’s Kolmogorov extension theorem](https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/MeasureTheory/Constructions/KolmogorovExtension.lean) then gives a probability law on compatible lists.  `join_clocks` proves the concatenation identity for independent intervals.  The construction gives the one-time marginals needed for Theorem 1.1.
 
+For disjoint sets of sites, the two operators that append one ring on their respective sets commute.  The binomial theorem counts the interleavings of the two histories.  The factorial in the Poisson weight cancels the binomial coefficient, giving a product law.  Induction over finite families gives `clocks_iIndep`.
+
 The exponential weight of a path of maximal depth after a ring at the current site is at most the sum of the three continuation weights times the weight for one decision.  Summing over all histories gives `depthExp_bound`.  Markov’s inequality at exponent one gives `word_bound` with constant `3e`.
 
 ## Speed
