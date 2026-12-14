@@ -226,6 +226,10 @@ The choice of each new trial depends on the previous displacements.  A translate
 
 In `Hull.max_support` the inequality `h u − a ≤ K` on the attainable region is equivalent to an asymptotic upper bound on the mean test maximum.  For each fixed radius factor and positive ε, the bound `(K+ε)T` holds for all sufficiently large durations T and then for a set of meshes in the ultrafilter.  The two directions use selection and repetition, respectively.  The region is closed, convex, and invariant under reflection in the cost axis.  A countable family of eventual mesh properties admits a common subsequence when the ultrafilter refines the cofinite filter.
 
+[Lemma 10.1](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/kpz.tex#L2116-L2125) holds jointly in the duration and the mesh along the filter defining attainability.  Repeated trials approach the desired slope.  A reserve at the end permits a fixed endpoint.  The compact velocity bound follows by taking finitely many neighborhoods inside the range of attainable speeds.
+
+For any prescribed strip and fixed endpoints, the attainable costs form a finite set.  A path minimizes cost if it satisfies every feasible rational threshold.  The first such path in a fixed enumeration is measurable and depends only on the strip, the two endpoint boxes, and bounded time padding.  For speeds below ν in absolute value, the straight connector stays in the same strip for every sufficiently long duration.  The selected cost then satisfies the connector bound even on failure of the test at the preferred price.
+
 ## One-point concentration
 
 In a finite box B with N rings, prepending one ring at the starting site increases the optimum by at least one.  Prepending any other ring cannot decrease the optimum.  For the history law, multiplying a word’s mass by its length gives t times the mass of the word without its first letter.  Consequently `t P(M=k) ≤ Cov(N, 1{M>k}) ≤ √(t |B|)/2` for the best score M in B.  This calculation needs one insertion position and no choice of insertion time.
@@ -236,7 +240,7 @@ Power separation with exponent B gives this inequality at radius `⌈2t^(1−κ)
 
 ## Signed barriers
 
-The §17 argument can use independence of fresh clocks.  The observations in the departure neighborhoods of reachable sites determine the revealed region on every coherent completion.  Given the local repair estimate, failure at the next threshold forces failure for every completion agreeing on the remaining clocks.  Independence and iteration in `Barrier.barrier` bound the failure probability by `p^k + e/(1−p) + e`, where p bounds failure at one step and e bounds exceptions to repair and return.  The proof of `Barrier.bound_of_shape` derives repair and return from five uniform bounds on passage scores and displacements.  The probability estimate for their joint failure remains open.
+The §17 argument can use independence of fresh clocks.  The observations in the departure neighborhoods of reachable sites determine the revealed region on every coherent completion.  Given the local repair estimate, failure at the next threshold forces failure for every completion agreeing on the remaining clocks.  Independence and iteration in `Barrier.barrier` bound the failure probability by `p^k + e/(1−p) + e`, where p bounds failure at one step and e bounds exceptions to repair and return.  The proof of `Barrier.bound_of_shape` derives repair and return from five uniform bounds on passage scores and displacements.  Assuming positive loss at speed 1/4 and the size constraints in `Barrier.Parameters`, the probability of a failure in a vertical strip is at most `C (n+1)² #strip exp(−m^(1/8))`.  This includes the bound on unit-step range.
 
 ## Pressure
 
@@ -275,6 +279,8 @@ For §32, cut a free path at geometric times chosen so the last time equals the 
 For a flat field H and a priced maximum U, write `F(s) = E (U − H(s))²`.  On replacing U by a singleton H(j), the difference of first differences of F equals −2 times the expected product of the price gap and the height increment.  Summation, transfer to equilibrium, and control of the omitted short interval give the mixed correlations.  The reduction `Calibration.StandardLaw.flat_law_of_step` requires the first-difference estimate on expanding windows.
 
 The exchange comparison uses singleton references with right endpoints at distances m through 2m−1.  The responses sum to half the difference between two second moments.  Flat oscillation bounds this difference.  Averaging the exchange inequalities thus avoids a separate bound on the total mass in §32.  The proof `Calibration.StandardLaw.flat_law_of_exchange` assumes the scalar exchange inequality and a common rightmost endpoint with high probability.
+
+A cut before one third of the horizon and the prefix displacement bound reduce the common rightmost endpoint estimate to the singleton meeting estimate of [§23](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/kpz.tex#L8292-L8307).  The proof uses planarity to pass from the two extremes of the initial window to the intervening sites.  In `Calibration.StandardLaw.flat_law_of_meeting`, the two open inputs to the comparison are `SingletonMeeting` and `ScalarExchange`.
 
 ## GOE exponential moments
 

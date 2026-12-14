@@ -409,3 +409,13 @@ import KPZ
 #print axioms KPZ.Response.ExchangeAt.step
 #print axioms KPZ.Response.ScalarExchange.step
 #print axioms KPZ.Calibration.StandardLaw.flat_law_of_exchange
+#print axioms KPZ.Realize.realize_joint
+#print axioms KPZ.Realize.realize_floor
+#print axioms KPZ.Realize.compact_velocity
+#print axioms KPZ.Realize.cheapest_spec
+#print axioms KPZ.Realize.cheapest_measurable
+#print axioms KPZ.Realize.cheapest_uses
+#print axioms KPZ.Realize.fallback
+#print axioms KPZ.Barrier.uniform_prob
+#print axioms KPZ.Response.SingletonMeeting.common
+#print axioms KPZ.Calibration.StandardLaw.flat_law_of_meeting
