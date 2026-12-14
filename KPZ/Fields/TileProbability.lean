@@ -19,7 +19,7 @@ theorem Q0_shift (t : ℝ≥0) (x y z : ℤ) (ω : Slice) :
     Q0 t x y (relabel (Equiv.addRight z) ω) = Q0 t (x+z) (y+z) ω := by
   simp [Q0,score0,score_shift]
 
-private theorem central_shift (t : ℝ≥0) (j : ℤ) (e : ℝ) :
+theorem central_shift (t : ℝ≥0) (j : ℤ) (e : ℝ) :
     (clocks t).real {ω | ¬SmallOn (fun x y => Q0 t x y ω) (cell (cellSize t) j) e} ≤
       (clocks t).real {ω | ¬Central t e ω} := by
   let z := j * (cellSize t : ℤ)
@@ -92,7 +92,7 @@ private theorem one_tile (j : ℤ) (hP : 0 ≤ P)
   exact (add_le_add ((measureReal_union_le _ _).trans (add_le_add (hE 0) (hE j)))
     hF).trans_eq (by ring)
 
-private theorem larger_error (t : ℝ≥0) {D r : ℝ} (hD : 0 < D) (hDC : D ≤ C)
+theorem larger_error (t : ℝ≥0) {D r : ℝ} (hD : 0 < D) (hDC : D ≤ C)
     (hr : r ≤ p) (hu : 1 ≤ u) :
     D * beta t * u^r ≤ C * beta t * u^p :=
   mul_le_mul (mul_le_mul_of_nonneg_right hDC (beta_pos t).le)

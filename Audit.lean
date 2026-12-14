@@ -293,3 +293,14 @@ import KPZ
 #print axioms KPZ.Fields.MeanStep.relative
 #print axioms KPZ.Response.Diffusive.localized
 #print axioms KPZ.Calibration.StandardLaw.flat_law_of_diffusive
+#print axioms KPZ.Lattice.sparse_maximum
+#print axioms KPZ.Lattice.sparse_list
+#print axioms KPZ.Lattice.RangeBound.sparse
+#print axioms KPZ.Local.bill_small
+#print axioms KPZ.Local.variation_small
+#print axioms KPZ.Local.switch_small
+#print axioms KPZ.Fields.CenteredTail.mean_step
+#print axioms KPZ.Fields.local_of_centered
+#print axioms KPZ.Response.ProfileMoments.diffusive
+#print axioms KPZ.Response.integral_perturbed
+#print axioms KPZ.Response.Weights.taylor_bound

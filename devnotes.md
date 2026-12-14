@@ -164,11 +164,13 @@ At step `k`, choose `Λ = R^k` for a fixed integer `R` with `R f² > 1`.  The lo
 
 The local estimate of §9 for nearby transverse marks uses a minimum of two roads.  The expected absolute error of approximating their signed charge difference from inputs in the box of radius 30 is at most 25β.  Conditional projection onto overlapping boxes permits removal of a strip when a route avoiding the strip approximates the cost in mean.
 
-At two marks within R boxes, the expected absolute difference between the residuals of the local approximation is at most `120600(R+1)β` when the three road prices are at most β.  Reflection centers the residual, and subdivision gives the bound for R greater than one.
+At two marks within R boxes, the expected absolute difference between the residuals of the local approximation is at most `120600(R+1)β` when the three road prices are at most β.  Averaging with the reflected formula gives reflection covariance.  Subdivision gives the bound for R greater than one.  The corrected charge over one full period has expected absolute value at most `120601β`.  The supremum of the cost of switching at a common vertex of two such periods has expectation at most `1085404β`.
 
 ## Sparse lists
 
 For the [sparse-list estimate](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/kpz.tex#L1846-L1868), count sets of distinct sites that a route of length L can visit from a prescribed origin.  Weighting each step of length d by `exp(−a d)` and summing in each coordinate gives the bound `exp(aL)(9/a²)^k` for k sites and `0 < a ≤ 1`.  If joint probabilities on distinct sites are at most `p^k`, the expected maximum count is at most `12(L+1)√p`.  For `6√p ≤ 1`, take `a = max(6√p, 1/(L+1))`.  The terms after `⌊aL⌋` sum to at most `36p/a²`.  This includes p equal to zero.
+
+Integration over thresholds gives the bound for nonnegative weights.  For dependence range R in the maximum norm, sites of a fixed residue class modulo `R+1` in each coordinate are independent.  Summing over classes, allowing b visits per site, and using the sum of the coordinate distances in the count gives the constant `24b(R+1)²` in `Lattice.RangeBound.sparse`.
 
 ## One-point concentration
 
@@ -194,7 +196,7 @@ The local passage bound follows from two estimates.  `WindowTail` controls all p
 
 With lower power growth of β and a fixed factor K for which `4 w(t) ≤ w(t/K)` at all large t, nested grids at both ends of the interval give the upper half of `WindowTail` from `PointTail`.  The cell pressure bound supplies the lower half.  These scale and pointwise estimates remain open.
 
-A lower bound comparing the mean cost over two consecutive panels with twice the single-panel cost gives a relative error at most `1/16` plus an additive multiple of β for shape costs below `t^(3/4)`.  The iteration uses lower power growth of β, contraction of the angular width, and the window estimate.  The lower bound and the scale estimates remain open.
+A lower bound comparing the mean cost over two consecutive panels with twice the single-panel cost gives a relative error at most `1/16` plus an additive multiple of β for shape costs below `t^(3/4)`.  The iteration uses lower power growth of β, contraction of the angular width, and the window estimate.  The two-panel bound follows from the window estimate and the centered tail for a fixed pair with speed at most 1/2.  Under the two scale bounds, the same tail and a mean bound within 32 spatial widths imply the window estimate.  The scale bounds, the centered tail, and the central mean estimate remain open.
 
 In Proposition 37.1, the transition weight from a cell of possible starting sites to an endpoint cell bounds the exponential of the centered score of any path between them.  Splitting a maximizing path at one time cut and integrating over independent intervals bounds the expected weight on the whole interval.  Iteration gives `s ψ(q) ≤ log B` if the expected weights at time `s` sum to at most `B` over endpoint cells.
 
@@ -209,6 +211,8 @@ For a probability measure with `log P(X > x) ∼ −(2/3) x√x`, the event `X >
 If β grows at least as a positive power, the pressure bounds control second moments of the tilted exponentials.  Clipping at a fixed height transfers expectations through weak convergence.  Assuming the upper bound in Proposition 37.1, taking the slab duration to infinity then identifies every subsequential coefficient as ∛3 and gives `n ψ(z/β(n)) → z³`.  Inversion gives `β(un)/β(n) → ∛u`.  The lower inequality in Proposition 37.1 follows from the supremum formula for pressure.
 
 ## Prices and covariance
+
+Independent Gumbel perturbations express the logarithm of the sum of exponentials as an expected maximum up to a common additive constant.  The two-group Taylor bound includes a cubic remainder, also when one group is empty.
 
 The expected maximum of three shifted coordinates and zero controls the product of their three clipped residuals.  On a cubic grid of prices, a diagonal difference of the maximum bounds indicators of the lower orthants.  Summation cancels the interior terms.  Passing to the limit gives an error of at most `24 H² ε` on the triple product for clipping level `H` and uniform price error `ε`.  Introducing an independent copy bounds the effect of clipping on the covariance of the first coordinate with the squared difference of the other two.  For sixth moments bounded by `K`, the total covariance error is at most `384 H² ε + 128 K/H³`.
 
@@ -228,7 +232,7 @@ For a fixed radius in width units, joint convergence of the normalized gain and 
 
 The continuum calculation uses independent Brownian input with variance rate D and the current formula `j(p) = p²/4`.  At radius k², opposite tilts of size D/k⁴ give the limiting covariance D²/2.  At D = 4√3 this yields the response asymptotic.  `Calibration.StandardLaw.flat_law_of_joint` also derives the upper width bound from the same joint convergence.  The proof of `fixed_scales` includes the limit of `W(t)/t^(2/3)`.
 
-The maximal walk inequality follows by summing bounds for increments over dyadic intervals.  The Gaussian walk has the required one-site bounds.  For stationary slopes, `Calibration.StandardLaw.flat_law_of_diffusive` requires the Lᵖ norm of each height at x to be at most `Cₚ√|x|` for every positive integer p.  Together with the local passage estimate, the scale comparison from joint convergence, and the excursion tails, these bounds give localization for both laws.
+The maximal walk inequality follows by summing bounds for increments over dyadic intervals.  The Gaussian walk has the required one-site bounds.  For stationary slopes, `Calibration.StandardLaw.flat_law_of_diffusive` requires the Lᵖ norm of each height at x to be at most `Cₚ√|x|` for every positive integer p.  The width ratio from joint convergence and a moment bound at distances up to one spatial width imply this diffusive estimate.  Together with the local passage estimate and the excursion tails, the diffusive bounds give localization for both laws.
 
 ## Fixed coefficient
 

@@ -16,9 +16,9 @@ James Stephens directed the work.  [Theorem 1.1](https://github.com/jameshstephe
 - [x] Prove [Proposition 4.1](KPZ/EdgeGap.lean), including $g(a)+|a|\le v(1)<2.94<v+1$.
 - [x] Prove [Theorem 5.1](KPZ/InteriorDifferentiability.lean) on interior differentiability of $g$ and $v(p)>v(0)$ for $p\ne0$.
 - [x] Construct [stationary mean-zero slopes with current $v$](KPZ/Equilibrium/Theorem.lean) (Theorem 6.1).
-- [ ] Control deviations from the optimal direction (§§7–16).  Lean proves [Lemma 7.1](KPZ/MeshComparison.lean) and [Lemma 8.2](KPZ/Road/Floor.lean).  [Shape separation](KPZ/Separation/Power.lean) requires Propositions 8.3–8.4 and implies [Theorem 16.1’s concentration and variance bounds](KPZ/Spread/Theorem.lean).
+- [ ] Control deviations from the optimal direction (§§7–16).  Lean proves [Lemma 7.1](KPZ/MeshComparison.lean), [Lemma 8.2](KPZ/Road/Floor.lean), and the [sparse-list bound](KPZ/Lattice/Range.lean).  [Shape separation](KPZ/Separation/Power.lean) requires Propositions 8.3–8.4 and implies [Theorem 16.1’s concentration and variance bounds](KPZ/Spread/Theorem.lean).
 - [x] Prove the [pressure limit](KPZ/Pressure.lean) and bound its [inverse scale](KPZ/Quadratic.lean) by $v\sqrt{s}$ (§17).
-- [ ] Compare fluctuation scales and prove tail bounds (§§17–18).  Lean proves the [width inequalities](KPZ/Calibration/SpatialWidth.lean) and reduces the [local passage estimate](KPZ/Fields/WindowLower.lean) to two scale bounds and a pointwise tail.
+- [ ] Compare fluctuation scales and prove tail bounds (§§17–18).  Lean proves the [width inequalities](KPZ/Calibration/SpatialWidth.lean) and reduces the [local passage estimate](KPZ/Fields/TwoPanels.lean) to two scale bounds, a mean bound near the center, and a centered tail estimate.
 - [ ] Construct limiting passage fields and stationary profiles (§§19–21).  Lean constructs [stationary heights](KPZ/Intervals/Variational.lean) and derives [first-moment bounds](KPZ/Fields/FirstMoment.lean) from the local passage estimate.
 - [ ] Prove the meeting and exchange estimates (§§22–30).
 - [ ] Identify the stationary spatial law as Brownian (§§31–32).
@@ -65,7 +65,8 @@ flowchart TD
     floor["Proved · Lemma 8.2(i)<br/>Price ≥ 1/24120000"]:::proved
     resize["Proved · Lemma 8.2(iii)<br/>Change of width with C = 3L"]:::proved
     marks["Proved · §9<br/>Local approximation for<br/>transverse marks"]:::proved
-    sparse["Proved · §9<br/>Expected visits to marked sites<br/>at most 12(L+1)√p"]:::proved
+    sparse["Proved · §9<br/>Sparse-list inequality<br/>for finite-range fields"]:::proved
+    switch["Proved · §9<br/>Single-period costs<br/>and switching bounds"]:::proved
     direction["Open · §§8–15<br/>Improvement and comparison<br/>at two periods"]:::pending
     separation["Conditional proof · Theorem 8.1<br/>Shape separation from<br/>the price inequalities"]:::conditional
     atom["Proved · §16<br/>Single-score probability<br/>in a finite box"]:::proved
@@ -77,13 +78,13 @@ flowchart TD
     scales["Open · §§17–18<br/>Scale comparisons<br/>and fluctuation bounds"]:::pending
     far["Proved · §20<br/>Score deficit for speeds above 0.99"]:::proved
     meanCost["Proved · §18<br/>Mean cost lower bound and<br/>convexity after correction"]:::proved
-    local["Conditional proof · §20<br/>Local passage estimate from<br/>scale bounds and pointwise tails"]:::conditional
+    local["Conditional proof · §20<br/>Local passage estimate from<br/>scales, near mean, and centered tails"]:::conditional
     excursion["Conditional proof · §39<br/>Excursion tails for all paths"]:::conditional
     reversal["Proved · §19<br/>Reversal of score matrices<br/>on countable interval families"]:::proved
     intervals["Proved · §19<br/>Clock histories with independent<br/>increments on real intervals"]:::proved
     joint["Proved · §20<br/>Two-sided stationary slopes<br/>and independent future clocks"]:::proved
     stationaryH["Proved · §20<br/>Centered stationary height,<br/>variational formula, and maximizers"]:::proved
-    twoPanel["Conditional proof · §18<br/>Relative error of the mean<br/>from a two-panel bound"]:::conditional
+    twoPanel["Conditional proof · §18<br/>Two-panel estimate and<br/>relative error of the mean"]:::conditional
     firstMoment["Conditional proof · §20<br/>Stationary first moments<br/>from local passage estimates"]:::conditional
     fields["Open · §§19–21<br/>Limiting passage fields,<br/>stationary profiles, and mixing"]:::pending
     exchange["Open · §§22–30<br/>Meeting and exchange estimates"]:::pending
@@ -120,7 +121,8 @@ flowchart TD
     influence & periods --> floor
     periods & planar --> resize
     periods & defect --> marks
-    geometry & floor & resize & marks & sparse --> direction
+    marks & periods --> switch
+    geometry & floor & resize & switch & sparse --> direction
     product --> direction & scales
     profile & pressure --> width
     direction & fixedPrice & meshLower & floor & resize --> separation
@@ -147,6 +149,7 @@ flowchart TD
     laplace["Conditional proof · §37<br/>log E exp(qξ₁) ∼ q³/3"]:::conditional
     finite["Conditional proof · Proposition 37.1<br/>Logarithmic pressure error"]:::conditional
     calibration["Conditional proof · §37<br/>GOE law at the intrinsic scale<br/>and regular variation of index 1/3"]:::conditional
+    gumbel["Proved · §38<br/>Gumbel perturbation identity<br/>and cubic Taylor error"]:::proved
     prices["Open · §38<br/>Gaussian comparison of<br/>expected maxima"]:::pending
     preserve["Conditional proof · §39<br/>Preservation of prices from<br/>initial comparison and localization"]:::conditional
     covariance["Proved · §39<br/>Covariance error rate from<br/>price and sixth moment bounds"]:::proved
@@ -160,6 +163,7 @@ flowchart TD
 
     matrix --> edge
     brownian --> comparison & prices
+    gumbel --> prices
     airy & edge --> comparison
     edge --> tail
     tail --> laplace
