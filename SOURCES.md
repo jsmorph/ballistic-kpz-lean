@@ -25,6 +25,17 @@ For §34, the same project supplies [the Burke identity for one cell](https://gi
 | Jnaneshwar Baslingker, Daniel Spivak, and Bálint Virág, [*Sharp integral condition for linear growth of greedy lattice animals*](https://arxiv.org/abs/2611.24341v1), Theorem 2 | Comparison in §§9 and 13.  The [Lean proof for bounded independent weights](KPZ/Comparison/Independent.lean) uses sums over lattice routes. |
 | The same authors, [*The shape function of last passage percolation up to constants*](https://arxiv.org/abs/2611.24319v1) | Lower bound for increasing chains in the comparison.  The [proof notes](devnotes.md#comparison-with-increasing-chains) describe the insertion argument and changes of scale. |
 
+## Sources examined for the reference limit
+
+| Source | Scope |
+| --- | --- |
+| Elia Bisi and Nikos Zygouras, [*GOE and Airy₂→₁ marginal distribution via symplectic Schur functions*](https://arxiv.org/abs/1711.05120v2), Theorem 1.1 | Point-to-line passage with $2m$ vertices.  Setting $γ=1/2$ gives centering $4m$ and scale $(4m)^{1/3}$.  The limit theorem remains open in Lean. |
+| Bisi and Zygouras, [*Point-to-line polymers and orthogonal Whittaker functions*](https://arxiv.org/abs/1703.07337v5) | Finite point-to-line distribution used in the preceding paper. |
+| Elnur Emrah, Christopher Janjigian, and Timo Seppäläinen, [*Right-tail moderate deviations in the exponential last-passage percolation*](https://arxiv.org/abs/2004.04285), Proposition 2.1 | Change of rates in the probabilistic proof of Rains’s moment generating function identity. |
+| The same authors, [*Optimal-order exit point bounds in exponential last-passage percolation via the coupling technique*](https://arxiv.org/abs/2105.09402) | Estimates on transversal exits relevant to the separated windows in §34. |
+| Elnur Emrah, Nicos Georgiou, and Janosch Ortmann, [*Coupling derivation of optimal-order central moment bounds in exponential last-passage percolation*](https://arxiv.org/abs/2204.06613v2) | Bounds on the negative part of the centered point-to-point height. |
+| Craig A. Tracy and Harold Widom, [*Matrix kernels for the Gaussian orthogonal and symplectic ensembles*](https://doi.org/10.5802/aif.2158) | Candidate approach to the GOE matrix edge limit. |
+
 ## Compiler and libraries
 
 The [Lean 4.36.0 compiler](https://github.com/leanprover/lean4/tree/611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9) checks the proofs.  The [Lake manifest](lake-manifest.json) pins Mathlib v4.36.0 and its dependencies.  Each link points to the license at the pinned revision.

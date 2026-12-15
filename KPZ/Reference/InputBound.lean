@@ -42,13 +42,14 @@ theorem Regular.input_bound (hx : Regular x) (hf : Sublinear f) (p : ℝ) (hε :
   rw [abs_mul]
   linarith only [hp,hε,hf a,abs_sub (f a) (f 0),mul_le_mul_of_nonneg_left ha hε.le]
 
-theorem Regular.domination (hx : Regular x) (hf : Sublinear f) (p : ℝ) :
+theorem Regular.domination (hx : Regular x) (hf : Sublinear f) {g : Line}
+    (hg : Sublinear g) (p : ℝ) :
     ∃ B : ℝ, 0 ≤ B ∧ ∀ᶠ n in atTop, ∀ i,
       scaledInput p n (x,f) i + |position n i|/2 ≤
-        B + max (scaledInput (p+1) n (x,f) i) (scaledInput (p-1) n (x,f) i) := by
+        B + max (scaledInput (p+1) n (x,g) i) (scaledInput (p-1) n (x,g) i) := by
   obtain ⟨A,hA,ha⟩ := hx.input_bound hf p (by norm_num : (0:ℝ) < 1/4)
-  obtain ⟨C,hC,hc⟩ := hx.input_bound hf (p+1) (by norm_num : (0:ℝ) < 1/4)
-  obtain ⟨D,hD,hd⟩ := hx.input_bound hf (p-1) (by norm_num : (0:ℝ) < 1/4)
+  obtain ⟨C,hC,hc⟩ := hx.input_bound hg (p+1) (by norm_num : (0:ℝ) < 1/4)
+  obtain ⟨D,hD,hd⟩ := hx.input_bound hg (p-1) (by norm_num : (0:ℝ) < 1/4)
   refine ⟨A+C+D,by positivity,?_⟩
   filter_upwards [ha,hc,hd] with n h h₁ h₂ i
   have hu := (abs_le.mp (h i)).2

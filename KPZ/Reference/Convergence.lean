@@ -48,7 +48,7 @@ theorem Coupled.output (h : Coupled Q τ γ) (hb : Brownian.Law σ 2) (hs : Flat
     Measure.quasiMeasurePreserving_snd.ae h.limit
   filter_upwards [hx,hf,hz,(h.limiting_law σ).quasiMeasurePreserving.ae (optimized hs hQ hc)]
     with w hw hv hk hl M ε hε
-  exact eventually_close hw hv.1 hv.2 hk (hl τ (linearDrift p)
+  exact eventually_close hw hv.1 hv.2 hv.2 hk (hl τ (linearDrift p)
     (linearDrift_lipschitz (A := ⟨|p|,abs_nonneg p⟩) le_rfl)) y M hε
 
 theorem Approximation.joint (ha : Approximation Q) (hb : Brownian.Law σ 2)
