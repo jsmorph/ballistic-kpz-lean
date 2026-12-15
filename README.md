@@ -20,9 +20,9 @@ James Stephens directed the work.  [Theorem 1.1](https://github.com/jameshstephe
 - [x] Prove the [pressure limit](KPZ/Pressure.lean) and bound its [inverse scale](KPZ/Quadratic.lean) by $v\sqrt{s}$ (§17).
 - [x] Prove [Theorem 18.1](KPZ/Gain/Theorem.lean), including both power bounds for β and angular width, both mean deficits and variances, and a joint exponential moment.  The [resampling bound](KPZ/Gain/Resampling.lean) uses [finite labels](KPZ/Range/Letters.lean) and [row replacement](KPZ/Gain/RowsHidden.lean).
 - [x] Prove the [passage field limit](KPZ/Intrinsic/FieldLimit.lean) (Theorem 19.4), [equilibrium bounds](KPZ/Intrinsic/Stationary.lean) (Proposition 20.1), [stationarity of the limiting profile](KPZ/Profiles/Theorem.lean) (Proposition 20.2), and [spatial mixing](KPZ/Mixing/Theorem.lean) (Theorem 21.1).
-- [ ] Prove the meeting and exchange estimates (§§22–30).  Lean proves [association](KPZ/Response/PoissonHarris.lean), [meeting for one start](KPZ/Intrinsic/Meeting.lean), [the cost of inserting extra rings](KPZ/Delay/RingCost.lean), [integrated truncation](KPZ/Response/IntegratedError.lean), [disjoint occurrence](KPZ/Response/ColorPaths.lean), and [the score and retention estimates for local changes](KPZ/Response/CoarseOutput.lean).  The [paired trial argument](KPZ/Response/LocalTrials.lean) requires [five local estimates](KPZ/Response/LocalExchange.lean).
+- [ ] Prove the meeting and exchange estimates (§§22–30).  Lean proves [association](KPZ/Response/PoissonHarris.lean), [meeting for one start](KPZ/Intrinsic/Meeting.lean), [the cost of inserting extra rings](KPZ/Delay/RingCost.lean), [integrated truncation](KPZ/Response/IntegratedError.lean), [disjoint occurrence](KPZ/Response/ColorPaths.lean), [score and retention estimates](KPZ/Response/CoarseOutput.lean), and [detection of separated paths](KPZ/Response/AnnulusDetection.lean).  The [paired trial argument](KPZ/Response/LocalTrials.lean) requires [five local estimates](KPZ/Response/LocalExchange.lean).
 - [ ] Identify the stationary spatial law as Brownian (§§31–32).  Lean proves the [variance lower bound](KPZ/Delay/Theorem.lean).  Local exchange implies a [positive variance rate and Brownian limits](KPZ/Brownian/FromLocal.lean).
-- [ ] Identify the flat maximum of each limiting field (§§33–36).  For a Brownian profile limit, Lean proves [invariance under linear drift](KPZ/TiltLaw/Invariant.lean), [quadratic current and cost](KPZ/TiltLaw/Current.lean), and [normalization to variance two](KPZ/Drift/ZoomPair.lean).  The reference process has a [discrete adjoint](KPZ/Reference/Adjoint.lean).
+- [ ] Identify the flat maximum of each limiting field (§§33–36).  For a Brownian profile limit, Lean proves [invariance under linear drift](KPZ/TiltLaw/Invariant.lean), [quadratic current and cost](KPZ/TiltLaw/Current.lean), [normalization to variance two](KPZ/Drift/ZoomPair.lean), and [coupling on separated intervals](KPZ/Spatial/Theorem.lean).  The reference process has a [discrete adjoint](KPZ/Reference/Adjoint.lean) and a [Brownian input limit](KPZ/Reference/TimeChange.lean).
 - [x] Prove [Proposition 37.1 on the pressure error](KPZ/Slabs/Pressure.lean) and deduce [regular variation of β](KPZ/Slabs/Pressure.lean) and the [coefficient](KPZ/Slabs/Rate.lean) from the field comparison and GOE tail.
 - [ ] Prove the Gaussian response asymptotic and doubling estimate (§§38–39).  Lean derives [joint convergence](KPZ/GaussianLimits/Theorem.lean), [doubling](KPZ/Response/Doubling.lean), and [the asymptotic](KPZ/Response/Asymptotic.lean) from the three open inputs.
 - [x] Deduce the [fixed coefficient](KPZ/FixedCoefficient.lean) $a^3=\kappa V_*^2/8$ and transfer all moments from the intrinsic limit, regular variation, monotonicity, and the response estimates.
@@ -244,6 +244,7 @@ flowchart TD
     probe["Proved · §23<br/>Covariance bound for<br/>local score increases"]:::proved
     coarseGain["Proved · §27<br/>Score, retention, and packing<br/>after local changes"]:::proved
     coarseMoment["Proved · §27<br/>Conditional moments<br/>and projection of counts"]:::proved
+    annulusTests["Proved · §27<br/>Detection of disjoint paths<br/>on good scales"]:::proved
     annuli["Proved · §27<br/>Frequency of good scales<br/>at a fixed center"]:::proved
     delayGain["Proved · §25<br/>Gain and cost of inserting<br/>two extra rings"]:::proved
     positive["Proved · §25<br/>Stationary variance<br/>at least c m / log² m"]:::proved
@@ -266,8 +267,12 @@ flowchart TD
     fredholm["Proved · Le Chen<br/>Order-one Fredholm<br/>right-tail asymptotic"]:::proved
     tail["Proved · §37<br/>Log tail coefficient −2/3<br/>for the Fredholm formula"]:::proved
     matrixBridge["Conditional proof<br/>Weak GOE limit, moments,<br/>and positive variance"]:::conditional
+    localCopies["Proved · §33<br/>Coupling of outputs on<br/>separated intervals"]:::proved
+    jumpCycle["Proved · §35<br/>Three clipped jump averages<br/>and their product bound"]:::proved
     cellLaw["Proved · §34<br/>Exponential layer law<br/>with reverse weights"]:::proved
     adjoint["Proved · §34<br/>Discrete adjoint and<br/>joint reversal at a pin"]:::proved
+    refMean["Proved · §34<br/>Exact means and<br/>scaled current limit"]:::proved
+    refInput["Proved · §34<br/>Brownian input via<br/>exponential times"]:::proved
     refLimit["Open · §34<br/>Reference process<br/>in the scaling limit"]:::pending
     modulus["Proved · §34<br/>Endpoint modulus from<br/>quadratic shape bounds"]:::proved
     airy["Open · External<br/>Directed landscape and<br/>Airy maximum identity"]:::pending
@@ -481,8 +486,8 @@ flowchart TD
     intervals --> bins
     bins & localWeights --> paired
     paired --> opportunity
-    opportunity & coarseMoment & annuli & clipping --> localTrials
-    coarseMoment & shapeAll --> annuli
+    opportunity & coarseMoment & annulusTests & clipping --> localTrials
+    coarseMoment & shapeAll --> annuli --> annulusTests
     localTrials & fields & selection & early --> exchange
     orderCouple & bins --> conditionClocks
     conditionClocks & local --> forceLoop
@@ -519,10 +524,12 @@ flowchart TD
     driftChange & driftBound --> driftTime
     driftTime --> driftCubic
     driftCubic --> quadraticCost --> normalizeLaw
-    cellLaw --> adjoint --> refLimit
+    cellLaw --> adjoint --> refMean --> refLimit
+    cellLaw --> refInput --> refLimit
+    normalizeLaw --> localCopies --> jumpCycle
     airy --> refLimit
     normalizeLaw --> modulus
-    modulus & refLimit & matrixBridge --> comparison
+    modulus & jumpCycle & refLimit & matrixBridge --> comparison
     increments & localizeAll --> coding
     localization --> endpoint
     endpoint & standard --> blocks
