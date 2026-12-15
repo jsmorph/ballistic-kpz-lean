@@ -71,6 +71,25 @@ theorem exchange_rate (ht : 1 ≤ (t:ℝ)) (hC : 0 < C) (hD : 0 < D) (hH : 0 ≤
     (mul_le_mul_of_nonneg_left
       (rpow_le_rpow_of_exponent_le ht (neg_le_neg (min_le_right _ _))) (by positivity))
 
+def ScaledExchange (ζ : ℝ) : Prop :=
+  ∃ a c C : ℝ, 0 < a ∧ 0 < c ∧ 0 < C ∧ ∀ᶠ t : ℝ≥0 in atTop,
+    ExchangeAt (t^(1+ζ)) ⌊(t:ℝ)^a * spatialWidth t⌋₊
+      ((t:ℝ)^(-a)*spatialWidth t) (C*(t:ℝ)^(-c)*responseScale t)
+
+theorem ScalarExchange.scaled {ζ : ℝ} (h : ScalarExchange ζ) : ScaledExchange ζ := by
+  obtain ⟨a,c,C,ha,hc,hC,h⟩ := h
+  refine ⟨a,c,C,ha,hc,hC,?_⟩
+  filter_upwards [h,eventually_gt_atTop 0] with t ht ht₀ e f he hf
+  exact (ht e f he hf).trans (le_mul_of_one_le_right (by positivity) (scale_one ht₀))
+
+theorem ScaledExchange.uniform {ζ : ℝ} (h : ScaledExchange ζ) (hK : 0 < K)
+    (hw : ∀ᶠ t : ℝ≥0 in atTop, beta t^2 ≤ K*spatialWidth t) : ScalarExchange ζ := by
+  obtain ⟨a,c,C,ha,hc,hC,h⟩ := h
+  refine ⟨a,c,C*(1+K),ha,hc,by positivity,?_⟩
+  filter_upwards [h,eventually_gt_atTop 0,hw] with t ht ht₀ hu e f he hf
+  exact (ht e f he hf).trans ((mul_le_mul_of_nonneg_left (scale_upper ht₀ hu)
+    (by positivity)).trans_eq (mul_right_comm _ _ _))
+
 end Response
 
 end

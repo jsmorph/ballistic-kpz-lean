@@ -61,7 +61,13 @@ theorem Geometry.trials (h : Geometry e f L r t s₁ s₂ u v R)
   have hL₀ := zero_le_one.trans hL
   refine hasTrials (clipped_masked hL₀ h₀ hx) (clipped_masked hL₀ h₀ hy)
     hL₀ hB hM hs ?_ hm
-  exact hu
+  let x := Experiment.clippedBulk (site_law N) hL₀ h₀ hx
+  let y := Experiment.clippedBulk (site_law N) hL₀ h₀ hy
+  have hpair : weighted (pairLaw N) (x.W y) ≤ pairMass e f N n L := by
+    apply withDensity_mono
+    exact ae_of_all _ fun q => ENNReal.ofReal_le_ofReal (x.W_le y q)
+  have := pairMass_finite he hf N n hL₀
+  exact (ENNReal.toReal_mono (measure_ne_top _ _) (hpair _)).trans hu
 
 end Trial
 

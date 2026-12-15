@@ -23,6 +23,42 @@ def LongStep (ζ : ℝ) : Prop :=
     StepVariation (t^(1+ζ)) ⌊(t:ℝ)^a * spatialWidth t⌋₊
       ((t:ℝ)^(-a)*spatialWidth t) (C*(t:ℝ)^(-c))
 
+def responseScale (t : ℝ≥0) := 1 + beta t^2 / spatialWidth t
+
+theorem scale_one (ht : 0 < t) : 1 ≤ responseScale t :=
+  le_add_of_nonneg_right (div_nonneg (sq_nonneg _) (spatialWidth_pos ht).le)
+
+theorem scale_covers (ht : 0 < t) : beta t^2 ≤ responseScale t * spatialWidth t := by
+  rw [responseScale,add_mul,div_mul_cancel₀ _ (spatialWidth_pos ht).ne']
+  exact le_add_of_nonneg_left (by simpa using (spatialWidth_pos ht).le)
+
+theorem scale_upper (ht : 0 < t) (hu : beta t^2 ≤ K*spatialWidth t) :
+    responseScale t ≤ 1 + K := add_le_add le_rfl ((div_le_iff₀ (spatialWidth_pos ht)).mpr hu)
+
+def ScaledStep (ζ : ℝ) : Prop :=
+  ∃ a c C : ℝ, 0 < a ∧ 0 < c ∧ 0 < C ∧ ∀ᶠ t : ℝ≥0 in atTop,
+    StepVariation (t^(1+ζ)) ⌊(t:ℝ)^a * spatialWidth t⌋₊
+      ((t:ℝ)^(-a)*spatialWidth t) (C*(t:ℝ)^(-c)*responseScale t)
+
+theorem StepVariation.mono {g ε ε' : ℝ} (h : StepVariation t R g ε) (he : ε ≤ ε') :
+    StepVariation t R g ε' :=
+  fun _ hs _ hI _ hz f _ hj hg => (h _ hs _ hI _ hz f _ hj hg).trans
+    (mul_le_mul_of_nonneg_left he zero_le_two)
+
+theorem LongStep.scaled (h : LongStep ζ) : ScaledStep ζ := by
+  obtain ⟨a,c,C,ha,hc,hC,h⟩ := h
+  refine ⟨a,c,C,ha,hc,hC,?_⟩
+  filter_upwards [h,eventually_gt_atTop 0] with t ht ht₀
+  exact ht.mono (le_mul_of_one_le_right (by positivity) (scale_one ht₀))
+
+theorem ScaledStep.uniform (h : ScaledStep ζ) (hK : 0 < K)
+    (hw : ∀ᶠ t : ℝ≥0 in atTop, beta t^2 ≤ K*spatialWidth t) : LongStep ζ := by
+  obtain ⟨a,c,C,ha,hc,hC,h⟩ := h
+  refine ⟨a,c,C*(1+K),ha,hc,by positivity,?_⟩
+  filter_upwards [h,eventually_gt_atTop 0,hw] with t ht ht₀ hu
+  exact ht.mono ((mul_le_mul_of_nonneg_left (scale_upper ht₀ hu)
+    (by positivity)).trans_eq (mul_right_comm _ _ _))
+
 theorem long_horizon (hζ : 0 < ζ) (hζ' : ζ < 1/2) (hn : 1 ≤ n) :
     ∃ N : ℕ, (n:ℝ)^(1+ζ) ≤ N ∧ N ≤ n^2 ∧ ∃ t : ℝ≥0,
       (n:ℝ≥0) ≤ t ∧ t ≤ 2*n ∧ t^(1+ζ) = N := by
@@ -104,6 +140,36 @@ theorem long_price_error (hn : 1 ≤ n) (ht : (n:ℝ≥0) ≤ t)
   rw [rpow_neg hn₀.le,rpow_add hn₀]
   field_simp
   exact le_rfl
+
+theorem scaled_error (hn : 1 ≤ n) (ht : (n:ℝ≥0) ≤ t) (ht' : t ≤ 2*n)
+    (hδ : 0 < δ) (hb : 0 < b) (hc : b+δ ≤ c) (hC : 0 < C)
+    (hR : (R:ℝ) ≤ (n:ℝ)^b * spatialWidth n) :
+    2*R*(C*(t:ℝ)^(-c)*responseScale t) ≤
+      8*C*(spatialWidth n+beta n^2)/(n:ℝ)^δ := by
+  have hn' : (0:ℝ≥0) < n := by exact_mod_cast hn
+  have ht₀ := hn'.trans_le ht
+  have hw := width_pos_nat hn
+  have htW := spatialWidth_pos ht₀
+  have hb₀ := beta_pos n
+  have h₁ : beta t ≤ 2*beta n := by
+    have hr := beta_ratio hn' ht
+    rw [NNReal.coe_natCast,div_le_div_iff₀ (NNReal.coe_pos.mpr ht₀) (beta_pos t)] at hr
+    apply le_of_mul_le_mul_left _ (show (0:ℝ) < n by exact_mod_cast hn)
+    linarith only [hr,mul_le_mul_of_nonneg_left (show (t:ℝ) ≤ 2*n by exact_mod_cast ht') hb₀.le]
+  have h₂ : spatialWidth n*responseScale t ≤ 4*(spatialWidth n+beta n^2) := by
+    rw [responseScale,mul_add,mul_one,← mul_div_assoc]
+    have hw' := spatialWidth_mono hn' ht
+    have h₃ : spatialWidth n*beta t^2/spatialWidth t ≤ (2*beta n)^2 := by
+      rw [div_le_iff₀ htW,mul_comm _ (spatialWidth t)]
+      have := beta_pos t
+      gcongr
+    linarith
+  rw [← mul_assoc]
+  apply (mul_le_mul_of_nonneg_right (long_price_error hn ht hδ hb hc hC hR)
+    (zero_le_one.trans (scale_one ht₀))).trans
+  rw [div_mul_eq_mul_div,mul_assoc (2*C)]
+  exact div_le_div_of_nonneg_right ((mul_le_mul_of_nonneg_left h₂ (by positivity : 0 ≤ 2*C)).trans_eq
+    (by ring)) (by positivity)
 
 end Response
 

@@ -26,7 +26,7 @@ def ExchangeTrials (ζ : ℝ) : Prop :=
 def RelativeAt (N : ℝ≥0) (R : ℕ) (g ε : ℝ) : Prop :=
   ∀ e f : Experiment, e.Admissible R g → f.Admissible R g →
     |e.response N * f.merger N - e.merger N * f.response N| ≤
-      ε * ((1+e.response N)*(1+f.response N))
+      ε * (1+e.response N+f.response N)
 
 def RelativeExchange (ζ : ℝ) : Prop :=
   ∃ a c C : ℝ, 0 < a ∧ 0 < c ∧ 0 < C ∧ ∀ᶠ t : ℝ≥0 in atTop,

@@ -22,10 +22,9 @@ theorem CommonEnd.shrink {ω : Slice} {R S : ℕ} (h : CommonEnd S ω) (hr : R �
   obtain ⟨z,hz⟩ := h
   exact ⟨z,fun i hi => hz i (mem_window.mpr ((mem_window.mp hi).trans hr))⟩
 
-theorem ScalarExchange.step (h : ScalarExchange ζ) (hζ : 0 < ζ) (hζ' : ζ < 1/2)
-    (hm : CommonEndpoints ζ) (hf : FlatOscillation) (hg : BetaGrowth)
-    (hK : 0 < K) (hw : ∀ᶠ t : ℝ≥0 in atTop, beta t^2 ≤ K*spatialWidth t) :
-    LongStep ζ := by
+theorem ScaledExchange.step (h : ScaledExchange ζ) (hζ : 0 < ζ) (hζ' : ζ < 1/2)
+    (hm : CommonEndpoints ζ) (hf : FlatOscillation) (hg : BetaGrowth) :
+    ScaledStep ζ := by
   obtain ⟨a,c,C,ha,hc,hC,h⟩ := h
   obtain ⟨a',d,D,ha',hd,hD,hm⟩ := hm
   obtain ⟨b,H,hb,hH,hf⟩ := hf (d/4) (by positivity)
@@ -35,11 +34,11 @@ theorem ScalarExchange.step (h : ScalarExchange ζ) (hζ : 0 < ζ) (hζ' : ζ < 
   have hr₂ : r ≤ a' := min_le_right _ _
   have ht := NNReal.tendsto_coe_atTop.mpr tendsto_id
   have hs (e : ℝ) (he : 0 < e) := (tendsto_rpow_atTop he).comp ht
-  refine ⟨r,min c (d/2),4*C+2*D*(H^2*K),hr,by positivity,by positivity,?_⟩
-  filter_upwards [eventually_ge_atTop 1,h,hm,hf,hw,(spatialWidth_tendsto hg).eventually_ge_atTop 2,
+  refine ⟨r,min c (d/2),4*C+2*D*H^2,hr,by positivity,by positivity,?_⟩
+  filter_upwards [eventually_ge_atTop 1,h,hm,hf,(spatialWidth_tendsto hg).eventually_ge_atTop 2,
     (hs r hr).eventually_ge_atTop 2,(hs b hb).eventually_ge_atTop 2,
     (hs d hd).eventually_ge_atTop (2*D)]
-    with t ht h hm hf hw hw₁ hr hb hd'
+    with t ht h hm hf hw₁ hr hb hd'
   have ht₀ := zero_lt_one.trans_le ht
   have ht₁ : (1:ℝ) ≤ t := by exact_mod_cast ht
   have hp := spatialWidth_pos ht₀
@@ -65,10 +64,18 @@ theorem ScalarExchange.step (h : ScalarExchange ζ) (hζ : 0 < ζ) (hζ' : ζ < 
   have h₉ := hf _ ht' ht'' (2*⌊spatialWidth t⌋₊) (by
     push_cast
     exact mul_le_mul hb (Nat.floor_le hp.le) (by positivity) (by positivity))
-  have hx := h₂.step h₅ h₇ h₈ h₄ h₃ (flat_reference ht₀ h₆ hw hK h₉)
-  intro s hs I hI z hz f j hj hgap
-  exact (hx _ hs _ hI _ hz f _ hj hgap).trans (mul_le_mul_of_nonneg_left
-    (exchange_rate ht₁ hC hD (by positivity)) zero_le_two)
+  have hw := zero_lt_one.trans_le (scale_one ht₀)
+  have hx := h₂.step h₅ h₇ h₈ h₄ h₃ (flat_reference ht₀ h₆ (scale_covers ht₀) hw h₉)
+  apply hx.mono
+  apply le_trans _ (mul_le_mul_of_nonneg_right
+    (exchange_rate ht₁ hC hD (sq_nonneg H)) hw.le)
+  exact le_of_eq (by ring)
+
+theorem ScalarExchange.step (h : ScalarExchange ζ) (hζ : 0 < ζ) (hζ' : ζ < 1/2)
+    (hm : CommonEndpoints ζ) (hf : FlatOscillation) (hg : BetaGrowth)
+    (hK : 0 < K) (hw : ∀ᶠ t : ℝ≥0 in atTop, beta t^2 ≤ K*spatialWidth t) :
+    LongStep ζ :=
+  (h.scaled.step hζ hζ' hm hf hg).uniform hK hw
 
 end Response
 

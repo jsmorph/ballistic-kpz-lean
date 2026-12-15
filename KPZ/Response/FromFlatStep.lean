@@ -28,19 +28,19 @@ def MixedScales (P : Measure Heights) : Prop :=
   ∃ b δ E : ℝ, 0 < b ∧ 0 < δ ∧ 0 < E ∧ ∀ᶠ n : ℕ in atTop,
     MixedAt P ⌊(n:ℝ)^b * spatialWidth n⌋₊ (E*(spatialWidth n + beta n^2)/(n:ℝ)^δ)
 
-private theorem mixed_cost {n W v ε R : ℝ} (hn : 0 < n) (hv : 0 < v)
-    (hw : 0 < W) (hA : 0 < A) (hC : 0 < C) (hH : 0 < H)
-    (he : 2*R*ε ≤ 2*C*W/n^δ) :
+private theorem mixed_cost {n W v ε R : ℝ} (hn : 0 < n)
+    (hw : 0 < W) (hA : 0 < A) (hH : 0 < H)
+    (he : 2*R*ε ≤ 8*C*(W+v^2)/n^δ) :
     2*R*ε + 8*(A*v*n^δ)*(A*v/(n^δ)^2) + 2*(A*v*n^δ)*(H*v/(n^δ)^2) ≤
-      (2*C + 8*A^2 + 2*A*H)*(W + v^2)/n^δ := by
+      (8*C + 8*A^2 + 2*A*H)*(W + v^2)/n^δ := by
   calc
-    _ ≤ 2*C*W/n^δ + 8*(A*v*n^δ)*(A*v/(n^δ)^2) +
+    _ ≤ 8*C*(W+v^2)/n^δ + 8*(A*v*n^δ)*(A*v/(n^δ)^2) +
         2*(A*v*n^δ)*(H*v/(n^δ)^2) := by gcongr
-    _ = (2*C*W + (8*A^2+2*A*H)*v^2)/n^δ := by field_simp; ring
+    _ = (8*C*(W+v^2) + (8*A^2+2*A*H)*v^2)/n^δ := by field_simp; ring
     _ ≤ _ := div_le_div_of_nonneg_right (by
-      linarith only [show 0 ≤ 2*C*v^2 + (8*A^2+2*A*H)*W by positivity]) (by positivity)
+      linarith only [show 0 ≤ (8*A^2+2*A*H)*W by positivity]) (by positivity)
 
-theorem LongStep.mixed_scales (h : LongStep ζ) (hζ : 0 < ζ) (hζ' : ζ < 1/2)
+theorem ScaledStep.mixed_scales (h : ScaledStep ζ) (hζ : 0 < ζ) (hζ' : ζ < 1/2)
     (hρ : StationarySlopes ρ) (hf : FlatTransfer ρ ζ) (hg : BetaGrowth)
     (hgap : ∀ a : ℝ, 0 < a →
       ∃ K e : ℝ, 0 < K ∧ 0 < e ∧ ∀ᶠ n : ℕ in atTop, ∀ t : ℝ≥0, (n:ℝ≥0) ≤ t → t ≤ 2*n →
@@ -62,7 +62,7 @@ theorem LongStep.mixed_scales (h : LongStep ζ) (hζ : 0 < ζ) (hζ' : ζ < 1/2)
   have hd₁ : d ≤ δ := min_le_right _ _
   have hd₂ : d ≤ a := by linarith
   obtain ⟨T,hT⟩ := eventually_atTop.mp h
-  refine ⟨d,δ,2*C + 8*A^2 + 2*A*H,hd,hδ,by positivity,?_⟩
+  refine ⟨d,δ,8*C + 8*A^2 + 2*A*H,hd,hδ,by positivity,?_⟩
   filter_upwards [eventually_ge_atTop 1,hf,hh,hw₀,
     tendsto_natCast_atTop_atTop.eventually (eventually_ge_atTop T)]
     with n hn hf hh hw hn'
@@ -90,13 +90,23 @@ theorem LongStep.mixed_scales (h : LongStep ζ) (hζ : 0 < ζ) (hζ' : ζ < 1/2)
     rw [← rpow_mul_natCast hn₀.le]
     apply div_le_div_of_nonneg_left (by positivity) (by positivity)
     exact rpow_le_rpow_of_exponent_le hn₁ (by push_cast; linarith)
-  have h₆ := long_price_error hn ht hδ hd (by linarith : d+δ ≤ c) hC hR'
+  have h₆ := scaled_error hn ht ht' hδ hd (by linarith : d+δ ≤ c) hC hR'
   have h₇ := h₂.no_gap hρ (D := H*beta n/((n:ℝ)^δ)^2)
     (fun j s hj => (hh t ht ht' j s hj).mono h₅)
-    (by positivity : 0 ≤ C*(t:ℝ)^(-c)) (h₃.shrink h₄)
+    (mul_nonneg (by positivity : 0 ≤ C*(t:ℝ)^(-c))
+      (zero_le_one.trans (scale_one ((show (0:ℝ≥0) < n by exact_mod_cast hn).trans_le ht)))) (h₃.shrink h₄)
   intro j s hj hs hjs I hI z hz f
-  exact (h₇ j s hj hs hjs I hI z hz f).trans (mixed_cost hn₀ (beta_pos n)
-    hw₁ hA hC hH h₆)
+  exact (h₇ j s hj hs hjs I hI z hz f).trans (mixed_cost hn₀
+    hw₁ hA hH h₆)
+
+theorem LongStep.mixed_scales (h : LongStep ζ) (hζ : 0 < ζ) (hζ' : ζ < 1/2)
+    (hρ : StationarySlopes ρ) (hf : FlatTransfer ρ ζ) (hg : BetaGrowth)
+    (hgap : ∀ a : ℝ, 0 < a →
+      ∃ K e : ℝ, 0 < K ∧ 0 < e ∧ ∀ᶠ n : ℕ in atTop, ∀ t : ℝ≥0, (n:ℝ≥0) ≤ t → t ≤ 2*n →
+        ∀ j k : ℤ, (k-j).natAbs ≤ ⌈(t:ℝ)^(-a)*spatialWidth t⌉₊ →
+        NormBound (stationaryLaw ρ) (increment j k) 2 (K*beta n/(n:ℝ)^e)) :
+    MixedScales (stationaryLaw ρ) :=
+  h.scaled.mixed_scales hζ hζ' hρ hf hg hgap
 
 theorem MixedScales.mixed_prices {P : Measure Heights} (hm : MixedScales P)
     (hL : 0 < L) (hl : ∀ᶠ n : ℕ in atTop, beta n^2 ≤ L*spatialWidth n) :

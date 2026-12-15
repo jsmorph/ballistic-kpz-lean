@@ -20,11 +20,11 @@ James Stephens directed the work.  [Theorem 1.1](https://github.com/jameshstephe
 - [x] Prove the [pressure limit](KPZ/Pressure.lean) and bound its [inverse scale](KPZ/Quadratic.lean) by $v\sqrt{s}$ (§17).
 - [x] Prove [Theorem 18.1](KPZ/Gain/Theorem.lean), including both power bounds for β and angular width, both mean deficits and variances, and a joint exponential moment.  The [resampling bound](KPZ/Gain/Resampling.lean) uses [finite labels](KPZ/Range/Letters.lean) and [row replacement](KPZ/Gain/RowsHidden.lean).
 - [x] Prove the [passage field limit](KPZ/Intrinsic/FieldLimit.lean) (Theorem 19.4), [equilibrium bounds](KPZ/Intrinsic/Stationary.lean) (Proposition 20.1), [stationarity of the limiting profile](KPZ/Profiles/Theorem.lean) (Proposition 20.2), and [spatial mixing](KPZ/Mixing/Theorem.lean) (Theorem 21.1).
-- [ ] Prove the meeting and exchange estimates (§§22–30).  Lean proves [association](KPZ/Response/PoissonHarris.lean), [the single-start meeting and common endpoint bounds](KPZ/Intrinsic/Meeting.lean), [integrated truncation](KPZ/Response/IntegratedError.lean), [disjoint occurrence for separated paths](KPZ/Response/ColorPaths.lean), and [a common ring for paths above a threshold under local conditioning](KPZ/Response/BandCommon.lean).  The [paired trial reduction](KPZ/Response/LocalTrials.lean) requires [five local estimates](KPZ/Response/LocalExchange.lean).
-- [ ] Identify the stationary spatial law as Brownian (§§31–32).  Lean proves [transfer to equilibrium](KPZ/Brownian/Windows.lean), the [Brownian law given the conditional mean](KPZ/Mixing/Gaussian.lean), and a [variance rate $V_*\ge 0$ given the flat second-moment estimate](KPZ/Brownian/Doubling.lean).  Positivity remains open.
-- [ ] Identify the flat maximum of each limiting field (§§33–36).  Lean derives [convergence for real times](KPZ/Slabs/Limit.lean) and the [standardized law with moments](KPZ/Slabs/Pressure.lean) from this identification.
+- [ ] Prove the meeting and exchange estimates (§§22–30).  Lean proves [association](KPZ/Response/PoissonHarris.lean), [meeting for one start](KPZ/Intrinsic/Meeting.lean), [the cost of inserting extra rings](KPZ/Delay/RingCost.lean), [integrated truncation](KPZ/Response/IntegratedError.lean), [disjoint occurrence](KPZ/Response/ColorPaths.lean), and [the score and retention estimates for local changes](KPZ/Response/CoarseOutput.lean).  The [paired trial argument](KPZ/Response/LocalTrials.lean) requires [five local estimates](KPZ/Response/LocalExchange.lean).
+- [ ] Identify the stationary spatial law as Brownian (§§31–32).  Local exchange implies a [variance rate](KPZ/Brownian/Exchange.lean).  The §25 growth estimate then gives [positivity and Brownian profile limits](KPZ/Brownian/Positive.lean) with [variance determined by the width](KPZ/Brownian/Width.lean).
+- [ ] Identify the flat maximum of each limiting field (§§33–36).  Lean proves [localization for Lipschitz drifts](KPZ/Drift/Current.lean), [the Cameron–Martin formula on an interval](KPZ/Drift/Cameron.lean), and [convergence for real times](KPZ/Slabs/Limit.lean).
 - [x] Prove [Proposition 37.1 on the pressure error](KPZ/Slabs/Pressure.lean) and deduce [regular variation of β](KPZ/Slabs/Pressure.lean) and the [coefficient](KPZ/Slabs/Rate.lean) from the field comparison and GOE tail.
-- [ ] Prove the Gaussian response asymptotic and doubling estimate (§§38–39).  Lean derives [doubling](KPZ/Response/Doubling.lean) and the [asymptotic](KPZ/Response/Asymptotic.lean) using [Gaussian price comparison](KPZ/Response/Replacement.lean), joint convergence, the drift formula, stationarity, and height moments.  The [reduction](KPZ/Response/ExchangeReduction.lean) derives mixed correlations from paired trials and the joint limits using the proved centered tails.
+- [ ] Prove the Gaussian response asymptotic and doubling estimate (§§38–39).  Lean derives [doubling](KPZ/Response/Doubling.lean) and the [asymptotic](KPZ/Response/Asymptotic.lean) using [Gaussian price comparison](KPZ/Response/Replacement.lean), joint convergence, the drift formula, stationarity, and height moments.  [Mixed price correlations](KPZ/Brownian/Exchange.lean) follow from the local exchange estimates.
 - [x] Deduce the [fixed coefficient](KPZ/FixedCoefficient.lean) $a^3=\kappa V_*^2/8$ and transfer all moments from the intrinsic limit, regular variation, monotonicity, and the response estimates.
 
 ## Proof dependencies
@@ -242,173 +242,20 @@ flowchart TD
     panelAvoid["Proved · §23<br/>Exponential bound on avoiding<br/>a path on selected panels"]:::proved
     usable["Proved · §23<br/>Bounded displacement and<br/>saving on half the panels"]:::proved
     probe["Proved · §23<br/>Covariance bound for<br/>local score increases"]:::proved
+    coarseGain["Proved · §27<br/>Score, retention, and packing<br/>after local changes"]:::proved
+    delayGain["Proved · §25<br/>Gain and cost of inserting<br/>two extra rings"]:::proved
+    positive["Open · §25<br/>Lower bound on stationary<br/>variance growth"]:::pending
     exchange["Open · §§22–30<br/>Meeting and exchange estimates"]:::pending
     meanTest["Conditional proof · §32<br/>Conditional mean from mixed<br/>price correlations"]:::conditional
     variation["Conditional proof · §31<br/>Covariance and quadratic variation<br/>from the conditional mean"]:::conditional
     gaussianProfile["Conditional proof · §31<br/>Gaussian law of each<br/>stationary profile limit"]:::conditional
     varianceRate["Conditional proof · §32<br/>Variance rate V∗ ≥ 0<br/>from flat second moments"]:::conditional
-    brownian["Open · §§31–32<br/>Brownian spatial law<br/>and variance rate V∗"]:::pending
+    brownian["Conditional proof · §§31–32<br/>Brownian spatial law<br/>and positive rate V∗"]:::conditional
+    driftBound["Proved · §33<br/>Localization and moment bounds<br/>for Lipschitz drifts"]:::proved
+    driftChange["Proved · §33<br/>Cameron–Martin formula<br/>on an interval"]:::proved
+    driftTime["Open · §33<br/>Invariance under linear drift<br/>and additivity of the current"]:::pending
+    driftCubic["Conditional proof · §33<br/>Cubic bound on height scale<br/>from additive current"]:::conditional
 
-    clocks --> paths & box
-    paths --> speed & split
-    box --> split & freeTail
-    split --> shape
-    speed --> freeTail & cycle
-    paths --> tilt & flow
-    flow --> equilibrium
-    cycle & tilt & scores --> edgeGap
-    freeTail --> pressure
-    shape & speed --> profile
-    profile & freeTail --> scores
-    scores --> dual
-    clocks --> trial & count
-    scores & dual & trial --> fast
-    fast & trial --> records
-    records & fast --> freeFast
-    freeFast & count & dual --> geometry
-    speed --> equilibrium
-    clocks --> bits
-    bits --> graphMean
-    graphMean & differences --> mesh
-    graphMean --> planar
-    mesh & dual --> meshUpper
-    scores & count & edgeGap & meshUpper --> meshLower
-    planar & mesh --> defect
-    defect --> periods
-    mesh & periods & meshLower --> fixedPrice
-    bits --> influence
-    influence & periods --> floor
-    periods & planar --> resize
-    periods & defect --> marks
-    marks & periods --> switch
-    switch --> common
-    sparse --> deletion
-    switch & bits --> light
-    bands & layer --> directed
-    layer --> refinement
-    directed & offsets & refinement --> greedy
-    light & defect --> junction --> connect --> savings
-    savings & greedy --> payment
-    savings --> tests
-    tests & mesh & connect --> repeated --> hull
-    deletion & savings --> collisions
-    payment & permutation & collisions --> compression
-    deletion --> entropy
-    entropy & compression --> signs
-    hull --> realize --> lower
-    lower & deletion --> projection --> debit --> length --> panels
-    marks & influence --> activation
-    savings & realize --> squares
-    connect & debit --> access
-    squares & access & deletion & length --> misses
-    access & activation --> detour
-    periods & planar & marks --> turnsPath
-    turnsPath & debit & mesh --> later
-    misses & detour & later --> slow
-    panels & permutation --> sheared
-    sparse & signs & sheared & slow --> trace
-    length & lower --> omitted & longPrice
-    longPrice --> trace
-    connect & deletion --> adjusted
-    trace & realize & deletion & permutation --> rareGrid
-    rareGrid & collisions & adjusted --> orderedPrice
-    orderedPrice & greedy --> lists
-    floor & panels & mesh --> rigid
-    rigid & omitted & compression & marks --> walls
-    walls & deletion --> alarms
-    alarms & rigid --> clipMean
-    walls --> routes
-    walls & marks --> packing
-    clipMean & routes & packing --> improve
-    lists & longPrice & trace --> attain
-    attain & realize --> offer
-    offer & periods --> repeatLink
-    repeatLink & attain & later --> twoPeriods
-    geometry & resize & common & twoPeriods & improve --> direction
-    scores & separation --> uniformStrip
-    trial & uniformStrip --> product --> barrierMoments --> scales
-    count --> cutProduct
-    trial --> attach
-    cutProduct & dual --> pressureBlocks
-    attach & pressureBlocks --> fixedCells
-    fixedCells & barrierMoments & separation --> meanBound --> contact
-    pressureBlocks & meanBound --> returnCost
-    returnCost & barrierMoments --> sublinear
-    sublinear & meanBound & width --> edgeCost --> excessCost --> nearEdge --> angular --> contact
-    profile & pressure --> width
-    direction & fixedPrice & meshLower & floor & resize --> separation
-    paths & clocks --> atom
-    separation & scores & atom --> spread
-    meanBound & sublinear & separation --> upperRoad
-    meanBound & sublinear --> lowerPanels
-    lowerPanels & angular --> roadLower
-    width & separation & upperRoad & roadLower --> roadBand
-    spread & width & roadBand --> contact --> scales
-    edgeGap --> far
-    scores & width --> meanCost
-    deletion --> resample
-    resample & lowerTail & centralTail --> slabTail --> centerInd --> scales
-    poincare --> selectionCost --> influenceBound --> priced --> resampling --> growthStep
-    scoreLower & endpointMotion --> shiftedScore --> growthStep --> deficitMean --> scales
-    barrierMoments & contact --> barrierExp --> clockCost --> scoreUpper --> scales
-    freeTail --> scoreUpper
-    labelLoss --> hitBound --> priced
-    localizeAll --> rangeBound --> rangeMean
-    scoreUpper & greedyMarks --> rangeMean
-    endpointMotion --> finiteLetter
-    bins & finiteLetter --> decode
-    rangeMean & spatialBlocks & decode --> affected --> blockProb
-    greedyMarks & rangeMean & endpointMotion --> changes
-    blockProb & greedyMarks --> retention
-    retention & changes & blockProb --> resampling
-    labelLoss --> influenceBound
-    verticalGain --> scoreLower --> scales
-    contact & barrierMoments --> centralTail --> scales
-    separation & contact --> linearPrices
-    linearPrices & edgeCost & meanBound --> jump
-    jump & returnCost & roadLower --> lossGrowth
-    centralTail & lossGrowth --> anglePowers --> scales
-    centralTail & contact --> lowerTail --> scales
-    centerInd & contact & meanCost --> bridges --> twoPanel
-    centerInd & contact & meanCost & twoPanel --> local
-    clocks --> intervals
-    flow & scores & intervals --> reversal
-    equilibrium & intervals --> joint
-    joint & reversal --> stationaryH
-    stationaryH & local --> firstMoment
-    lossGrowth & contact & local & far --> cutGap
-    cutGap & firstMoment --> escape --> increments --> fields
-    increments & deficitMean --> pinLower --> tightProfile --> fields
-    fieldLimit --> tightProfile
-    coding & pinLower --> mixing --> variation
-    clocks & scores --> gridField
-    cutGap & centerInd & local --> endpointMotion
-    endpointMotion --> shapeAll --> localizeAll --> perturb --> geodesics --> coercive --> freeTerminal --> fieldLimit --> fields
-    holderMoments --> freeTerminal
-    reversal & gridField --> fieldSym --> fieldLimit
-    intervals --> timeCells --> slabsLaw --> fieldLimit
-    contact & holderMoments --> fieldLimit
-    fieldTight --> geodesics
-    gridField & endpointMotion --> fieldTight --> holderMoments --> fields
-    clocks & intervals & paths --> insertion
-    insertion & scores --> merger
-    insertion & scores --> priceChange
-    merger & priceChange --> near
-    near --> localWeights
-    near & centerInd & increments --> clipping
-    clipping & cutGap --> early
-    intervals --> bins
-    bins & localWeights --> paired --> opportunity --> localTrials --> exchange
-    orderCouple & bins --> conditionClocks
-    conditionClocks & local --> forceLoop --> localTrials
-    bins --> disjointClock --> disjointPaths --> bandTest --> commonRing --> localTrials
-    forceLoop & bandTail --> bandTest
-    shapeAll & disjointClock --> bandTail
-    clipping --> localTrials
-    fields & localWeights & selection & early --> exchange
-    fields & exchange --> meanTest --> variation --> gaussianProfile --> brownian
-    varianceRate --> brownian
-    flatTransfer & steps & pinLower --> varianceRate
 
     matrix["Proved<br/>GOE matrix model and<br/>uniqueness of any edge limit"]:::proved
     edge["Open · External<br/>GOE matrix convergence<br/>to the Fredholm distribution"]:::pending
@@ -444,46 +291,246 @@ flowchart TD
     coefficient["Conditional proof · §39<br/>Fixed coefficient a³ = κ V∗² / 8<br/>and transfer of all moments"]:::conditional
     target["Open · Theorem 1.1<br/>Flat GOE limit at scale ∛t<br/>with all fixed moments"]:::goal
 
+
+    clocks --> paths
+    clocks --> box
+    paths --> speed
+    paths & box --> split
+    box & speed --> freeTail
+    split --> shape
+    speed --> cycle
+    paths --> tilt
+    paths --> flow
+    flow & speed --> equilibrium
+    cycle & tilt & scores --> edgeGap
+    freeTail --> pressure
+    shape & speed --> profile
+    profile & freeTail --> scores
+    scores --> dual
+    clocks --> trial
+    clocks --> count
+    dual & trial --> fast
+    fast --> records
+    records --> freeFast
+    freeFast & count --> geometry
+    clocks --> bits
+    bits --> graphMean
+    graphMean & differences --> mesh
+    graphMean --> planar
+    mesh & dual --> meshUpper
+    count & edgeGap & meshUpper --> meshLower
+    planar & mesh --> defect
+    defect --> periods
+    periods & meshLower --> fixedPrice
+    bits --> influence
+    influence & periods --> floor
+    periods --> resize
+    periods --> marks
+    marks --> switch
+    switch --> common
+    sparse --> deletion
+    switch --> light
+    bands & layer --> directed
+    layer --> refinement
+    directed & offsets & refinement --> greedy
+    light --> junction
+    junction --> connect
+    connect --> savings
+    savings & greedy --> payment
+    savings --> tests
+    tests --> repeated
+    repeated --> hull
+    deletion & savings --> collisions
+    payment & permutation & collisions --> compression
+    deletion --> entropy
+    entropy & compression --> signs
+    hull --> realize
+    realize --> lower
+    lower & deletion --> projection
+    projection --> debit
+    debit --> length
+    length --> panels
+    marks & influence --> activation
+    realize --> squares
+    debit --> access
+    squares & access & length --> misses
+    access & activation --> detour
+    marks --> turnsPath
+    turnsPath & debit --> later
+    misses & detour & later --> slow
+    panels & permutation --> sheared
+    signs & sheared & slow & longPrice --> trace
+    length --> omitted
+    length --> longPrice
+    connect & deletion --> adjusted
+    trace --> rareGrid
+    rareGrid & adjusted --> orderedPrice
+    orderedPrice --> lists
+    floor & panels --> rigid
+    rigid & omitted & compression --> walls
+    walls --> alarms
+    alarms --> clipMean
+    walls --> routes
+    walls --> packing
+    clipMean & routes & packing --> improve
+    lists --> attain
+    attain --> offer
+    offer --> repeatLink
+    repeatLink --> twoPeriods
+    geometry & resize & common & twoPeriods & improve --> direction
+    separation --> uniformStrip
+    uniformStrip --> product
+    product --> barrierMoments
+    deficitMean & anglePowers --> scales
+    count --> cutProduct
+    trial --> attach
+    cutProduct & dual --> pressureBlocks
+    attach & pressureBlocks --> fixedCells
+    fixedCells & barrierMoments --> meanBound
+    spread & roadBand --> contact
+    meanBound --> returnCost
+    returnCost --> sublinear
+    sublinear & width --> edgeCost
+    edgeCost --> excessCost
+    excessCost --> nearEdge
+    nearEdge --> angular
+    profile & pressure --> width
+    direction & fixedPrice --> separation
+    paths --> atom
+    separation & atom --> spread
+    sublinear --> upperRoad
+    sublinear --> lowerPanels
+    lowerPanels & angular --> roadLower
+    upperRoad & roadLower --> roadBand
+    edgeGap --> far
+    scores & width --> meanCost
+    deletion --> resample
+    resample & lowerTail --> slabTail
+    slabTail --> centerInd
+    poincare --> selectionCost
+    selectionCost & labelLoss --> influenceBound
+    influenceBound & hitBound --> priced
+    priced & retention & changes --> resampling
+    resampling & shiftedScore --> growthStep
+    scoreLower & endpointMotion --> shiftedScore
+    growthStep --> deficitMean
+    contact --> barrierExp
+    barrierExp --> clockCost
+    clockCost --> scoreUpper
+    labelLoss --> hitBound
+    localizeAll --> rangeBound
+    rangeBound & scoreUpper & greedyMarks --> rangeMean
+    endpointMotion --> finiteLetter
+    bins & finiteLetter --> decode
+    rangeMean & spatialBlocks & decode --> affected
+    affected --> blockProb
+    rangeMean --> changes
+    blockProb --> retention
+    verticalGain --> scoreLower
+    contact --> centralTail
+    contact --> linearPrices
+    linearPrices --> jump
+    jump --> lossGrowth
+    centralTail & lossGrowth --> anglePowers
+    centralTail --> lowerTail
+    centerInd & meanCost --> bridges
+    bridges --> twoPanel
+    twoPanel --> local
+    clocks --> intervals
+    flow & scores & intervals --> reversal
+    equilibrium & intervals --> joint
+    joint & reversal --> stationaryH
+    stationaryH & local --> firstMoment
+    lossGrowth & local & far --> cutGap
+    cutGap & firstMoment --> escape
+    escape --> increments
+    tightProfile --> fields
+    increments & deficitMean --> pinLower
+    pinLower & fieldLimit --> tightProfile
+    coding & pinLower --> mixing
+    mixing & meanTest --> variation
+    scores --> gridField
+    cutGap --> endpointMotion
+    endpointMotion --> shapeAll
+    shapeAll --> localizeAll
+    localizeAll --> perturb
+    perturb & fieldTight --> geodesics
+    geodesics --> coercive
+    coercive & holderMoments --> freeTerminal
+    freeTerminal & fieldSym & slabsLaw --> fieldLimit
+    reversal & gridField --> fieldSym
+    intervals --> timeCells
+    timeCells --> slabsLaw
+    gridField & endpointMotion --> fieldTight
+    fieldTight --> holderMoments
+    intervals & paths --> insertion
+    insertion & scores --> merger
+    insertion & scores --> priceChange
+    merger & priceChange --> near
+    near --> localWeights
+    near & increments --> clipping
+    clipping --> early
+    intervals --> bins
+    bins & localWeights --> paired
+    paired --> opportunity
+    opportunity & coarseGain & clipping --> localTrials
+    localTrials & fields & selection & early --> exchange
+    orderCouple & bins --> conditionClocks
+    conditionClocks & local --> forceLoop
+    bins --> disjointClock
+    disjointClock --> disjointPaths
+    disjointPaths & forceLoop & bandTail --> bandTest
+    bandTest --> commonRing
+    commonRing --> coarseGain
+    paths --> delayGain
+    delayGain --> positive
+    shapeAll & disjointClock --> bandTail
+    mixed & positive --> meanTest
+    variation --> gaussianProfile
+    gaussianProfile --> brownian
+    flatTransfer & steps --> varianceRate
     matrix --> edge
-    centerInd & cutGap --> flatMotion
+    cutGap --> flatMotion
     flatMotion & coding --> flatTransfer
-    intervals & clocks --> harris
-    harris & scales & local --> panelAvoid
-    contact & local --> usable
+    intervals --> harris
+    harris & scales --> panelAvoid
+    local --> usable
     harris --> probe
-    contact & local --> verticalGain
+    local --> verticalGain
     usable & probe & verticalGain --> divided
-    divided & flatMotion & cutGap --> cutDiameter
-    scales & panelAvoid & cutDiameter --> meeting
-    meeting & flatMotion --> endProb
-    exchange & endProb & flatMotion --> scalar
-    endProb & scalar & flatMotion --> steps
+    divided & flatMotion --> cutDiameter
+    panelAvoid & cutDiameter --> meeting
+    meeting --> endProb
+    exchange & endProb --> scalar
+    scalar --> steps
     varianceRate --> mixed
-    fieldLimit & shapeAll --> contShape
-    contShape & brownian --> comparison
-    increments & localizeAll & local --> coding --> endpoint
+    fieldLimit --> contShape
+    contShape & fields --> driftBound
+    brownian --> driftChange
+    driftChange & driftBound --> driftTime
+    driftTime --> driftCubic
+    driftCubic & airy & matrixBridge --> comparison
+    increments & localizeAll --> coding
     localization --> endpoint
-    endpoint & mixed & standard & jointLimit --> blocks
-    blocks & stationaryH --> prices
-    gumbel --> replace --> prices
+    endpoint & standard --> blocks
+    blocks & replace --> prices
+    gumbel --> replace
     fredholm --> tail
     edge & tail --> matrixBridge
-    airy & matrixBridge --> comparison
     matrixBridge --> laplace
-    pressure & contact & local & far --> finite
-    fieldLimit & localizeAll --> realTime
+    local & far --> finite
+    fieldLimit --> realTime
     comparison & realTime & laplace & finite --> calibration
-    calibration & scoreUpper --> standard
-    prices & equilibrium & scales --> preserve
-    local & contact --> excursion
-    increments & excursion & jointLimit --> localization
-    localization --> cuts & preserve
-    cuts & preserve & prices & covariance --> doubling
-    calibration & brownian & fields --> jointLimit
-    jointLimit & cuts --> response
-    calibration & response & doubling & scales --> coefficient
-    coefficient & matrixBridge --> target
-
+    calibration --> standard
+    prices --> preserve
+    local --> excursion
+    excursion & jointLimit --> localization
+    localization --> cuts
+    cuts & preserve & covariance --> doubling
+    calibration --> jointLimit
+    cuts --> response
+    response & doubling --> coefficient
+    coefficient --> target
     classDef proved fill:#e0f2eb,stroke:#21705a,color:#123c31,stroke-width:2px
     classDef pending fill:#f4f6f9,stroke:#64748b,color:#202f43,stroke-dasharray:5 3
     classDef conditional fill:#fff1d9,stroke:#a3580a,color:#673800,stroke-width:2px
