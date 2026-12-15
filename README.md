@@ -6,15 +6,15 @@ The [source register](SOURCES.md) credits proof ideas and Lean code, with file i
 
 The [annotated paper (PDF)](ballistic-kpz-lean.pdf) links statements in the draft to Lean declarations at the earlier commit [4585fdc](https://github.com/jsmorph/ballistic-kpz-lean/tree/4585fdc3afbc2dea30367ba32f85220b0119723f).  Pages 3–4 index differences in scope and proof.
 
-The [development journal](devnotes.md) records proof choices, including the [point-to-line proof of the GOE limit](devnotes.md#point-to-line-exponential-passage) in §34.
+The [development journal](devnotes.md) describes the [clock construction](devnotes.md#clock-law), the [comparison with exponential last-passage percolation](devnotes.md#reference-process), and the [proof that the scale factor converges](devnotes.md#fixed-coefficient).
 
 The [build instructions](#build) cover Theorem 1.1 with the Poisson clock model, the full development through §40, and the separate computation for the stronger speed bound in Proposition 3.1.
 
 ## Verification
 
-Lean 4.36.0 with Mathlib v4.36.0 built the project in a [clean checkout of 4585fdc](https://github.com/jsmorph/ballistic-kpz-lean/tree/4585fdc3afbc2dea30367ba32f85220b0119723f).  The [axiom audit](Audit.lean) found only `propext`, `Classical.choice`, and `Quot.sound`.  [Kernel replay](Replay.lean) checked 118,563 declarations for 116 results, including Theorems 1.1 and 40.1.  [Theorem 1.1 alone](devnotes.md#clean-checkout-of-theorem-11) required 107,191 declarations.
+Lean 4.36.0 with Mathlib v4.36.0 built the project in a [clean checkout of 4585fdc](https://github.com/jsmorph/ballistic-kpz-lean/tree/4585fdc3afbc2dea30367ba32f85220b0119723f).  `leanchecker --fresh` rechecked the [clock model](KPZ/ClockPath/General.lean) and its imports.  The [axiom audit](Audit.lean) found only `propext`, `Classical.choice`, and `Quot.sound`.  [Kernel replay](Replay.lean) checked 118,563 declarations for 116 results, including Theorems 1.1 and 40.1.  [Theorem 1.1 alone](devnotes.md#clean-checkout-of-theorem-11) required 107,191 declarations.
 
-[Nanoda 0.4.17](https://github.com/ammkrn/nanoda_lib/tree/4c544ed4099c8227f07d5de77ad1e69fb0740a27) checked 108,836 declarations for 16 results, including Theorem 1.1, at [d9e7564](https://github.com/jsmorph/ballistic-kpz-lean/tree/d9e75640c8f8cf8f995889ce8e1edbfcfbb04b02).  It reported zero type errors and [one error printing the axioms](devnotes.md#kernel-replay).
+[Nanoda 0.4.17](https://github.com/ammkrn/nanoda_lib/tree/4c544ed4099c8227f07d5de77ad1e69fb0740a27) checked 108,836 declarations for 16 results, including Theorem 1.1, at [d9e7564](https://github.com/jsmorph/ballistic-kpz-lean/tree/d9e75640c8f8cf8f995889ce8e1edbfcfbb04b02).  It reported zero type errors and [one error printing the axioms](devnotes.md#kernel-replay).  The journal gives the [commands and export hashes for 4585fdc](devnotes.md#independent-checks-of-the-exported-proofs).
 
 ## Status
 

@@ -983,6 +983,52 @@ After the focused build, `lake build` completed 25,476 jobs.  The [audit](Audit.
 
 `lake env leanchecker --fresh KPZ.ClockPath.General` replayed the clock model and its imports in 24 minutes 33 seconds on one core.  The default kernel also accepted a LeanExport file with proofs of clock existence and the flat law stated in Mathlib terms, six project theorems including Theorem 1.1, and their dependencies.  I checked that the file contained all eight proof terms and exactly the three permitted axioms.
 
+### Independent checks of the exported proofs
+
+I split the 116 [replay targets](Replay.lean#L6-L46) at `4585fdc` into two groups to compare the first 114 proofs with the preceding revision.  The first file matched the export from [1bd8772](https://github.com/jsmorph/ballistic-kpz-lean/commit/1bd877236f2acd0fdd62c8635266cd92a97201ca) byte for byte.  The second contains the two [observation results in §22](KPZ/ObservedPaths/Outside.lean).  The two files share dependencies, so their declaration counts overlap.
+
+| Targets | SHA-256 of the LeanExport file |
+| --- | --- |
+| First 114, including Theorems 1.1 and 40.1 | `f9746024472a7ddc1aff99496db6125908fde6d6ba89302c5a5d92a58aa8474a` |
+| Last two | `155ad75837ae5d2ae8c80208629eccadfe91cd874777c562331d34c364b64811` |
+
+I checked that each exported theorem has a proof term.  Lean’s default kernel accepted both files.  Nanoda 0.4.17 checked 46,113 declarations in the §22 file without errors and printed the three permitted axioms.
+
+These Bash commands reproduce the two exports after `lake build` at `4585fdc`.
+
+```bash
+set -e
+lake env lean --run Replay.lean > .lake/replay.log
+sed -n 's/^Replayed //p' .lake/replay.log > .lake/targets
+mapfile -t results < .lake/targets
+test "${#results[@]}" -eq 116
+lake env leanexport KPZ -- "${results[@]:0:114}" > .lake/first.ndjson
+lake env leanexport KPZ -- "${results[@]:114}" > .lake/last.ndjson
+sha256sum .lake/first.ndjson .lake/last.ndjson
+```
+
+The [Nanoda settings](SOURCES.md#compiler-and-libraries) reject any additional axiom.  I used three threads for the first file and two for the second.
+
+```bash
+set -e
+for group in first last; do
+  threads=3
+  if [ "$group" = last ]; then threads=2; fi
+  cat > ".lake/$group.json" <<EOF
+{
+  "export_file_path": ".lake/$group.ndjson",
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "unpermitted_axiom_hard_error": true,
+  "nat_extension": true, "string_extension": true,
+  "print_success_message": true, "print_axioms": true, "pp_to_stdout": true,
+  "num_threads": $threads
+}
+EOF
+  lake env leanchecker --from-export ".lake/$group.ndjson"
+  lake env nanoda_bin ".lake/$group.json"
+done
+```
+
 ## Kernel replay
 
 A fresh checkout of [the process theorem](https://github.com/jsmorph/ballistic-kpz-lean/commit/d6693bdb17a694223ad95b4369853ea74c4f57be) passed all 23,660 build jobs and all 1,224 explicit axiom reports.  I compared the 31 PaperLib and 194 TauCeti files with their recorded hashes.
