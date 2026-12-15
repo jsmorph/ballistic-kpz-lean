@@ -281,8 +281,13 @@ In `Narrow.Grid.retained_price` the price differences telescope along the ordere
 in expectation.  Here H depends only on P.  Taking m = k² makes the first coefficient of n tend to zero.  The same choice makes the light-tail bound of order k⁻¹⁵ sufficient on rectangles of aspect ratio 32k⁴.  After fixing k and r, increasing A controls the second coefficient.  `Narrow.all_lists` applies the independent comparison of §9.  The bound is bε(L + 1) for all multiplicities b, origins, and lengths L once A and then the setup index are large enough.
 
 - [x] Transfer the bound to arbitrary lists using the independent comparison.
-- [ ] Apply the estimate to the fixed-velocity optimizer.
-- [ ] Compare the supporting line with the price at the second period.
+For the optimizer at speed uₙ → u, the displacement is ⌊uₙN⌋ in old lattice units.  The length bound and Markov’s inequality give the trace estimate.  The upper charge bound and the price lower bound have a common event of positive probability, so h u − D ≤ L for every supporting pair (h,L).  A strict separator of (u,D) from the closed convex attainable set would need a negative price coefficient because the set contains a point (u,a) and the vertical ray above it.  Dividing by the absolute value of that coefficient contradicts the support inequalities.
+
+The [periodic construction](KPZ/Recovery/Rule.lean) uses the minimum corrected cost in a strip.  With a backup cost Z, failure set E, and positive L, the extra payment is at most LT 𝟙_E + Z²/(LT).  Choosing L and then the probability bound on E makes the expected error small.  Translated copies meet at the same random junction.  When a junction lies halfway between layers, the next segment determines the exit site.  This convention gives the step bound and permits the two endpoint corrections to cancel by translation invariance in `Recovery.Link.Fits.mean_le`.
+
+- [x] Apply Lemma 13.2 to the optimizer and prove the support inequalities.
+- [x] Construct a periodic rule under explicit tracking and locality bounds.
+- [ ] Verify those bounds for the rounded width and apply the two period hypotheses.
 
 ## Improvement at a larger period
 
@@ -293,6 +298,8 @@ The proof of `Sharp.omit_flat` covers a nearly straight path by a curve after ch
 For a positive mean truncated cost, the variance estimate along each row makes a row of low average cost rare.  Finite dependence gives a simultaneous bound on the number of such rows along every itinerary of bounded variation without repetitions.  Averaging the remaining costs over phases gives one phase with a positive total cost in `Sharp.high_phase`.
 
 For a sequence from failure of improvement, `Sharp.Rigid.clip` bounds the truncated mean by any positive ζ when the ratio of the lower to upper cutoff magnitudes is sufficiently large.  The proof `Sharp.Rigid.menu` selects the cutoffs so that all primary paths have small upper-tail charges.  The proof `Sharp.Output.Route.mean_le` cancels the boundary corrections for a road assembled from groups of variable length.  `Sharp.Choice.improves` combines these estimates under the path assumptions in `Sharp.Choice.Available`.
+
+The independent completions in `Sharp.Packing` keep the original bits on two disjoint strips.  The auxiliary rules have the same mean as the original road.  `Sharp.Transit.gap_step` bounds the change of endpoint corrections across one slot independently of the mesh.
 
 ## One-point concentration
 
@@ -336,7 +343,7 @@ For any positive `ε`, summing the free score probabilities with tilt `v(z+ε)` 
 
 For `d(x) = v − g(x)`, the width at level `u` is the last point of `[0,1]` with `d(x) ≤ u`.  Convexity gives monotonicity of `W(t) = t width(β(t)/t)` and of `β(t)/W(t)`.  Regular variation of `d` with index two is equivalent to the parabolic limit at the angular width.  Together with regular variation of β at index one third, this would give index two thirds for W.
 
-For the dyadic envelope a in §17, a strict increase in `log aᵢ − α i log 2` implies that aᵢ equals β at that scale.  An angular drop near each such contact bounds the increase before the next scale with a prescribed drop.  Initial power growth and growth on bands starting at those scales give bounded gaps between contacts.  Monotonicity then gives lower power growth of β and contraction of the angular width.  The anti-concentration estimate in §16 gives the initial exponent assuming a bound on the mean deficit by the envelope.  The band estimate follows from the upper and lower road bounds and the price comparisons.  The proof uses the price count on an interval of scales and allows an arbitrarily large ratio between consecutive price scales.  The mean bound follows from `PressureBlocks.mean_bound` under positive loss at slope 1/4.  The proofs of the angular drop and the upper road bound use the same loss hypothesis.  The lower road bound and Propositions 8.3–8.4 remain open.
+For the dyadic envelope a in §17, a strict increase in `log aᵢ − α i log 2` implies that aᵢ equals β at that scale.  An angular drop near each such contact bounds the increase before the next scale with a prescribed drop.  Initial power growth and growth on bands starting at those scales give bounded gaps between contacts.  Monotonicity then gives lower power growth of β and contraction of the angular width.  The anti-concentration estimate in §16 gives the initial exponent assuming a bound on the mean deficit by the envelope.  The band estimate follows from the upper and lower road bounds and the price comparisons.  The proof uses the price count on an interval of scales and allows an arbitrarily large ratio between consecutive price scales.  The mean bound follows from `PressureBlocks.mean_bound` under positive loss at slope 1/4.  The proofs of the angular drop and the upper road bound use the same loss hypothesis.  The lower road bound and Propositions 8.3–8.4 remain open.  `RoadLower.panel_estimate` gives an event of probability at least 3/4 on which at least half of the full panels of a confined mesh path have bounded displacement and subinterval savings, under an expected cost bound.
 
 Inside any fixed cone of speed less than one, inaccessible pairs cost an exponentially small error in the mean.  The upper score bound gives a lower bound on the mean cost in terms of the shape deficit.  The planar exchange inequality for pairs gives discrete convexity after adding an exponentially small multiple of the squared displacement.
 
@@ -361,6 +368,8 @@ The same logarithmic error follows if the weights decay as `exp(−a|j|ʳ)` outs
 The [comparison in §22](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/kpz.tex#L8019-L8037) uses Poisson association for histories in a finite box.  Splitting at the first ring of each successive site, the proof compares increasing tests of the unobserved rings under a trajectory weight with the same tests on independent clocks.  The weight must vanish off the trajectory and can only increase under deletion of missed rings.
 
 For §23 the exposure estimate applies successively to a chosen itinerary.  With upper and lower growth of β and the local passage estimate, `Response.Exposure.Fresh.avoidance` gives the bound exp(E − c|S|) on avoidance through a set S of panels at total error E.  Under lower growth and the local estimate, `Response.Usable.usable_panels` supplies at least half the panels with bounded saving and displacement on near-optimal paths, except on an event of probability at most exp(−n).  For a family S of local tests of overlap at most D, `Response.Ramp.estimate` bounds the chance of frequent opportunities by 4√(|S|D)/(pn), where p bounds the success probabilities from below.
+
+In `Response.Ramp.separated_paths`, the two near maximizers stay in disjoint spatial intervals throughout a block.  Deleting one interval gives a test for increasing the optimal score.  The probability bound requires a lower bound on success of the local test.
 
 ## Poisson insertion
 
@@ -423,6 +432,8 @@ Choosing the radius `⌈n^δ W(n)⌉` for both times n and 2n bounds the truncat
 For a fixed radius in width units, joint convergence of the normalized gain and Gaussian increment implies convergence of their covariance with the increment squared under the moment and localization bounds.  Letting the radius grow reduces the response asymptotic to the limiting covariances.  At unit radius the Gaussian marginal determines the limit of `V W(n)/β(n)²`.
 
 The continuum calculation uses independent Brownian input with variance rate D and the current formula `j(p) = p²/4`.  At radius k², opposite tilts of size D/k⁴ give the limiting covariance D²/2.  At D = 4√3 this yields the response asymptotic.  `Calibration.StandardLaw.flat_law_of_joint` also derives the upper width bound from the same joint convergence.  The proof of `fixed_scales` includes the limit of `W(t)/t^(2/3)`.
+
+The excursion bound uses lower power growth of β.  For the corresponding exponent η, the infimum of β(s)(t/s)^η over s ≥ t is comparable to β(t) and increases by a factor of at least 2^η on doubling.  This gives the strict increase needed in the dyadic induction independently of the calibration in §37.
 
 The maximal walk inequality follows by summing bounds for increments over dyadic intervals.  The Gaussian walk has the required one-site bounds.  For stationary slopes, `Calibration.StandardLaw.flat_law_of_diffusive` requires the Lᵖ norm of each height at x to be at most `Cₚ√|x|` for every positive integer p.  The width ratio from joint convergence and a moment bound at distances up to one spatial width imply this diffusive estimate.  Together with the local passage estimate and the excursion tails, the diffusive bounds give localization for both laws.
 

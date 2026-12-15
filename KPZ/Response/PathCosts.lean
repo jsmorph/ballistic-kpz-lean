@@ -82,17 +82,20 @@ def PathCostTails (c : ℝ) : Prop :=
   ∀ m : ℕ, ∃ C : ℝ, 0 < C ∧ ∀ᶠ t : ℝ≥0 in atTop, ∀ u : ℝ, 1 ≤ u →
     (clocks t).real {ω | ¬PathCosts t c u ω} ≤ C / u^m
 
-theorem path_cost_tails (hk : KernelEstimates)
-    (hb : ∀ᶠ t : ℝ≥0 in atTop, beta t ≤ 4/5 * beta (t+t)) :
+theorem path_cost_tails (hk : KernelEstimates) (hg : BetaGrowth) :
     ∃ c : ℝ, 0 < c ∧ c ≤ 1 ∧ PathCostTails c := by
   obtain ⟨c,hc,hc',hs⟩ := site_cost_tails hk
   refine ⟨c,hc,by linarith,?_⟩
+  obtain ⟨f,a,δ,ha,hδ,hf⟩ := excursion_scale hg
+  have hδ' := lt_add_of_pos_right (1:ℝ) hδ
+  obtain ⟨M,hM⟩ := pow_unbounded_of_one_lt 8 hδ'
   intro m
   obtain ⟨A,hA,h₁⟩ := hs m
-  obtain ⟨B,hB,h₂⟩ := hs (m+24+1+2)
-  obtain ⟨T,hT⟩ := eventually_atTop.mp ((eventually_ge_atTop 1).and (hb.and h₂))
-  obtain ⟨C,hC,he⟩ := excursion_tail (by omega : 24 ≤ m+24+1+2)
-    (hT T le_rfl).1 hc hc' hB (fun t ht => (hT t ht).2.1) (fun t ht => (hT t ht).2.2)
+  obtain ⟨B,hB,h₂⟩ := hs (m+M+1+2)
+  obtain ⟨T,hT⟩ := eventually_atTop.mp ((eventually_ge_atTop 1).and h₂)
+  obtain ⟨C,hC,he⟩ := excursion_tail (m := m+M+1+2)
+    (hM.le.trans (pow_le_pow_right₀ hδ'.le (by omega)))
+    (hT T le_rfl).1 ha hδ hc hc' hB hf (fun t ht => (hT t ht).2)
   let L := 11*C / (c/2)^(1+2) * shellSum
   have hL : 0 < L := mul_pos (by positivity) shellSum_pos
   refine ⟨A+L,by positivity,?_⟩

@@ -109,18 +109,22 @@ theorem excursionBound_measurable (t : ℝ≥0) (c b : ℝ) (R : ℕ) :
 
 variable {t : ℝ≥0} {b c : ℝ} {R : ℕ}
 
-theorem ExcursionBound.join (ht : 0 < t) (hc : 0 < c) (hb : 0 ≤ b)
-    (hs : beta t ≤ 4/5 * beta (t+t)) {ω η : Slice}
+theorem ExcursionBound.mono {ω : Slice} {a : ℝ} (h : ExcursionBound t c a R ω) (hab : a ≤ b) :
+    ExcursionBound t c b R ω := fun B x w y hp hi hy =>
+  (h B x w y hp hi hy).trans (add_le_add_right (mul_le_mul_of_nonneg_right hab
+    (beta_pos _).le) _)
+
+theorem ExcursionBound.join {a d : ℝ} (ht : 0 < t) (hc : 0 < c)
+    (hs : (a+d) * beta t ≤ b * beta (t+t)) {ω η : Slice}
     (hω : ∀ x, FiniteDepth ω x) (hη : ∀ x, FiniteDepth η x)
-    (hw₁ : GoodWindow t c (b/8) R ω) (hw₂ : GoodWindow t c (b/8) R η)
-    (he₁ : ExcursionBound t c (9*b/8) R ω) (he₂ : ExcursionBound t c (9*b/8) R η) :
+    (hw₁ : GoodWindow t c d R ω) (hw₂ : GoodWindow t c d R η)
+    (he₁ : ExcursionBound t c a R ω) (he₂ : ExcursionBound t c a R η) :
     ExcursionBound (t+t) c b R (KPZ.join (ω,η)) := by
   intro B x w y hp hi hy
   obtain ⟨u,v,rfl,hp₁,hp₂⟩ := Path.split (r := ω B) (s := η B) hp
   obtain ⟨hi₁,hi₂⟩ := hi.append
   have h₁ := (hw₁ x ((visits.start _ _).mem hi₁)).path (hω x) hp₁
   have h₂ := (hw₂ _ hi₁.endpoint_mem).path (hη _) hp₂
-  have hb' := mul_le_mul_of_nonneg_left hs hb
   have hk := costSlope_pos ht hc
   rw [score_append,Nat.cast_add,NNReal.coe_add]
   apply le_trans (add_le_add_right (mul_le_mul_of_nonneg_right

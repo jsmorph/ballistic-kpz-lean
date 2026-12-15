@@ -567,3 +567,14 @@ import KPZ
 #print axioms KPZ.Response.Ramp.Comparison.covariance
 #print axioms KPZ.Response.Ramp.estimate
 #print axioms KPZ.Sharp.Choice.improves
+#print axioms KPZ.Response.excursion_scale
+#print axioms KPZ.Response.Ramp.separated_paths
+#print axioms KPZ.RoadLower.panel_estimate
+#print axioms KPZ.Sharp.Packing.auxiliary_mean
+#print axioms KPZ.Sharp.Transit.gap_step
+#print axioms KPZ.Recovery.trace_tail
+#print axioms KPZ.Recovery.from_supports
+#print axioms KPZ.Recovery.periods_price
+#print axioms KPZ.Recovery.offer
+#print axioms KPZ.Recovery.Link.Fits.rule
+#print axioms KPZ.Recovery.Link.Fits.mean_le

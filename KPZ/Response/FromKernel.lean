@@ -18,20 +18,8 @@ open Response
 variable {ν : ProbabilityMeasure ℝ}
 
 theorem StandardLaw.path_cost_tails (h : StandardLaw ν) (hν : GOERightTail (ν : Measure ℝ))
-    (hk : LocalKernel 0.99) : ∃ c : ℝ, 0 < c ∧ c ≤ 1 ∧ PathCostTails c := by
-  obtain ⟨hg,hf⟩ := h.pressure_of_kernel hν hk.estimates_of_fixed
-  have hs := h.subsequences hν hg hf
-  have h₂ : (0:ℝ≥0) < 2 := by norm_num
-  have hb := regular_beta hg (fun _ hz => hs.pressure hg hf hν hz) 2 h₂
-  have hc : 5/4 < cubeScale 2 := by
-    by_contra! h'
-    have hu := pow_le_pow_left₀ (cubeScale_pos h₂).le h' 3
-    rw [cubeScale_cube] at hu
-    norm_num at hu
-  apply Response.path_cost_tails hk.estimates_of_fixed
-  filter_upwards [hb.eventually (lt_mem_nhds hc)] with t ht
-  rw [lt_div_iff₀ (beta_pos t),two_mul] at ht
-  linarith
+    (hk : LocalKernel 0.99) : ∃ c : ℝ, 0 < c ∧ c ≤ 1 ∧ PathCostTails c :=
+  Response.path_cost_tails hk.estimates_of_fixed (h.pressure_of_kernel hν hk.estimates_of_fixed).1
 
 theorem StandardLaw.flat_law_of_diffusive (h : StandardLaw ν) (hgoe : IsTracyWidomGOE ν)
     (hν : GOERightTail (ν : Measure ℝ)) (hk : LocalKernel 0.99)

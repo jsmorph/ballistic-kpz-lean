@@ -1,6 +1,7 @@
 module
 
 public import KPZ.Response.Excursion
+public import KPZ.Response.ExcursionScale
 
 @[expose] public section
 
@@ -16,13 +17,13 @@ open Calibration
 
 variable {t T : ℝ≥0} {u c : ℝ}
 
-theorem excursion_recursion (ht : 0 < t) (hc : 0 < c) (hu : 0 ≤ u)
-    (hs : beta t ≤ 4/5 * beta (t+t)) (R : ℕ) :
+theorem excursion_recursion {a d : ℝ} (ht : 0 < t) (hc : 0 < c)
+    (hs : (a+d)*beta t ≤ u*beta (t+t)) (R : ℕ) :
     (clocks (t+t)).real {ω | ¬ExcursionBound (t+t) c u R ω} ≤
-      2 * ((clocks t).real {ω | ¬ExcursionBound t c (9*u/8) R ω} +
-        (clocks t).real {ω | ¬GoodWindow t c (u/8) R ω}) := by
-  let E := {ω | ¬ExcursionBound t c (9*u/8) R ω}
-  let F := {ω | ¬GoodWindow t c (u/8) R ω}
+      2 * ((clocks t).real {ω | ¬ExcursionBound t c a R ω} +
+        (clocks t).real {ω | ¬GoodWindow t c d R ω}) := by
+  let E := {ω | ¬ExcursionBound t c a R ω}
+  let F := {ω | ¬GoodWindow t c d R ω}
   have hm : MeasurableSet (E ∪ F) := (excursionBound_measurable _ _ _ _).compl.union
     (goodWindow_measurable _ _ _ _).compl
   have hf : MeasurePreserving Prod.fst ((clocks t).prod (clocks t)) (clocks t) :=
@@ -36,7 +37,7 @@ theorem excursion_recursion (ht : 0 < t) (hc : 0 < c) (hu : 0 ≤ u)
     simp only [Set.mem_preimage,Set.mem_union,E,F,Set.mem_ofPred_eq]
     exact fun hn => by_contra fun ha => by
       push Not at ha
-      exact hn (ExcursionBound.join ht hc hu hs h₁ h₂ ha.1.2 ha.2.2 ha.1.1 ha.2.1)
+      exact hn (ExcursionBound.join ht hc hs h₁ h₂ ha.1.2 ha.2.2 ha.1.1 ha.2.1)
   rw [← (join_clocks t t).measureReal_preimage (s := {ω | ¬ExcursionBound (t+t) c u R ω})
     (excursionBound_measurable (t+t) c u R).compl.nullMeasurableSet]
   apply (ENNReal.toReal_mono (measure_ne_top _ _) (measure_mono_ae hi)).trans
@@ -83,20 +84,18 @@ private theorem excursion_base (ht : 1 ≤ t) (hT : 1 ≤ T) (hh : t ≤ 2*T)
     (mul_le_mul h₁ h₂ (by positivity) (by positivity)) (by positivity) (by positivity)).trans_eq
       (by ring)
 
-private theorem error_sum {m : ℕ} {r s C A : ℝ}
-    (hm : 24 ≤ m) (hu : 0 < u) (hC : 0 < C) (h : 24*A*8^m ≤ C)
-    (hr : 0 ≤ r) (hs : r ≤ 2*s) :
-    2 * (C*r / (9*u/8)^m + 3*r*(A/(u/8)^m)) ≤ C*s/u^m := by
-  have h₁ : 8 ≤ (9/8:ℝ)^m := le_trans (by norm_num)
-    (pow_le_pow_right₀ (by norm_num : (1:ℝ) ≤ 9/8) hm)
-  have h₂ : C*r / (9*u/8)^m ≤ C*r / (8*u^m) := by
+private theorem error_sum {m : ℕ} {r s C A a δ : ℝ}
+    (hm : 8 ≤ (1+δ)^m) (hu : 0 < u) (ha : 0 < a) (hd : 0 < δ)
+    (hC : 0 < C) (h : 24*A/(δ*a)^m ≤ C) (hr : 0 ≤ r) (hs : r ≤ 2*s) :
+    2 * (C*r / ((1+δ)*u)^m + 3*r*(A/(δ*a*u)^m)) ≤ C*s/u^m := by
+  have h₂ : C*r / ((1+δ)*u)^m ≤ C*r / (8*u^m) := by
     apply div_le_div_of_nonneg_left (by positivity) (by positivity)
-    rw [show 9*u/8 = 9/8*u by ring,mul_pow]
-    exact mul_le_mul_of_nonneg_right h₁ (by positivity)
-  have h₃ : 3*r*(A/(u/8)^m) ≤ C*r / (8*u^m) := by
-    rw [div_pow,div_div_eq_mul_div,← mul_div_assoc]
-    rw [div_le_div_iff₀ (by positivity) (by positivity)]
-    linarith [mul_le_mul_of_nonneg_right h (by positivity : 0 ≤ r*u^m)]
+    rw [mul_pow]
+    exact mul_le_mul_of_nonneg_right hm (by positivity)
+  have h₃ : 3*r*(A/(δ*a*u)^m) ≤ C*r / (8*u^m) := by
+    rw [mul_pow,← mul_div_assoc,div_le_div_iff₀ (by positivity) (by positivity)]
+    rw [div_le_iff₀ (by positivity)] at h
+    linarith only [mul_le_mul_of_nonneg_right h (by positivity : 0 ≤ r*u^m)]
   apply (mul_le_mul_of_nonneg_left (add_le_add h₂ h₃) (by norm_num : (0:ℝ) ≤ 2)).trans
   rw [← add_div,← mul_div_assoc,div_le_div_iff₀ (by positivity) (by positivity)]
   linarith [mul_le_mul_of_nonneg_left hs (by positivity : 0 ≤ C*u^m)]
@@ -115,45 +114,64 @@ private theorem width_ratio_le (ht : 0 < t) (R : ℕ) :
     linarith [mul_le_mul_of_nonneg_left he (Nat.cast_nonneg (α := ℝ) R)]
   linarith
 
-theorem excursion_tail {m : ℕ} {A : ℝ} (hm : 24 ≤ m) (hT : 1 ≤ T)
+theorem excursion_tail {m : ℕ} {A a δ : ℝ} {f : ℝ≥0 → ℝ}
+    (hm : 8 ≤ (1+δ)^m) (hT : 1 ≤ T) (ha : 0 < a) (hd : 0 < δ)
     (hc : 0 < c) (hc' : 9*c ≤ 1) (hA : 0 < A)
-    (hb : ∀ t : ℝ≥0, T ≤ t → beta t ≤ 4/5 * beta (t+t))
+    (hb : ∀ t : ℝ≥0, 1 ≤ t → a ≤ f t ∧ f t ≤ 1 ∧
+      (1+2*δ)*(f t * beta t) ≤ f (t+t) * beta (t+t))
     (hk : ∀ t : ℝ≥0, T ≤ t → ∀ u : ℝ, 0 < u → ∀ j : ℤ,
       (clocks t).real {ω | ¬GoodCell t c u j ω} ≤ A/u^m) :
     ∃ C : ℝ, 0 < C ∧ ∀ t : ℝ≥0, T ≤ t → ∀ R : ℕ, ∀ u : ℝ, 0 < u →
       (clocks t).real {ω | ¬ExcursionBound t c u R ω} ≤
         C*(1+R/spatialWidth t)/u^m := by
-  let C := 4*T*exp (18*T)*m.factorial + 24*A*8^m
+  let B := 4*T*exp (18*T)*m.factorial
+  let C := B/a^m + 24*A/(δ*a)^m
+  have hB : 0 < B := by
+    have := zero_lt_one.trans_le hT
+    unfold B
+    positivity
   have hC : 0 < C := by unfold C; positivity
-  have hC₁ : 4*T*exp (18*T)*m.factorial ≤ C := le_add_of_nonneg_right (by positivity)
-  have hC₂ : 24*A*8^m ≤ C := le_add_of_nonneg_left (by positivity)
+  have hC₁ : B/a^m ≤ C := le_add_of_nonneg_right (by positivity)
+  have hC₂ : 24*A/(δ*a)^m ≤ C := le_add_of_nonneg_left (by positivity)
   refine ⟨C,hC,?_⟩
-  intro t ht R
+  intro t ht R u hu
+  have hh : f t * u ≤ u := mul_le_of_le_one_left hu.le (hb t (hT.trans ht)).2.1
+  apply le_trans (measureReal_mono (show {ω | ¬ExcursionBound t c u R ω} ⊆
+    {ω | ¬ExcursionBound t c (f t*u) R ω} from fun _ hn he => hn (he.mono hh)))
+  clear hh
   obtain ⟨n,hn⟩ := pow_unbounded_of_one_lt t (by norm_num : (1:ℝ≥0) < 2)
-  induction n generalizing t with
+  induction n generalizing t u with
   | zero =>
     rw [pow_zero] at hn
     exact (hn.not_ge (hT.trans ht)).elim
   | succ n ih =>
-    intro u hu
     have ht₁ := hT.trans ht
     have hw := spatialWidth_pos (zero_lt_one.trans_le ht₁)
+    have hft := (hb t ht₁).1
+    have hft' := ha.trans_le hft
     rcases le_or_gt t (2*T) with hh|hh
-    · exact (excursion_base ht₁ hT hh hc hc' hu R m).trans
-        (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right hC₁ (by positivity)) (by positivity))
+    · apply (excursion_base ht₁ hT hh hc hc' (mul_pos hft' hu) R m).trans
+      rw [mul_pow,← div_div,← div_mul_eq_mul_div]
+      apply div_le_div_of_nonneg_right _ (by positivity)
+      exact mul_le_mul_of_nonneg_right ((div_le_div_of_nonneg_left hB.le
+        (by positivity) (pow_le_pow_left₀ ha.le hft m)).trans hC₁) (by positivity)
     let s := t/2
     have hs : T ≤ s := (le_div_iff₀ (by norm_num)).mpr (by rw [mul_comm]; exact hh.le)
     have hs₀ := zero_lt_one.trans_le (hT.trans hs)
     have hn' : s < 2^n := (div_lt_iff₀ (by norm_num)).mpr (by rwa [← pow_succ])
-    have hi := ih s hs hn' _ (by positivity : 0 < 9*u/8)
-    have he := goodWindow_failure hs₀ (by positivity : 0 ≤ A/(u/8)^m)
+    have hi := ih s hs _ (by positivity : 0 < (1+δ)*u) hn'
+    have he := goodWindow_failure hs₀ (by positivity : 0 ≤ A/(δ*a*u)^m)
       (hk s hs _ (by positivity)) R
     have hq := spatialWidth_pos hs₀
-    have hs' : t = s+s := (add_halves t).symm
-    rw [hs']
-    apply (excursion_recursion hs₀ hc hu.le (hb s hs) R).trans
+    have hfs := hb s (hT.trans hs)
+    have hr : (f s*((1+δ)*u) + δ*a*u)*beta s ≤ f (s+s)*u*beta (s+s) := by
+      linarith only [mul_le_mul_of_nonneg_right hfs.2.2 hu.le,
+        mul_le_mul_of_nonneg_right hfs.1 (show 0 ≤ δ*u*beta s from
+          mul_nonneg (mul_pos hd hu).le (beta_pos _).le)]
+    rw [show t = s+s from (add_halves t).symm]
+    apply (excursion_recursion hs₀ hc hr R).trans
     exact (mul_le_mul_of_nonneg_left (add_le_add hi he) (by norm_num)).trans
-      (error_sum hm hu hC hC₂ (by positivity) (width_ratio_le hs₀ R))
+      (error_sum hm hu ha hd hC hC₂ (by positivity) (width_ratio_le hs₀ R))
 
 end Response
 
