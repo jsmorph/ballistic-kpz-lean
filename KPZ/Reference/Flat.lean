@@ -38,11 +38,11 @@ theorem valueAt_zero (h : ℝ) :
   simp only [valueAt,trial,scaledOutput,height,he,site_zero,add_zero,scaledFlat,flat]
 
 theorem Coupled.flat_output (h : Coupled Q τ γ) (hb : Brownian.Law σ 2) (hs : Flat.Growth σ)
-    (hQ : Laws.Limit Q) (hc : Coercivity Q) (hm : MeanFloor τ) :
+    (hQ : Laws.Limit Q) (hc : Coercivity Q) :
     TendstoInMeasure (draws σ γ) (fun n w => scaledFlat τ.val n (w.2.1 n))
       atTop (fun w => Flat.output τ 0 w.2.2) := by
   obtain ⟨η,hη,hc⟩ := hc
-  refine (h.total_bound hb hm 0 0).convergence (fun n =>
+  refine (h.total_bound hb 0 0).convergence (fun n =>
     (measurable_scaledFlat _ _).comp
       ((measurable_pi_apply n).comp (measurable_fst.comp measurable_snd)))
     (fun n => (measurable_gap τ (0+1) 0 n).add (measurable_gap τ (0-1) 0 n))
@@ -69,12 +69,12 @@ theorem Approximation.flat (ha : Approximation Q) (hs : Flat.Growth σ)
     (hn : Normalized σ Q) (τ : Time) :
     TendstoInDistribution (scaledFlat τ.val) atTop (Slabs.maximum τ)
       (fun _ => field) (Q : Measure Passage) := by
-  obtain ⟨hm,γ,h⟩ := ha τ
+  obtain ⟨γ,h⟩ := ha τ
   have hv : MeasurePreserving (fun w : Draw => w.2.2) (draws σ γ) (Q : Measure Passage) :=
     h.landscape.comp measurePreserving_snd
   have hu (n : ℕ) : MeasurePreserving (fun w : Draw => w.2.1 n) (draws σ γ) field :=
     (h.lattice n).comp measurePreserving_snd
-  have ht := (h.flat_output hn.brownian hs hn.field hn.coercivity hm).tendstoInDistribution
+  have ht := (h.flat_output hn.brownian hs hn.field hn.coercivity).tendstoInDistribution
     (fun n => ((measurable_scaledFlat _ n).comp (hu n).measurable).aemeasurable)
   have he := Flat.output_maximum hn τ
   refine ⟨fun n => (measurable_scaledFlat _ _).aemeasurable,he.aemeasurable_snd,?_⟩

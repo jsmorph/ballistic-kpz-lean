@@ -189,6 +189,7 @@ flowchart TD
     conditionClocks["Proved · §§27, 30<br/>Increasing conditional sample<br/>on selected clock tiles"]:::proved
     orderCouple["Proved · §§27, 30<br/>Coupling countably many<br/>ordered observations"]:::proved
     witnessData["Proved · §30<br/>Label separation and<br/>four row prescriptions"]:::proved
+    rowCross["Proved · §30<br/>Forced crossings and<br/>wrong-label penalty"]:::proved
     rowMatch["Open · Proposition 30.3<br/>Simultaneous matching<br/>for all fillings"]:::pending
     localTrials["Conditional proof · §§27–30<br/>Paired trials from local changes,<br/>matching, and mass bounds"]:::conditional
     far["Proved · §20<br/>Score deficit for speeds above 0.99"]:::proved
@@ -248,6 +249,7 @@ flowchart TD
     coarseMoment["Proved · §27<br/>Conditional moments<br/>and projection of counts"]:::proved
     annulusTests["Proved · §27<br/>Detection of disjoint paths<br/>on good scales"]:::proved
     momentCharge["Proved · §27<br/>Second moment of T_N and<br/>weighted exceptional events"]:::proved
+    shellRange["Proved · §28<br/>Path confinement and<br/>short-duration estimates"]:::proved
     shellBounds["Proved · §28<br/>Passage estimates over<br/>bounded dyadic windows"]:::proved
     shellControl["Proved · §28<br/>Bounds uniform under<br/>the shell swaps"]:::proved
     localGeometry["Open · §§28–29<br/>Geometric estimates for<br/>the original and changed rows"]:::pending
@@ -287,11 +289,14 @@ flowchart TD
     refDecay["Proved · §34<br/>Uniform quadratic decay<br/>from field and shape bounds"]:::proved
     vertical["Proved · §34<br/>Independent exponential<br/>increments along a column"]:::proved
     rains["Proved · §34<br/>Exponential moment identity<br/>for two initial rates"]:::proved
-    refApprox["Open · §34<br/>Local exponential lattice limit<br/>and lower mean bound"]:::pending
+    mgfUpper["Proved · §34<br/>Uniform stationary<br/>exponential moment bound"]:::proved
+    refApprox["Open · §34<br/>Local convergence of<br/>exponential point kernels"]:::pending
     refJoint["Conditional proof · §34<br/>Joint profile convergence<br/>and reversal in law"]:::conditional
     refCurrent["Conditional proof · §34<br/>Bounds for Lipschitz drifts<br/>and mean current tp²/4"]:::conditional
     refFlat["Conditional proof · §34<br/>Transfer of the flat limit<br/>at all durations"]:::conditional
-    refWindows["Open · §34<br/>Independent copies on<br/>separated windows"]:::pending
+    refPaths["Proved · §34<br/>Planarity and the reversed<br/>maximum formula"]:::proved
+    refDiagonal["Open · §34<br/>Confinement of a single<br/>diagonal optimizer"]:::pending
+    refWindows["Conditional proof · §34<br/>Independent copies on<br/>separated windows"]:::conditional
     refLimit["Open · §34<br/>Reference process<br/>in the scaling limit"]:::pending
     modulus["Proved · §34<br/>Endpoint modulus from<br/>quadratic shape bounds"]:::proved
     airy["Open · External<br/>Flat reference limit and<br/>GOE determinant identity"]:::pending
@@ -522,12 +527,12 @@ flowchart TD
     paired --> opportunity
     annulusTests --> momentCharge
     meeting --> lateMeeting
-    lateMeeting & momentCharge & shellBounds --> localGeometry
-    bandTail --> shellControl --> shellBounds
+    lateMeeting & momentCharge & shellRange --> localGeometry
+    bandTail --> shellControl --> shellBounds --> shellRange
     coarseGain --> shortRows
     shortRows & forceLoop --> rowChoice
     localGeometry --> witnessData
-    witnessData & rowChoice --> rowMatch
+    witnessData & rowChoice --> rowCross --> rowMatch
     opportunity & rowMatch & clipping --> localTrials
     coarseMoment & shapeAll --> annuli --> annulusTests
     localTrials & fields & selection & early --> exchange
@@ -568,11 +573,13 @@ flowchart TD
     driftCubic --> quadraticCost --> normalizeLaw
     cellLaw --> adjoint --> refMean
     cellLaw --> refInput --> refKernels
-    cellLaw --> vertical --> rains --> refApprox
+    cellLaw --> vertical --> rains --> mgfUpper
     refField --> refDecay
-    refKernels & refMean & refApprox & refDecay --> refJoint
+    refKernels & refMean & mgfUpper & refApprox & refDecay --> refJoint
+    refKernels --> refPaths
+    refPaths & mgfUpper & refApprox & refField --> refDiagonal
     refJoint & reflection & driftBound --> refCurrent
-    refApprox --> refWindows
+    refDiagonal --> refWindows
     refWindows & refCurrent --> refLimit
     normalizeLaw --> localCopies --> jumpCycle
     refJoint & airy --> refFlat --> refLimit

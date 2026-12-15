@@ -32,10 +32,10 @@ theorem optimized (hs : Flat.Growth σ) (hQ : Laws.Limit Q) (hc : Coercivity Q) 
   exact Drift.localize t hf hη hK hB
 
 theorem Coupled.output (h : Coupled Q τ γ) (hb : Brownian.Law σ 2) (hs : Flat.Growth σ)
-    (hQ : Laws.Limit Q) (hc : Coercivity Q) (hm : MeanFloor τ) (p : ℝ) (y : ℚ) :
+    (hQ : Laws.Limit Q) (hc : Coercivity Q) (p : ℝ) (y : ℚ) :
     TendstoInMeasure (draws σ γ) (fun n w => (observe τ.val n (discrete p n w)).2 y)
       atTop (fun w => (limitPair τ p (limiting w)).2 y) := by
-  refine (h.total_bound hb hm p y).convergence (measurable_value p τ y)
+  refine (h.total_bound hb p y).convergence (measurable_value p τ y)
     (fun n => (measurable_gap τ (p+1) y n).add (measurable_gap τ (p-1) y n))
     ((measurable_pi_apply _).comp (measurable_snd.comp
       ((measurable_limitPair _ _).comp (h.limiting_law σ).measurable))) ?_
@@ -54,10 +54,10 @@ theorem Coupled.output (h : Coupled Q τ γ) (hb : Brownian.Law σ 2) (hs : Flat
 theorem Approximation.joint (ha : Approximation Q) (hb : Brownian.Law σ 2)
     (hs : Flat.Growth σ) (hQ : Laws.Limit Q) (hc : Coercivity Q)
     (τ : Time) (p : ℝ) : Joint σ Q τ p := by
-  obtain ⟨hm,γ,h⟩ := ha τ
+  obtain ⟨γ,h⟩ := ha τ
   exact joint_of_coordinates (measurable_discrete p)
     ((eventually_gt_atTop 0).mono (fun _ hn => h.discrete_law hb p hn))
-    (h.limiting_law σ) (input_coordinates hb γ τ p) (h.output hb hs hQ hc hm p)
+    (h.limiting_law σ) (input_coordinates hb γ τ p) (h.output hb hs hQ hc p)
 
 theorem Approximation.adjoint (ha : Approximation Q) (hb : Brownian.Law σ 2)
     (hs : Flat.Growth σ) (hQ : Laws.Limit Q) (hc : Coercivity Q) :

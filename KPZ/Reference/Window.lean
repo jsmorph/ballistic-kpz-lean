@@ -93,37 +93,33 @@ theorem bid_lower (hx : Regular x) (hf : f 0 = 0) (hz : KernelLimit τ z F)
     with n hn h using h.trans_le (bid_le (x := x) (f := f) (z := z) (p := p) hn)
 
 def excess (p h y : ℝ) (x : Row) (f : Line) (z : ℕ → Environment) (n : ℕ) :=
-  valueAt p h y x f z n - kernel h y n (z n) 0
+  max (valueAt p h y x f z n) 0
 
 def total (p h y : ℝ) (x : Row) (f : Line) (z : ℕ → Environment) (n : ℕ) :=
   excess (p+1) h y x f z n + excess (p-1) h y x f z n
 
-theorem excess_nonneg (p : ℝ) {h : ℝ} {n : ℕ} (hn : 0 ∈ starts h y n)
-    (x : Row) (f : Line) (z : ℕ → Environment) : 0 ≤ excess p h y x f z n :=
-  sub_nonneg.mpr (kernel_zero (trial p n x f z) hn)
-
 theorem eventually_close (hx : Regular x) (hf : f 0 = 0) (hs : Sublinear f)
-    {g : Line} (hg : Sublinear g) (hz : KernelLimit τ z F) (hl : localized τ (addDrift (linearDrift p) (f,F))) (y : ℚ)
+    {g : Line} (hg : Sublinear g) (hz : KernelLimit τ z F)
+    (hl : localized τ (addDrift (linearDrift p) (f,F))) (y : ℚ)
     (M : ℝ) {ε : ℝ} (hε : 0 < ε) :
     ∀ᶠ n in atTop, total p τ.val y x g z n ≤ M →
       dist (valueAt p τ.val y x f z n)
         (Profiles.evolve τ (addDrift (linearDrift p) (f,F)) y) < ε := by
   obtain ⟨B,_,hb⟩ := bid_local hx hs hg τ.val p y z
-  filter_upwards [hb,bid_compact hx hf hz hl y (2*(B+M)) hε,bid_lower hx hf hz hl y hε,
-    reachable τ.property y 0] with n hu hc hd hn he
-  rw [site_zero] at hn
+  let A := Profiles.evolve τ (addDrift (linearDrift p) (f,F)) y - ε
+  filter_upwards [hb,bid_compact hx hf hz hl y (2*(B+M-A)) hε,bid_lower hx hf hz hl y hε]
+    with n hu hc hd he
   obtain ⟨i,hi,hi'⟩ := bid_max p τ.val y x f z n
-  have hk : kernel τ.val y n (z n) 0 ≤ valueAt p τ.val y x f z n :=
-    kernel_zero (trial p n x f z) hn
-  have hp := excess_nonneg (p+1) hn x g z
-  have hm := excess_nonneg (p-1) hn x g z
-  unfold total excess at he
-  unfold excess at hp hm
+  have hm : max (valueAt (p+1) τ.val y x g z n) (valueAt (p-1) τ.val y x g z n) ≤ M := by
+    refine le_trans ?_ he
+    unfold total excess
+    exact max_le ((le_max_left _ _).trans (le_add_of_nonneg_right (le_max_right _ _)))
+      ((le_max_left _ _).trans (le_add_of_nonneg_left (le_max_right _ _)))
   have hb := hu i hi
   rw [← hi'] at hb
-  have hr : |position n i| ≤ 2*(B+M) := by
-    rcases max_choice (valueAt (p+1) τ.val y x g z n)
-      (valueAt (p-1) τ.val y x g z n) with h|h <;> rw [h] at hb <;> linarith
+  have hr : |position n i| ≤ 2*(B+M-A) := by
+    unfold A
+    linarith only [hb,hm,hd]
   have ht := hi'.trans_lt (hc i hr)
   rw [Real.dist_eq,abs_lt]
   constructor <;> linarith

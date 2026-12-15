@@ -19,16 +19,13 @@ variable {σ : LineLaw} {Q : FieldLaw} {τ : Time} {p : ℝ}
 abbrev Realization := (ℕ → Environment) × Passage
 abbrev Draw := (Row × Line) × Realization
 
-def MeanFloor (τ : Time) := ∀ y : ℚ, ∃ C : ℝ, 0 < C ∧ ∀ᶠ n in atTop,
-  -C ≤ ∫ z, kernel τ.val y n z 0 ∂field
-
 structure Coupled (Q : FieldLaw) (τ : Time) (γ : ProbabilityMeasure Realization) : Prop where
   lattice : ∀ n, MeasurePreserving (fun v => v.1 n) (γ : Measure Realization) field
   landscape : MeasurePreserving Prod.snd (γ : Measure Realization) Q
   limit : ∀ᵐ v ∂(γ : Measure Realization), KernelLimit τ v.1 v.2
 
 def Approximation (Q : FieldLaw) :=
-  ∀ τ : Time, MeanFloor τ ∧ ∃ γ : ProbabilityMeasure Realization, Coupled Q τ γ
+  ∀ τ : Time, ∃ γ : ProbabilityMeasure Realization, Coupled Q τ γ
 
 variable {γ : ProbabilityMeasure Realization}
 
