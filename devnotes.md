@@ -408,6 +408,8 @@ For fixed $M$, [the mean of $M$ translated costs](KPZ/Gain/Lower.lean) has varia
 
 The [upper growth reduction](KPZ/Gain/Saving.lean) needs loss at most $an+L\sum w_b$ and sum of squared first moments at most $dn$.  The minimum positive atom mass and $L$ can depend on $a$, while the number of translates can also depend on $d$.  Choosing $k$ before $d$ gives variance at most $6an$.  The lower bound then gives $β(ns)\le\sqrt n β(s)/2$ for one fixed $n$ and all large $s$.  [Iteration](KPZ/Gain/Contraction.lean) and the decreasing ratio $β(t)/t$ give a power strictly below one half.
 
+The [square of the expected increase](KPZ/Gain/Hits.lean) on replacing one block is bounded by the product of the probability of an increase and the second moment of its positive part.  Both factors average over the translation before multiplication.  This follows by integrating a quadratic inequality with one scalar parameter for the entire average.
+
 ## Centered estimates and variance
 
 The [slab resampling bound](KPZ/Centered/Resampling.lean) uses the concentration inequality for deletion on the independent time intervals.  A bound on all pairs of sites in a short slab follows by [telescoping the quadrangle inequalities](KPZ/Centered/Bounds.lean) on a mesh.  Applied along a maximizing path, these bounds control the sum of the squared costs of replacing its segments.  At relative cost $r=1+B/β$, the [partition](KPZ/Centered/Split.lean) uses $\lceil r^a\rceil$ slabs for a sufficiently small fixed $a>0$.  Lower growth of β saves a factor $r^{a^2/8}$ in the [induction](KPZ/Centered/Induction.lean), giving exponent $1/2-a^2/8$.  [Uniform estimates](KPZ/Centered/Theorem.lean) retain this exponent on polynomially growing windows.
@@ -415,6 +417,8 @@ The [slab resampling bound](KPZ/Centered/Resampling.lean) uses the concentration
 For every $H>0$, [the probability of a vertical score above $vt+Hβ(t)$](KPZ/HeightMoments/Saving.lean) has a positive lower bound for $t\ge1$.  On a bounded time interval, the proof counts rings at the origin.  At large times it uses the local passage estimate and the gain on a finite number of cells.  Since the mean of either score is at most $vt$, the event with $H=1$ gives the [variance lower bound](KPZ/HeightMoments/Variance.lean).
 
 Under the upper growth bound, the small-tilt estimate and the event with $H=1$ give a [lower bound on the mean deficit](KPZ/HeightMoments/Mean.lean).  For the [integer barrier cost](KPZ/HeightMoments/Exponential.lean), the second moment bounds the quadratic term in an exponential estimate.  Lower growth of β allows subdivision into a fixed number of intervals to control the exponential at twice the tilt by induction.
+
+The real-time cost $Z$ is [the attained minimum of the largest portion cost](KPZ/HeightMoments/Minimum.lean) over returning paths.  The proof compares the supremum over rational cuts and the final time with the supremum for any monotone extension of the accumulated score.  Rounding the cuts [costs at most twice the speed](KPZ/HeightMoments/Approximation.lean).  The resulting [joint exponential estimate](KPZ/HeightMoments/Joint.lean) controls $Z$ and the absolute deviation from $vt$ of any measurable score between the vertical and free scores.  [The upper bounds](KPZ/HeightMoments/Upper.lean) hold for every real $t\ge1$ and every natural moment order.
 
 ## Passage fields
 
@@ -436,6 +440,8 @@ Along each convergent subsequence, [the flat fluctuation](KPZ/Geodesics/Free/The
 
 [Translation](KPZ/Geodesics/Laws/Translation.lean), [reflection](KPZ/Geodesics/Laws/Reflection.lean), and [time reversal](KPZ/Geodesics/Laws/Reversal.lean) preserve the law of the field.  Reversing a discrete passage changes its terminal convention.  A maximum over three adjacent sites with a unit correction for either neighbor implements the change.  Their rescaled positions coalesce, and the correction tends to zero.
 
+For disjoint time intervals the finite arrays of interior evaluations use disjoint sets of clock increments.  Independence passes to their joint weak limit and then to the [whole slab restrictions](KPZ/Geodesics/Laws/Independence.lean).  The [pressure-scale theorem](KPZ/Geodesics/Laws/Theorem.lean) holds for any two scales comparable to the pressure scales.  The [dyadic maximum and logarithmic interpolation](KPZ/Fields/Interpolated.lean) give precisely the normalization of [Theorem 19.4](KPZ/Intrinsic/FieldLimit.lean) for every sufficiently small positive exponent.
+
 [Proposition 20.1](KPZ/Intrinsic/Stationary.lean) applies the optimizer tail and the two moment bounds to any stationary slope law satisfying Theorem 6.1.  [Theorem 6.1](KPZ/Equilibrium/Theorem.lean) supplies such a law.
 
 ## Exposure along a path
@@ -453,6 +459,10 @@ In `Response.Ramp.separated_paths`, the two near maximizers stay in disjoint spa
 The [local exchange reduction](KPZ/Response/LocalTrials.lean) counts successful radii for a finite list of dyadic shells.  It assumes one-system mass bounds, meeting and diameter estimates on enough radii, local shell bounds uniform over swaps, changes of measure on four rows, and the confinement and matching conclusions for all fillings.  For the conditioning argument, [finite Strassen coupling](vendor/atlas-lean/README.md) and compactness of couplings with fixed marginals give [simultaneous ordering](KPZ/Response/CountableOrder.lean) of countably many continuous natural-valued observations.
 
 For an increasing event of positive probability on selected tiles, [a conditional sample](KPZ/Response/Addition.lean) leaves the other tiles fixed.  The density is bounded by the reciprocal event probability.  Almost surely, every original list of rings is a sublist of the new list, simultaneously for all real intervals and finite spatial boxes.
+
+For [disjoint occurrence](KPZ/Response/ManyRings.lean), the witnesses are regular count arrays whose sum is at most the input.  [The Poisson tail inequality](KPZ/Response/PoissonNBU.lean) allows the [finite sum bound](vendor/lpp/README.md) at every common dyadic refinement.  Compact approximation and outer measure give the inequality for countably many observations.  Induction gives the product bound for a finite family of increasing events.
+
+The [local change on one box](KPZ/Response/LoopChange.lean) forces a loop with gain $Hβ(4t)$ above $vt$ at density cost at most $\exp(LH^q)$.  The [loop estimate](KPZ/Response/LoopGain.lean) gives some positive $q$ from angular contraction and $q=2$ under the upper growth bound on β.
 
 ## Poisson insertion
 

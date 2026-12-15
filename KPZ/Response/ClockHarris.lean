@@ -41,7 +41,7 @@ private theorem coarse {m n : ℕ} (h : m ≤ n) :
     rw [h₁ i,h₂ i]
     rfl
 
-private theorem restricted (n : ℕ) (I : Finset (Tile × Fin (2^n))) :
+theorem restricted_counts (n : ℕ) (I : Finset (Tile × Fin (2^n))) :
     MeasurePreserving (fun y : Input => fun p : I => y p.val.1 n p.val.2)
       law (Measure.pi fun _ => poissonMeasure (rate n)) := by
   have hk : MeasurePreserving (MeasurableEquiv.curry Tile (Fin (2^n)) ℕ)
@@ -70,7 +70,7 @@ theorem associated : Transport.Associated law reading := by
     (ae_all_iff.mpr he).mono fun _ h => funext fun j => congrFun (h j (d j).1) _
   have h (A : Set (J → ℕ)) : law.real (Transport.projection reading d A) =
       (Measure.pi (fun _ => poissonMeasure (rate n))).real (g ⁻¹' A) :=
-    (measureReal_congr (hobs.preimage A)).trans ((restricted n I).measureReal_preimage
+    (measureReal_congr (hobs.preimage A)).trans ((restricted_counts n I).measureReal_preimage
       (Set.to_countable (g ⁻¹' A)).measurableSet.nullMeasurableSet)
   change _ ≤ law.real (Transport.projection reading d (U ∩ V))
   rw [h U,h V,h (U ∩ V)]
