@@ -1141,3 +1141,12 @@ end
 #print axioms KPZ.ReferenceCompact.Joint.shape
 #print axioms KPZ.ReferenceCompact.corridor
 #print axioms KPZ.ReferenceCompact.Approaches.chain
+#print axioms KPZ.ReferenceCompact.Joint.paths
+#print axioms KPZ.ReferenceCompact.Joint.near
+#print axioms KPZ.ReferenceCompact.Joint.geometry
+#print axioms KPZ.ReferenceCompact.limit
+#print axioms KPZ.ReferenceCompact.reference
+#print axioms KPZ.Reference.reference_of_flat
+#print axioms KPZ.Response.Coordinates.Cylinder.diameter
+#print axioms KPZ.Response.Coordinates.Cylinder.meeting
+#print axioms KPZ.Encounter.within

@@ -4,7 +4,7 @@ public import KPZ.Reference.Coercivity
 public import KPZ.Reference.FlatScale
 public import KPZ.Reference.Current
 public import KPZ.ReferenceSpatial.Theorem
-public import KPZ.ReferenceShape.Theorem
+public import KPZ.ReferenceCompact.Theorem
 public import KPZ.Flat.Comparison
 
 @[expose] public section
@@ -43,20 +43,16 @@ theorem one_point (h : GOE.MatrixLimit)
   Flat.one_point h hl (reference hQ ha hf)
 
 theorem reference_of_flat {μ : ProbabilityMeasure ℝ}
-    (hQ : Laws.Limit Q) (ha : Approximation Q)
-    (hf : FlatLimit μ) :
-    Flat.ReferenceLaw μ := by
+    (hf : FlatLimit μ) : Flat.ReferenceLaw μ := by
+  obtain ⟨Q,hQ,hq,ha⟩ := ReferenceCompact.reference
   intro σ hb hs
-  have hq := quadratic_shape hQ ha
   have hn := normalized hb hs hQ (coercivity hQ hq) hq ha
   exact reference hQ ha (ha.realizes hs hn hf) σ hb hs
 
 theorem one_point_of_flat (h : GOE.MatrixLimit)
     (hl : ∃ ζ : ℝ, 0 < ζ ∧ ζ < 1/2 ∧ Response.LocalExchange ζ)
-    (hQ : Laws.Limit Q) (ha : Approximation Q)
-    (hf : FlatLimit h.limit) :
-    FlatOnePointLaw :=
-  Flat.one_point h hl (reference_of_flat hQ ha hf)
+    (hf : FlatLimit h.limit) : FlatOnePointLaw :=
+  Flat.one_point h hl (reference_of_flat hf)
 
 end
 end KPZ.Reference
