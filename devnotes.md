@@ -14,6 +14,7 @@ The [research draft](https://github.com/jameshstephens/ballistic-kpz/blob/664382
 - [x] Prove the fixed-scale deduction and identify the remaining probabilistic estimates.
 - [x] Prove existence of the pressure and its inverse scale.
 - [x] Bound the pressure by a quadratic near zero.
+- [x] Prove shape separation and polynomial variance growth.
 - [ ] Compare the intrinsic scales.
 - [ ] Prove the GOE identification, the scale ratios, and the response estimates.
 
@@ -287,7 +288,9 @@ The [periodic construction](KPZ/Recovery/Rule.lean) uses the minimum corrected c
 
 - [x] Apply Lemma 13.2 to the optimizer and prove the support inequalities.
 - [x] Construct a periodic rule under explicit tracking and locality bounds.
-- [ ] Verify those bounds for the rounded width and apply the two period hypotheses.
+- [x] Verify those bounds for the rounded width and apply the hypotheses on the two periods.
+
+For [Proposition 8.4](KPZ/Recovery/Sequence.lean), the ratio of target speed to early speed has a limit u along an ultrafilter refining the cofinite filter.  The two prices admit rules of expected costs at most (1+s)β and (C+1)β.  In early period units the speed threshold U(1+s)/(1−s) supplies the support bound.  The later path gives zero price at zero speed.  Hence the limiting target (u,D) belongs to the attainable set.  For a large fixed T the endpoint of the new period has time T and displacement j = ⌊uT⌋ in early units.  The new width jw/T preserves divisibility since (Tn)(jw/T) = j(nw).  The tracking and locality bounds in [the scaled frame](KPZ/Recovery/Frame.lean) include both endpoint neighborhoods.  The same T works on an unbounded set of indices.
 
 ## Improvement at a larger period
 
@@ -299,7 +302,9 @@ For a positive mean truncated cost, the variance estimate along each row makes a
 
 For a sequence from failure of improvement, `Sharp.Rigid.clip` bounds the truncated mean by any positive ζ when the ratio of the lower to upper cutoff magnitudes is sufficiently large.  The proof `Sharp.Rigid.menu` selects the cutoffs so that all primary paths have small upper-tail charges.  The proof `Sharp.Output.Route.mean_le` cancels the boundary corrections for a road assembled from groups of variable length.  `Sharp.Choice.improves` combines these estimates under the path assumptions in `Sharp.Choice.Available`.
 
-The independent completions in `Sharp.Packing` keep the original bits on two disjoint strips.  The auxiliary rules have the same mean as the original road.  `Sharp.Transit.gap_step` bounds the change of endpoint corrections across one slot independently of the mesh.
+The independent completions in `Sharp.Packing` keep the original bits on two disjoint strips.  The auxiliary rules have the same mean as the original road.  `Sharp.Transit.gap_step` bounds the change of endpoint corrections across one slot independently of the mesh.  [The replacement construction](KPZ/Sharp/Transit/Available.lean) uses these bounds to supply both paths.  The pricing argument gives the factor 1/4 on one mesh for all sufficiently large penalties.
+
+In [Proposition 8.3](KPZ/Separation/Factors.lean), the constant 4KL permits a first application with K and a second with L.  After the first step the period grows by at most K and the budget drops to β/4.  The stronger initial bound on the inner deficit therefore implies the second bound.  Monotonicity of the deficit on [0,1] gives both outer inequalities.  Iteration gives a factor below any prescribed ρ > 0 with the same penalty threshold.  [Theorem 8.1](KPZ/ShapeSeparation.lean) uses the single step and Proposition 8.4.
 
 ## One-point concentration
 
@@ -343,7 +348,7 @@ For any positive `ε`, summing the free score probabilities with tilt `v(z+ε)` 
 
 For `d(x) = v − g(x)`, the width at level `u` is the last point of `[0,1]` with `d(x) ≤ u`.  Convexity gives monotonicity of `W(t) = t width(β(t)/t)` and of `β(t)/W(t)`.  Regular variation of `d` with index two is equivalent to the parabolic limit at the angular width.  Together with regular variation of β at index one third, this would give index two thirds for W.
 
-For the dyadic envelope a in §17, a strict increase in `log aᵢ − α i log 2` implies that aᵢ equals β at that scale.  An angular drop near each such contact bounds the increase before the next scale with a prescribed drop.  Initial power growth and growth on bands starting at those scales give bounded gaps between contacts.  Monotonicity then gives lower power growth of β and contraction of the angular width.  The anti-concentration estimate in §16 gives the initial exponent assuming a bound on the mean deficit by the envelope.  The band estimate follows from the upper and lower road bounds and the price comparisons.  The proof uses the price count on an interval of scales and allows an arbitrarily large ratio between consecutive price scales.  The mean bound follows from `PressureBlocks.mean_bound` under positive loss at slope 1/4.  The proofs of the angular drop and the upper road bound use the same loss hypothesis.  The lower road bound and Propositions 8.3–8.4 remain open.  `RoadLower.panel_estimate` gives an event of probability at least 3/4 on which at least half of the full panels of a confined mesh path have bounded displacement and subinterval savings, under an expected cost bound.
+For the dyadic envelope a in §17, a strict increase in `log aᵢ − α i log 2` implies that aᵢ equals β at that scale.  An angular drop near each such contact bounds the increase before the next scale with a prescribed drop.  Initial power growth and growth on bands starting at those scales give bounded gaps between contacts.  Monotonicity then gives lower power growth of β and contraction of the angular width.  The anti-concentration estimate in §16 gives the initial exponent assuming a bound on the mean deficit by the envelope.  The band estimate follows from the upper and lower road bounds and the price comparisons.  The proof uses the price count on an interval of scales and allows an arbitrarily large ratio between consecutive price scales.  The mean bound follows from `PressureBlocks.mean_bound` under positive loss at slope 1/4.  The proofs of the angular drop and the upper road bound use the same loss hypothesis.  Theorem 8.1 supplies the positive loss.  [The reduction of scale growth](KPZ/Fields/ScaleReduction.lean) now requires the lower road bound.  `RoadLower.panel_estimate` gives an event of probability at least 3/4 on which at least half of the full panels of a confined mesh path have bounded displacement and subinterval savings, under an expected cost bound.  `RoadLower.arch_panels` gives replacement paths with positive probability on the selected scale.  `RoadLower.arch_exchange` bounds the sum of charges at a switch, including a crossing through opposite edges.
 
 Inside any fixed cone of speed less than one, inaccessible pairs cost an exponentially small error in the mean.  The upper score bound gives a lower bound on the mean cost in terms of the shape deficit.  The planar exchange inequality for pairs gives discrete convexity after adding an exponentially small multiple of the squared displacement.
 
@@ -369,7 +374,7 @@ The [comparison in §22](https://github.com/jameshstephens/ballistic-kpz/blob/66
 
 For §23 the exposure estimate applies successively to a chosen itinerary.  With upper and lower growth of β and the local passage estimate, `Response.Exposure.Fresh.avoidance` gives the bound exp(E − c|S|) on avoidance through a set S of panels at total error E.  Under lower growth and the local estimate, `Response.Usable.usable_panels` supplies at least half the panels with bounded saving and displacement on near-optimal paths, except on an event of probability at most exp(−n).  For a family S of local tests of overlap at most D, `Response.Ramp.estimate` bounds the chance of frequent opportunities by 4√(|S|D)/(pn), where p bounds the success probabilities from below.
 
-In `Response.Ramp.separated_paths`, the two near maximizers stay in disjoint spatial intervals throughout a block.  Deleting one interval gives a test for increasing the optimal score.  The probability bound requires a lower bound on success of the local test.
+In `Response.Ramp.separated_paths`, the two near maximizers stay in disjoint spatial intervals throughout a block.  Deleting one interval gives a test for increasing the optimal score.  [Local forcing](KPZ/Response/LocalForcing.lean) gives the positive chance of a gain in §19 for a fixed number of cells.  The proof of `Response.Force.separation` now requires angular contraction, growth of β, and the local passage bound at speed 0.99.  The bound on the chance of a loss in §19 remains open.
 
 ## Poisson insertion
 
