@@ -27,7 +27,7 @@ Lean 4.36.0 and Mathlib v4.36.0 check [`KPZ.theorem_1_1`](KPZ/Theorem.lean) with
 - [x] [Second derivative under a tilt](KPZ/ResponseTilt/Limit.lean), [Gaussian response asymptotic](KPZ/Response/Asymptotic.lean), and [doubling estimate](KPZ/Response/Doubling.lean) (§§38–39).
 - [x] [Scale limits](KPZ/OnePoint/Coefficient.lean), [fixed coefficient](KPZ/ResponseTilt/Theorem.lean) $a^3=\kappa V_*^2/8$, [integer thresholds](KPZ/OnePoint/Distribution.lean), [standard deviation units](KPZ/OnePoint/Deviation.lean), [fixed units for the flat marginal](KPZ/OnePoint/Units.lean), and [Theorem 1.1 for independent Poisson clocks](KPZ/ClockPath/General.lean).
 
-In §40, Lean proves [convergence of the point-source profile to Airy₂](KPZ/PointSource/Airy.lean) on compact spatial intervals in both intrinsic and fixed units.  The [Fredholm series](KPZ/AiryTwo/Fredholm.lean) uses the [extended Airy₂ kernel](KPZ/AiryTwo/Branch.lean).  [The deposition field and the exponential reference field](KPZ/Landscape.lean) converge to the same law satisfying [the directed-landscape conditions](vendor/kpz-directed-landscape/KPZDirectedLandscape/Frozen/Defs/IsDLLaw.lean).  At integer scales the deposition field converges jointly with both profiles in [intrinsic](KPZ/Landscape.lean) and [fixed](KPZ/FlatProfile/Units.lean) units.  The extension to real scales and the flat Airy₁ identification remain open.
+[Theorem 40.1 and its fixed-unit corollary](KPZ/JointLimit.lean) give joint convergence of the deposition field, the flat profile, and the point-source profile at real scales.  Their limits use one field satisfying [the directed-landscape conditions](vendor/kpz-directed-landscape/KPZDirectedLandscape/Frozen/Defs/IsDLLaw.lean).  The profile laws are $2^{1/3}\mathcal A_1(2^{-2/3}y)$ for [flat input](KPZ/AiryOne/Law.lean) and $\mathcal A_2(y)$ for the [point source after parabolic correction](KPZ/PointSource/Airy.lean).
 
 ## Proof dependencies
 
@@ -724,28 +724,37 @@ flowchart TD
     triple["Proved · Survival bound<br/>for three Brownian paths"]:::proved
     bracket["Proved · Bounds on increments<br/>by tilted stationary profiles"]:::proved
     branch["Proved · Separation estimate<br/>for two starting profiles"]:::proved
-    airyOne["Open · Flat Airy₁ law"]:::pending
+    hitGrid["Proved · First hits on dense grids<br/>Reflection and decay"]:::proved
+    airyConvolution["Proved · Reflected Airy convolution<br/>and height integral"]:::proved
+    flatSeries["Proved · Airy₁ Fredholm series<br/>Dilation and convergence"]:::proved
+    flatGrid["Proved · Finite wedges approximate<br/>the flat event"]:::proved
+    airyOne["Proved · Flat Airy₁ law"]:::goal
     generalInput["Proved · Transition laws<br/>for continuous inputs with localized maxima"]:::proved
     insert["Proved · Exchange of short intervals<br/>for several tilted inputs"]:::proved
     endpoints["Proved · Limits at both ends<br/>of the exchange interval"]:::proved
     reconstruct["Proved · Recovery of the field<br/>from coupled tilted inputs"]:::proved
     uniqueDL["Proved · Uniqueness of the joint law<br/>among subsequential limits"]:::proved
-    fieldDL["Proved · Joint directed-landscape limit<br/>at integer scales"]:::goal
+    fieldDL["Proved · Joint directed-landscape limit<br/>at integer scales"]:::proved
+    realDL["Proved · Real scales<br/>Monotonicity and interpolation"]:::proved
+    jointDL["Proved · Theorem 40.1 and corollary<br/>Joint limit and both Airy laws<br/>in intrinsic and fixed units"]:::goal
     lastCell & particleRate --> positionPassage
     positionPassage & expScaling --> wedgeCdf
     depositionRow & wedgeCdf --> airyTwo
     lastCell & particleRate & expScaling --> several
     several --> referenceDL
     referenceDL & vector --> allWedges
-    vector --> flatTransition --> flatProfile --> airyOne
+    vector --> flatTransition --> flatProfile
+    hitGrid --> airyConvolution
+    referenceDL & hitGrid --> flatGrid
+    flatGrid & airyConvolution & flatSeries --> airyOne
     flatProfile & depositionRow & allWedges --> profilesJoint
     slopeUnique & queue --> horizon
     horizon & triple & bracket --> branch
     allWedges --> generalInput
     branch & generalInput --> insert
     insert & endpoints & reconstruct --> uniqueDL
-    profilesJoint & uniqueDL --> fieldDL
-    classDef pending fill:#ffffff,stroke:#53606d,color:#253241,stroke-dasharray:4 3
+    profilesJoint & uniqueDL --> fieldDL --> realDL
+    realDL & airyOne & airyTwo --> jointDL
     classDef proved fill:#e0f2eb,stroke:#21705a,color:#123c31,stroke-width:2px
     classDef goal fill:#183858,stroke:#183858,color:#ffffff,stroke-width:2px
 ```

@@ -786,7 +786,7 @@ The [fixed-unit limit](KPZ/PointSource/Units.lean) follows from [continuity of d
 - [x] Transfer the finite-wedge characterization to the deposition field.
 - [x] Identify the limiting flat transition for each subsequential field law.
 - [x] Prove joint tightness and convergence of the flat profile with the field along convergent subsequences.
-- [ ] Identify the flat Airy₁ process.
+- [x] Identify the flat Airy₁ process.
 - [x] Prove uniqueness of the stationary marginal at a fixed slope.
 - [x] Bound the probability that three Brownian paths stay ordered up to a tolerance.
 - [x] Prove invariance of a pair of coupled Brownian profiles with different drifts.
@@ -796,7 +796,7 @@ The [fixed-unit limit](KPZ/PointSource/Units.lean) follows from [continuity of d
 - [x] Pass to the endpoints of the exchange interval.
 - [x] Reconstruct the field law from joint observations of several tilted inputs.
 - [x] Prove uniqueness of the joint field law over starting points and times among subsequential limits.
-- [ ] Extend joint convergence from integer to real scales.
+- [x] Extend joint convergence from integer to real scales.
 
 ### Exponential last-passage times and TASEP
 
@@ -849,6 +849,18 @@ The [endpoint limit](KPZ/ExchangeLimit/Endpoints.lean) compares the two orders o
 The [separation estimate](KPZ/JointLaw/Theorem.lean) applies the Brownian bounds at a grid of possible maximizing positions.  The two stationary profiles control the increments on the left of the short interval.  Reversal gives the bounds on the right.  On the good event, the [comparison](KPZ/Exchange/Step.lean) uses the larger drift for all the inputs.  On the exceptional event, equality of the individual transition laws cancels the linear terms.  The remaining error is uniformly $o(r)$ for a step of duration $r$, so [telescoping](KPZ/Exchange/Theorem.lean) gives equality at any two interior splits of the same duration.
 
 To [isolate starting points](KPZ/Reconstruction/Isolate.lean) $x_i$, assign height $-n x_j^2$ to every $x_j$ and tilt the $i$th input by $2n x_i$.  After subtracting $n x_i^2$, the penalty for $x_j$ is $n(x_j-x_i)^2$.  The joint output law thus determines each sheet.  [Independence and metric composition](KPZ/Reconstruction/Theorem.lean) recover all joint field evaluations by partitioning time at their endpoints.
+
+### The flat Airy₁ process
+
+The maximum over the [finite grid](KPZ/AiryOne/Reflection/Grid.lean) of spacing $1/(n+1)$ in $[-n-1,n+1]$ never exceeds the flat supremum.  If the supremum exceeds a threshold, continuity gives a grid point exceeding that threshold for every large $n$.  This gives [convergence of the joint distribution functions](KPZ/AiryOne/Flat.lean) at every threshold.
+
+For a positive starting height $z$, the [stopped exponential](KPZ/AiryOne/Reflection/Transform.lean) tends to $e^{-\lambda z}$ on the Airy contour.  An [overshoot](KPZ/AiryOne/Reflection/Overshoot.lean) of size $\delta$ requires a Gaussian increment at most $-\delta$.  A [uniform bound on the hitting kernel](KPZ/AiryOne/Reflection/Theorem.lean) permits integration in the common height.  Pairing $z$ and $-z$ [cancels the double-hit term](KPZ/AiryOne/Pairing.lean).  Plancherel’s theorem evaluates the [remaining convolution](KPZ/AiryOne/Convolution.lean).
+
+Conjugating the extended kernel by $e^{iu}$, where $i$ is the site index and $u$ the height, bounds the ordered heat term on each threshold ray.  [Dominated convergence](KPZ/AiryOne/Fredholm.lean) and the [change of height variable](KPZ/AiryOne/Fredholm/Dilation.lean) identify the [unique continuous process law](KPZ/AiryOne/Law.lean).  With $d=2^{1/3}$, the flat supremum has law $d\mathcal A_1(y/d^2)$.
+
+### The joint limit at real scales
+
+For any real scale, [clock monotonicity](KPZ/FlatProfile/Rounding.lean) bounds the two physical profiles by the profiles at the adjacent integer times.  In a [joint subsequential limit](KPZ/FlatProfile/Sandwich.lean) both bounds are the same functions of the same field.  The [real-time limit](KPZ/FlatProfile/RealTime.lean) holds for the physical point source and the interpolated row.  [Theorem 40.1](KPZ/JointLimit.lean) specifies the two marginal laws and their coupling through the field.  Its fixed-unit corollary uses the constants in [Theorem 39.1](KPZ/OnePoint/Coefficient.lean).
 
 ## Fixed units for the flat marginal
 
