@@ -29,7 +29,7 @@ theorem shape_error_power {a C : ℝ} (ha : 1/2 < a) (hC : 0 < C) :
   refine le_of_eq (congrArg (fun y => C^2 * y) ?_)
   rw [show a*2 = 1+r by unfold r; ring,rpow_add ht,rpow_one]
 
-private theorem factor_bound {q u : ℝ} (hq : q < 1) (hu : 1 ≤ u) :
+theorem factor_bound {q u : ℝ} (hq : q < 1) (hu : 1 ≤ u) :
     timeFactor (u+1) ≤ (scoreFactor q 2 + 38) * u ∧
     scoreFactor q (u+1) + 2 ≤ (scoreFactor q 2 + 38) * u := by
   have hq' := sub_pos.mpr hq

@@ -82,22 +82,28 @@ theorem score_margin {q : ℝ} (hq : q < 1) (A t : ℝ) :
   unfold scoreFactor
   rw [← mul_assoc,← mul_assoc,mul_div_cancel₀ _ (sub_pos.mpr hq).ne']
 
-theorem polynomial_error {t A d : ℝ} (ht : 2 ≤ t) (hA : 0 < A)
+theorem deviation_error {t A B d : ℝ} (ht : 2 ≤ t) (hB : 0 ≤ B) (hBA : B ≤ (A+1)^2)
     (hd : timeFactor A * shapeError t ≤ t) (hd₀ : 0 < d)
     (hd₁ : d ≤ 4*(t + 2*(timeFactor A * shapeError t))) :
-    exp (-((timeFactor A * shapeError t)^2) / d) ≤ t^(-(A+1)) := by
+    exp (-((timeFactor A * shapeError t)^2) / d) ≤ t^(-B) := by
   have hp : 0 < t := by linarith
   have hl := log_nonneg (show 1 ≤ t by linarith)
   have hl' := log_le_log hp (show t ≤ 2*t by linarith)
   rw [rpow_def_of_pos hp,neg_div,mul_neg,exp_le_exp,neg_le_neg_iff,le_div_iff₀ hd₀,
     mul_pow,shapeError,sq_sqrt (mul_nonneg hp.le (hl.trans hl'))]
-  have hf : 12*(A+1) ≤ (timeFactor A)^2 := by unfold timeFactor; nlinarith
+  have hf : 12*B ≤ (timeFactor A)^2 := by unfold timeFactor; nlinarith
   calc
-    _ ≤ log t * (A+1) * (12*t) :=
+    _ ≤ log t * B * (12*t) :=
         mul_le_mul_of_nonneg_left (by linarith) (by positivity)
-    _ = 12*(A+1) * (t*log t) := by ring
+    _ = 12*B * (t*log t) := by ring
     _ ≤ _ := mul_le_mul hf (mul_le_mul_of_nonneg_left hl' hp.le)
       (mul_nonneg hp.le hl) (sq_nonneg _)
+
+theorem polynomial_error {t A d : ℝ} (ht : 2 ≤ t) (hA : 0 < A)
+    (hd : timeFactor A * shapeError t ≤ t) (hd₀ : 0 < d)
+    (hd₁ : d ≤ 4*(t + 2*(timeFactor A * shapeError t))) :
+    exp (-((timeFactor A * shapeError t)^2) / d) ≤ t^(-(A+1)) :=
+  deviation_error ht (by positivity) (by nlinarith) hd hd₀ hd₁
 
 end
 end KPZ

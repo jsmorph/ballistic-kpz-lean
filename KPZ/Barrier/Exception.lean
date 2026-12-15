@@ -17,20 +17,20 @@ def error (n m : ℕ) (Z : Zone) := ((n:ℝ)+1)^2 * Z.domain.card * exception m
 theorem uniform_prob (h : 0 < loss (1/4)) :
     ∃ c : ℝ, 0 < c ∧ c ≤ 1 ∧ ∀ᶠ m : ℕ in atTop, ∀ (n L : ℕ) (Z : Zone) (l u : ℤ),
       Z.domain = Finset.Icc l u → l+↑(30*m:ℕ) ≤ u-↑(30*m:ℕ) →
-      Parameters Z m L ((L:ℝ)^(3/4:ℝ)) c →
+      (L:ℝ) ≤ (m:ℝ)^(1.245:ℝ) → Parameters Z m L ((m:ℝ)^(3/4:ℝ)) c →
       (grid 1 n).real {ω | ¬(Uniform Z L (10000*m) (c/100) ω ∧ Local Z ω)} ≤ error n m Z := by
   obtain ⟨c,hc,hc',hp⟩ := panel_bound h
   refine ⟨c,hc,hc',?_⟩
-  filter_upwards [hp] with m hp n L Z l u hz hw a
+  filter_upwards [hp] with m hp n L Z l u hz hw hl a
   let I := Finset.range (n+1)
   let F (i j : ℕ) (x : ℤ) : Set (Sample n) :=
     {ω | i ≤ j ∧ j ≤ n ∧ j ≤ i+L ∧
-      ¬Panel m ((L:ℝ)^(3/4:ℝ)) c (j-i:ℕ) x (slab i j ω)}
+      ¬Panel m ((m:ℝ)^(3/4:ℝ)) c (j-i:ℕ) x (slab i j ω)}
   have h₁ (i j : ℕ) (x : ℤ) : (grid 1 n).real (F i j x) ≤ exception m := by
     by_cases ht : i ≤ j ∧ j ≤ n ∧ j ≤ i+L
     · have hL : (↑((j-i:ℕ):ℝ≥0):ℝ) ≤ L := by
         rw [NNReal.coe_natCast,Nat.cast_le]; omega
-      apply le_trans _ ((pull_bound (slab_law ht.1 ht.2.1) _).trans (hp L _ hL x))
+      apply le_trans _ ((pull_bound (slab_law ht.1 ht.2.1) _).trans (hp _ (hL.trans hl) x))
       exact measureReal_mono (fun _ h' => h'.2.2.2) (measure_ne_top _ _)
     have hh : F i j x = ∅ :=
       Set.eq_empty_of_forall_notMem fun _ h' => ht ⟨h'.1,h'.2.1,h'.2.2.1⟩
@@ -50,7 +50,7 @@ theorem uniform_prob (h : 0 < loss (1/4)) :
     filter_upwards [coherent_ae 1 n] with ω hω hn
     by_contra hh
     apply hn
-    suffices h : Panels Z m L ((L:ℝ)^(3/4:ℝ)) c ω from ⟨h.uniform a hz hw,h.departure a⟩
+    suffices h : Panels Z m L ((m:ℝ)^(3/4:ℝ)) c ω from ⟨h.uniform a hz hw,h.departure a⟩
     refine ⟨hω,?_⟩
     intro i j hij hj hL x hx
     by_contra hf

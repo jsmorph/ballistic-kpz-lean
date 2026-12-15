@@ -29,7 +29,7 @@ theorem strip_stretched (h : 0 < loss (1/4)) :
   filter_upwards [scale_floor ha hb,stripError_stretched ha hq',tail_stretched ha hq hq',
     eventually_ge_atTop 1] with n hb he ht hn r hr D S U l v hz hw hD hS hs hf u hu
   let m := ⌊r/100⌋₊
-  let t := min u ((m:ℝ)^(1/16:ℝ))
+  let t := min u ((m:ℝ)^(0.24:ℝ))
   let k := ⌊t⌋₊
   obtain ⟨hb,hm,h₁,h₂⟩ := hb r hr
   have hn' : 1 ≤ (n:ℝ) := by exact_mod_cast hn
@@ -37,7 +37,7 @@ theorem strip_stretched (h : 0 < loss (1/4)) :
   have ht' : 1 ≤ t := le_min hu (one_le_rpow hm' (by norm_num))
   have hk : 1 ≤ k := Nat.le_floor (by simpa : ((1 : ℕ) : ℝ) ≤ t)
   have hk₁ : (k:ℝ) ≤ u := (Nat.floor_le (zero_le_one.trans ht')).trans (min_le_left _ _)
-  have hk₂ : (k:ℝ) ≤ (m:ℝ)^(1/16:ℝ) :=
+  have hk₂ : (k:ℝ) ≤ (m:ℝ)^(0.24:ℝ) :=
     (Nat.floor_le (zero_le_one.trans ht')).trans (min_le_right _ _)
   have hw' : l+↑(30*m:ℕ) ≤ v-↑(30*m:ℕ) := by
     change (m:ℝ)*100 ≤ r at h₁

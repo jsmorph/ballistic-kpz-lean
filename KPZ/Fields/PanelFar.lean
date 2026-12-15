@@ -102,22 +102,24 @@ theorem rpow_sublinear {q a : ℝ} (hq : q < 1) (ha : 0 < a) :
   have hf := mul_le_mul_of_nonneg_left he (rpow_pos_of_pos hp q).le
   rwa [mul_one,← mul_assoc,← rpow_add hp,add_sub_cancel,rpow_one,mul_comm] at hf
 
-theorem far_lower_of_loss (hp : 0 < loss (1/4)) :
+theorem far_lower_square (hp : 0 < loss (1/4)) :
     ∃ c : ℝ, 0 < c ∧ c ≤ speed ∧ ∀ᶠ t : ℝ≥0 in atTop, ∀ u : ℝ, 1 ≤ u →
       u ≤ (t : ℝ)^(1/8 : ℝ) →
-      (clocks t).real {ω | ¬FarLower t c ω} ≤ (6*(2*maxSpeed+1)+1) * exp (-u) := by
+      (clocks t).real {ω | ¬FarLower t c ω} ≤ (6*(2*maxSpeed+1)+1) * exp (-(u^2)) := by
   let c := min 0.0001 (loss (1/4)/8)
   have hc : 0 < c := lt_min (by norm_num) (by positivity)
   have h₁ : c ≤ 0.0001 := min_le_left _ _
   have h₂ : c ≤ loss (1/4)/8 := min_le_right _ _
   obtain ⟨a,ha,hf⟩ := far_direction maxSpeed_pos
     (by linarith [speed_lower_ten] : (2.94 : ℝ)+0.001 ≤ speed+0.99)
-  have hg := cone_accuracy maxSpeed_pos.le (by norm_num : (0.99 : ℝ) < 1) zero_lt_one
+  have hg := cone_square_accuracy maxSpeed_pos.le (by norm_num : (0.99 : ℝ) < 1) zero_lt_one
     (by norm_num : (1/8 : ℝ)+1/2 < 3/4) (by norm_num)
   refine ⟨c,hc,by linarith [speed_lower_ten],?_⟩
   filter_upwards [hf,hg,eventually_gt_atTop 0,rpow_sublinear (by norm_num : (3/4 : ℝ) < 1) hc,
-    rpow_sublinear (by norm_num : (1/8 : ℝ) < 1) ha] with t hf hg ht he hl u hu hu'
-  have hf' := hf.trans (exp_le_exp.mpr (by linarith : -a*t ≤ -u))
+    rpow_sublinear (by norm_num : (1/4 : ℝ) < 1) ha] with t hf hg ht he hl u hu hu'
+  have hu₂ := pow_le_pow_left₀ (zero_le_one.trans hu) hu' 2
+  rw [← rpow_mul_natCast t.coe_nonneg,show (1/8:ℝ)*(↑(2:ℕ):ℝ) = 1/4 by norm_num] at hu₂
+  have hf' := hf.trans (exp_le_exp.mpr (by linarith : -a*t ≤ -(u^2)))
   apply le_trans _ ((measureReal_union_le _ _).trans ((add_le_add (hg _ hu hu') hf').trans ?_))
   · apply measureReal_mono _ (measure_ne_top _ _)
     intro ω hn
@@ -127,6 +129,17 @@ theorem far_lower_of_loss (hp : 0 < loss (1/4)) :
     rw [one_mul] at h₀
     exact hn (far_panel ht hc (by linarith) (by linarith) he h₀ (fun h' => hh (.inr h')))
   · exact le_of_eq (by ring)
+
+theorem far_lower_of_loss (hp : 0 < loss (1/4)) :
+    ∃ c : ℝ, 0 < c ∧ c ≤ speed ∧ ∀ᶠ t : ℝ≥0 in atTop, ∀ u : ℝ, 1 ≤ u →
+      u ≤ (t : ℝ)^(1/8 : ℝ) →
+      (clocks t).real {ω | ¬FarLower t c ω} ≤ (6*(2*maxSpeed+1)+1) * exp (-u) := by
+  obtain ⟨c,hc,hc',h⟩ := far_lower_square hp
+  refine ⟨c,hc,hc',?_⟩
+  filter_upwards [h] with t ht u hu hu'
+  have := maxSpeed_pos
+  exact (ht u hu hu').trans
+    (mul_le_mul_of_nonneg_left (exp_le_exp.mpr (by nlinarith)) (by positivity))
 
 end
 end KPZ.Fields

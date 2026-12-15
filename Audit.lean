@@ -1458,3 +1458,14 @@ end
 #print axioms KPZ.theorem_33_1
 #print axioms KPZ.flat_limit_of_spatial_limits
 #print axioms KPZ.remark_36_2
+#print axioms KPZ.deviation_error
+#print axioms KPZ.interior_deviation
+#print axioms KPZ.Fields.cone_gaussian
+#print axioms KPZ.Fields.cone_square_accuracy
+#print axioms KPZ.Fields.far_lower_square
+#print axioms KPZ.Barrier.signed_exponential
+#print axioms KPZ.Barrier.endpoint_exponential
+#print axioms KPZ.Barrier.RealTime.signed_exponential
+#print axioms KPZ.Barrier.RealTime.minimum_maximal_cost
+#print axioms KPZ.EndpointMoments.minimum_maximal_cost
+#print axioms KPZ.EndpointMoments.pressure

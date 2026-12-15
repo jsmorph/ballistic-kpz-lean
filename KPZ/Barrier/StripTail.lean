@@ -47,7 +47,7 @@ def stripError (n m : ℕ) (D : Box) := ((n:ℝ)+1)^2 * D.card * exception m
 
 theorem strip_tail (h : 0 < loss (1/4)) :
     ∃ C : ℝ, 0 < C ∧ ∀ᶠ m : ℕ in atTop, ∀ n k : ℕ, 1 ≤ k →
-      (k:ℝ) ≤ (m:ℝ)^(1/16:ℝ) → ∀ (D S : Box) (U : Set ℤ) (l u : ℤ),
+      (k:ℝ) ≤ (m:ℝ)^(0.24:ℝ) → ∀ (D S : Box) (U : Set ℤ) (l u : ℤ),
       D = Finset.Icc l u → l+↑(30*m:ℕ) ≤ u-↑(30*m:ℕ) → S.Nonempty → S ⊆ D →
       ∀ p r : ℝ, p < 1 → r ≤ 500000*m →
       (grid 1 n).real {ω | ¬Crossing D ω S U r} + stripError n m D ≤ p →
@@ -59,12 +59,12 @@ theorem strip_tail (h : 0 < loss (1/4)) :
   rw [div_le_iff₀ hc,mul_comm] at hA'
   have hA₁ : 10000 ≤ A := by exact_mod_cast hA
   refine ⟨speed*A+1000000,by have := speed_pos;positivity,?_⟩
-  have hh := (tendsto_rpow_atTop (by norm_num : (0:ℝ) < 1/16)).comp
+  have hh := (tendsto_rpow_atTop (by norm_num : (0:ℝ) < 0.005)).comp
     (tendsto_natCast_atTop_atTop (R := ℝ))
   filter_upwards [hp,eventually_ge_atTop 10,hh.eventually_ge_atTop A] with
     m hp hm hAm n k hk hk' D S U l u hz hw hS hs p r hp' hr hf
-  obtain ⟨a,b⟩ := budget D hc hc' hA₁ hA' hm hAm hk hk'
-  apply crossing_tail_bound b _ hS hs hp' (hp n _ _ l u hz hw a) hf hr
+  obtain ⟨hl,a,b⟩ := budget D hc hc' hA₁ hA' hm hAm hk hk'
+  apply crossing_tail_bound b _ hS hs hp' (hp n _ _ l u hz hw hl a) hf hr
   · simp only [Nat.cast_mul]
     exact le_of_eq (by ring)
   linarith only [speed_ten,a.large]

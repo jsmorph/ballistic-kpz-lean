@@ -19,7 +19,7 @@ The checklist tracks the proof of Theorem 1.1 and related results.  Some interme
 - [x] [Interior differentiability](KPZ/InteriorDifferentiability.lean) of $g$ and $v(p)>v(0)$ for $p\ne0$ (§5).
 - [x] [Stationary mean-zero slopes with current $v$](KPZ/Equilibrium/Theorem.lean) (§6).
 - [x] [Shape separation and polynomial variance growth](KPZ/ShapeSeparation.lean) (§§7–16).
-- [x] [Pressure limit](KPZ/Pressure.lean) and [inverse scale bound](KPZ/Quadratic.lean) (§17).
+- [x] [Pressure limit](KPZ/Pressure.lean), [inverse scale bound](KPZ/Quadratic.lean), [exponential moments](KPZ/EndpointMoments/Theorem.lean), [speed bound on subpaths](KPZ/Avoidance/Theorem.lean), and [signed barriers](KPZ/Barrier/Continuous/Theorem.lean) (§17).
 - [x] [Power bounds on height and width, mean deficits, and variances](KPZ/Gain/Theorem.lean) (§18).
 - [x] [Passage field limit](KPZ/Intrinsic/FieldLimit.lean), [stationarity](KPZ/Profiles/Theorem.lean), and [spatial mixing](KPZ/Mixing/Theorem.lean) (§§19–21).
 - [x] [Multiscale meeting](KPZ/Response/NestTheorem.lean) and [local exchange](KPZ/Encounter/Local.lean) (§§22–30).
@@ -700,7 +700,7 @@ flowchart TD
     classDef goal fill:#183858,stroke:#183858,color:#ffffff,stroke-width:2px
 ```
 
-## Spatial limits and the joint limit in §40
+## Additional results and the joint limit in §40
 
 [Finite TASEP events](KPZ/Corner/Peaks/Event.lean) and [Armstrong’s finite-wedge formula](vendor/kpz-directed-landscape/KPZDirectedLandscape/KPZFixedPoint/Representation/FiniteWedgeCdf.lean) identify the output laws of the reference field.  The [comparison for Brownian input](KPZ/Transition/Endpoints.lean) transfers these laws to deposition for [each finite wedge](KPZ/Transition/Wedges.lean) and [flat input](KPZ/Transition/Flat.lean).  For [any continuous input with localized maxima](KPZ/Transition/Output.lean), approximation by finite wedges gives equality of the two output laws.  A [separation estimate](KPZ/JointLaw/Theorem.lean) permits the [exchange of short time intervals](KPZ/Exchange/Theorem.lean) for several tilted inputs on the same field.  Their joint output laws [determine the field law](KPZ/Reconstruction/Theorem.lean), so [every deposition limit agrees with the exponential reference](KPZ/Landscape/Unique.lean).
 
@@ -737,6 +737,11 @@ flowchart TD
     reconstruct["Proved · Recovery of the field<br/>from coupled tilted inputs"]:::proved
     uniqueDL["Proved · Uniqueness of the joint law<br/>among subsequential limits"]:::proved
     fieldDL["Proved · Joint directed-landscape limit<br/>at integer scales"]:::proved
+    coneTail["Proved · §17<br/>Gaussian bound for<br/>interior passage scores"]:::proved
+    speedControl["Proved · Lemma 17.2<br/>Exclusion of high speeds<br/>on polynomial scales"]:::proved
+    gridBarrier["Proved · §17<br/>Exponential barrier tail<br/>for all k ≥ 1 on the grid"]:::proved
+    realBarrier["Proved · Lemma 17.4<br/>Real durations, all time cuts,<br/>and attainment of the minimum"]:::proved
+    endpointPressure["Proved · Proposition 17.1<br/>Joint exponential moment<br/>for varying endpoints"]:::proved
     units["Proved · §§39–40<br/>Fixed height and spatial scales"]:::proved
     stationaryLimit["Proved · Theorem 32.1<br/>Brownian limit with mixed moments<br/>π cₘ² / (2m) → V∗"]:::proved
     regularLoss["Proved · Theorem 33.1<br/>d(z) / z² → χ<br/>a³ = V∗² / (16χ)"]:::proved
@@ -760,6 +765,10 @@ flowchart TD
     branch & generalInput --> insert
     insert & endpoints & reconstruct --> uniqueDL
     profilesJoint & uniqueDL --> fieldDL --> realDL
+    coneTail --> speedControl
+    coneTail --> gridBarrier
+    gridBarrier --> realBarrier
+    gridBarrier --> endpointPressure
     units --> stationaryLimit --> regularLoss
     units --> regularLoss
     units --> reachCompact

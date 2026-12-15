@@ -65,26 +65,26 @@ theorem pull_bound {α β : Type*} [MeasurableSpace α] [MeasurableSpace β]
     (h : MeasurePreserving f μ ν) (s : Set β) : μ.real (f ⁻¹' s) ≤ ν.real s :=
   ENNReal.toReal_mono (measure_ne_top ν s) (h.measure_preimage_le s)
 
-def exception (m : ℕ) := panelConstant * exp (-((m:ℝ)^(1/8:ℝ)))
+def exception (m : ℕ) := panelConstant * exp (-((m:ℝ)^(0.24:ℝ)))
 
 theorem exception_nonneg (m : ℕ) : 0 ≤ exception m :=
   mul_nonneg (zero_le_one.trans panelConstant_ge) (exp_pos _).le
 
 theorem panel_bound (h : 0 < loss (1/4)) :
-    ∃ c : ℝ, 0 < c ∧ c ≤ 1 ∧ ∀ᶠ m : ℕ in atTop, ∀ L : ℕ, ∀ t : ℝ≥0, (t:ℝ) ≤ L →
-      ∀ x : ℤ, (clocks t).real {ξ | ¬Panel m ((L:ℝ)^(3/4:ℝ)) c t x ξ} ≤ exception m := by
-  obtain ⟨c,hc,_,hf⟩ := far_lower_of_loss h
-  have hg := cone_accuracy maxSpeed_pos.le (by norm_num : (0.99 : ℝ) < 1) zero_lt_one
-    (by norm_num : (1/8 : ℝ)+1/2 < 3/4) (by norm_num)
+    ∃ c : ℝ, 0 < c ∧ c ≤ 1 ∧ ∀ᶠ m : ℕ in atTop, ∀ t : ℝ≥0, (t:ℝ) ≤ (m:ℝ)^(1.245:ℝ) →
+      ∀ x : ℤ, (clocks t).real {ξ | ¬Panel m ((m:ℝ)^(3/4:ℝ)) c t x ξ} ≤ exception m := by
+  obtain ⟨c,hc,_,hf⟩ := far_lower_square h
+  have hg := cone_gaussian maxSpeed_pos.le (by norm_num : (0.99 : ℝ) < 1)
+    (by norm_num : (1/2:ℝ) < 0.501) (by norm_num : (1/8:ℝ)+1/2 < 1)
   obtain ⟨T,hT⟩ := eventually_atTop.1 (hf.and hg)
   refine ⟨min c 1,lt_min hc one_pos,min_le_right _ _,?_⟩
   filter_upwards [eventually_ge_atTop 1,
-    (tendsto_natCast_atTop_atTop (R := ℝ≥0)).eventually_ge_atTop T] with m hm hm' L t hL x
+    (tendsto_natCast_atTop_atTop (R := ℝ≥0)).eventually_ge_atTop T] with m hm hm' t hL x
   have hm₁ : 1 ≤ (m:ℝ) := by exact_mod_cast hm
-  let r := (m:ℝ)^(1/8:ℝ)
+  let r := (m:ℝ)^(0.12:ℝ)
   have hr : 1 ≤ r := one_le_rpow hm₁ (by norm_num)
-  have hr' : r ≤ m := by
-    simpa only [r,rpow_one] using rpow_le_rpow_of_exponent_le hm₁ (by norm_num : (1/8:ℝ) ≤ 1)
+  have hr' : (m:ℝ)^(0.24:ℝ) ≤ m := by
+    simpa only [rpow_one] using rpow_le_rpow_of_exponent_le hm₁ (by norm_num : (0.24:ℝ) ≤ 1)
   have hd := (decision_bound_prob t m x).trans (exp_le_exp.mpr (neg_le_neg hr'))
   rcases lt_or_ge (t:ℝ) m with ht|ht
   · apply le_trans _ (hd.trans ?_)
@@ -94,7 +94,9 @@ theorem panel_bound (h : 0 < loss (1/4)) :
     exact le_mul_of_one_le_left (exp_pos _).le panelConstant_ge
   have ht' : T ≤ t := hm'.trans (by exact_mod_cast ht)
   have ht₀ : 0 < (t:ℝ) := by linarith
-  have ht₁ : r ≤ (t:ℝ)^(1/8:ℝ) := rpow_le_rpow (by positivity) ht (by norm_num)
+  have ht₁ : r ≤ (t:ℝ)^(1/8:ℝ) := by
+    exact (rpow_le_rpow_of_exponent_le hm₁ (show (0.12:ℝ) ≤ 1/8 by norm_num)).trans
+      (rpow_le_rpow (by positivity) ht (by norm_num))
   have hf' := (hT _ ht').1 r hr ht₁
   have hg' := (hT _ ht').2 r hr ht₁
   have hbad := (measureReal_union_le _ _).trans (add_le_add hg' hf')
@@ -103,14 +105,22 @@ theorem panel_bound (h : 0 < loss (1/4)) :
   · apply measureReal_mono _ (measure_ne_top _ _)
     intro ξ hn
     by_contra hh
-    have hgood : ConeAccurate t maxSpeed 0.99 (1*(t:ℝ)^(3/4:ℝ))
+    have hgood : ConeAccurate t maxSpeed 0.99 (r*(t:ℝ)^(0.501:ℝ))
         (relabel (Equiv.addRight x) ξ) := by_contra fun hu => hh (.inr (.inl hu))
-    rw [one_mul] at hgood
     apply hn (panel_of_shift ht₀ (by_contra fun hu => hh (.inl hu)) _
       (by_contra fun hu => hh (.inr (.inr hu))))
     intro y z hy hz
-    exact (hgood y z hy hz).mono (rpow_le_rpow t.coe_nonneg hL (by norm_num))
-  exact le_of_eq (by unfold exception panelConstant r;ring)
+    apply (hgood y z hy hz).mono
+    apply (mul_le_mul_of_nonneg_left (rpow_le_rpow t.coe_nonneg hL
+      (by norm_num : (0:ℝ) ≤ 0.501)) (zero_le_one.trans hr)).trans
+    unfold r
+    rw [← rpow_mul (by positivity),← rpow_add (by positivity)]
+    exact rpow_le_rpow_of_exponent_le hm₁ (by norm_num)
+  have hs : r^2 = (m:ℝ)^(0.24:ℝ) := by
+    unfold r
+    rw [← rpow_mul_natCast (by positivity)]
+    norm_num
+  exact le_of_eq (by unfold exception panelConstant; rw [hs]; ring)
 
 end
 end KPZ.Barrier

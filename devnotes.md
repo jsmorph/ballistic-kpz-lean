@@ -336,9 +336,20 @@ For a finite product measure, [the resampling estimate](KPZ/Centered/Exponential
 
 ## Signed barriers
 
-The §17 argument can use independence of fresh clocks.  The observations in the departure neighborhoods of reachable sites determine the revealed region on every coherent completion.  Given the local repair estimate, failure at the next threshold forces failure for every completion agreeing on the remaining clocks.  Independence and iteration in `Barrier.barrier` bound the failure probability by `p^k + e/(1−p) + e`, where p bounds failure at one step and e bounds exceptions to repair and return.  The proof of `Barrier.bound_of_shape` derives repair and return from five uniform bounds on passage scores and displacements.  Assuming positive loss at speed 1/4 and the size constraints in `Barrier.Parameters`, the probability of a failure in a vertical strip is at most `C (n+1)² #strip exp(−m^(1/8))`.  This includes the bound on unit-step range.
+The observations in the departure neighborhoods of reachable sites determine the revealed region on every coherent completion.  Independence of the remaining clocks and iteration in `Barrier.barrier` bound failure by $p^k+e/(1-p)+e$, where $p$ bounds failure at one step and $e$ bounds exceptions to repair and return.  The five uniform bounds in `Barrier.bound_of_shape` give both repairs.
 
-The resulting bounds in `Barrier.signed_barrier` and `Barrier.signed_barrier_strip` apply to integer time cuts for every fixed finite moment.  The tail estimate includes an error of arbitrarily high inverse polynomial order.  For a point pair, `Barrier.mean_of_success` bounds the mean score deficit by a multiple of the threshold when the success probability stays above a fixed positive constant and the threshold grows at least as a positive power of time.  The full exponential tail for every threshold in the signed barrier lemma remains open.
+- [x] Remove the additive error in the barrier tail for every $k\ge 1$.
+- [x] Transfer the estimate to real durations and take the minimum over paths.
+- [x] Bound the joint exponential moment of $Z^0$ and $|Q^0|$ in Proposition 17.1.
+- [x] Exclude fast portions on polynomial scales for all optimizing paths in Lemma 17.2.
+
+The [uniform cone estimate](KPZ/Fields/Cone.lean) bounds the failure probability by $O(\exp(-u^2))$ at error $u t^{0.501}$.  For $m=\lfloor r/100\rfloor$, panels of length at most $m^{1.245}$ have error at most $m^{3/4}$ at $u=m^{0.12}$.  The exceptional probability is $O(\exp(-ck))$ when $k\le n^{0.105}$ and $r\ge n^{0.45}$.  For larger $k$, $\sqrt{k} n^{0.501}\le kr$.  A [fixed pair of endpoints](KPZ/Barrier/Endpoints.lean) with small shape cost and [bounds on savings](KPZ/Barrier/Long.lean) over all prefixes and suffixes give the [integer estimate](KPZ/Barrier/Exponential.lean).
+
+For $n=\lceil t\rceil$, the [finite-volume change of clock law](KPZ/Barrier/Continuous/Compression.lean) bounds the square of the failure probability on the compressed grid by a constant times the original failure probability plus an exponentially small error.  This gives [Lemma 17.4](KPZ/Barrier/Continuous/Theorem.lean).  For each fixed $t$ the [minimum](KPZ/Barrier/Continuous/Minimum.lean) holds almost surely for all finite starting sets and all target sets, including the cap $vt$ among the alternatives.  The [moment estimate](KPZ/EndpointMoments/Theorem.lean) uses the centered estimates to obtain a uniform probability of success on the pressure scale.  It applies for $0.45\le\alpha\le 1/2$ and $|x|\le R(n)/4+8$.
+
+### Polynomial scales
+
+For [Lemma 17.2](KPZ/Avoidance/Theorem.lean), a tangent to the loss on one cone gives a [strict excess](KPZ/Avoidance/Gap.lean) at every speed beyond the larger threshold when the derivatives differ.  If a subpath of length $l$ is too fast, comparison with the enclosing optimal path of duration $D$ gives $cl\le 4D^{2/3}$.  [Iteration](KPZ/Avoidance/Iterate.lean) uses the exponents $(3/4)^j$ and a finite list of intervening speeds.  The proof bounds all positions at deterministic cuts and takes [closures of visit times](KPZ/Avoidance/Visits.lean) to include both sides of jumps.
 
 ## Pressure
 

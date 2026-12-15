@@ -1,10 +1,12 @@
 module
 
 public import KPZ.AiryTwo.Branch
+public import KPZ.Barrier.Continuous.Theorem
 public import KPZ.Bracket.Theorem
 public import KPZ.ClockPath.Adapted
 public import KPZ.ClockPath.General
 public import KPZ.ClockPath.Theorem
+public import KPZ.EndpointMoments.Theorem
 public import KPZ.Horizon.Monotone
 public import KPZ.Horizon.Theorem
 public import KPZ.InteriorDifferentiability

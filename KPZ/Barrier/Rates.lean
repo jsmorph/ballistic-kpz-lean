@@ -25,19 +25,22 @@ theorem polynomial_decay {a d : ℝ} (ha : 0 < a) (hd : 0 < d) (C : ℝ) (k M : 
 
 theorem scale_floor {a : ℝ} (ha : 0 < a) {P : ℕ → Prop} (hp : ∀ᶠ m in atTop, P m) :
     ∀ᶠ n : ℕ in atTop, ∀ r : ℝ, (n:ℝ)^a ≤ r →
-      P ⌊r/100⌋₊ ∧ (n:ℝ)^(a/2) ≤ (⌊r/100⌋₊:ℝ) ∧
+      P ⌊r/100⌋₊ ∧ (n:ℝ)^(a*0.99) ≤ (⌊r/100⌋₊:ℝ) ∧
         (⌊r/100⌋₊:ℝ)*100 ≤ r ∧ r ≤ 500000*(⌊r/100⌋₊:ℝ) := by
   obtain ⟨m,hm⟩ := eventually_atTop.1 hp
-  have hh := ((tendsto_rpow_atTop (half_pos ha)).comp
+  have hh := ((tendsto_rpow_atTop (show 0 < a*0.99 by positivity)).comp
     (tendsto_natCast_atTop_atTop (R := ℝ))).eventually_ge_atTop (max 200 (m:ℝ))
-  filter_upwards [hh] with n hn r hr
+  have ht := ((tendsto_rpow_atTop (show 0 < a*0.01 by positivity)).comp
+    (tendsto_natCast_atTop_atTop (R := ℝ))).eventually_ge_atTop 200
+  filter_upwards [hh,ht] with n hn ht r hr
   obtain ⟨h₁,h₂⟩ := max_le_iff.mp hn
-  change 200 ≤ (n:ℝ)^(a/2) at h₁
-  have h₃ := mul_le_mul_of_nonneg_right h₁ (by positivity : 0 ≤ (n:ℝ)^(a/2))
+  change 200 ≤ (n:ℝ)^(a*0.99) at h₁
+  change 200 ≤ (n:ℝ)^(a*0.01) at ht
+  have h₃ := mul_le_mul_of_nonneg_right ht (by positivity : 0 ≤ (n:ℝ)^(a*0.99))
   rw [← rpow_add_of_nonneg (by positivity) (by positivity) (by positivity),
-    add_halves] at h₃
+    show a*0.01+a*0.99 = a by ring] at h₃
   have h₄ := Nat.lt_floor_add_one (r/100)
-  have h₅ : (n:ℝ)^(a/2) ≤ (⌊r/100⌋₊:ℝ) := by linarith
+  have h₅ : (n:ℝ)^(a*0.99) ≤ (⌊r/100⌋₊:ℝ) := by linarith
   refine ⟨hm _ (Nat.cast_le.mp (h₂.trans h₅)),h₅,?_,by linarith⟩
   linarith only [Nat.floor_le (by linarith : 0 ≤ r/100)]
 
@@ -67,15 +70,15 @@ theorem stretched_decay {a b d : ℝ} (ha : 0 < a) (hb : b < a) (hd : 0 < d)
   exact (mul_le_of_le_one_left (exp_pos _).le h).trans
     (exp_le_exp.mpr (by linarith only [he]))
 
-def barrierError (a : ℝ) (n : ℕ) := exp (-((n:ℝ)^(a/64)))
+def barrierError (a : ℝ) (n : ℕ) := exp (-((n:ℝ)^(a*0.235)))
 
 theorem barrierError_small {a : ℝ} (ha : 0 < a) (M : ℕ) :
     ∀ᶠ n : ℕ in atTop, barrierError a n ≤ 1/(n:ℝ)^M := by
-  simpa [barrierError] using polynomial_decay (show 0 < a/64 by positivity)
+  simpa [barrierError] using polynomial_decay (show 0 < a*0.235 by positivity)
     zero_lt_one 1 0 M
 
 theorem stripError_stretched {a q : ℝ} (ha : 0 < a) (hq : q < 1) :
-    ∀ᶠ n : ℕ in atTop, ∀ m : ℕ, (n:ℝ)^(a/2) ≤ m → ∀ D : Box, D.card ≤ n^4 →
+    ∀ᶠ n : ℕ in atTop, ∀ m : ℕ, (n:ℝ)^(a*0.99) ≤ m → ∀ D : Box, D.card ≤ n^4 →
       stripError n m D ≤ 1-q ∧
       stripError n m D / (1-q) + stripError n m D ≤ 2*barrierError a n := by
   let B := max (1/(1-q)) 1
@@ -83,13 +86,13 @@ theorem stripError_stretched {a q : ℝ} (ha : 0 < a) (hq : q < 1) :
   have hB' := le_max_left (1/(1-q)) 1
   have h₀ : 0 < B := zero_lt_one.trans_le hB
   have hp : 0 ≤ panelConstant := zero_le_one.trans panelConstant_ge
-  have he := stretched_decay (by positivity : 0 < a/16)
-    (show a/64 < a/16 by linarith) zero_lt_one
+  have he := stretched_decay (by positivity : 0 < a*0.2376)
+    (show a*0.235 < a*0.2376 by linarith) zero_lt_one
     (B*(4*panelConstant)) 6
   filter_upwards [he,eventually_ge_atTop 1] with n hn hn₀ m hm D hD
   have hn₁ : 1 ≤ (n:ℝ) := by exact_mod_cast hn₀
-  have hm' : (n:ℝ)^(a/16) ≤ (m:ℝ)^(1/8:ℝ) := by
-    rw [show a/16=a/2*(1/8) by ring,rpow_mul (by positivity)]
+  have hm' : (n:ℝ)^(a*0.2376) ≤ (m:ℝ)^(0.24:ℝ) := by
+    rw [show a*0.2376=a*0.99*(0.24) by ring,rpow_mul (by positivity)]
     exact rpow_le_rpow (by positivity) hm (by norm_num)
   have hD' : (D.card:ℝ) ≤ (n:ℝ)^4 := by exact_mod_cast hD
   have hD'' : ((n:ℝ)+1)^2 * D.card ≤ 4*(n:ℝ)^6 := by
@@ -117,16 +120,16 @@ theorem stripError_stretched {a q : ℝ} (ha : 0 < a) (hq : q < 1) :
   exact h₃
 
 theorem tail_stretched {a q : ℝ} (ha : 0 < a) (hq : 0 ≤ q) (hq' : q < 1) :
-    ∀ᶠ n : ℕ in atTop, ∀ m : ℕ, (n:ℝ)^(a/2) ≤ m → ∀ u : ℝ, 1 ≤ u →
-      q^⌊min u ((m:ℝ)^(1/16:ℝ))⌋₊ ≤ exp (-((1-q)/2)*u) + barrierError a n := by
-  have he := stretched_decay (by positivity : 0 < a/32)
-    (show a/64 < a/32 by linarith) (half_pos (sub_pos.mpr hq')) 1 0
+    ∀ᶠ n : ℕ in atTop, ∀ m : ℕ, (n:ℝ)^(a*0.99) ≤ m → ∀ u : ℝ, 1 ≤ u →
+      q^⌊min u ((m:ℝ)^(0.24:ℝ))⌋₊ ≤ exp (-((1-q)/2)*u) + barrierError a n := by
+  have he := stretched_decay (by positivity : 0 < a*0.2376)
+    (show a*0.235 < a*0.2376 by linarith) (half_pos (sub_pos.mpr hq')) 1 0
   filter_upwards [he,eventually_ge_atTop 1] with n hn hn₀ m hm u hu
   have hn₁ : 1 ≤ (n:ℝ) := by exact_mod_cast hn₀
-  have hm' : (n:ℝ)^(a/32) ≤ (m:ℝ)^(1/16:ℝ) := by
-    rw [show a/32=a/2*(1/16) by ring,rpow_mul (by positivity)]
+  have hm' : (n:ℝ)^(a*0.2376) ≤ (m:ℝ)^(0.24:ℝ) := by
+    rw [show a*0.2376=a*0.99*(0.24) by ring,rpow_mul (by positivity)]
     exact rpow_le_rpow (by positivity) hm (by norm_num)
-  rcases le_total u ((m:ℝ)^(1/16:ℝ)) with ht|ht
+  rcases le_total u ((m:ℝ)^(0.24:ℝ)) with ht|ht
   · rw [min_eq_left ht]
     exact (geometric_round hq hq' hu).trans (le_add_of_nonneg_right (exp_pos _).le)
   rw [min_eq_right ht]
@@ -138,7 +141,7 @@ theorem tail_stretched {a q : ℝ} (ha : 0 < a) (hq : 0 ≤ q) (hq' : q < 1) :
     (half_pos (sub_pos.mpr hq')).le))
 
 theorem stripError_small {a q : ℝ} (ha : 0 < a) (hq : q < 1) (M : ℕ) :
-    ∀ᶠ n : ℕ in atTop, ∀ m : ℕ, (n:ℝ)^(a/2) ≤ m → ∀ D : Box, D.card ≤ n^4 →
+    ∀ᶠ n : ℕ in atTop, ∀ m : ℕ, (n:ℝ)^(a*0.99) ≤ m → ∀ D : Box, D.card ≤ n^4 →
       stripError n m D ≤ 1-q ∧
       stripError n m D / (1-q) + stripError n m D ≤ 2/(n:ℝ)^M := by
   filter_upwards [stripError_stretched ha hq,barrierError_small ha M] with n hn he m hm D hD
@@ -146,8 +149,8 @@ theorem stripError_small {a q : ℝ} (ha : 0 < a) (hq : q < 1) (M : ℕ) :
   exact ⟨h,h'.trans (by rw [div_eq_mul_one_div]; exact mul_le_mul_of_nonneg_left he zero_le_two)⟩
 
 theorem tail_round {a q : ℝ} (ha : 0 < a) (hq : 0 ≤ q) (hq' : q < 1) (M : ℕ) :
-    ∀ᶠ n : ℕ in atTop, ∀ m : ℕ, (n:ℝ)^(a/2) ≤ m → ∀ u : ℝ, 1 ≤ u →
-      q^⌊min u ((m:ℝ)^(1/16:ℝ))⌋₊ ≤ exp (-((1-q)/2)*u) + 1/(n:ℝ)^M := by
+    ∀ᶠ n : ℕ in atTop, ∀ m : ℕ, (n:ℝ)^(a*0.99) ≤ m → ∀ u : ℝ, 1 ≤ u →
+      q^⌊min u ((m:ℝ)^(0.24:ℝ))⌋₊ ≤ exp (-((1-q)/2)*u) + 1/(n:ℝ)^M := by
   filter_upwards [tail_stretched ha hq hq',barrierError_small ha M] with n hn he m hm u hu
   exact (hn m hm u hu).trans (add_le_add le_rfl he)
 

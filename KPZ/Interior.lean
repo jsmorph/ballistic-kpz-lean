@@ -42,11 +42,12 @@ theorem between_scores {x : ℤ} {t C : ℝ} (ht : 1 ≤ t) {ω : Slice} (hd : F
     refine ⟨k,hk,abs_le.mpr ?_⟩
     constructor <;> linarith [shapeError_one_le ht]
 
-theorem interior_point {q A : ℝ} (hq : q < 1) (hA : 0 < A) {t : ℝ≥0} (ht : 2 ≤ (t : ℝ))
+theorem interior_deviation {q A B : ℝ} (hq : q < 1) (hA : 0 < A)
+    (hB : 0 ≤ B) (hBA : B ≤ (A+1)^2) {t : ℝ≥0} (ht : 2 ≤ (t : ℝ))
     (ht₁ : timeFactor A * shapeError t ≤ t)
     (ht₂ : scoreFactor q A * shapeError t ≤ (1-q)*t)
     {x : ℤ} (hx : |(x : ℝ)| ≤ q*t) :
-    (clocks t).real {ω | ¬Accurate x t (scoreFactor q A + 2) ω} ≤ 2*(t : ℝ)^(-(A+1)) := by
+    (clocks t).real {ω | ¬Accurate x t (scoreFactor q A + 2) ω} ≤ 2*(t : ℝ)^(-B) := by
   let d := scoreFactor q A * shapeError t
   let u := timeFactor A * shapeError t
   let b := scoreShape x t
@@ -78,9 +79,9 @@ theorem interior_point {q A : ℝ} (hq : q < 1) (hA : 0 < A) {t : ℝ≥0} (ht :
     rw [← hs]
     exact mul_le_mul_of_nonneg_left (by unfold u; linarith) speed_pos.le
   have h₁ := (point_late t x k hu hlow).trans
-    (polynomial_error ht hA ht₁ (by positivity) (by change 4*(t : ℝ) ≤ 4*(t+2*u); linarith))
+    (deviation_error ht hB hBA ht₁ (by positivity) (by change 4*(t : ℝ) ≤ 4*(t+2*u); linarith))
   have h₂ := (point_early t x l hu hhigh).trans
-    (polynomial_error ht hA ht₁ (by positivity) le_rfl)
+    (deviation_error ht hB hBA ht₁ (by positivity) le_rfl)
   rw [two_mul]
   apply le_trans _ ((measureReal_union_le _ _).trans (add_le_add h₁ h₂))
   apply ENNReal.toReal_mono (measure_ne_top _ _)
@@ -90,6 +91,13 @@ theorem interior_point {q A : ℝ} (hq : q < 1) (hA : 0 < A) {t : ℝ≥0} (ht :
   by_cases h : (point x k).arrived ω
   · exact Or.inr (by_contra fun z => hn (between_scores (by linarith) (hω 0) h z))
   exact Or.inl h
+
+theorem interior_point {q A : ℝ} (hq : q < 1) (hA : 0 < A) {t : ℝ≥0} (ht : 2 ≤ (t : ℝ))
+    (ht₁ : timeFactor A * shapeError t ≤ t)
+    (ht₂ : scoreFactor q A * shapeError t ≤ (1-q)*t)
+    {x : ℤ} (hx : |(x : ℝ)| ≤ q*t) :
+    (clocks t).real {ω | ¬Accurate x t (scoreFactor q A + 2) ω} ≤ 2*(t : ℝ)^(-(A+1)) :=
+  interior_deviation hq hA (by positivity) (by nlinarith) ht ht₁ ht₂ hx
 
 end
 end KPZ

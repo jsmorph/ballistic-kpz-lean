@@ -80,6 +80,8 @@ theorem upper_error :
     have := R.A.alpha
     rw [show R.α/64 = (2:ℕ)*(R.α/128) by push_cast;ring,rpow_natCast_mul (by positivity)]
     exact rpow_le_rpow t.coe_nonneg (by nlinarith) (by positivity)
+  have he := he.trans (rpow_le_rpow_of_exponent_le (by linarith : 1 ≤ (n:ℝ))
+    (show R.α/64 ≤ R.α*0.235 by linarith [R.A.alpha]))
   apply le_trans _ ((h u hu x).trans (add_le_add le_rfl
     (mul_le_mul_of_nonneg_left (exp_monotone (neg_le_neg he)) (by norm_num))))
   apply upper_wait hn'
