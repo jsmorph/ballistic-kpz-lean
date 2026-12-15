@@ -12,7 +12,7 @@ Lean 4.36.0 and Mathlib v4.36.0 check [`KPZ.theorem_1_1`](KPZ/Theorem.lean) with
 - [x] [Gaussian matrix normalization and uniqueness of the edge law](KPZ/GOE.lean).
 - [x] [GOE matrix limit](KPZ/GOE/Limit.lean), positive variance, finite moments, and the logarithmic right tail.
 - [x] [Passage times](KPZ/MeanPassageTimes.lean) and [scores](KPZ/Scores.lean) (§2).
-- [x] [$v\ge 1.951157$](KPZ/SpeedBound.lean) from 2,273 states (first row of Proposition 3.1).  The [second row](KPZ/Folded/Verify.lean) awaits the full numerical check.
+- [x] [$v\ge 1.951157$](KPZ/SpeedBound.lean) from 2,273 states and [$v\ge 2.004877$](KPZ/Folded/Fourteen.lean) from 511,958 states (Proposition 3.1).
 - [x] [Edge gap](KPZ/EdgeGap.lean) $g(a)+|a|\le v(1)<2.94<v+1$ (§4).
 - [x] [Interior differentiability](KPZ/InteriorDifferentiability.lean) of $g$ and $v(p)>v(0)$ for $p\ne0$ (§5).
 - [x] [Stationary mean-zero slopes with current $v$](KPZ/Equilibrium/Theorem.lean) (§6).
@@ -42,7 +42,7 @@ flowchart TD
     shape["Proved · Theorem 2.1<br/>Mean shape error and<br/>passage-time concentration"]:::proved
     profile["Proved · §2<br/>v = 1/f(0,1), concavity of g<br/>and chord bounds"]:::proved
     scores["Proved · Corollary 2.2<br/>Interior scores, free lower tail<br/>and mean deficit"]:::proved
-    cycle["Proved · §3, first row<br/>v ≥ 1.951157"]:::proved
+    cycle["Proved · Proposition 3.1<br/>v ≥ 1.951157 and v ≥ 2.004877"]:::proved
     tilt["Proved · §4<br/>Tilted moment bound<br/>5,329 states"]:::proved
     flow["Proved · §6<br/>Gradient evolution, symmetries,<br/>and tightness"]:::proved
     edgeGap["Proved · Proposition 4.1<br/>Strict gap at the edge"]:::proved
@@ -719,5 +719,7 @@ flowchart TD
 ## Build
 
 `lake exe cache get && lake build && lake env lean Audit.lean`
+
+Theorem 1.1 uses the first row of Proposition 3.1.  The second row has a separate target, `lake build KPZ.Folded.Fourteen`.
 
 `lake env lean --run Replay.lean` rechecks the main theorems and their dependencies in an empty Lean kernel environment.

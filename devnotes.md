@@ -91,7 +91,9 @@ A [packed state](KPZ/Folded/Packed.lean) contains a potential, the 14 gaps, the 
 
 - [x] Prove that passing the row checks suffices for drift at least 2,004,877 at denominator one million.
 - [x] Compare the Lean and C++ tables.
-- [ ] Check all 511,958 rows in the kernel and derive the speed bound.
+- [x] Check all 511,958 rows in the kernel and derive the speed bound.
+
+[The second row](KPZ/Folded/Fourteen.lean) proves $2.004877\le v$.  The [table](KPZ/Folded/Data.lean) took 354 seconds to generate in Lean.  Checking all 7,167,412 transitions with `decide +kernel` took another 44 minutes 27 seconds across four cores on spark2.  The drift and speed theorems depend only on `propext`, `Classical.choice`, and `Quot.sound`.  The default build proves the first row, which suffices for the edge gap.
 
 ## Tilted path comparisons
 
