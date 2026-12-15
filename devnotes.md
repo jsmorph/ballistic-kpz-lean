@@ -875,6 +875,15 @@ For any real scale, [clock monotonicity](KPZ/FlatProfile/Rounding.lean) bounds t
 
 On a compact set of ordered time pairs, the time gaps have a positive minimum.  A [joint reachability bound](KPZ/Landscape/Reach.lean) controls all interpolation corners of the field and all lattice points of the point-source profile over a compact interval.  It applies to every spatial scale $W(t)=o(t)$.
 
+## Lattice tests and the jump identity
+
+- [x] Establish the two equivalences in Propositions 20.3 and 31.1 before using Theorem 32.1.
+- [x] Prove the jump identity at real slopes and bound the error at every Taylor order.
+
+The [transfer to subsequential limits](KPZ/StationaryTests/Transfer.lean) identifies the lattice normalizer through the first absolute moment of the limiting profile.  At a fixed intrinsic limit, the separation test factors the joint characteristic function of increments on disjoint intervals.  Refining at their endpoints handles overlapping earlier intervals in the mean test.  The [spatial martingale condition](KPZ/StationaryTests/Martingale.lean) uses the filtration of increments from the left endpoint of each bounded interval.  [Both tests and the martingale condition](KPZ/StationaryTests/Theorem.lean) are equivalent for any stationary slope law.
+
+In [§§33–35 of the draft](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/kpz.tex#L12559-L12587), the change of scale $\ell=(D/2)^{1/3}$ sets the variance rate to two.  The two forward transitions use the deposition field and the exponential reference field.  The joint limit identifies their laws.  The [three-jump calculation](KPZ/ThreeJump/Cycle.lean) gives a product of one for the three exponential moments around a cycle of drift values.  The logarithm is therefore a difference of potentials.  Jensen’s inequality in the two directions and continuity of the mean give derivative $hp^2/8$ at slope $p$.  The [real exponential moment](KPZ/ThreeJump/Limit.lean) equals $\exp(h(p^3-q^3)/24)$.  A [uniform remainder bound](KPZ/ThreeJump/Expansion.lean) gives the [formal identity in Lemma 35.1](KPZ/ThreeJump/Formal.lean).
+
 ## Spatial limits in Theorems 32.1 and 33.1
 
 - [x] Prove the stationary process limit, the two lattice tests, and convergence of mixed moments.

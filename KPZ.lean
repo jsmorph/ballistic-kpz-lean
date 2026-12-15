@@ -1,6 +1,7 @@
 module
 
 public import KPZ.AiryTwo.Branch
+public import KPZ.Avoidance.Theorem
 public import KPZ.Barrier.Continuous.Theorem
 public import KPZ.Bracket.Theorem
 public import KPZ.ClockPath.Adapted
@@ -23,4 +24,6 @@ public import KPZ.Response.LateMerger
 public import KPZ.Response.MarkedChange
 public import KPZ.Separation.Factors
 public import KPZ.StationaryLimit.Theorem
+public import KPZ.StationaryTests.Theorem
+public import KPZ.ThreeJump.Formal
 public import KPZ.Transition.Output

@@ -23,8 +23,8 @@ The checklist tracks the proof of Theorem 1.1 and related results.  Some interme
 - [x] [Power bounds on height and width, mean deficits, and variances](KPZ/Gain/Theorem.lean) (§18).
 - [x] [Passage field limit](KPZ/Intrinsic/FieldLimit.lean), [stationarity](KPZ/Profiles/Theorem.lean), and [spatial mixing](KPZ/Mixing/Theorem.lean) (§§19–21).
 - [x] [Multiscale meeting](KPZ/Response/NestTheorem.lean) and [local exchange](KPZ/Encounter/Local.lean) (§§22–30).
-- [x] [Variance lower bound](KPZ/Delay/Theorem.lean), [positive variance rate](KPZ/Brownian/FromLocal.lean), and [Brownian limit, mixed moments, and lattice tests](KPZ/StationaryLimit/Theorem.lean) (Theorem 32.1).
-- [x] [Regular variation and the GOE scale](KPZ/RegularLoss/Standard.lean) $a^3=V_*^2/(16\chi)$ (Theorem 33.1), [flat exponential limit](KPZ/Triangle/Limit.lean), and [identification of the flat maximum](KPZ/Flat/Comparison.lean) (§§33–36).
+- [x] [Variance lower bound](KPZ/Delay/Theorem.lean), [positive variance rate](KPZ/Brownian/FromLocal.lean), [equivalence of the lattice tests](KPZ/StationaryTests/Theorem.lean) (Propositions 20.3 and 31.1), and [Brownian limit with mixed moments](KPZ/StationaryLimit/Theorem.lean) (Theorem 32.1).
+- [x] [Regular variation and the GOE scale](KPZ/RegularLoss/Standard.lean) $a^3=V_*^2/(16\chi)$ (Theorem 33.1), [jump identity](KPZ/ThreeJump/Formal.lean) (Lemma 35.1), [flat exponential limit](KPZ/Triangle/Limit.lean), and [identification of the flat maximum](KPZ/Flat/Comparison.lean) (§§33–36).
 - [x] [Pressure error and regular variation](KPZ/Slabs/Pressure.lean) (§37).
 - [x] [Second derivative under a tilt](KPZ/ResponseTilt/Limit.lean), [Gaussian response asymptotic](KPZ/Response/Asymptotic.lean), and [doubling estimate](KPZ/Response/Doubling.lean) (§§38–39).
 - [x] [Scale limits](KPZ/OnePoint/Coefficient.lean), [fixed coefficient](KPZ/ResponseTilt/Theorem.lean) $a^3=\kappa V_*^2/8$, [integer thresholds](KPZ/OnePoint/Distribution.lean), [standard deviation units](KPZ/OnePoint/Deviation.lean), [fixed units for the flat marginal](KPZ/OnePoint/Units.lean), and [Theorem 1.1 for independent Poisson clocks](KPZ/ClockPath/General.lean).
@@ -742,6 +742,11 @@ flowchart TD
     gridBarrier["Proved · §17<br/>Exponential barrier tail<br/>for all k ≥ 1 on the grid"]:::proved
     realBarrier["Proved · Lemma 17.4<br/>Real durations, all time cuts,<br/>and attainment of the minimum"]:::proved
     endpointPressure["Proved · Proposition 17.1<br/>Joint exponential moment<br/>for varying endpoints"]:::proved
+    testTransfer["Proved · Proposition 20.3<br/>Separation test and<br/>Brownian subsequential limits"]:::proved
+    testCriterion["Proved · Proposition 31.1<br/>Equivalent mean, separation,<br/>and spatial martingale tests"]:::proved
+    threeCycle["Proved · §35<br/>Three jumps and the<br/>exponential change of law"]:::proved
+    realJump["Proved · §35<br/>Exact current transform<br/>at real slopes"]:::proved
+    formalJump["Proved · Lemma 35.1<br/>Jump identity through<br/>each finite Taylor order"]:::proved
     units["Proved · §§39–40<br/>Fixed height and spatial scales"]:::proved
     stationaryLimit["Proved · Theorem 32.1<br/>Brownian limit with mixed moments<br/>π cₘ² / (2m) → V∗"]:::proved
     regularLoss["Proved · Theorem 33.1<br/>d(z) / z² → χ<br/>a³ = V∗² / (16χ)"]:::proved
@@ -769,6 +774,8 @@ flowchart TD
     coneTail --> gridBarrier
     gridBarrier --> realBarrier
     gridBarrier --> endpointPressure
+    testTransfer --> testCriterion
+    threeCycle & jointDL --> realJump --> formalJump
     units --> stationaryLimit --> regularLoss
     units --> regularLoss
     units --> reachCompact
