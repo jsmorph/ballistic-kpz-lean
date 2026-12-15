@@ -743,7 +743,23 @@ The [explicit consequences](KPZ/OnePoint/Asymptotics.lean) include the little-o 
 
 [Theorem 39.1](KPZ/OnePoint/Coefficient.lean) starts with any stationary slope law satisfying `StationarySlopes`, whose [existence](KPZ/Equilibrium/Theorem.lean) was proved in §6.  The variance rate from the Brownian argument supplies the block-variance bound directly.  The Gaussian response limit, the two scale limits, and the limiting height law share the same $V_*$, $κ$, and $a$.  In particular $a^3=κV_*^2/8$.
 
-The 23,612-job build passed on Lean 4.36.0.  The [audit](Audit.lean) checked 34,062 declarations in 2,360 KPZ modules plus the imported code.  All 1,181 explicit axiom reports, including `KPZ.theorem_1_1`, `KPZ.flat_asymptotics`, and `KPZ.theorem_39_1`, listed only `propext`, `Classical.choice`, and `Quot.sound`.
+The 23,612-job build of [the initial theorem](https://github.com/jsmorph/ballistic-kpz-lean/commit/f55600ed16923e0237e464d4823db21a14528176) passed on Lean 4.36.0.  The [audit](Audit.lean) checked 34,062 declarations in 2,360 KPZ modules plus the imported code.  All 1,181 explicit axiom reports, including `KPZ.theorem_1_1`, `KPZ.flat_asymptotics`, and `KPZ.theorem_39_1`, listed only `propext`, `Classical.choice`, and `Quot.sound`.
+
+## The Gaussian tilt in §39
+
+For fixed $t$, the [depth bound](KPZ/ResponseTilt/Depth.lean) gives all exponential moments of the random radius $D$ containing every reachable starting site.  The [finite Gaussian shift](KPZ/ResponseTilt/Shift.lean) on $2R$ increments has density $\exp(p(B_R-B_{-R})/V-Rp^2/V)$.  Conditioning on the clocks allows $R=D$.  The [window estimate](KPZ/ResponseTilt/Window.lean) controls the exponential moments of the maximum absolute walk height up to that radius.
+
+The [second derivative](KPZ/ResponseTilt/Derivative.lean) at zero weights the gain by $((B_R-B_{-R})/V)^2-2R/V$.  A tilt restricted to the first $R$ increments on each side has the same effect on the gain as one restricted to $\min(R,D)$.  This gives an integrable bound for [passage to the limit](KPZ/ResponseTilt/Dominated.lean) in the covariance formula.  The [identity](KPZ/ResponseTilt/Limit.lean) holds at each real $t\ge 0$.  [The height coefficient](KPZ/ResponseTilt/Theorem.lean) uses the limit of the second derivative divided by time at positive integer times.
+
+## The process version of Theorem 1.1
+
+The [right limits](KPZ/ClockPath/Right.lean) of finite-box histories at rational times give a jointly measurable version on the interval probability space.  Each box attains a shortest prefix among rational times larger than a given real time.  For each deterministic time, the probability of a ring before a nearby later cut tends to zero with the length of the interval.  This proves agreement with the original marginal.  [Independence of the site processes](KPZ/ClockPath/Independence.lean) follows from grouping the dyadic clock counts by site.  [Increments](KPZ/ClockPath/Counts.lean) have Poisson law of mean equal to elapsed time and satisfy Mathlib’s `HasIndepIncrements`.
+
+[Sparsity](KPZ/ClockPath/Simple.lean) on sufficiently fine dyadic meshes excludes simultaneous rings.  The depth at an integer horizon bounds the depth at every earlier time, including left limits.  Thus one finite box suffices to compute the height at a given site throughout a bounded time interval.  The [update rule](KPZ/ClockPath/Dynamics.lean) then follows from the finite evolution.  The [strong law](KPZ/ClockPath/StrongLaw.lean) uses summability of $\mathbb E|H_i(n)/n-v|^3=O(n^{-2})$ and monotonicity between successive integers.
+
+Translation invariance transfers [Theorem 1.1](KPZ/ClockPath/Theorem.lean) to any deterministic choice of site at each time.  The [integer-threshold formula](KPZ/OnePoint/Distribution.lean) uses continuity of the GOE distribution at every threshold.  The [standard deviation normalization](KPZ/OnePoint/Deviation.lean) follows by taking square roots of the variance limit and rescaling.
+
+The extended build passed 23,660 jobs.  The audit found 34,316 declarations in 2,384 KPZ modules.  All 1,224 explicit reports listed the same three axioms.
 
 ## Gaussian matrix edge
 

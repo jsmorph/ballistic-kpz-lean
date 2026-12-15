@@ -6,9 +6,9 @@ James Stephens directed the research draft.  [Theorem 1.1](https://github.com/ja
 
 Lean 4.36.0 and Mathlib v4.36.0 check [`KPZ.theorem_1_1`](KPZ/Theorem.lean) without hypotheses.  Its [statement](KPZ/OnePoint.lean) uses the infinite-line height and the Gaussian matrix definition of the limit law.  [`KPZ.flat_asymptotics`](KPZ/Theorem.lean#L17) includes the mean expansion, variance asymptotic, and absolute moments of all real orders $p\ge 0$.  The [axiom audit](Audit.lean) found only `propext`, `Classical.choice`, and `Quot.sound`.  The [source register](SOURCES.md) lists outside materials and adaptations.
 
-- [x] [Poisson clocks](KPZ/Clocks.lean) and [independence on disjoint site sets](KPZ/Independence.lean).
-- [x] [Path formula](KPZ/Deposition.lean), [stabilization, and duality in law](KPZ/Height.lean) (§2).
-- [x] [Path depth](KPZ/Depth.lean), finite moments, and [the speed in probability and in $L^1$](KPZ/LawOfLargeNumbers.lean).
+- [x] [Independent rate-one Poisson processes](KPZ/ClockPath/Counts.lean) and [right-continuous histories](KPZ/ClockPath/Right.lean).
+- [x] [Path formula](KPZ/Deposition.lean), [duality in law](KPZ/Height.lean), and [stabilization and the update at every ring](KPZ/ClockPath/DynamicsLeft.lean) (§2).
+- [x] [Path depth](KPZ/Depth.lean), finite moments, and convergence to the speed [in probability and in $L^1$](KPZ/LawOfLargeNumbers.lean) and [almost surely at all sites](KPZ/ClockPath/StrongLaw.lean).
 - [x] [Gaussian matrix normalization and uniqueness of the edge law](KPZ/GOE.lean).
 - [x] [GOE matrix limit](KPZ/GOE/Limit.lean), positive variance, finite moments, and the logarithmic right tail.
 - [x] [Passage times](KPZ/MeanPassageTimes.lean) and [scores](KPZ/Scores.lean) (§2).
@@ -24,14 +24,15 @@ Lean 4.36.0 and Mathlib v4.36.0 check [`KPZ.theorem_1_1`](KPZ/Theorem.lean) with
 - [x] [Variance lower bound](KPZ/Delay/Theorem.lean), [positive variance rate, and Brownian spatial limits](KPZ/Brownian/FromLocal.lean) (§§31–32).
 - [x] [Flat exponential limit](KPZ/Triangle/Limit.lean) and [identification of the flat maximum](KPZ/Flat/Comparison.lean) (§§33–36).
 - [x] [Pressure error and regular variation](KPZ/Slabs/Pressure.lean) (§37).
-- [x] [Gaussian response asymptotic](KPZ/Response/Asymptotic.lean) and [doubling estimate](KPZ/Response/Doubling.lean) (§§38–39).
-- [x] [Fixed coefficient](KPZ/OnePoint/Coefficient.lean) $a^3=\kappa V_*^2/8$ and [Theorem 1.1 with all moments](KPZ/Theorem.lean).
+- [x] [Second derivative under a tilt](KPZ/ResponseTilt/Limit.lean), [Gaussian response asymptotic](KPZ/Response/Asymptotic.lean), and [doubling estimate](KPZ/Response/Doubling.lean) (§§38–39).
+- [x] [Scale limits](KPZ/OnePoint/Coefficient.lean), [fixed coefficient](KPZ/ResponseTilt/Theorem.lean) $a^3=\kappa V_*^2/8$, [integer thresholds](KPZ/OnePoint/Distribution.lean), [standard deviation units](KPZ/OnePoint/Deviation.lean), and [Theorem 1.1 on one probability space](KPZ/ClockPath/Theorem.lean).
 
 ## Proof dependencies
 
 ```mermaid
 flowchart TD
     clocks["Proved · §2<br/>Independent Poisson histories"]:::proved
+    clockProcess["Proved · §2<br/>Right-continuous clocks and<br/>all-time height dynamics"]:::proved
     paths["Proved · §2<br/>Path formula, duality,<br/>depth bound, and moments"]:::proved
     box["Proved · §2<br/>Hitting times in finite boxes<br/>and on the infinite line"]:::proved
     speed["Proved · §2<br/>Law of large numbers<br/>1 ≤ v ≤ 3e"]:::proved
@@ -382,9 +383,11 @@ flowchart TD
     cuts["Proved · §39<br/>Gaussian covariance limit<br/>from localization in L²"]:::proved
     doubling["Proved · §39<br/>Doubling of the Gaussian response"]:::proved
     jointLimit["Proved · §39<br/>Joint convergence of gain<br/>and endpoint increment"]:::proved
+    gaussianShift["Proved · §39<br/>Finite Gaussian shift and<br/>random reachable radius"]:::proved
+    tiltDerivative["Proved · §39<br/>Second derivative equals<br/>the covariance limit"]:::proved
     response["Proved · §39<br/>Response asymptotic and<br/>continuum covariance D²/2"]:::proved
     coefficient["Proved · §39<br/>Fixed coefficient a³ = κ V∗² / 8<br/>and transfer of all moments"]:::proved
-    target["Proved · Theorem 1.1<br/>Flat GOE limit at scale ∛t<br/>with all fixed moments"]:::goal
+    target["Proved · Theorem 1.1<br/>Flat GOE limit at scale ∛t<br/>with all moments on one process"]:::goal
 
 
     clocks --> paths
@@ -586,11 +589,11 @@ flowchart TD
     oneSystem & nested --> localGeometry
     bandTail --> shellControl --> shellBounds --> shellRange --> shellLocal
     coarseGain --> shortRows
-    shortRows & forceLoop --> rowChoice
+    shortRows --> rowChoice
     localGeometry --> witnessData
     witnessData & rowChoice --> rowCross --> rowConfinement --> rowFillings --> rowMatch
     opportunity & rowMatch & clipping --> localTrials
-    coarseMoment & shapeAll --> annuli --> annulusTests
+    coarseMoment --> annuli --> annulusTests
     localTrials & fields & selection & early --> exchange
     orderCouple & bins --> conditionClocks
     conditionClocks & local --> forceLoop
@@ -660,7 +663,7 @@ flowchart TD
     normalizeLaw --> compositionLaw
     jumpTransform --> gapMoments --> gapLaw
     gapLaw & refLimit --> slide
-    slide & reflection --> gapControl
+    slide --> gapControl
     twin --> shiftEvent
     modulus --> fixedMod --> fixedPair
     fixedPair & gapControl & shiftEvent --> pairTests
@@ -685,8 +688,10 @@ flowchart TD
     cuts & preserve & covariance --> doubling
     calibration --> jointLimit
     cuts --> response
-    response & doubling --> coefficient
-    coefficient --> target
+    paths --> gaussianShift --> tiltDerivative
+    response & doubling & tiltDerivative --> coefficient
+    paths & bins --> clockProcess
+    coefficient & clockProcess --> target
     classDef proved fill:#e0f2eb,stroke:#21705a,color:#123c31,stroke-width:2px
     classDef goal fill:#183858,stroke:#183858,color:#ffffff,stroke-width:2px
 ```
