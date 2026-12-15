@@ -2,6 +2,8 @@
 
 The [research draft](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/kpz.tex) and [problem statement](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/problem.md) specify the model, estimates, and target.  [James Stephens](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/README.md#authorship-and-review) directed the work and attributes the draft to 6.3 Astra.  The source revision is `664382426b3d587ce6ba779cafcf1d474cdbab50`.  Section and result numbers refer to that revision.
 
+The [annotated paper](ballistic-kpz-lean.pdf) supplied for this repository pairs the [later manuscript at c0ef0b5](https://github.com/jameshstephens/ballistic-kpz/blob/c0ef0b579ea1127906e2c0c5180c341d0b1e575e/kpz.tex) with [Lean sources at 4585fdc](https://github.com/jsmorph/ballistic-kpz-lean/tree/4585fdc3afbc2dea30367ba32f85220b0119723f).  The two manuscript revisions state Theorem 1.1 identically.
+
 ## Adapted and imported Lean code
 
 The [source tree at 4585fdc](https://github.com/jsmorph/ballistic-kpz-lean/tree/4585fdc3afbc2dea30367ba32f85220b0119723f/vendor) contains 771 Lean files under `vendor/`.  I compared the Git blob IDs with the upstream revisions below.  The 708 identical files contain 129,819 lines, the 55 edited files contain 33,021 lines, and the eight local import lists and audits contain 1,919 lines.
