@@ -1398,3 +1398,11 @@ end
 #print axioms KPZ.Exchange.test_linearPart
 #print axioms KPZ.Exchange.comparison
 #print axioms KPZ.JointLaw.Branch.conditions_bound
+#print axioms KPZ.JointLaw.branch_bound
+#print axioms KPZ.Exchange.small_step
+#print axioms KPZ.Exchange.interior
+#print axioms KPZ.Landscape.equal
+#print axioms KPZ.Landscape.deposition
+#print axioms KPZ.Landscape.unique
+#print axioms KPZ.Landscape.exponential
+#print axioms KPZ.Landscape.convergence

@@ -22,7 +22,9 @@ private def targets : Array Name :=
     `KPZ.Bracket.sandwich, `KPZ.Bracket.coupled, `KPZ.Transition.Agreement.output,
     `KPZ.Horizon.stationary, `KPZ.Horizon.marginal,
     `KPZ.ExchangeLimit.agreement, `KPZ.Reconstruction.equal,
-    `KPZ.JointLaw.Branch.conditions_bound]
+    `KPZ.JointLaw.Branch.conditions_bound, `KPZ.JointLaw.branch_bound,
+    `KPZ.Exchange.interior, `KPZ.Landscape.equal, `KPZ.Landscape.unique,
+    `KPZ.Landscape.convergence]
 
 private def dependencies (env : Kernel.Environment) : IO (Std.HashMap Name ConstantInfo) := do
   let mut todo := targets

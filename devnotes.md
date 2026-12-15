@@ -792,10 +792,11 @@ The [fixed-unit limit](KPZ/PointSource/Units.lean) follows from [continuity of d
 - [x] Prove invariance of a pair of coupled Brownian profiles with different drifts.
 - [x] Bound increments between those of profiles with large positive and negative drifts.
 - [x] Extend the finite-wedge comparison to continuous inputs with localized maxima.
-- [ ] Exchange a short interval when several tilted inputs use the same field.
+- [x] Exchange a short interval when several tilted inputs use the same field.
 - [x] Pass to the endpoints of the exchange interval.
 - [x] Reconstruct the field law from joint observations of several tilted inputs.
-- [ ] Prove uniqueness of the joint field law over starting points and times.
+- [x] Prove uniqueness of the joint field law over starting points and times among subsequential limits.
+- [ ] Extend joint convergence from integer to real scales.
 
 ### Exponential last-passage times and TASEP
 
@@ -845,13 +846,15 @@ The [exchange argument](KPZ/Exchange/Local.lean) tests finitely many tilts of on
 
 The [endpoint limit](KPZ/ExchangeLimit/Endpoints.lean) compares the two orders of intervals of lengths $t$ and $e^{-3n}$.  With summable failure probabilities, the longer evolution uses starts inside $[-e^n,e^n]$.  On that interval the [short evolution](KPZ/ExchangeLimit/Window.lean) changes heights by a quantity tending to zero.
 
+The [separation estimate](KPZ/JointLaw/Theorem.lean) applies the Brownian bounds at a grid of possible maximizing positions.  The two stationary profiles control the increments on the left of the short interval.  Reversal gives the bounds on the right.  On the good event, the [comparison](KPZ/Exchange/Step.lean) uses the larger drift for all the inputs.  On the exceptional event, equality of the individual transition laws cancels the linear terms.  The remaining error is uniformly $o(r)$ for a step of duration $r$, so [telescoping](KPZ/Exchange/Theorem.lean) gives equality at any two interior splits of the same duration.
+
 To [isolate starting points](KPZ/Reconstruction/Isolate.lean) $x_i$, assign height $-n x_j^2$ to every $x_j$ and tilt the $i$th input by $2n x_i$.  After subtracting $n x_i^2$, the penalty for $x_j$ is $n(x_j-x_i)^2$.  The joint output law thus determines each sheet.  [Independence and metric composition](KPZ/Reconstruction/Theorem.lean) recover all joint field evaluations by partitioning time at their endpoints.
 
 ## Fixed units for the flat marginal
 
 [Uniqueness of the height coefficient](KPZ/OnePoint/Units.lean) follows from convergence of the standard deviation divided by $t^{1/3}$ and the positive variance of the GOE law.  For two stationary slope laws, Theorem 39.1 gives the same limit $P_*$ of $\beta(t)^3/t$.  Comparing the limits of the spatial width divided by $t^{2/3}$ then gives the same positive variance rate $V_*$, hence the same response rate $\kappa$.
 
-The [fixed units in §40](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/kpz.tex#L13996-L14010) satisfy $c^3=\kappa V_*^2/2$, $b=2c^2/V_*$, and $a=c/4^{1/3}$.  Both $12^{1/3}\beta(t)$ and $ct^{1/3}$ give the limiting flat height $4^{-1/3}\xi_1$ after centering, with all fixed moments.  The joint limit of the passage field and the two profiles requires further work.
+The [fixed units in §40](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/kpz.tex#L13996-L14010) satisfy $c^3=\kappa V_*^2/2$, $b=2c^2/V_*$, and $a=c/4^{1/3}$.  Both $12^{1/3}\beta(t)$ and $ct^{1/3}$ give the limiting flat height $4^{-1/3}\xi_1$ after centering, with all fixed moments.  At integer scales, [joint convergence](KPZ/Landscape.lean) and [the change of units](KPZ/FlatProfile/Units.lean) give the same limiting field and profiles.
 
 ## The process version of Theorem 1.1
 

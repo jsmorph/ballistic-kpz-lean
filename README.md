@@ -27,7 +27,7 @@ Lean 4.36.0 and Mathlib v4.36.0 check [`KPZ.theorem_1_1`](KPZ/Theorem.lean) with
 - [x] [Second derivative under a tilt](KPZ/ResponseTilt/Limit.lean), [Gaussian response asymptotic](KPZ/Response/Asymptotic.lean), and [doubling estimate](KPZ/Response/Doubling.lean) (§§38–39).
 - [x] [Scale limits](KPZ/OnePoint/Coefficient.lean), [fixed coefficient](KPZ/ResponseTilt/Theorem.lean) $a^3=\kappa V_*^2/8$, [integer thresholds](KPZ/OnePoint/Distribution.lean), [standard deviation units](KPZ/OnePoint/Deviation.lean), [fixed units for the flat marginal](KPZ/OnePoint/Units.lean), and [Theorem 1.1 for independent Poisson clocks](KPZ/ClockPath/General.lean).
 
-In §40, Lean proves [convergence of the point-source profile to Airy₂](KPZ/PointSource/Airy.lean) on compact spatial intervals in both intrinsic and fixed units.  The [Fredholm series](KPZ/AiryTwo/Fredholm.lean) uses the [extended Airy₂ kernel](KPZ/AiryTwo/Branch.lean).  Every subsequential limit of the [deposition field](KPZ/Transition/Deposition.lean) or the [exponential reference field](KPZ/Corner/Landscape.lean) satisfies [the directed-landscape conditions](vendor/kpz-directed-landscape/KPZDirectedLandscape/Frozen/Defs/IsDLLaw.lean).  At integer times the flat profile converges in [intrinsic](KPZ/FlatProfile/Intrinsic.lean) and [fixed](KPZ/FlatProfile/Units.lean) units.  Along each converging field subsequence, the field and both profiles converge jointly.  The Airy₁ identification and uniqueness of the joint field law remain open.
+In §40, Lean proves [convergence of the point-source profile to Airy₂](KPZ/PointSource/Airy.lean) on compact spatial intervals in both intrinsic and fixed units.  The [Fredholm series](KPZ/AiryTwo/Fredholm.lean) uses the [extended Airy₂ kernel](KPZ/AiryTwo/Branch.lean).  [The deposition field and the exponential reference field](KPZ/Landscape.lean) converge to the same law satisfying [the directed-landscape conditions](vendor/kpz-directed-landscape/KPZDirectedLandscape/Frozen/Defs/IsDLLaw.lean).  At integer scales the deposition field converges jointly with both profiles in [intrinsic](KPZ/Landscape.lean) and [fixed](KPZ/FlatProfile/Units.lean) units.  The extension to real scales and the flat Airy₁ identification remain open.
 
 ## Proof dependencies
 
@@ -700,7 +700,7 @@ flowchart TD
 
 ## The joint limit in §40
 
-[Finite TASEP events](KPZ/Corner/Peaks/Event.lean) and [Armstrong’s finite-wedge formula](vendor/kpz-directed-landscape/KPZDirectedLandscape/KPZFixedPoint/Representation/FiniteWedgeCdf.lean) identify the output laws of the reference field.  The [comparison for Brownian input](KPZ/Transition/Endpoints.lean) transfers these laws to deposition for [each finite wedge](KPZ/Transition/Wedges.lean) and [flat input](KPZ/Transition/Flat.lean).  For [any continuous input with localized maxima](KPZ/Transition/Output.lean), approximation by finite wedges gives equality of the two output laws.  The joint law for several inputs on the same field still requires a uniqueness proof.
+[Finite TASEP events](KPZ/Corner/Peaks/Event.lean) and [Armstrong’s finite-wedge formula](vendor/kpz-directed-landscape/KPZDirectedLandscape/KPZFixedPoint/Representation/FiniteWedgeCdf.lean) identify the output laws of the reference field.  The [comparison for Brownian input](KPZ/Transition/Endpoints.lean) transfers these laws to deposition for [each finite wedge](KPZ/Transition/Wedges.lean) and [flat input](KPZ/Transition/Flat.lean).  For [any continuous input with localized maxima](KPZ/Transition/Output.lean), approximation by finite wedges gives equality of the two output laws.  A [separation estimate](KPZ/JointLaw/Theorem.lean) permits the [exchange of short time intervals](KPZ/Exchange/Theorem.lean) for several tilted inputs on the same field.  Their joint output laws [determine the field law](KPZ/Reconstruction/Theorem.lean), so [every deposition limit agrees with the exponential reference](KPZ/Landscape/Unique.lean).
 
 ```mermaid
 flowchart TD
@@ -723,14 +723,14 @@ flowchart TD
     horizon["Proved · Joint stationarity<br/>at two slopes"]:::proved
     triple["Proved · Survival bound<br/>for three Brownian paths"]:::proved
     bracket["Proved · Bounds on increments<br/>by tilted stationary profiles"]:::proved
-    branch["Open · Separation estimate<br/>for two starting profiles"]:::pending
+    branch["Proved · Separation estimate<br/>for two starting profiles"]:::proved
     airyOne["Open · Flat Airy₁ law"]:::pending
     generalInput["Proved · Transition laws<br/>for continuous inputs with localized maxima"]:::proved
-    insert["Open · Exchange of short intervals<br/>for several tilted inputs"]:::pending
+    insert["Proved · Exchange of short intervals<br/>for several tilted inputs"]:::proved
     endpoints["Proved · Limits at both ends<br/>of the exchange interval"]:::proved
     reconstruct["Proved · Recovery of the field<br/>from coupled tilted inputs"]:::proved
-    uniqueDL["Open · Uniqueness of the joint law"]:::pending
-    fieldDL["Open · Joint directed-landscape limit<br/>for ballistic deposition"]:::pending
+    uniqueDL["Proved · Uniqueness of the joint law<br/>among subsequential limits"]:::proved
+    fieldDL["Proved · Joint directed-landscape limit<br/>at integer scales"]:::goal
     lastCell & particleRate --> positionPassage
     positionPassage & expScaling --> wedgeCdf
     depositionRow & wedgeCdf --> airyTwo
