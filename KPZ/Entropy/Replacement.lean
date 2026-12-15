@@ -22,7 +22,7 @@ theorem weighted_avg (h : Weight f C) {g : (ι → ℝ) → ℝ}
       ((h.comp (measurable_mix S)).two _)
   have he := (measurePreserving_arrowProdEquivProdArrow ℝ ℝ ι μ μ).integral_comp' F
   rw [integral_prod F hi] at he
-  have h₀ : pick (∅ : Finset ι) = fun w j => (w j).1 := by funext w j; simp [pick]
+  have h₀ : pick (X := ℝ) (∅ : Finset ι) = fun w j => (w j).1 := by funext w j; simp [pick]
   rw [h₀]
   apply he.trans
   simp only [F,integral_const_mul,avg]

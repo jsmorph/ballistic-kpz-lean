@@ -14,6 +14,5 @@ public import KPZ.Response.EarlyMass
 public import KPZ.Response.FreshEstimate
 public import KPZ.GOE.Reduction
 public import KPZ.Separation.Factors
-public import KPZ.Response.Diameter
-public import KPZ.Intrinsic.Moments
-public import KPZ.Comparison.Endpoint.Theorem
+public import KPZ.Intrinsic.Theorem
+public import KPZ.Centered.Exponential

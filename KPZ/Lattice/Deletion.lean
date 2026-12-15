@@ -60,9 +60,9 @@ theorem loss_integrable (hf : Measurable f) (hb : ∀ x, |f x| ≤ B) (i : ι) :
 theorem cross_step (hf : Measurable f) (hb : ∀ x, |f x| ≤ B)
     (h₀ : ∀ i x, f (erase i x) ≤ f x) (hi : i ∉ S) :
     cross μ f S - cross μ f (insert i S) ≤ ∫ x, loss f i x ∂Measure.pi μ := by
-  let x := pick (∅ : Finset ι)
-  let y := pick S
-  let z := pick (insert i S)
+  let x := pick (X := ℝ) (∅ : Finset ι)
+  let y := pick (X := ℝ) S
+  let z := pick (X := ℝ) (insert i S)
   let g (w : Sample ι) := erase i (x w)
   have hx := eval_memLp (ν := pairs μ) hf hb (pick_law μ ∅).measurable
   have hy := eval_memLp (ν := pairs μ) hf hb (pick_law μ S).measurable

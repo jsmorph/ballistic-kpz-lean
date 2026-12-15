@@ -17,7 +17,8 @@ The [research draft](https://github.com/jameshstephens/ballistic-kpz/blob/664382
 - [x] Prove shape separation and polynomial variance growth.
 - [x] Prove lower power growth of β and angular contraction.
 - [ ] Bound the upper growth exponent of β away from 1/2 and prove superlinear loss.
-- [ ] Prove centered tails and tightness of the passage fields.
+- [x] Derive tightness, compact supremum moments, and the single-site meeting estimate from scale and tail estimates.
+- [ ] Prove centered tails.
 - [ ] Prove the GOE identification, the scale ratios, and the response estimates.
 
 Section 3 cites two verification programs.  Neither file appears in the source revision.  The text specifies the state update and the integer recursion.
@@ -316,6 +317,8 @@ If a maximizing path cannot be realized in the box, it visits a boundary site.  
 
 Power separation with exponent B gives this inequality at radius `⌈2t^(1−κ)⌉` for every `0 < κ < 1/(2B)`.  The finite-box probability bound gives the interval estimate by counting the possible integer heights.  At large times an interval about the mean of radius `t^(κ/2)/(8C)` has probability at most 1/2.  At bounded times the absence of a ring at the origin gives variance at least exp(−t).  This proves [Theorem 16.1](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/kpz.tex#L3616-L3626) under its stated shape hypothesis.
 
+For a finite product measure, [the resampling estimate](KPZ/Centered/Exponential.lean) uses the sum of the squared upper bounds on single-coordinate increases on a good event.  A clipped affine function of the observable satisfies a variance bound by Efron–Stein.  Iterating at equally spaced thresholds gives exponential decay away from a median.  The second moment controls the change of center to the mean.  Application to the passage scores requires control of the exceptional probability and of the coordinate increases.
+
 ## Signed barriers
 
 The §17 argument can use independence of fresh clocks.  The observations in the departure neighborhoods of reachable sites determine the revealed region on every coherent completion.  Given the local repair estimate, failure at the next threshold forces failure for every completion agreeing on the remaining clocks.  Independence and iteration in `Barrier.barrier` bound the failure probability by `p^k + e/(1−p) + e`, where p bounds failure at one step and e bounds exceptions to repair and return.  The proof of `Barrier.bound_of_shape` derives repair and return from five uniform bounds on passage scores and displacements.  Assuming positive loss at speed 1/4 and the size constraints in `Barrier.Parameters`, the probability of a failure in a vertical strip is at most `C (n+1)² #strip exp(−m^(1/8))`.  This includes the bound on unit-step range.
@@ -380,6 +383,8 @@ For the difference of two linear interpolants, [the weight calculation](KPZ/Inte
 
 [Motion at one cut](KPZ/Comparison/Endpoint/Motion.lean) holds for all paths within β of the optimum at the shorter scale.  [The endpoint estimate](KPZ/Comparison/Endpoint/Theorem.lean) controls the difference of two truncated costs even when both endpoints move.  Both proofs use the centered tail and superlinear loss.
 
+At the pressure scale, the [tightness proof](KPZ/Intrinsic/Tightness.lean) takes the exponent α from lower power growth of β and uses the endpoint bound on a compact neighborhood of the observation window.  Following [Armstrong’s proof on compact restrictions](vendor/kpz-directed-landscape/README.md), the [Hölder seminorm bound](KPZ/Intrinsic/Holder.lean) and a moment at one point control the supremum.  For a requested power p, the proof uses the larger of p and 1 + 4/α.  Each of the finitely many small scales uses [a finite sum of vertex bounds](KPZ/Intrinsic/Fixed.lean).  Portmanteau transfers the bound to [each subsequential limit](KPZ/Intrinsic/Theorem.lean).
+
 ## Exposure along a path
 
 The [comparison in §22](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/kpz.tex#L8019-L8037) uses Poisson association for histories in a finite box.  Splitting at the first ring of each successive site, the proof compares increasing tests of the unobserved rings under a trajectory weight with the same tests on independent clocks.  The weight must vanish off the trajectory and can only increase under deletion of missed rings.
@@ -414,7 +419,7 @@ The exchange comparison uses singleton references with right endpoints at distan
 
 A cut before one third of the horizon and the prefix displacement bound reduce the common rightmost endpoint estimate to the singleton meeting estimate of [§23](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/kpz.tex#L8292-L8307).  The proof uses planarity to pass from the two extremes of the initial window to the intervening sites.  In `Calibration.StandardLaw.flat_law_of_meeting`, the two open inputs to the comparison are `SingletonMeeting` and `ScalarExchange`.
 
-For `Calibration.StandardLaw.flat_law_of_trials`, the geometric estimate of §30 on logarithmically many blocks gives a relative error in the exchange comparison.  The singleton references and the meeting estimate bound the individual responses and give the absolute error.  Constructing the paired trials in `Response.ExchangeTrials` remains open.
+For `Calibration.StandardLaw.flat_law_of_trials`, the geometric estimate of §30 on logarithmically many blocks gives a relative error in the exchange comparison.  The singleton references and the meeting estimate bound the individual responses and give the absolute error.  [The single-site meeting proof](KPZ/Response/SingletonMeeting.lean) combines the diameter bound with conditional avoidance in disjoint time panels.  For 0 < κ < 1/2 it applies to any deterministic cut in the first third of the interval.  In [the reduction from paired trials](KPZ/Response/ExchangeReduction.lean) the width ratios from the joint limits imply the required upper bound on β and superlinear loss.  Constructing the paired trials in `Response.ExchangeTrials` remains open.
 
 ## GOE exponential moments
 
