@@ -27,7 +27,7 @@ Lean 4.36.0 and Mathlib v4.36.0 check [`KPZ.theorem_1_1`](KPZ/Theorem.lean) with
 - [x] [Second derivative under a tilt](KPZ/ResponseTilt/Limit.lean), [Gaussian response asymptotic](KPZ/Response/Asymptotic.lean), and [doubling estimate](KPZ/Response/Doubling.lean) (§§38–39).
 - [x] [Scale limits](KPZ/OnePoint/Coefficient.lean), [fixed coefficient](KPZ/ResponseTilt/Theorem.lean) $a^3=\kappa V_*^2/8$, [integer thresholds](KPZ/OnePoint/Distribution.lean), [standard deviation units](KPZ/OnePoint/Deviation.lean), [fixed units for the flat marginal](KPZ/OnePoint/Units.lean), and [Theorem 1.1 for independent Poisson clocks](KPZ/ClockPath/General.lean).
 
-For §40, the [point-source deposition profile](KPZ/PointSource/Wedge.lean) and the exponential last-passage profile have the same limit in law on compact intervals in [intrinsic](KPZ/PointSource.lean) and [fixed units](KPZ/PointSource/Units.lean).  Lean checks the [finite-dimensional identity](KPZ/Corner/Passage.lean) between passage times and packed TASEP.  The Airy process identities and the joint directed-landscape limit remain open.
+In §40, Lean proves [convergence of the point-source profile to Airy₂](KPZ/PointSource/Airy.lean) on compact spatial intervals in both intrinsic and fixed units.  The [Fredholm series](KPZ/AiryTwo/Fredholm.lean) uses the [extended Airy₂ kernel](KPZ/AiryTwo/Branch.lean).  The flat Airy₁ process limit and the joint directed-landscape limit remain open.
 
 ## Proof dependencies
 
@@ -700,6 +700,8 @@ flowchart TD
 
 ## Point-source limit in §40
 
+[Finite TASEP events](KPZ/Corner/Passage.lean) and [Armstrong’s finite-wedge formula](vendor/kpz-directed-landscape/KPZDirectedLandscape/KPZFixedPoint/Representation/FiniteWedgeCdf.lean) identify the [exponential profile limit](KPZ/Corner/Limit.lean).
+
 ```mermaid
 flowchart TD
     depositionRow["Proved · §40<br/>Point-source and exponential profiles<br/>have the same limit"]:::proved
@@ -707,13 +709,13 @@ flowchart TD
     particleRate["Proved · Packed TASEP<br/>Particle equation"]:::proved
     positionPassage["Proved · Finite sets of targets<br/>Equality of event probabilities"]:::proved
     expScaling["Proved · Exponential passage times<br/>Moving endpoints"]:::proved
-    wedgeCdf["Open · One-wedge Fredholm law<br/>for the limiting profile"]:::pending
-    airyTwo["Open · §40<br/>Point-source Airy₂ limit"]:::pending
+    wedgeCdf["Proved · One-wedge Fredholm law<br/>for the limiting profile"]:::proved
+    airyTwo["Proved · §40<br/>Point-source Airy₂ limit"]:::goal
     lastCell & particleRate --> positionPassage
     positionPassage & expScaling --> wedgeCdf
     depositionRow & wedgeCdf --> airyTwo
     classDef proved fill:#e0f2eb,stroke:#21705a,color:#123c31,stroke-width:2px
-    classDef pending fill:#ffffff,stroke:#53606d,color:#253241,stroke-dasharray:4 3
+    classDef goal fill:#183858,stroke:#183858,color:#ffffff,stroke-width:2px
 ```
 
 ## Build

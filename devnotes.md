@@ -780,7 +780,7 @@ The [fixed-unit limit](KPZ/PointSource/Units.lean) follows from [continuity of d
 - [x] Compare finite sets of starting sites at one endpoint.
 - [x] Prove convergence for a single starting site and all endpoints at one time.
 - [x] Identify finite events for packed TASEP with simultaneous completion of rectangular targets.
-- [ ] Use the one-wedge distribution formula to identify the point-source limit.
+- [x] Use the one-wedge distribution formula to identify the point-source limit.
 - [ ] Identify the flat Airy process and the joint law over starting points and times.
 
 ### Exponential last-passage times and TASEP
@@ -790,6 +790,14 @@ Particle $k$ starts at $-k-1$ for $0\le k<N$.  Cell $(m,k)$ records its jump to 
 For a finite down-set $D$, let $p_D(t)$ be the probability that all its cells have finished by time $t$.  Partitioning according to the [last cell](KPZ/Corner/Last.lean) and integrating out [its independent weight](KPZ/Corner/Independent.lean) gives
 $p_D'(t)=\sum_{x\in\max D}(p_{D\setminus\{x\}}(t)-p_D(t)).$
 The [particle generator](KPZ/Corner/Particle.lean) gives the same equation by summing over the label of the last jump attempt.  Both probabilities start at zero for nonempty $D$.  [Uniqueness](KPZ/Corner/Unique.lean) follows by induction on $D$ with integrating factor $e^{|\max D|t}$.  Taking a [union of rectangles](KPZ/Corner/Rectangle.lean) proves [the joint event identity](KPZ/Corner/Passage.lean).
+
+### Airy₂ process
+
+For $t>0$, mesh $n^{-2}$, and a threshold $b$ at $x$, the [packed event](KPZ/Corner/Packed.lean) has lattice position $d=\lfloor 2n^2 x\rfloor$ and label $K=\lceil(t n^3-d-bn)/2\rceil$.  Its corner has zero-based coordinates $m=K+d-1$ and $k=K-1$.  The [scaled threshold](KPZ/Corner/Scaling.lean) for the passage time, $(2tn^3-2(m+k))/(2n)$, lies in $[b,b+2/n]$ once the indices are positive.
+
+Rounding both coordinates to adjacent even integers and using monotonicity gives [convergence at these endpoints](KPZ/Corner/Moving.lean) in the coupling of the reference field with its limit.  The endpoints depend on the thresholds.  Comparing the events at $b\pm\delta$ and using continuity of the Fredholm series gives [the one-wedge CDF](KPZ/Corner/Limit.lean) without a hypothesis about atoms.
+
+At unit time the [site-dependent translation](KPZ/AiryTwo/Kernel.lean) adds $x^2$ to the height.  The conjugating factors cancel in each [Fredholm minor](KPZ/AiryTwo/Fredholm.lean).  Plancherel’s theorem applied to the vertical contour integral for the Airy function identifies the ordered Gaussian term with the whole-line integral, giving the [two-branch kernel](KPZ/AiryTwo/Branch.lean).  The [ordered finite distributions](KPZ/Profiles/Cdf.lean) determine the unique law on continuous functions.  [Both scalings of the point-source profile](KPZ/PointSource/Airy.lean) converge to that law.
 
 ## Fixed units for the flat marginal
 
@@ -842,6 +850,8 @@ The build with the point-source profile passed 23,688 jobs.  The audit checked 3
 The corrected point-source version passed 23,694 build jobs and 1,266 explicit axiom reports.  The audit checked 34,540 declarations in 2,401 KPZ modules.  The GitHub checkout reproduced the audit byte for byte.  The kernel replay checked 107,623 dependencies for 23 targets in 3 minutes 39 seconds.
 
 The finite TASEP comparison passed 23,738 build jobs.  The audit checked 34,706 declarations in 2,413 KPZ modules and produced 1,275 axiom reports.
+
+The Airy₂ version passed 24,626 build jobs.  The audit checked 34,858 declarations in 2,425 KPZ modules and 4,614 in 489 Armstrong library modules including the local import list.  All 1,295 reports used only the permitted axioms.
 
 ## Gaussian matrix edge
 

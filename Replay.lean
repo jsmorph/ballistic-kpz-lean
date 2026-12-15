@@ -11,7 +11,9 @@ private def targets : Array Name :=
     `KPZ.ClockPath.PoissonFamily.unique_solution_ae, `KPZ.ClockPath.PoissonFamily.path_law,
     `KPZ.ClockPath.PoissonFamily.adapted, `KPZ.ClockPath.PoissonFamily.adapted_solves,
     `KPZ.ClockPath.flat_poisson, `KPZ.Profiles.stationary_limit, `KPZ.point_source,
-    `KPZ.PointSource.kernel_ae, `KPZ.PointSource.fixed]
+    `KPZ.PointSource.kernel_ae, `KPZ.PointSource.fixed, `KPZ.Corner.position_passage,
+    `KPZ.Corner.profile_cdf, `KPZ.AiryTwo.isAdmissible, `KPZ.AiryTwo.law_cdf,
+    `KPZ.PointSource.airy_two, `KPZ.PointSource.airy_two_fixed, `KPZ.AiryTwo.extended_eq]
 
 private def dependencies (env : Kernel.Environment) : IO (Std.HashMap Name ConstantInfo) := do
   let mut todo := targets
