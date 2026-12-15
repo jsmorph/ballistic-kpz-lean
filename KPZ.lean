@@ -15,8 +15,13 @@ public import KPZ.Response.FreshEstimate
 public import KPZ.GOE.Reduction
 public import KPZ.Separation.Factors
 public import KPZ.Superlinear.Angular
-public import KPZ.Gain.Estimate
 public import KPZ.Intrinsic.Stationary
-public import KPZ.Geodesics.Free.Coercivity
-public import KPZ.HeightMoments.Variance
-public import KPZ.Response.CountableOrder
+public import KPZ.Geodesics.Free.Theorem
+public import KPZ.HeightMoments.Mean
+public import KPZ.HeightMoments.Exponential
+public import KPZ.Response.Addition
+public import KPZ.Gain.Saving
+public import KPZ.Geodesics.Laws.Translation
+public import KPZ.Geodesics.Laws.Reflection
+public import KPZ.Geodesics.Laws.Reversal
+public import KPZ.Geodesics.Laws.Groups

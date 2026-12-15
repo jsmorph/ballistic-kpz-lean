@@ -747,3 +747,17 @@ end
 #print axioms KPZ.HeightMoments.free_range
 #print axioms KPZ.HeightMoments.saving
 #print axioms KPZ.Response.Transport.Dominates.couple
+#print axioms KPZ.Geodesics.Free.pressure_flat
+#print axioms KPZ.HeightMoments.mean_lower
+#print axioms KPZ.HeightMoments.integer_exponential
+#print axioms KPZ.Gain.beta_upper_of_contraction
+#print axioms KPZ.Gain.variance_lower
+#print axioms KPZ.Gain.growth
+#print axioms KPZ.Response.Transport.Associated.sample
+#print axioms KPZ.Response.Coordinates.Addition.exists_of_increasing
+#print axioms KPZ.Response.Coordinates.Addition.ordered
+#print axioms KPZ.Gain.upper
+#print axioms KPZ.Geodesics.Laws.shifts
+#print axioms KPZ.Geodesics.Laws.reflects
+#print axioms KPZ.Geodesics.Laws.reverses
+#print axioms KPZ.Geodesics.Laws.uses_independent

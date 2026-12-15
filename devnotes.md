@@ -404,11 +404,17 @@ The [block selection argument](KPZ/Gain/Selection.lean) replaces the smoothing o
 
 For a function of labels and additional independent variables, [the variance lost by hiding a set of coordinates](KPZ/Gain/OneSided.lean) equals the expected square of the positive change on replacing them.  This loss is [subadditive](KPZ/Gain/Projection.lean) over groups of coordinates.  Suppose the sum of the losses over time intervals is at most $A+L\sum_{b\in S}w_b$.  The [product estimate](KPZ/Gain/Estimate.lean) absorbs the second term into half the original variance.  The estimate allows an initial set of labels to be hidden for free in the minimization.  Their approximation error enters $A$.
 
+For fixed $M$, [the mean of $M$ translated costs](KPZ/Gain/Lower.lean) has variance at least $c(β(ns)/β(s))^2$ in units of $β(s)$ once the ratio exceeds a threshold depending on $M$.  Consecutive columns differ by the integer part of the width at $s$.  If the score at zero exceeds $vns+2β(ns)$, the endpoint estimates control the chance that any of the $M$ costs exceeds $-β(ns)$.  Each cost has nonnegative mean.
+
+The [upper growth reduction](KPZ/Gain/Saving.lean) needs loss at most $an+L\sum w_b$ and sum of squared first moments at most $dn$.  The minimum positive atom mass and $L$ can depend on $a$, while the number of translates can also depend on $d$.  Choosing $k$ before $d$ gives variance at most $6an$.  The lower bound then gives $β(ns)\le\sqrt n β(s)/2$ for one fixed $n$ and all large $s$.  [Iteration](KPZ/Gain/Contraction.lean) and the decreasing ratio $β(t)/t$ give a power strictly below one half.
+
 ## Centered estimates and variance
 
 The [slab resampling bound](KPZ/Centered/Resampling.lean) uses the concentration inequality for deletion on the independent time intervals.  A bound on all pairs of sites in a short slab follows by [telescoping the quadrangle inequalities](KPZ/Centered/Bounds.lean) on a mesh.  Applied along a maximizing path, these bounds control the sum of the squared costs of replacing its segments.  At relative cost $r=1+B/β$, the [partition](KPZ/Centered/Split.lean) uses $\lceil r^a\rceil$ slabs for a sufficiently small fixed $a>0$.  Lower growth of β saves a factor $r^{a^2/8}$ in the [induction](KPZ/Centered/Induction.lean), giving exponent $1/2-a^2/8$.  [Uniform estimates](KPZ/Centered/Theorem.lean) retain this exponent on polynomially growing windows.
 
 For every $H>0$, [the probability of a vertical score above $vt+Hβ(t)$](KPZ/HeightMoments/Saving.lean) has a positive lower bound for $t\ge1$.  On a bounded time interval, the proof counts rings at the origin.  At large times it uses the local passage estimate and the gain on a finite number of cells.  Since the mean of either score is at most $vt$, the event with $H=1$ gives the [variance lower bound](KPZ/HeightMoments/Variance.lean).
+
+Under the upper growth bound, the small-tilt estimate and the event with $H=1$ give a [lower bound on the mean deficit](KPZ/HeightMoments/Mean.lean).  For the [integer barrier cost](KPZ/HeightMoments/Exponential.lean), the second moment bounds the quadratic term in an exponential estimate.  Lower growth of β allows subdivision into a fixed number of intervals to control the exponential at twice the tilt by induction.
 
 ## Passage fields
 
@@ -426,6 +432,10 @@ At the pressure scale, the [tightness proof](KPZ/Intrinsic/Tightness.lean) takes
 
 Every sequence of integer times tending to infinity has a [subsequence](KPZ/Intrinsic/Limits.lean) whose rescaled field laws converge.  Portmanteau gives approximating fields on which the countable estimates hold.  The [limit geometry](KPZ/Geodesics/Theorem.lean) includes the planar inequality, composition with an attained maximum, and continuous geodesics between all time-ordered pairs.  The [free-terminal estimate](KPZ/Geodesics/Free/Coercivity.lean) bounds the field above by a superlinearly decreasing function of the endpoint for each compact set of starts and time gaps bounded away from zero.
 
+Along each convergent subsequence, [the flat fluctuation](KPZ/Geodesics/Free/Theorem.lean) converges in law and all natural moments to the maximum of the limit field over the terminal position.  On a fixed window the maximum is continuous in the field.  The optimizer tail at finite scale and coercivity in the limit remove the window.
+
+[Translation](KPZ/Geodesics/Laws/Translation.lean), [reflection](KPZ/Geodesics/Laws/Reflection.lean), and [time reversal](KPZ/Geodesics/Laws/Reversal.lean) preserve the law of the field.  Reversing a discrete passage changes its terminal convention.  A maximum over three adjacent sites with a unit correction for either neighbor implements the change.  Their rescaled positions coalesce, and the correction tends to zero.
+
 [Proposition 20.1](KPZ/Intrinsic/Stationary.lean) applies the optimizer tail and the two moment bounds to any stationary slope law satisfying Theorem 6.1.  [Theorem 6.1](KPZ/Equilibrium/Theorem.lean) supplies such a law.
 
 ## Exposure along a path
@@ -441,6 +451,8 @@ In `Response.Ramp.separated_paths`, the two near maximizers stay in disjoint spa
 [Row frequencies](KPZ/Response/CenterDensity.lean) follow from independence on the two parity classes of dyadic indices and a density bound for the changed law at each pair of centers.  The [exceptional mass estimate](KPZ/Response/OpportunityMass.lean) also requires the interval frequencies, bounds for discarded mass in each system, and agreement for all fillings of the fresh holes.
 
 The [local exchange reduction](KPZ/Response/LocalTrials.lean) counts successful radii for a finite list of dyadic shells.  It assumes one-system mass bounds, meeting and diameter estimates on enough radii, local shell bounds uniform over swaps, changes of measure on four rows, and the confinement and matching conclusions for all fillings.  For the conditioning argument, [finite Strassen coupling](vendor/atlas-lean/README.md) and compactness of couplings with fixed marginals give [simultaneous ordering](KPZ/Response/CountableOrder.lean) of countably many continuous natural-valued observations.
+
+For an increasing event of positive probability on selected tiles, [a conditional sample](KPZ/Response/Addition.lean) leaves the other tiles fixed.  The density is bounded by the reciprocal event probability.  Almost surely, every original list of rings is a sublist of the new list, simultaneously for all real intervals and finite spatial boxes.
 
 ## Poisson insertion
 

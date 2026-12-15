@@ -14,13 +14,7 @@ noncomputable section
 
 open Calibration Fields ProbabilityTheory Real
 
-variable {t T : ℝ≥0} {H : ℝ} {ω : Slice}
-
-theorem score_of_leg {k : ℕ} {D : Box} (hd : FiniteDepth ω 0)
-    (h : Leg (ω D) 0 0 k) : (k:ℝ) ≤ score0 0 0 ω := by
-  obtain ⟨l,hl,hk⟩ := Intervals.score_above ((Reversal.score_threshold hd).mpr ⟨D,h⟩)
-  rw [score0_eq hl]
-  exact Nat.cast_le.mpr hk
+variable {t T : ℝ≥0} {H : ℝ}
 
 theorem singleton_leg (r : History) (hr : ∀ x ∈ r, x = 0) :
     Leg r 0 0 r.length := by
@@ -54,7 +48,7 @@ theorem bounded_saving (hH : 0 < H) (T : ℝ≥0) :
     have := decision_bound 0 w
     have := hp.length_le
     omega
-  exact h₁.trans ((Nat.cast_le.mpr hl).trans (score_of_leg (hd 0)
+  exact h₁.trans ((Nat.cast_le.mpr hl).trans (PressureBlocks.score0_of_leg (hd 0)
     (singleton_leg _ fun x hx => Finset.mem_singleton.mp (Barrier.in_view hc hx))))
 
 theorem saving (hH : 0 < H) :
@@ -72,7 +66,7 @@ theorem saving (hH : 0 < H) :
   filter_upwards [finite_depth t] with ω hd hω
   obtain ⟨w,hw,he',hs'⟩ := hω
   obtain ⟨B,hB⟩ := hw.exists
-  exact hs'.trans (score_of_leg (hd 0) (D := B) ⟨w,hB,he',le_rfl⟩)
+  exact hs'.trans (PressureBlocks.score0_of_leg (hd 0) (D := B) ⟨w,hB,he',le_rfl⟩)
 
 end
 end KPZ.HeightMoments

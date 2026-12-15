@@ -18,9 +18,9 @@ James Stephens directed the work.  [Theorem 1.1](https://github.com/jameshstephe
 - [x] Construct [stationary mean-zero slopes with current $v$](KPZ/Equilibrium/Theorem.lean) (Theorem 6.1).
 - [x] Prove [shape separation and polynomial variance growth](KPZ/ShapeSeparation.lean) (Theorems 8.1 and 16.1).  The proof uses the [penalty approximation](KPZ/MeshComparison.lean), [improvement at a sharp change](KPZ/Separation/Factors.lean), and [comparison at two periods](KPZ/Recovery/Sequence.lean).
 - [x] Prove the [pressure limit](KPZ/Pressure.lean) and bound its [inverse scale](KPZ/Quadratic.lean) by $v\sqrt{s}$ (§17).
-- [ ] Complete Theorem 18.1.  Lean proves [lower power growth of β](KPZ/Fields/Scales.lean), [both angular bounds](KPZ/Superlinear/Angular.lean), [centered tails](KPZ/Centered/Theorem.lean), and [both variance lower bounds](KPZ/HeightMoments/Variance.lean).  The upper exponent below 1/2, upper moment estimates, and mean deficits remain open.  The [variance estimate for block averages](KPZ/Gain/Estimate.lean) uses [Armstrong and Bou-Rabee’s inequality](vendor/fpp-variance/README.md).
-- [ ] Complete the passage field and stationary profile limits (§§19–21).  Lean proves [tightness, compact moments, and existence of subsequential limits](KPZ/Intrinsic/Limits.lean), [metric composition and continuous geodesics](KPZ/Geodesics/Theorem.lean), and [Proposition 20.1](KPZ/Intrinsic/Stationary.lean).  Limit symmetries, independence, the free endpoint law, and mixing remain open.
-- [ ] Prove the meeting and exchange estimates (§§22–30).  Lean proves [Poisson association](KPZ/Response/PoissonHarris.lean), [the diameter bound](KPZ/Response/Diameter.lean), [integrated truncation](KPZ/Response/IntegratedError.lean), and [early-time mass control](KPZ/Response/EarlyMass.lean).  The [paired trial reduction](KPZ/Response/LocalTrials.lean) requires [five local estimates](KPZ/Response/LocalExchange.lean).
+- [ ] Complete Theorem 18.1.  Lean proves [lower power growth of β](KPZ/Fields/Scales.lean), [both angular bounds](KPZ/Superlinear/Angular.lean), [centered tails](KPZ/Centered/Theorem.lean), and [both variance lower bounds](KPZ/HeightMoments/Variance.lean).  The [upper growth bound](KPZ/Gain/Saving.lean) requires resampling estimates for translated scores.  The [product bound](KPZ/Gain/Estimate.lean) uses [Armstrong and Bou-Rabee’s inequality](vendor/fpp-variance/README.md).  Real-time cost moments remain open.
+- [ ] Complete the passage field and stationary profile limits (§§19–21).  Lean proves [tightness, compact moments, and existence of subsequential limits](KPZ/Intrinsic/Limits.lean), [metric composition and continuous geodesics](KPZ/Geodesics/Theorem.lean), [convergence of the flat height with all moments](KPZ/Geodesics/Free/Theorem.lean), [symmetries](KPZ/Geodesics/Laws/Reversal.lean), and [Proposition 20.1](KPZ/Intrinsic/Stationary.lean).  Slab independence in the limit and mixing remain open.
+- [ ] Prove the meeting and exchange estimates (§§22–30).  Lean proves [Poisson association](KPZ/Response/PoissonHarris.lean), [monotone conditioning](KPZ/Response/Addition.lean), [the diameter bound](KPZ/Response/Diameter.lean), [integrated truncation](KPZ/Response/IntegratedError.lean), and [early-time mass control](KPZ/Response/EarlyMass.lean).  The [paired trial reduction](KPZ/Response/LocalTrials.lean) requires [five local estimates](KPZ/Response/LocalExchange.lean).
 - [ ] Identify the stationary spatial law as Brownian (§§31–32).
 - [ ] Derive the GOE limit with moments in standard deviation units (§§33–36).
 - [x] Derive the [pressure error and regular variation](KPZ/Calibration/Reduction.lean) (§37) from the [local passage estimate](KPZ/Calibration/LocalKernel.lean), the standardized law and scale ratios, and the GOE upper tail.
@@ -161,9 +161,17 @@ flowchart TD
     influenceBound["Proved · §17<br/>Variance bound from label<br/>and row resampling costs"]:::proved
     centerInd["Proved · §18<br/>Centered tails with<br/>cost exponent below 1/2"]:::proved
     scoreLower["Proved · §18<br/>Variance lower bounds<br/>for both endpoint laws"]:::proved
-    scales["Open · §§17–18<br/>Upper growth of β, mean deficits,<br/>and upper moment estimates"]:::pending
+    shiftedScore["Proved · §18<br/>Variance lower bound<br/>after averaging translations"]:::proved
+    growthStep["Conditional proof · §18<br/>Upper growth of β from<br/>resampling estimates"]:::conditional
+    deficitMean["Conditional proof · §18<br/>Mean deficits from<br/>the upper growth bound"]:::conditional
+    barrierExp["Proved · §18<br/>Exponential moment of the<br/>integer barrier cost"]:::proved
+    scales["Open · §§17–18<br/>Resampling estimates and<br/>real-time cost moments"]:::pending
     geodesics["Proved · §19<br/>Planarity, composition,<br/>and continuous geodesics"]:::proved
     coercive["Proved · §19<br/>Superlinear decay as the<br/>terminal position diverges"]:::proved
+    freeTerminal["Proved · §19<br/>Flat height converges to the<br/>maximum in law and moments"]:::proved
+    fieldSym["Proved · §19<br/>Translation, reflection,<br/>and time reversal in law"]:::proved
+    timeCells["Proved · §19<br/>Independence of observations<br/>on disjoint time intervals"]:::proved
+    conditionClocks["Proved · §§27, 30<br/>Increasing conditional sample<br/>on selected clock tiles"]:::proved
     orderCouple["Proved · §§27, 30<br/>Coupling countably many<br/>ordered observations"]:::proved
     localTrials["Conditional proof · §§27–30<br/>Paired trials from local changes,<br/>matching, and mass bounds"]:::conditional
     far["Proved · §20<br/>Score deficit for speeds above 0.99"]:::proved
@@ -309,7 +317,9 @@ flowchart TD
     scores & width --> meanCost
     deletion --> resample
     resample & lowerTail & centralTail --> slabTail --> centerInd --> scales
-    poincare --> selectionCost --> influenceBound --> scales
+    poincare --> selectionCost --> influenceBound --> growthStep
+    scoreLower & endpointMotion --> shiftedScore --> growthStep --> deficitMean --> scales
+    barrierMoments & contact --> barrierExp --> scales
     labelLoss --> influenceBound
     verticalGain --> scoreLower --> scales
     contact & barrierMoments --> centralTail --> scales
@@ -329,7 +339,10 @@ flowchart TD
     cutGap & firstMoment --> escape --> increments --> fields
     clocks & scores --> gridField
     cutGap & centerInd & local --> endpointMotion
-    endpointMotion --> shapeAll --> localizeAll --> perturb --> geodesics --> coercive --> fields
+    endpointMotion --> shapeAll --> localizeAll --> perturb --> geodesics --> coercive --> freeTerminal --> fields
+    holderMoments --> freeTerminal
+    reversal & gridField --> fieldSym --> fields
+    intervals --> timeCells --> fields
     fieldTight --> geodesics
     gridField & endpointMotion --> fieldTight --> holderMoments --> fields
     clocks & intervals & paths --> insertion
@@ -341,7 +354,8 @@ flowchart TD
     clipping & cutGap --> early
     intervals --> bins
     bins & localWeights --> paired --> opportunity --> localTrials --> exchange
-    orderCouple & clipping --> localTrials
+    orderCouple & bins --> conditionClocks
+    conditionClocks & clipping --> localTrials
     fields & localWeights & selection & early --> exchange --> brownian
 
     matrix["Proved<br/>GOE matrix model and<br/>uniqueness of any edge limit"]:::proved
