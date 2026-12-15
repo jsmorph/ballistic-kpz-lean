@@ -22,7 +22,7 @@ The [research draft](https://github.com/jameshstephens/ballistic-kpz/blob/664382
 - [x] Prove centered tails and both variance lower bounds.
 - [x] Establish Proposition 20.1 and the geometry of subsequential limits.
 - [x] Prove the GOE matrix identification.
-- [ ] Use multiscale meeting and the flat reference limit to close the scale and response estimates.
+- [ ] Prove multiscale meeting and apply the reduction to Theorem 1.1.
 
 Section 3 cites two verification programs.  Neither file appears in the source revision.  The text specifies the state update and the integer recursion.
 
@@ -635,7 +635,7 @@ For [quadratic shape](KPZ/ReferenceShape/Theorem.lean), the stationary compariso
 - [x] Prove that a shift of the rate forces the maximizing start to the corresponding side with high probability.
 - [x] Bound both tails of a point score at the cube-root scale.
 - [x] Prove tightness and derive quadratic shape under the approximation, symmetries, and crossing inequality.
-- [ ] Identify the normalized flat maximum in the reference process.
+- [x] Identify the normalized flat maximum in the reference process.
 
 ## From a stationary comparison to flat input
 
@@ -713,7 +713,21 @@ The shorter reduction `Calibration.StandardLaw.flat_law` uses the GOE law with m
 
 In `Calibration.StandardLaw.flat_law_of_local`, the remaining passage estimate concerns starts in a single cell and absolute velocities up to 0.99.  Translation and a union bound add the spatial logarithm from §20.  Beyond that range, the exponential estimate of §4 gives a linear deficit.  These estimates bound the contribution of distant cells.  At times when β increases by a factor of at least two over a factor of 64 in time, the pressure bound forces the standard deviation to exceed a positive multiple of β.  At the other times the ratio of the standard deviation to β increases by the assumed scale ratios.  Together these facts give lower power growth and the logarithmic pressure estimate.
 
-The [reduction of Theorem 1.1](KPZ/Triangle/Reduction.lean), `KPZ.Triangle.one_point`, assumes only `Shell.MeetingInput` and `Triangle.AiryLimit`.  [Multiscale meeting](KPZ/Response/MeetingInput.lean) gives [local exchange](KPZ/Encounter/Local.lean) for some $0<ζ<1/2$.  The [finite triangular integral](KPZ/Triangle/Integral.lean) at $4m+s(4m)^{1/3}$ gives the flat exponential CDF.  Its convergence to the Airy determinant implies the flat reference limit, which identifies the normalized flat maximum through the [averaged comparison](KPZ/Flat/Comparison.lean).
+The [reduction of Theorem 1.1](KPZ/Triangle/Limit.lean), `KPZ.Triangle.one_point_of_meeting`, assumes only [multiscale meeting](KPZ/Response/MeetingInput.lean).  This gives [local exchange](KPZ/Encounter/Local.lean) for some $0<ζ<1/2$.  The reference law then identifies the normalized flat maximum through the [averaged comparison](KPZ/Flat/Comparison.lean).
+
+## Point-to-line exponential passage
+
+At rate one the [triangular integral](KPZ/Triangle/Integral.lean) gives the probability that the best path through $2m$ vertices has weight at most $u$.  The [tropical RSK map](KPZ/TriangleRSK/Theorem.lean) processes antidiagonals in order.  It adds the predecessor maximum to each new cell and reflects earlier cells of the same parity about the midpoint of their allowed interval.  These updates preserve volume.  The identity $\max(a,b)+\min(a,b)=a+b$ gives the alternating sum of the transformed layers in the exponent.  The two halves of the [interlacing array](KPZ/Triangle/Split.lean) have the same integral for a fixed middle row.
+
+Write $p_i=(-1)^i L_i$, $q_{i+1}=p_{i+1}+p_i$, and $\phi_i(x)=e^{-x/2}p_i(x)$.  Since $q'_{i+1}=p_i$ and $q_{i+1}(0)=0$, integration over the intervals of interlacing gives a [determinant](KPZ/Schur/Theorem.lean) of $\phi_i(x_j)-\phi_i(2u-x_j)$.  Integrating the square over the ordered middle row yields a [Gram determinant](KPZ/SchurGram/Andreief.lean).  Orthogonality and the [convolution identity](KPZ/Laguerre/Convolution.lean) $(p_i*p_j)(t)=q_{i+j+1}(t)$ on the half-line give the [finite CDF](KPZ/Schur/Formula.lean) $\det(I-M)$, where
+
+$$M_{ij}=\phi_{i+j}(2u)+\phi_{i+j+1}(2u)+\int_{2u}^{\infty}\phi_i(x)\phi_j(x)\,dx,\qquad 0\le i,j<m.$$
+
+At $c=(4m)^{1/3}$ and $u=4m+cs$, reversing both indices and dividing by the mesh $2/c$ gives a [step kernel](KPZ/Laguerre/Mesh.lean).  PaperLib’s Laguerre estimates with parameter zero imply [pointwise convergence and an integrable bound](KPZ/LaguerreEdge/Theorem.lean) for this kernel.  The tail integral vanishes after scaling.  The remaining two terms converge in sum to $\operatorname{Ai}(s+x+y)$.  [Fredholm convergence](KPZ/SchurGram/Theorem.lean) identifies the [flat limit](KPZ/Triangle/Limit.lean) with the GOE law in the paper’s normalization.
+
+## Nested meeting tests
+
+For §29, [packing](KPZ/NestGrid/Theorem.lean) bounds the number of overlapping cylinders on an integer grid.  The [conditional test](KPZ/NestCylinder/Theorem.lean) allows an arbitrary event on exterior tiles.  [Counting failures](KPZ/Response/NestDecay.lean) across scales under conditional bounds and [transferring the estimate](KPZ/Response/NestReduction.lean) to weighted clocks reduce the remaining work to controlling the nested tests.
 
 ## Gaussian matrix edge
 
