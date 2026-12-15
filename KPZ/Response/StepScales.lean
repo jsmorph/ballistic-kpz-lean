@@ -50,17 +50,15 @@ theorem long_horizon (hζ : 0 < ζ) (hζ' : ζ < 1/2) (hn : 1 ≤ n) :
   · rw [← NNReal.rpow_le_rpow_iff hζ₁,he,← NNReal.coe_le_coe]
     simpa using h₃
 
-theorem long_gap (hn : 1 ≤ n) (ht : (n:ℝ≥0) ≤ t) (ht' : t ≤ 2*n)
-    (hδ : 0 < δ) (ha : 4*δ ≤ a) (hσ : 4*δ ≤ σ) (hw : (n:ℝ)^σ ≤ spatialWidth n)
-    (hK : 0 < K) (hk : spatialWidth n ≤ K*beta n^2) :
-    √(⌈(t:ℝ)^(-a)*spatialWidth t⌉₊:ℝ) ≤ √(3*K)*beta n/((n:ℝ)^δ)^2 := by
+theorem gap_radius (hn : 1 ≤ n) (ht : (n:ℝ≥0) ≤ t) (ht' : t ≤ 2*n)
+    (hδ : 0 < δ) (ha : 4*δ ≤ a) (hσ : 4*δ ≤ σ) (hw : (n:ℝ)^σ ≤ spatialWidth n) :
+    (⌈(t:ℝ)^(-a)*spatialWidth t⌉₊:ℝ) ≤ 3 * spatialWidth n / ((n:ℝ)^δ)^4 := by
   have hn₁ : (1:ℝ) ≤ n := by exact_mod_cast hn
   have hn₀ := zero_lt_one.trans_le hn₁
   have hn' : 0 < (n:ℝ≥0) := by exact_mod_cast hn
   have hnt : (n:ℝ) ≤ t := by exact_mod_cast ht
   have hs := spatialWidth_pos (hn'.trans_le ht)
   have hp := width_pos_nat hn
-  have hb := beta_pos n
   have h₁ : spatialWidth t ≤ 2*spatialWidth n := by
     have h := (spatialWidth_ratio hn' ht).1
     rw [NNReal.coe_natCast,div_le_div_iff₀ (hn₀.trans_le hnt) hs] at h
@@ -75,14 +73,20 @@ theorem long_gap (hn : 1 ≤ n) (ht : (n:ℝ≥0) ≤ t) (ht' : t ≤ 2*n)
     rw [← rpow_mul_natCast hn₀.le]
     exact (rpow_le_rpow_of_exponent_le hn₁ (show δ*(↑(4:ℕ):ℝ) ≤ σ by
       push_cast; linarith)).trans hw
-  rw [sqrt_le_iff]
-  refine ⟨by positivity,?_⟩
   apply (Nat.ceil_lt_add_one (by positivity : 0 ≤ (t:ℝ)^(-a)*spatialWidth t)).le.trans
   apply (add_le_add (mul_le_mul h₂ h₁ hs.le (by positivity)) le_rfl).trans
-  rw [div_pow,mul_pow,sq_sqrt (by positivity),← pow_mul,show 2*2=4 by rfl,
-    le_div_iff₀ (by positivity)]
-  rw [add_mul,one_mul,mul_right_comm,inv_mul_cancel₀ (by positivity),one_mul]
-  linarith only [hk,h₃]
+  rw [le_div_iff₀ (by positivity),add_mul,one_mul,mul_right_comm,inv_mul_cancel₀ (by positivity),one_mul]
+  linarith only [h₃]
+
+theorem long_gap (hn : 1 ≤ n) (ht : (n:ℝ≥0) ≤ t) (ht' : t ≤ 2*n)
+    (hδ : 0 < δ) (ha : 4*δ ≤ a) (hσ : 4*δ ≤ σ) (hw : (n:ℝ)^σ ≤ spatialWidth n)
+    (hK : 0 < K) (hk : spatialWidth n ≤ K*beta n^2) :
+    √(⌈(t:ℝ)^(-a)*spatialWidth t⌉₊:ℝ) ≤ √(3*K)*beta n/((n:ℝ)^δ)^2 := by
+  have hb := beta_pos n
+  rw [sqrt_le_iff]
+  refine ⟨by positivity,(gap_radius hn ht ht' hδ ha hσ hw).trans ?_⟩
+  rw [div_pow,mul_pow,sq_sqrt (by positivity),← pow_mul,show 2*2=4 by rfl,mul_assoc 3]
+  gcongr
 
 theorem long_price_error (hn : 1 ≤ n) (ht : (n:ℝ≥0) ≤ t)
     (hδ : 0 < δ) (hb : 0 < b) (hc : b+δ ≤ c) (hC : 0 < C)

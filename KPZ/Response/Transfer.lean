@@ -77,24 +77,25 @@ private theorem stationary_rate {K : ℝ} (hK : 0 < K) (hn : 1 ≤ (n:ℝ))
   exact mul_le_mul h₀ hw (spatialWidth_pos (by exact_mod_cast
     (zero_lt_one.trans_le hn : (0:ℝ) < n))).le (sq_nonneg _)
 
-theorem IntrinsicCoding.transfer (h : IntrinsicCoding (stationaryLaw ρ))
-    (hρ : StationarySlopes ρ) (hd : Diffusive (stationaryLaw ρ))
-    (hw : WidthUpper) (hr : RelativeWidthGrowth) (hf : FlatOscillation)
-    (hζ : 0 < ζ) : FlatTransfer ρ ζ := by
+theorem IntrinsicCoding.transfer_of_window (h : IntrinsicCoding (stationaryLaw ρ))
+    (hρ : StationarySlopes ρ) (hr : RelativeWidthGrowth) (hf : FlatOscillation)
+    (hζ : 0 < ζ)
+    (hs : ∃ B : ℝ, 0 < B ∧ ∀ᶠ n : ℕ in atTop, ∀ u : ℝ, 1 ≤ u →
+      ∀ R : ℕ, 0 < R → (R:ℝ) ≤ u * spatialWidth n →
+        NormBound (stationaryLaw ρ) (windowSup walk R) 4 (B*beta n*u)) : FlatTransfer ρ ζ := by
   obtain ⟨A,hA,ha⟩ := h.window_bound
-  obtain ⟨B,hB,hb⟩ := hd.window_four (stationaryLaw_translate hρ)
-  obtain ⟨K,hK,hk⟩ := hw
+  obtain ⟨B,hB,hb⟩ := hs
   obtain ⟨c,η,hc,hη,he⟩ := hr
   refine ⟨ζ*η/9,by positivity,?_⟩
   intro δ hδ hδ'
   obtain ⟨r,H,hr,hH,hf⟩ := hf δ hδ
-  let C := 3*A/c + (B*√K + H)
+  let C := 3*A/c + (B + H)
   have hC : 0 < C := by unfold C; positivity
   have ht := tendsto_natCast_atTop_atTop (R := ℝ≥0)
   obtain ⟨T,hT⟩ := eventually_atTop.mp ha
   refine ⟨min r δ,C,by positivity,hC,?_⟩
-  filter_upwards [eventually_ge_atTop 1,eventually_ge_atTop T,hk,ht.eventually he,ht.eventually hf]
-    with n hn hn' hk he hf N hnN hN R hR hR'
+  filter_upwards [eventually_ge_atTop 1,eventually_ge_atTop T,hb,ht.eventually he,ht.eventually hf]
+    with n hn hn' hb he hf N hnN hN R hR hR'
   have hn₁ : (1:ℝ) ≤ n := by exact_mod_cast hn
   have hnN' : n ≤ N := by
     refine (Nat.cast_le (α := ℝ)).mp (le_trans ?_ hnN)
@@ -114,14 +115,14 @@ theorem IntrinsicCoding.transfer (h : IntrinsicCoding (stationaryLaw ρ))
   rw [NNReal.coe_natCast,NNReal.coe_natCast] at h₀
   have h₁ := (hT N (hn'.trans hnN') R).mono (coding_rate hn₁ hnN' hc hη hA
     (by linarith : 9*δ ≤ ζ*η) hnN h₀ hcard)
-  have h₂ := (hb R hR).mono (stationary_rate hK hn₁ (one_le_rpow hn₁ hδ.le) hB hr₂ hk)
+  have h₂ := hb _ (one_le_rpow hn₁ hδ.le) R hR hr₂
   have h₃ := hf N hnN₀ (by exact_mod_cast hN) R (by simpa using hr₁)
   rw [NNReal.coe_natCast] at h₃
   have h₄ := coupled_error_four hρ h₂ h₃
-  have hC' : B*√K + H ≤ C := le_add_of_nonneg_left (by positivity)
+  have hC' : B + H ≤ C := le_add_of_nonneg_left (by positivity)
   have hC'' : 3*A/c ≤ C := le_add_of_nonneg_right (by positivity)
   refine ⟨(h₂.down (by norm_num)).mono ?_,(h₃.down (by norm_num)).mono ?_,?_⟩
-  · have h' : B*√K ≤ C := le_trans (le_add_of_nonneg_right hH.le) hC'
+  · have h' : B ≤ C := le_trans (le_add_of_nonneg_right hH.le) hC'
     gcongr
   · have h' : H ≤ C := le_trans (le_add_of_nonneg_left (by positivity)) hC'
     gcongr
@@ -129,6 +130,17 @@ theorem IntrinsicCoding.transfer (h : IntrinsicCoding (stationaryLaw ρ))
     · exact h₁.mono (by gcongr)
     · rw [← add_mul,← add_mul] at h₄
       exact h₄.mono (by gcongr)
+
+theorem IntrinsicCoding.transfer (h : IntrinsicCoding (stationaryLaw ρ))
+    (hρ : StationarySlopes ρ) (hd : Diffusive (stationaryLaw ρ))
+    (hw : WidthUpper) (hr : RelativeWidthGrowth) (hf : FlatOscillation)
+    (hζ : 0 < ζ) : FlatTransfer ρ ζ := by
+  obtain ⟨B,hB,hb⟩ := hd.window_four (stationaryLaw_translate hρ)
+  obtain ⟨K,hK,hk⟩ := hw
+  apply h.transfer_of_window hρ hr hf hζ
+  refine ⟨B*√K,by positivity,?_⟩
+  filter_upwards [eventually_ge_atTop 1,hk] with n hn hk u hu R hR hR'
+  exact (hb R hR).mono (stationary_rate hK (by exact_mod_cast hn) hu hB hR' hk)
 
 end Response
 

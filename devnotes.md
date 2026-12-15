@@ -461,6 +461,8 @@ The [stationary profile and field](KPZ/Profiles/Sequence.lean) converge jointly 
 
 [Proposition 20.2](KPZ/Profiles/Theorem.lean) uses a product law for the initial profile and the future field.  Restricting the starting points to a compact interval permits joint convergence of finitely many output values.  Localization controls the error as the interval grows.  The limiting update preserves the law of the profile after subtracting its height at zero.  The stationary current has mean zero and the mean flat current is at most $-c a(h)$.
 
+The [continuous shape estimate](KPZ/Profiles/Shape.lean) uses samples along the same sequence of times for both the field and the deterministic cost.  Integer grid approximation at each endpoint gives the bound simultaneously for all real endpoints at a fixed duration and spatial translate.
+
 For [Theorem 21.1](KPZ/Mixing/Theorem.lean), the sum of the absolute gradient differences over one spatial width is bounded using the two extreme starting rows.  The sum of their differences telescopes.  The [uniform estimate](KPZ/Mixing/Coding.lean) for one edge follows by stationarity.  For intervals of length at most $M$ separated by $D$, choose a time with width $Md$, where $d=(D/M)^{1/(p+2)}$ and $p$ bounds the growth of the localization radius.  The flat observations agree with those computed in boxes of radius $D/4$ outside an exceptional set.  Independence in these boxes gives a mixing bound of $Ck(M/D)^{2η}$ for $k$ functions of interpolated profiles.
 
 ## Exposure along a path
@@ -485,7 +487,7 @@ For [disjoint occurrence](KPZ/Response/ManyRings.lean), the witnesses are regula
 
 The [local change on one box](KPZ/Response/LoopChange.lean) forces a loop with gain $Hβ(4t)$ above $vt$ at density cost at most $\exp(LH^q)$.  The [loop estimate](KPZ/Response/LoopGain.lean) gives $q=2$ using Theorem 18.1.
 
-For §27, [disjoint segment witnesses](KPZ/Response/FreeDisjoint.lean) in any two of $J$ translated windows cost at most $J^2p(H)^2$ in probability, where $p(H)$ is the single-window probability.  The [threshold argument](KPZ/Response/BandCondition.lean) uses upper and lower bounds on $p$, separation of the two thresholds, and a bound on a local exceptional set.  It gives a change of measure with a local input test.  The test fails with probability at most $4η$ and guarantees conditional success probability at least one half.  The [bound on all paths](KPZ/Response/BandEstimate.lean) holds at every prescribed countable family of cuts.  The [local construction](KPZ/Response/BandPreparation.lean) chooses a time interval of width at most $t/2$ with the required gain, upper bound, and exclusion of disjoint witnesses in seven translated windows.  The [extension to subboxes](KPZ/Response/BandForcing.lean) excludes disjoint witnesses at the lower threshold.  Splitting the histories at both ends of the overlap proves that two paths above the higher threshold must [use a common ring](KPZ/Response/BandCommon.lean).
+For §27, [disjoint segment witnesses](KPZ/Response/FreeDisjoint.lean) in any two of $J$ translated windows cost at most $J^2p(H)^2$ in probability, where $p(H)$ is the single-window probability.  The [threshold argument](KPZ/Response/BandCondition.lean) uses upper and lower bounds on $p$, separation of the two thresholds, and a bound on a local exceptional set.  It gives a change of measure with a local input test.  The test fails with probability at most $4η$ and guarantees conditional success probability at least one half.  The [bound on all paths](KPZ/Response/BandEstimate.lean) holds at every prescribed countable family of cuts.  The [local construction](KPZ/Response/BandPreparation.lean) chooses a time interval of width at most $t/2$ with the required gain, upper bound, and exclusion of disjoint witnesses in seven translated windows.  The [extension to subboxes](KPZ/Response/BandForcing.lean) excludes disjoint witnesses at the lower threshold.  Splitting the histories at both ends of the overlap proves that two paths above the higher threshold must [use a common ring](KPZ/Response/BandCommon.lean).  The [marked version](KPZ/Response/MarkedChange.lean) indexes cuts by their positions in the ring list.  The change [preserves exterior histories](KPZ/Response/AdditionExterior.lean) even when an endpoint falls inside a unit time interval.
 
 ## Poisson insertion
 
@@ -509,11 +511,18 @@ For §30, [exchanging counts in a fixed set of cells](KPZ/Response/PairLaw.lean)
 
 - [x] Deduce the mean test from a bound on mixed price correlations.
 - [x] Prove convergence of quadratic variation under the mean test.
-- [ ] Identify the Gaussian law and prove the correlation bound for the Poisson model.
+- [x] Identify the Gaussian law under the mean test.
+- [ ] Prove the correlation bound for the Poisson model and strict positivity of its variance rate.
 
 [SmallMixed](KPZ/Brownian/Mean.lean) requires a uniform $o(β(n)^2)$ bound in each window of radius $L W(n)$ for fixed $L$.  The last offer, at the left endpoint of the tested increment, can have any value $s$.  The [right derivative](KPZ/Brownian/Derivative.lean) of the maximum at zero counts equality at every threshold.  Its absolute value is at most one, so the absolute increment dominates the weighted difference quotients.  The two [weighted measures](KPZ/Brownian/Boxes.lean) obtained from the positive and negative parts of the increment agree on lower orthants, hence on the product Borel σ-algebra.  This gives the mean test for any bounded measurable function of the earlier increments.
 
 The [limit of the discrete product](KPZ/Brownian/Limit.lean) uses the fourth moment of the supremum over a fixed compact interval.  Repeated sites after rounding pose no restriction because the list index and the site are separate arguments.  Under the mean test, orthogonality gives linear variance.  Spatial mixing and eighth moments bound covariances of squares, yielding [mean-square convergence of quadratic variation](KPZ/Mixing/Quadratic.lean) on equal subdivisions.
+
+[Gaussianity](KPZ/Mixing/Gaussian.lean) follows from a second subdivision of each interval.  The mean test cancels the linear term in the expansion of the characteristic function.  The quadratic variation gives the quadratic term.  The sum of the remainders tends to zero by the third-moment bound.  This proves the implication used in §31 for the limiting laws.  The equivalence of the two tests on sequences of lattice intervals is a separate assertion.
+
+[Transfer to equilibrium](KPZ/Brownian/Windows.lean) uses the equilibrium window bound at the time whose width equals the desired radius.  Short increments use the same argument at a smaller time and the lower power bound for β.  The [mixed price estimate](KPZ/Response/FromFlatStep.lean) then has error $C(W_n+β(n)^2)n^{-δ}$ under the flat second-moment estimate.
+
+For $V(m)=E H_m^2$, choose $m≤W_n≤2m$.  The lower bound on the first absolute moment gives $β(n)^2≤C V(m)$.  The singleton price estimate gives $V(2m)≤2V(m)+C(m+V(m))m^{-δ}$.  The ratios $1+2^{-k}V(2^k)$ are [bounded](KPZ/Brownian/Dyadic.lean) because the logarithmic increases are summable.  A dyadic length within a factor of two of each width gives $β(n)^2≤C W_n$.  [Approximate additivity](KPZ/Response/ApproximateAdditivity.lean) now gives a polynomial rate of convergence of $V(m)/m$.
 
 ## Comparison on expanding windows
 

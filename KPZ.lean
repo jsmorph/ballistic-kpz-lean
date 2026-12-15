@@ -17,6 +17,10 @@ public import KPZ.Separation.Factors
 public import KPZ.Intrinsic.Stationary
 public import KPZ.Intrinsic.FieldLimit
 public import KPZ.Profiles.Theorem
-public import KPZ.Mixing.Quadratic
+public import KPZ.Profiles.Shape
+public import KPZ.Mixing.Gaussian
 public import KPZ.Brownian.Mean
+public import KPZ.Brownian.Doubling
 public import KPZ.Response.BandCommon
+public import KPZ.Response.MarkedChange
+public import KPZ.Response.AdditionExterior

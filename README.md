@@ -21,7 +21,7 @@ James Stephens directed the work.  [Theorem 1.1](https://github.com/jameshstephe
 - [x] Prove [Theorem 18.1](KPZ/Gain/Theorem.lean), including both power bounds for β and angular width, both mean deficits and variances, and a joint exponential moment.  The [resampling bound](KPZ/Gain/Resampling.lean) uses [finite labels](KPZ/Range/Letters.lean) and [row replacement](KPZ/Gain/RowsHidden.lean).
 - [x] Prove the [passage field limit](KPZ/Intrinsic/FieldLimit.lean) (Theorem 19.4), [equilibrium bounds](KPZ/Intrinsic/Stationary.lean) (Proposition 20.1), [stationarity of the limiting profile](KPZ/Profiles/Theorem.lean) (Proposition 20.2), and [spatial mixing](KPZ/Mixing/Theorem.lean) (Theorem 21.1).
 - [ ] Prove the meeting and exchange estimates (§§22–30).  Lean proves [association](KPZ/Response/PoissonHarris.lean), [the single-start meeting and common endpoint bounds](KPZ/Intrinsic/Meeting.lean), [integrated truncation](KPZ/Response/IntegratedError.lean), [disjoint occurrence for separated paths](KPZ/Response/ColorPaths.lean), and [a common ring for paths above a threshold under local conditioning](KPZ/Response/BandCommon.lean).  The [paired trial reduction](KPZ/Response/LocalTrials.lean) requires [five local estimates](KPZ/Response/LocalExchange.lean).
-- [ ] Identify the stationary spatial law as Brownian (§§31–32).  Lean derives the [conditional mean](KPZ/Brownian/Mean.lean) from a bound on mixed price correlations, then proves [convergence of quadratic variation](KPZ/Mixing/Quadratic.lean).
+- [ ] Identify the stationary spatial law as Brownian (§§31–32).  Lean proves [transfer to equilibrium](KPZ/Brownian/Windows.lean), the [Brownian law given the conditional mean](KPZ/Mixing/Gaussian.lean), and a [variance rate $V_*\ge 0$ given the flat second-moment estimate](KPZ/Brownian/Doubling.lean).  Positivity remains open.
 - [ ] Identify the flat maximum of each limiting field (§§33–36).  Lean derives [convergence for real times](KPZ/Slabs/Limit.lean) and the [standardized law with moments](KPZ/Slabs/Pressure.lean) from this identification.
 - [x] Prove [Proposition 37.1 on the pressure error](KPZ/Slabs/Pressure.lean) and deduce [regular variation of β](KPZ/Slabs/Pressure.lean) and the [coefficient](KPZ/Slabs/Rate.lean) from the field comparison and GOE tail.
 - [ ] Prove the Gaussian response asymptotic and doubling estimate (§§38–39).  Lean derives [doubling](KPZ/Response/Doubling.lean) and the [asymptotic](KPZ/Response/Asymptotic.lean) using [Gaussian price comparison](KPZ/Response/Replacement.lean), joint convergence, the drift formula, stationarity, and height moments.  The [reduction](KPZ/Response/ExchangeReduction.lean) derives mixed correlations from paired trials and the joint limits using the proved centered tails.
@@ -208,7 +208,7 @@ flowchart TD
     tightProfile["Proved · §20<br/>Profile and field limits,<br/>stationary increments"]:::proved
     endpoint["Conditional proof · §21<br/>Covariance decay for<br/>endpoint tests"]:::conditional
     flatMotion["Proved · §32<br/>Free displacement and<br/>flat height oscillation"]:::proved
-    flatTransfer["Conditional proof · §32<br/>Flat and stationary profiles<br/>on expanding windows"]:::conditional
+    flatTransfer["Proved · §32<br/>Flat and stationary profiles<br/>on expanding windows"]:::proved
     shapeAll["Proved · §19<br/>Simultaneous shape bounds<br/>at countably many times"]:::proved
     perturb["Proved · §19<br/>Motion and endpoint perturbation<br/>on countable time sets"]:::proved
     localizeAll["Proved · §19<br/>Localization at<br/>countably many cuts"]:::proved
@@ -219,6 +219,7 @@ flowchart TD
     fieldLimit["Proved · Theorem 19.4<br/>Passage fields at the<br/>interpolated scales"]:::proved
     slabsLaw["Proved · §19<br/>Independence of disjoint<br/>time slabs in the limit"]:::proved
     pinLower["Proved · §20<br/>First absolute moment of a<br/>stationary increment from below"]:::proved
+    contShape["Proved · §20<br/>Continuous limiting cost<br/>and shape estimate"]:::proved
     fields["Proved · Proposition 20.2<br/>Invariance of the profile<br/>under the limiting field"]:::proved
     disjointClock["Proved · §27<br/>Disjoint occurrence for<br/>Poisson count arrays"]:::proved
     disjointPaths["Proved · §27<br/>Product bound for<br/>separated paths"]:::proved
@@ -244,6 +245,8 @@ flowchart TD
     exchange["Open · §§22–30<br/>Meeting and exchange estimates"]:::pending
     meanTest["Conditional proof · §32<br/>Conditional mean from mixed<br/>price correlations"]:::conditional
     variation["Conditional proof · §31<br/>Covariance and quadratic variation<br/>from the conditional mean"]:::conditional
+    gaussianProfile["Conditional proof · §31<br/>Gaussian law of each<br/>stationary profile limit"]:::conditional
+    varianceRate["Conditional proof · §32<br/>Variance rate V∗ ≥ 0<br/>from flat second moments"]:::conditional
     brownian["Open · §§31–32<br/>Brownian spatial law<br/>and variance rate V∗"]:::pending
 
     clocks --> paths & box
@@ -403,8 +406,9 @@ flowchart TD
     shapeAll & disjointClock --> bandTail
     clipping --> localTrials
     fields & localWeights & selection & early --> exchange
-    fields & exchange --> meanTest --> variation --> brownian
-    exchange --> brownian
+    fields & exchange --> meanTest --> variation --> gaussianProfile --> brownian
+    varianceRate --> brownian
+    flatTransfer & steps & pinLower --> varianceRate
 
     matrix["Proved<br/>GOE matrix model and<br/>uniqueness of any edge limit"]:::proved
     edge["Open · External<br/>GOE matrix convergence<br/>to the Fredholm distribution"]:::pending
@@ -454,8 +458,9 @@ flowchart TD
     meeting & flatMotion --> endProb
     exchange & endProb & flatMotion --> scalar
     endProb & scalar & flatMotion --> steps
-    flatTransfer & steps & jointLimit --> mixed
-    brownian --> comparison
+    varianceRate --> mixed
+    fieldLimit & shapeAll --> contShape
+    contShape & brownian --> comparison
     increments & localizeAll & local --> coding --> endpoint
     localization --> endpoint
     endpoint & mixed & standard & jointLimit --> blocks

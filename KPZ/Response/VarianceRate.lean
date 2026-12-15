@@ -18,7 +18,7 @@ open Calibration
 
 variable {P : Measure Heights} {a b R : ℕ} {ε : ℝ}
 
-private theorem MixedAt.moments (h : MixedAt P R ε) (hd : Diffusive P)
+theorem MixedAt.moments (h : MixedAt P R ε) (h₂ : ∀ i, MemLp (walk i) 2 P)
     (ht : ∀ i, MeasurePreserving (translate i) P P) (hr : a+b ≤ R) :
     |spatialMoment P (a+b) - spatialMoment P a - spatialMoment P b| ≤ 2*ε := by
   have hs : (a:ℤ) ∈ window 0 R := by rw [mem_window]; omega
@@ -27,8 +27,6 @@ private theorem MixedAt.moments (h : MixedAt P R ε) (hd : Diffusive P)
     (fun _ => 0) (fun _ _ => by simp) (fun _ => 0)
   simp only [pricedMax,Finset.sup'_singleton,Function.comp_apply,walk_zero,add_zero,
     zero_sub] at hprice
-  obtain ⟨_,_,h'⟩ := hd 2 (by decide)
-  have h₂ (i : ℤ) : MemLp (walk i) 2 P := by simpa using (h' i).finite
   have hi := (h₂ a).integrable_sq
   have hj := (h₂ (a+b)).integrable_sq
   have hx : Integrable (fun x => (segment a b x)^2) P :=
@@ -50,6 +48,8 @@ private theorem spatialMoment_nonneg (P : Measure Heights) (m : ℕ) :
 theorem MixedPrices.variance_rate (h : MixedPrices P) (hg : BetaGrowth) (hd : Diffusive P)
     (ht : ∀ i, MeasurePreserving (translate i) P P) :
     ∃ V : ℝ≥0, VarianceRate P V := by
+  obtain ⟨_,_,h'⟩ := hd 2 (by decide)
+  have hmem (i : ℤ) : MemLp (walk i) 2 P := by simpa using (h' i).finite
   obtain ⟨d,δ,E,hd',hδ,hE,h⟩ := h
   obtain ⟨N,hN⟩ := eventually_atTop.mp ((eventually_ge_atTop 1).and h)
   let C := 2*E*(N+2)
@@ -65,7 +65,7 @@ theorem MixedPrices.variance_rate (h : MixedPrices P) (hg : BetaGrowth) (hd : Di
     have hr : a+b ≤ ⌊(n:ℝ)^d*spatialWidth n⌋₊ := Nat.le_floor
       (h₁.trans (le_mul_of_one_le_left (width_pos_nat hn').le
         (one_le_rpow (by exact_mod_cast hn') hd'.le)))
-    apply (hm.moments hd ht hr).trans
+    apply (hm.moments hmem ht hr).trans
     have hs : ((a+b:ℕ):ℝ) ≤ n := h₁.trans (by simpa using spatialWidth_le n)
     have hl := Real.rpow_le_rpow_of_nonpos (zero_lt_one.trans_le ha) hs (neg_nonpos.mpr hδ.le)
     calc

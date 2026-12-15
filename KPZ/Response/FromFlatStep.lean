@@ -23,49 +23,49 @@ theorem StepVariation.shrink {N : ℝ≥0} {g ε : ℝ} {R S : ℕ}
   have hh {i : ℤ} (hi : i ∈ window 0 R) := mem_window.mpr ((mem_window.mp hi).trans hr)
   exact h _ (hh hs) _ hI _ (fun i hi => ⟨hh (hz i hi).1,(hz i hi).2⟩) _ _ (hh hj) hg
 
-private theorem mixed_cost {n W v ε D R : ℝ} (hn : 0 < n) (hv : 0 < v)
-    (hA : 0 < A) (hK : 0 < K) (hH : 0 < H)
-    (hw : v^2 ≤ L*W) (he : 2*R*ε ≤ 2*C*W/n^δ)
-    (hd : D ≤ H*(√(3*K)*v/(n^δ)^2)) :
-    2*R*ε + 8*(A*v*n^δ)*(A*v/(n^δ)^2) + 2*(A*v*n^δ)*D ≤
-      (2*C + (8*A^2+2*A*H*√(3*K))*L)*W*n^(-δ) := by
+/-- Version of the mixed estimate before comparing the two scales. -/
+def MixedScales (P : Measure Heights) : Prop :=
+  ∃ b δ E : ℝ, 0 < b ∧ 0 < δ ∧ 0 < E ∧ ∀ᶠ n : ℕ in atTop,
+    MixedAt P ⌊(n:ℝ)^b * spatialWidth n⌋₊ (E*(spatialWidth n + beta n^2)/(n:ℝ)^δ)
+
+private theorem mixed_cost {n W v ε R : ℝ} (hn : 0 < n) (hv : 0 < v)
+    (hw : 0 < W) (hA : 0 < A) (hC : 0 < C) (hH : 0 < H)
+    (he : 2*R*ε ≤ 2*C*W/n^δ) :
+    2*R*ε + 8*(A*v*n^δ)*(A*v/(n^δ)^2) + 2*(A*v*n^δ)*(H*v/(n^δ)^2) ≤
+      (2*C + 8*A^2 + 2*A*H)*(W + v^2)/n^δ := by
   calc
     _ ≤ 2*C*W/n^δ + 8*(A*v*n^δ)*(A*v/(n^δ)^2) +
-        2*(A*v*n^δ)*(H*(√(3*K)*v/(n^δ)^2)) :=
-      add_le_add (add_le_add he le_rfl) (mul_le_mul_of_nonneg_left hd (by positivity))
-    _ = (2*C*W + (8*A^2+2*A*H*√(3*K))*v^2)/n^δ := by field_simp; ring
-    _ ≤ (2*C*W + (8*A^2+2*A*H*√(3*K))*(L*W))/n^δ := by gcongr
-    _ = _ := by rw [rpow_neg hn.le]; ring
+        2*(A*v*n^δ)*(H*v/(n^δ)^2) := by gcongr
+    _ = (2*C*W + (8*A^2+2*A*H)*v^2)/n^δ := by field_simp; ring
+    _ ≤ _ := div_le_div_of_nonneg_right (by
+      linarith only [show 0 ≤ 2*C*v^2 + (8*A^2+2*A*H)*W by positivity]) (by positivity)
 
-theorem LongStep.mixed_prices (h : LongStep ζ) (hζ : 0 < ζ) (hζ' : ζ < 1/2)
-    (hρ : StationarySlopes ρ) (hd : Diffusive (stationaryLaw ρ))
-    (hf : FlatTransfer ρ ζ) (hg : BetaGrowth) (hw : WidthUpper)
-    (hL : 0 < L) (hl : ∀ᶠ n : ℕ in atTop, beta n^2 ≤ L*spatialWidth n) :
-    MixedPrices (stationaryLaw ρ) := by
+theorem LongStep.mixed_scales (h : LongStep ζ) (hζ : 0 < ζ) (hζ' : ζ < 1/2)
+    (hρ : StationarySlopes ρ) (hf : FlatTransfer ρ ζ) (hg : BetaGrowth)
+    (hgap : ∀ a : ℝ, 0 < a →
+      ∃ K e : ℝ, 0 < K ∧ 0 < e ∧ ∀ᶠ n : ℕ in atTop, ∀ t : ℝ≥0, (n:ℝ≥0) ≤ t → t ≤ 2*n →
+        ∀ j k : ℤ, (k-j).natAbs ≤ ⌈(t:ℝ)^(-a)*spatialWidth t⌉₊ →
+        NormBound (stationaryLaw ρ) (increment j k) 2 (K*beta n/(n:ℝ)^e)) :
+    MixedScales (stationaryLaw ρ) := by
   obtain ⟨a,c,C,ha,hc,hC,h⟩ := h
   obtain ⟨e,he,hf⟩ := hf
   obtain ⟨σ,hσ,hw₀⟩ := width_power hg
-  obtain ⟨K,hK,hk⟩ := hw
-  obtain ⟨H,hH,hh⟩ := hd.increment_moments (stationaryLaw_translate hρ) (m := 2) (by decide)
-  let δ := min e (min (a/4) (min (σ/4) (c/2)))
+  obtain ⟨H,p,hH,hp,hh⟩ := hgap a ha
+  let δ := min e (min a (min (p/2) (c/2)))
   have hδ : 0 < δ := by unfold δ; positivity
   have he' : δ ≤ e := min_le_left _ _
-  have h₁ : 4*δ ≤ a ∧ 4*δ ≤ σ ∧ 2*δ ≤ c := by
-    have hδ' : δ ≤ min (a/4) (min (σ/4) (c/2)) := min_le_right _ _
-    simp only [le_min_iff] at hδ'
-    constructor
-    · linarith
-    · constructor <;> linarith
+  have h₁ : δ ≤ a ∧ δ ≤ p/2 ∧ δ ≤ c/2 := by
+    simpa only [le_min_iff] using (show δ ≤ min a (min (p/2) (c/2)) from min_le_right _ _)
   obtain ⟨b,A,hb,hA,hf⟩ := hf δ hδ he'
   let d := min b δ
   have hd : 0 < d := lt_min hb hδ
   have hd₁ : d ≤ δ := min_le_right _ _
   have hd₂ : d ≤ a := by linarith
   obtain ⟨T,hT⟩ := eventually_atTop.mp h
-  refine ⟨d,δ,2*C + (8*A^2+2*A*H*√(3*K))*L,hd,hδ,by positivity,?_⟩
-  filter_upwards [eventually_ge_atTop 1,hf,hk,hl,hw₀,
+  refine ⟨d,δ,2*C + 8*A^2 + 2*A*H,hd,hδ,by positivity,?_⟩
+  filter_upwards [eventually_ge_atTop 1,hf,hh,hw₀,
     tendsto_natCast_atTop_atTop.eventually (eventually_ge_atTop T)]
-    with n hn hf hk hl hw hn'
+    with n hn hf hh hw hn'
   have hn₁ : (1:ℝ) ≤ n := by exact_mod_cast hn
   have hn₀ := zero_lt_one.trans_le hn₁
   have hw₁ := width_pos_nat hn
@@ -85,14 +85,52 @@ theorem LongStep.mixed_prices (h : LongStep ζ) (hζ : 0 < ζ) (hζ' : ζ < 1/2)
     Nat.floor_mono (mul_le_mul ((rpow_le_rpow_of_exponent_le hn₁ hd₂).trans
       (rpow_le_rpow hn₀.le ht₀ ha.le)) (spatialWidth_mono (by exact_mod_cast hn) ht)
       hw₁.le (by positivity))
-  have h₅ := long_gap hn ht ht' hδ h₁.1 h₁.2.1 hw hK hk
+  have hβ := beta_pos n
+  have h₅ : H*beta n/(n:ℝ)^p ≤ H*beta n/((n:ℝ)^δ)^2 := by
+    rw [← rpow_mul_natCast hn₀.le]
+    apply div_le_div_of_nonneg_left (by positivity) (by positivity)
+    exact rpow_le_rpow_of_exponent_le hn₁ (by push_cast; linarith)
   have h₆ := long_price_error hn ht hδ hd (by linarith : d+δ ≤ c) hC hR'
-  have h₇ := h₂.no_gap hρ (D := H * √(⌈(t:ℝ)^(-a)*spatialWidth t⌉₊:ℝ))
-    (fun j s hj => by simpa using hh j s _ hj)
+  have h₇ := h₂.no_gap hρ (D := H*beta n/((n:ℝ)^δ)^2)
+    (fun j s hj => (hh t ht ht' j s hj).mono h₅)
     (by positivity : 0 ≤ C*(t:ℝ)^(-c)) (h₃.shrink h₄)
   intro j s hj hs hjs I hI z hz f
   exact (h₇ j s hj hs hjs I hI z hz f).trans (mixed_cost hn₀ (beta_pos n)
-    hA hK hH hl h₆ (mul_le_mul_of_nonneg_left h₅ hH.le))
+    hw₁ hA hC hH h₆)
+
+theorem MixedScales.mixed_prices {P : Measure Heights} (hm : MixedScales P)
+    (hL : 0 < L) (hl : ∀ᶠ n : ℕ in atTop, beta n^2 ≤ L*spatialWidth n) :
+    MixedPrices P := by
+  obtain ⟨b,δ,E,hb,hδ,hE,hm⟩ := hm
+  refine ⟨b,δ,E*(1+L),hb,hδ,by positivity,?_⟩
+  filter_upwards [hm,hl] with n h h₁ j k hj hk hjk I hI z hz p
+  apply (h j k hj hk hjk I hI z hz p).trans
+  rw [rpow_neg (Nat.cast_nonneg _),← div_eq_mul_inv]
+  apply div_le_div_of_nonneg_right _ (by positivity)
+  rw [mul_assoc E,add_mul,one_mul]
+  exact mul_le_mul_of_nonneg_left (add_le_add le_rfl h₁) hE.le
+
+theorem LongStep.mixed_prices (h : LongStep ζ) (hζ : 0 < ζ) (hζ' : ζ < 1/2)
+    (hρ : StationarySlopes ρ) (hd : Diffusive (stationaryLaw ρ))
+    (hf : FlatTransfer ρ ζ) (hg : BetaGrowth) (hw : WidthUpper)
+    (hL : 0 < L) (hl : ∀ᶠ n : ℕ in atTop, beta n^2 ≤ L*spatialWidth n) :
+    MixedPrices (stationaryLaw ρ) := by
+  refine (h.mixed_scales hζ hζ' hρ hf hg ?_).mixed_prices hL hl
+  intro a ha
+  obtain ⟨σ,hσ,hw₀⟩ := width_power hg
+  obtain ⟨K,hK,hk⟩ := hw
+  obtain ⟨H,hH,hh⟩ := hd.increment_moments (stationaryLaw_translate hρ) (m := 2) (by decide)
+  let δ := min (a/4) (σ/4)
+  have hδ : 0 < δ := by unfold δ; positivity
+  have h₁ : 4*δ ≤ a := by linarith [show δ ≤ a/4 from min_le_left _ _]
+  have h₂ : 4*δ ≤ σ := by linarith [show δ ≤ σ/4 from min_le_right _ _]
+  refine ⟨H*√(3*K),δ*2,by positivity,by positivity,?_⟩
+  filter_upwards [eventually_ge_atTop 1,hk,hw₀] with n hn hk hw t ht ht' j k hj
+  have hx := long_gap hn ht ht' hδ h₁ h₂ hw hK hk
+  have hy := mul_le_mul_of_nonneg_left hx hH.le
+  rw [← mul_div_assoc,← mul_assoc,← rpow_mul_natCast (Nat.cast_nonneg _)] at hy
+  norm_num at hy
+  simpa using (hh j k _ hj).mono hy
 
 end Response
 

@@ -66,10 +66,11 @@ theorem width_cut (hg : BetaGrowth) {N : ℕ} (hN : 1 ≤ N) {x : ℝ} (hx : 1 �
   apply le_of_mul_le_mul_left _ hu
   exact hh.trans ((mul_le_mul hm₂.le hl (by positivity) (by linarith)).trans_eq (by ring))
 
-theorem ProfileMoments.diffusive (h : ProfileMoments ρ) (hj : JointLimits V D)
-    (hV : 0 < V) (hD : 0 < D) (hg : BetaGrowth) : Diffusive (stationaryLaw ρ) := by
+theorem ProfileMoments.diffusive_of_bound (h : ProfileMoments ρ) (hg : BetaGrowth)
+    (hb : ∃ K : ℝ, 0 < K ∧ ∀ᶠ n : ℕ in atTop, beta n ^ 2 ≤ K * spatialWidth n) :
+    Diffusive (stationaryLaw ρ) := by
   intro m hm
-  obtain ⟨K,hK,hk⟩ := hj.width_lower hV hD hg
+  obtain ⟨K,hK,hk⟩ := hb
   obtain ⟨C,hC,hc⟩ := h m hm
   obtain ⟨N,hN⟩ := eventually_atTop.mp
     ((eventually_ge_atTop 1).and (hk.and (tendsto_natCast_atTop_atTop.eventually hc)))
@@ -97,6 +98,10 @@ theorem ProfileMoments.diffusive (h : ProfileMoments ρ) (hj : JointLimits V D)
   rw [mul_assoc,← sqrt_mul (by positivity),mul_assoc K]
   apply mul_le_mul_of_nonneg_left _ hC.le
   exact le_sqrt_of_sq_le (h₃.trans (mul_le_mul_of_nonneg_left h₂ hK.le))
+
+theorem ProfileMoments.diffusive (h : ProfileMoments ρ) (hj : JointLimits V D)
+    (hV : 0 < V) (hD : 0 < D) (hg : BetaGrowth) : Diffusive (stationaryLaw ρ) := by
+  exact h.diffusive_of_bound hg (hj.width_lower hV hD hg)
 
 end Response
 
