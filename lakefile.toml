@@ -11,6 +11,12 @@ srcDir = "vendor/rmt-foundations"
 weakLeanArgs = ["-j2"]
 leanOptions = { maxHeartbeats = 1000000 }
 
+[[lean_lib]]
+name = "KPZDirectedLandscape"
+srcDir = "vendor/kpz-directed-landscape"
+weakLeanArgs = ["-j2"]
+leanOptions = { autoImplicit = false, relaxedAutoImplicit = false }
+
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4.git"

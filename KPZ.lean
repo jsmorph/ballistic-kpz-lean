@@ -13,8 +13,7 @@ public import KPZ.Response.ClippedBulk
 public import KPZ.Response.EarlyMass
 public import KPZ.Response.FreshEstimate
 public import KPZ.GOE.Reduction
-public import KPZ.Fields.ScaleReduction
-public import KPZ.Response.LocalForcing
-public import KPZ.RoadLower.Exchange
-public import KPZ.RoadLower.PanelEstimate
 public import KPZ.Separation.Factors
+public import KPZ.Response.Diameter
+public import KPZ.Intrinsic.Moments
+public import KPZ.Comparison.Endpoint.Theorem

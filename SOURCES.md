@@ -8,6 +8,8 @@ The [research draft](https://github.com/jameshstephens/ballistic-kpz/blob/664382
 
 Chen’s [attribution notice](vendor/rmt-foundations/NOTICE) credits Adam Benenson’s `compact-spectral` at `72cd62dbdd4c397d26fc0c5777d60fea2211e938` for spectral results in `Airy/Spectral.lean` and `TracyWidom/LeftTail.lean`, and Moritz Doll and Mathlib contributors for regularized hypergeometric functions in `Airy/Core.lean`.  All three files retain their source notices.  The Tau Ceti attribution concerns a GUE Hermite module outside this selection.
 
+[Scott Armstrong, *KPZ-directed-landscape*](https://github.com/scottnarmstrong/KPZ-directed-landscape/tree/9facc8a2301391f391fdee6c0897e3b1c270164c), revision `9facc8a2301391f391fdee6c0897e3b1c270164c`, Apache-2.0.  The [module register and attribution](vendor/kpz-directed-landscape/README.md) cover the 35 probability modules, 11 modules defining continuous fields and their laws, and the three files changed for Mathlib 4.36.  The [passage field](KPZ/Intrinsic/Field.lean) uses Armstrong’s domain with coordinate order (x,s,y,t).  Armstrong credits [Chris Janjigian’s KPZ project at 83ea996](https://github.com/cjanjigi/KPZ/tree/83ea99685e3882836ca01efc9af37edb7784da4f) for several results and proof methods.
+
 ## Mathematical arguments
 
 | Source | Use in this project |
@@ -36,7 +38,7 @@ The [Lean 4.36.0 compiler](https://github.com/leanprover/lean4/tree/611c117bfaf7
 | Repository | Scope of review |
 | --- | --- |
 | [Armstrong and Bou-Rabee, FPP-variance](https://github.com/nitromannitol/FPP-variance/blob/95ee324efc21343ba0149ef092418dffaf728ace/IsotropicVariance/Infra/TimeConstant/Fekete.lean) | Compared the real-time subadditive argument with the [superadditive speed proof](KPZ/Speed.lean). |
-| [FPP-fluctuations](https://github.com/scottnarmstrong/FPP-fluctuations/tree/b2064d14d9cbde80b6406c311108ebe90cc466c4) | Fluctuation and curvature bounds for first-passage percolation |
+| [FPP-fluctuations](https://github.com/scottnarmstrong/FPP-fluctuations/tree/b2064d14d9cbde80b6406c311108ebe90cc466c4) | Fluctuation and curvature bounds for first-passage percolation.  Also consulted the [landscape branch](https://github.com/scottnarmstrong/FPP-fluctuations/tree/511af63a071d31fc482c2f69178094cffc2963de/lean/FPPFluctuations/Landscape/Main/Lattice) for interpolation of lattice fields and compact-open tightness. |
 | [Janjigian, LPP](https://github.com/cjanjigi/LPP/tree/aed266c9cd28dde9f8b1744603dd37621472c0f7) | Martin’s tail integral for shape estimates, the BK inequality, and path geometry |
 | [cjanjigi/KPZ](https://github.com/cjanjigi/KPZ/tree/a53033792dac607210b2eeed332135701c603dbc) | Directed polymers, Brownian motion, and the landscape |
 | [AbelCz/kpz-fixed-point-uniqueness](https://github.com/AbelCz/kpz-fixed-point-uniqueness/tree/6e8b0f1b0608af2047f21e365bf9ef4602ec0edc) | KPZ fixed-point uniqueness and its hypotheses |

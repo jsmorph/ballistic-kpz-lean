@@ -70,8 +70,8 @@ theorem valley_avoids (r : Rule f) (hp : p ∈ stripBits f m) : r.valley.Avoids 
     apply max_lt <;> linarith only [h.drift_real,h.space,h.radius,h.strip_space hp,
       (h.near_strip hp hi).2]
 
-theorem ridge_tracks (r : Rule f) (ω : Inputs) {i : ℤ} (hi : 100*(f.layers:ℤ) ≤ i)
-    (hi' : i ≤ 100*f.layers+m) : |(r.ridge.site ω i:ℝ)-f.slope*i| ≤ f.radius := by
+theorem ridge_eq (r : Rule f) (ω : Inputs) {i : ℤ} (hi : 100*(f.layers:ℤ) ≤ i)
+    (hi' : i ≤ 100*f.layers+m) : r.ridge.site ω i = (r.atPoint 0).site ω i := by
   have hc := h.central hi hi'
   have h₁ := abs_le.mp (r.atPoint_tracks 0 ω i)
   have h₂ := (abs_le.mp (r.flip.atPoint_tracks (0,400*f.drift) ω i)).1
@@ -86,10 +86,14 @@ theorem ridge_tracks (r : Rule f) (ω : Inputs) {i : ℤ} (hi : 100*(f.layers:�
     apply max_le <;> apply (Int.cast_le (R := ℝ)).mp
     · linarith! only [h₁.1,h₃,h.radius,h.drift_real,hc.1]
     · linarith! only [h₁.1,h₄,h.radius,h.drift_real]
-  change |((max (min ((r.atPoint 0).site ω i)
-    ((r.flip.atPoint (0,400*f.drift)).site ω i)) (r.valley.site ω i):ℤ):ℝ)-f.slope*i| ≤ _
-  rw [min_eq_left hpos,max_eq_left hneg]
-  exact abs_le.mpr h₁
+  exact (congrArg (fun x => max x (r.valley.site ω i)) (min_eq_left hpos)).trans
+    (max_eq_left hneg)
+
+theorem ridge_tracks (r : Rule f) (ω : Inputs) {i : ℤ} (hi : 100*(f.layers:ℤ) ≤ i)
+    (hi' : i ≤ 100*f.layers+m) : |(r.ridge.site ω i:ℝ)-f.slope*i| ≤ f.radius := by
+  rw [h.ridge_eq r ω hi hi']
+  simpa only [Frame.line,Prod.fst_zero,Prod.snd_zero,Int.cast_zero,sub_zero,add_zero] using
+    r.atPoint_tracks 0 ω i
 
 theorem entrance (r : Rule f) (ω : Inputs) :
     (r.ridge.site ω (100*f.layers)-100*f.drift).natAbs ≤ n := by
