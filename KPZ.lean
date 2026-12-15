@@ -18,4 +18,7 @@ public import KPZ.Sharp.Omission
 public import KPZ.Later.Intervals
 public import KPZ.Sharp.Field
 public import KPZ.Response.EarlyMass
-public import KPZ.Turns.Connecting
+public import KPZ.Turns.Theorem
+public import KPZ.Sharp.AlarmTours
+public import KPZ.Response.Exposure
+public import KPZ.Narrow.Grid

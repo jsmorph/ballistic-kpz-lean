@@ -272,6 +272,8 @@ The remaining weights belong to [A,2r].  For at most `1+N/(Kr)` signs, the expec
 
 For [Lemma 13.2](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/kpz.tex#L2869-L2953), the marginal inverse-square bound allows logarithmic divergence of the square-root tail integral.  The [Martin estimates in Janjigian’s LPP library](https://github.com/cjanjigi/LPP/blob/aed266c9cd28dde9f8b1744603dd37621472c0f7/docs/guides/martin-2004.md) use this integral.  The zero-cost path estimate supplies additional information.
 
+For a nonnegative field f, let V(x) be the maximum sum over sequences from the origin to x with strictly increasing times and unit speed bound, excluding x.  Then `Narrow.cumulative` is 2V(x) + f(x).  Its increase from x to y bounds f(x) + f(y) whenever x precedes y.  Subtracting a multiple of this potential for the large local charges from the residual price makes each slow connector cost at most a fixed multiple of its duration.  A positive saving between two such connections reduces that upper bound by its value.
+
 - [ ] Group ordered sites in squares and charge repeated large sites in one square to the collision estimate.
 - [ ] Use the zero-velocity realization for most of each corresponding rectangular block.
 - [ ] Transfer the bound to arbitrary lists using the independent comparison.
@@ -281,6 +283,8 @@ For [Lemma 13.2](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b
 If improvement fails for a fixed grid, `Sharp.rigid_exists` gives a sequence of second periods for which no grouping by a factor up to D achieves the prescribed saving.  With probability tending to one as the length increases, there are paths with arbitrarily small upper bounds on cost and transverse oscillation per period along this sequence.  The proof applies the excess estimate at the original period to the point-to-point optimizer and changes units.
 
 The proof of `Sharp.omit_flat` covers a nearly straight path by a curve after changing coordinates, then controls negative costs on small collections of intervals.  `Sharp.Link.bounds` locates every vertex between walls.  Averaging the truncated costs over the finite phases gives the same mean at every wall in `Sharp.field_mean`.
+
+For a positive mean truncated cost, the variance estimate along each row makes a row of low average cost rare.  Finite dependence gives a simultaneous bound on the number of such rows along every itinerary of bounded variation without repetitions.  Averaging the remaining costs over phases gives one phase with a positive total cost in `Sharp.high_phase`.
 
 ## One-point concentration
 
@@ -314,6 +318,8 @@ For durations in a fixed compact range of multiples of 2ⁱ, `Turns.edge` finds 
 
 Under angular flatness, paths crossing either boundary of a static interval have a negligible contribution by the excess estimate.  On the remaining paths `Turns.Flat.strip` gives mean at least −ε for the centered, scaled, and truncated score, with a uniform second moment of its positive part.  `Turns.Strip.joined` concatenates an outward path and a reflected return with three independent connecting intervals.
 
+The proof of `Turns.turns` uses the positive loss at slope 1/4.  Failure of a uniform angular drop near contacts of the dyadic envelope with β would produce a sequence of increasingly flat angles.  At a fixed larger dyadic scale the expected vertical gain has a positive lower bound in envelope units.  The confined paths give an arbitrarily small upper bound, a contradiction.
+
 The [definition in §17](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/kpz.tex#L3741-L3769) uses the centered seed score.  The proof of `super_rate` applies to the mean and the logarithm of the uncentered exponential moment.  Both are nonnegative and superadditive.  Subtracting the speed term after dividing by time gives the pressure.  Jensen’s inequality and the single-site Poisson law give its two lower bounds.
 
 Convexity follows by dividing each exponential by its expectation before applying convexity of the exponential.  The pressure vanishes at zero, so its secant slopes from zero are nondecreasing.  This gives uniqueness at every positive level and bounds the growth of the inverse scale `beta`.
@@ -341,6 +347,10 @@ In Proposition 37.1, the transition weight from a cell of possible starting site
 The upper inequality follows from lower power growth of β, a positive probability of reaching all sites of a cell near the predicted height, and an exponential bound on the range of paths with small deficit.  Prepending an independent interval bounds nearby cells.  The range estimate makes the contribution from distant cells summable.  The resulting factor grows at most linearly in duration, so the logarithmic error is at most `C log(2T)`.
 
 The same logarithmic error follows if the weights decay as `exp(−a|j|ʳ)` outside a polynomial number of cells, for any fixed positive `r`.  At cell size `⌈W(n)⌉`, the near-direction and far-direction bounds in §20 imply the crossing hypothesis.  Those bounds remain open.
+
+## Exposure along a path
+
+The [comparison in §22](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/kpz.tex#L8019-L8037) uses Poisson association for histories in a finite box.  Splitting at the first ring of each successive site, the proof compares increasing tests of the unobserved rings under a trajectory weight with the same tests on independent clocks.  The weight must vanish off the trajectory and can only increase under deletion of missed rings.
 
 ## Poisson insertion
 

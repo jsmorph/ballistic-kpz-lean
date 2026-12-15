@@ -536,3 +536,8 @@ import KPZ
 #print axioms KPZ.Response.Experiment.early_mass
 #print axioms KPZ.Turns.Strip.joined
 #print axioms KPZ.Turns.Strip.error_le
+#print axioms KPZ.Turns.turns
+#print axioms KPZ.Sharp.alarms_few
+#print axioms KPZ.Response.Harris.positive
+#print axioms KPZ.Response.Exposure.expose
+#print axioms KPZ.Narrow.collect
