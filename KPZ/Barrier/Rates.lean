@@ -51,17 +51,41 @@ theorem geometric_round {q t : ℝ} (hq : 0 ≤ q) (hq' : q < 1) (ht : 1 ≤ t) 
     (show t ≤ 2*(⌊t⌋₊:ℝ) by linarith [Nat.lt_floor_add_one t])
     (sub_nonneg.mpr hq'.le)]
 
-theorem stripError_small {a q : ℝ} (ha : 0 < a) (hq : q < 1) (M : ℕ) :
+theorem stretched_decay {a b d : ℝ} (ha : 0 < a) (hb : b < a) (hd : 0 < d)
+    (C : ℝ) (k : ℕ) :
+    ∀ᶠ n : ℕ in atTop, C*(n:ℝ)^k * exp (-d*(n:ℝ)^a) ≤ exp (-((n:ℝ)^b)) := by
+  have ht := (tendsto_rpow_atTop (sub_pos.mpr hb)).comp
+    (tendsto_natCast_atTop_atTop (R := ℝ))
+  filter_upwards [polynomial_decay ha (half_pos hd) C k 0,ht.eventually_ge_atTop (2/d),
+    eventually_gt_atTop 0] with n h he hn
+  have hp : 0 < (n:ℝ) := by positivity
+  change 2/d ≤ (n:ℝ)^(a-b) at he
+  rw [Real.rpow_sub hp,div_le_div_iff₀ hd (by positivity)] at he
+  rw [pow_zero,div_one] at h
+  rw [show -d*(n:ℝ)^a = -(d/2)*(n:ℝ)^a + -(d/2)*(n:ℝ)^a by ring,
+    exp_add,← mul_assoc]
+  exact (mul_le_of_le_one_left (exp_pos _).le h).trans
+    (exp_le_exp.mpr (by linarith only [he]))
+
+def barrierError (a : ℝ) (n : ℕ) := exp (-((n:ℝ)^(a/64)))
+
+theorem barrierError_small {a : ℝ} (ha : 0 < a) (M : ℕ) :
+    ∀ᶠ n : ℕ in atTop, barrierError a n ≤ 1/(n:ℝ)^M := by
+  simpa [barrierError] using polynomial_decay (show 0 < a/64 by positivity)
+    zero_lt_one 1 0 M
+
+theorem stripError_stretched {a q : ℝ} (ha : 0 < a) (hq : q < 1) :
     ∀ᶠ n : ℕ in atTop, ∀ m : ℕ, (n:ℝ)^(a/2) ≤ m → ∀ D : Box, D.card ≤ n^4 →
       stripError n m D ≤ 1-q ∧
-      stripError n m D / (1-q) + stripError n m D ≤ 2/(n:ℝ)^M := by
+      stripError n m D / (1-q) + stripError n m D ≤ 2*barrierError a n := by
   let B := max (1/(1-q)) 1
   have hB := le_max_right (1/(1-q)) 1
   have hB' := le_max_left (1/(1-q)) 1
   have h₀ : 0 < B := zero_lt_one.trans_le hB
   have hp : 0 ≤ panelConstant := zero_le_one.trans panelConstant_ge
-  have he := polynomial_decay (by positivity : 0 < a/16) zero_lt_one
-    (B*(4*panelConstant)) 6 M
+  have he := stretched_decay (by positivity : 0 < a/16)
+    (show a/64 < a/16 by linarith) zero_lt_one
+    (B*(4*panelConstant)) 6
   filter_upwards [he,eventually_ge_atTop 1] with n hn hn₀ m hm D hD
   have hn₁ : 1 ≤ (n:ℝ) := by exact_mod_cast hn₀
   have hm' : (n:ℝ)^(a/16) ≤ (m:ℝ)^(1/8:ℝ) := by
@@ -72,7 +96,7 @@ theorem stripError_small {a q : ℝ} (ha : 0 < a) (hq : q < 1) (M : ℕ) :
     apply (mul_le_mul (pow_le_pow_left₀ (by positivity)
       (show (n:ℝ)+1 ≤ 2*n by linarith) 2) hD' (by positivity) (by positivity)).trans
     exact le_of_eq (by ring)
-  have hh : B*stripError n m D ≤ 1/(n:ℝ)^M := by
+  have hh : B*stripError n m D ≤ barrierError a n := by
     apply le_trans _ hn
     unfold stripError exception
     rw [neg_one_mul]
@@ -82,19 +106,21 @@ theorem stripError_small {a q : ℝ} (ha : 0 < a) (hq : q < 1) (M : ℕ) :
     exact le_of_eq (by ring)
   have hd : 0 ≤ stripError n m D := by
     unfold stripError; exact mul_nonneg (by positivity) (exception_nonneg _)
-  have h₁ : stripError n m D/(1-q) ≤ 1/(n:ℝ)^M := by
+  have h₁ : stripError n m D/(1-q) ≤ barrierError a n := by
     rw [div_eq_mul_one_div,mul_comm]
     exact (mul_le_mul_of_nonneg_right hB' hd).trans hh
   have h₂ := (le_mul_of_one_le_left hd hB).trans hh
-  refine ⟨?_,by rw [show (2:ℝ)=1+1 by norm_num,add_div];exact add_le_add h₁ h₂⟩
-  have h₃ := h₁.trans (one_div_le_one_div_of_le zero_lt_one (one_le_pow₀ hn₁ (n := M)))
-  rw [div_one,div_le_iff₀ (sub_pos.mpr hq),one_mul] at h₃
+  refine ⟨?_,by rw [two_mul];exact add_le_add h₁ h₂⟩
+  have h₃ := h₁.trans (show barrierError a n ≤ 1 from
+    exp_le_one_iff.mpr (neg_nonpos.mpr (by positivity)))
+  rw [div_le_iff₀ (sub_pos.mpr hq),one_mul] at h₃
   exact h₃
 
-theorem tail_round {a q : ℝ} (ha : 0 < a) (hq : 0 ≤ q) (hq' : q < 1) (M : ℕ) :
+theorem tail_stretched {a q : ℝ} (ha : 0 < a) (hq : 0 ≤ q) (hq' : q < 1) :
     ∀ᶠ n : ℕ in atTop, ∀ m : ℕ, (n:ℝ)^(a/2) ≤ m → ∀ u : ℝ, 1 ≤ u →
-      q^⌊min u ((m:ℝ)^(1/16:ℝ))⌋₊ ≤ exp (-((1-q)/2)*u) + 1/(n:ℝ)^M := by
-  have he := polynomial_decay (by positivity : 0 < a/32) (half_pos (sub_pos.mpr hq')) 1 0 M
+      q^⌊min u ((m:ℝ)^(1/16:ℝ))⌋₊ ≤ exp (-((1-q)/2)*u) + barrierError a n := by
+  have he := stretched_decay (by positivity : 0 < a/32)
+    (show a/64 < a/32 by linarith) (half_pos (sub_pos.mpr hq')) 1 0
   filter_upwards [he,eventually_ge_atTop 1] with n hn hn₀ m hm u hu
   have hn₁ : 1 ≤ (n:ℝ) := by exact_mod_cast hn₀
   have hm' : (n:ℝ)^(a/32) ≤ (m:ℝ)^(1/16:ℝ) := by
@@ -102,7 +128,7 @@ theorem tail_round {a q : ℝ} (ha : 0 < a) (hq : 0 ≤ q) (hq' : q < 1) (M : �
     exact rpow_le_rpow (by positivity) hm (by norm_num)
   rcases le_total u ((m:ℝ)^(1/16:ℝ)) with ht|ht
   · rw [min_eq_left ht]
-    exact (geometric_round hq hq' hu).trans (le_add_of_nonneg_right (by positivity))
+    exact (geometric_round hq hq' hu).trans (le_add_of_nonneg_right (exp_pos _).le)
   rw [min_eq_right ht]
   rw [pow_zero,mul_one,one_mul] at hn
   apply le_trans _ (le_add_of_nonneg_left (exp_pos _).le)
@@ -110,6 +136,20 @@ theorem tail_round {a q : ℝ} (ha : 0 < a) (hq : 0 ≤ q) (hq' : q < 1) (M : �
   apply le_trans _ hn
   exact exp_le_exp.mpr (mul_le_mul_of_nonpos_left hm' (neg_nonpos.mpr
     (half_pos (sub_pos.mpr hq')).le))
+
+theorem stripError_small {a q : ℝ} (ha : 0 < a) (hq : q < 1) (M : ℕ) :
+    ∀ᶠ n : ℕ in atTop, ∀ m : ℕ, (n:ℝ)^(a/2) ≤ m → ∀ D : Box, D.card ≤ n^4 →
+      stripError n m D ≤ 1-q ∧
+      stripError n m D / (1-q) + stripError n m D ≤ 2/(n:ℝ)^M := by
+  filter_upwards [stripError_stretched ha hq,barrierError_small ha M] with n hn he m hm D hD
+  obtain ⟨h,h'⟩ := hn m hm D hD
+  exact ⟨h,h'.trans (by rw [div_eq_mul_one_div]; exact mul_le_mul_of_nonneg_left he zero_le_two)⟩
+
+theorem tail_round {a q : ℝ} (ha : 0 < a) (hq : 0 ≤ q) (hq' : q < 1) (M : ℕ) :
+    ∀ᶠ n : ℕ in atTop, ∀ m : ℕ, (n:ℝ)^(a/2) ≤ m → ∀ u : ℝ, 1 ≤ u →
+      q^⌊min u ((m:ℝ)^(1/16:ℝ))⌋₊ ≤ exp (-((1-q)/2)*u) + 1/(n:ℝ)^M := by
+  filter_upwards [tail_stretched ha hq hq',barrierError_small ha M] with n hn he m hm u hu
+  exact (hn m hm u hu).trans (add_le_add le_rfl he)
 
 end
 end KPZ.Barrier

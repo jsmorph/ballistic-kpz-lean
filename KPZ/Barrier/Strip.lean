@@ -12,21 +12,21 @@ noncomputable section
 
 open Calibration Real
 
-theorem strip_exponential (h : 0 < loss (1/4)) :
-    ∃ C : ℝ, 10 ≤ C ∧ ∀ p : ℝ, 0 ≤ p → p < 1 → ∀ a : ℝ, 0 < a → ∀ M : ℕ,
+theorem strip_stretched (h : 0 < loss (1/4)) :
+    ∃ C : ℝ, 10 ≤ C ∧ ∀ p : ℝ, 0 ≤ p → p < 1 → ∀ a : ℝ, 0 < a →
       ∀ᶠ n : ℕ in atTop, ∀ r : ℝ, (n:ℝ)^a ≤ r →
       ∀ (D S : Box) (U : Set ℤ) (l v : ℤ), D = Finset.Icc l v →
       (l:ℝ)+r ≤ v → D.card ≤ n^4 → S.Nonempty → S ⊆ D →
       (grid 1 n).real {ω | ¬Crossing D ω S U r} ≤ p →
       ∀ u : ℝ, 1 ≤ u → (grid 1 n).real {ω | BigCost D ω S U (C*u*r)} ≤
-        exp (-((1-p)/4)*u) + 3/(n:ℝ)^M := by
+        exp (-((1-p)/4)*u) + 3*barrierError a n := by
   obtain ⟨C,hC,hb⟩ := strip_tail h
   refine ⟨max C 10,le_max_right _ _,?_⟩
-  intro p hp hp' a ha M
+  intro p hp hp' a ha
   let q := (1+p)/2
   have hq : 0 ≤ q := by unfold q; positivity
   have hq' : q < 1 := by unfold q;linarith
-  filter_upwards [scale_floor ha hb,stripError_small ha hq' M,tail_round ha hq hq' M,
+  filter_upwards [scale_floor ha hb,stripError_stretched ha hq',tail_stretched ha hq hq',
     eventually_ge_atTop 1] with n hb he ht hn r hr D S U l v hz hw hD hS hs hf u hu
   let m := ⌊r/100⌋₊
   let t := min u ((m:ℝ)^(1/16:ℝ))
@@ -57,8 +57,25 @@ theorem strip_exponential (h : 0 < loss (1/4)) :
     intro ω hh
     exact ⟨h₃.trans_lt hh.1,fun h₄ => hh.2 (h₄.mono h₃)⟩
   rw [add_assoc,show (1-p)/4=(1-q)/2 by unfold q;ring,show (3:ℝ)=1+2 by norm_num,
-    add_div,← add_assoc (exp _)]
+    add_mul,one_mul,← add_assoc (exp _)]
   exact add_le_add (ht m hm u hu) he₂
+
+theorem strip_exponential (h : 0 < loss (1/4)) :
+    ∃ C : ℝ, 10 ≤ C ∧ ∀ p : ℝ, 0 ≤ p → p < 1 → ∀ a : ℝ, 0 < a → ∀ M : ℕ,
+      ∀ᶠ n : ℕ in atTop, ∀ r : ℝ, (n:ℝ)^a ≤ r →
+      ∀ (D S : Box) (U : Set ℤ) (l v : ℤ), D = Finset.Icc l v →
+      (l:ℝ)+r ≤ v → D.card ≤ n^4 → S.Nonempty → S ⊆ D →
+      (grid 1 n).real {ω | ¬Crossing D ω S U r} ≤ p →
+      ∀ u : ℝ, 1 ≤ u → (grid 1 n).real {ω | BigCost D ω S U (C*u*r)} ≤
+        exp (-((1-p)/4)*u) + 3/(n:ℝ)^M := by
+  obtain ⟨C,hC,h⟩ := strip_stretched h
+  refine ⟨C,hC,?_⟩
+  intro p hp hp' a ha M
+  filter_upwards [h p hp hp' a ha,barrierError_small ha M] with n hn he
+    r hr D S U l v hz hw hD hS hs hf u hu
+  apply (hn r hr D S U l v hz hw hD hS hs hf u hu).trans
+  rw [div_eq_mul_one_div (3:ℝ)]
+  exact add_le_add le_rfl (mul_le_mul_of_nonneg_left he (by norm_num))
 
 end
 end KPZ.Barrier

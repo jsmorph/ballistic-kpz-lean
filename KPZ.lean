@@ -16,3 +16,7 @@ public import KPZ.GOE.Reduction
 public import KPZ.Separation.Factors
 public import KPZ.Intrinsic.Theorem
 public import KPZ.Centered.Exponential
+public import KPZ.Superlinear.Jump
+public import KPZ.Centered.Window
+public import KPZ.Comparison.Shape.Master
+public import KPZ.Response.ReadClocks
