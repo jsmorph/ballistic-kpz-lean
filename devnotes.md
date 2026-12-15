@@ -554,13 +554,22 @@ The [optimizer bound](KPZ/Drift/Current.lean) and [moment estimates](KPZ/Drift/M
 
 - [x] Deduce invariance for each linear drift from bounded intervals.
 - [x] Prove additivity in time and identify the drift response.
-- [ ] Prove the forward and reverse layer laws for exponential last-passage percolation.
+- [x] Prove the forward and reverse layer laws for exponential last-passage percolation.
 
 For Lemma 33.3 the drift is [a sum of $n$ interval drifts](KPZ/TiltLaw/Ramp.lean) of slope $p/n$ on the intervals $[-in,in]$ for $1≤i≤n$.  Write $R$ for the logarithm of the output density divided by the input density, evaluated under the tilted input.  Both densities have mean one under the original law, so $E e^R=1$.  The [elementary inequality](KPZ/TiltLaw/Entropy.lean) $2ε E|e^R-1| ≤ 4ε^2-E R$ follows by factoring $e^R-1$ into the sum and difference of $e^{R/2}$ and one.  It suffices to bound the mean of $R$.
 
 Each pair of endpoints contributes a difference of currents multiplied by $p/(nD)$.  At either endpoint the [error in the objective](KPZ/TiltLaw/Local.lean) compared to the same linear drift is at most $|p|(r+2r^2)/n$ at distance $r$.  Translation invariance cancels the two comparison means.  The uniform second moment of the optimizer distance gives [a bound of order $1/n$ on $|E R|$](KPZ/TiltLaw/Expected.lean).  This proof omits the covariance calculation between distinct jumps.  On compact output sets, [coercivity for the upper bound $f(x)+|p||x|$](KPZ/TiltLaw/Exhaust.lean) confines the optimizers to a fixed interval on which the drift equals $px$ for all large $n$.
 
 [Independence at a time cut](KPZ/TiltLaw/Slice.lean), [invariance in increments](KPZ/TiltLaw/Invariant.lean), and [composition of maxima](KPZ/TiltLaw/Continue.lean) give additivity of the mean current.  Subtracting the linear function with the same value at one leaves a periodic additive function bounded on the unit interval, hence zero.  For Lemma 33.4, Gaussian tilts give the symmetric part of the current.  [Convex duality](KPZ/Drift/Dual.lean) and the even deterministic cost give the full formula $j(p)=p^2/4$ and the [quadratic limiting cost](KPZ/TiltLaw/Current.lean).  Scaling space by $ℓ=(D/2)^{1/3}$ and dividing height by $ℓ^2$ gives [variance two](KPZ/Drift/Zoom.lean) and preserves the current.
+
+## Reference process
+
+The [one-cell Burke identity](vendor/lpp/README.md#exponential-layers) gives the law of the two increments from a vertex to its parents.  Taking the difference of the two increments and their minimum inverts the map.  [Pairing the rows](KPZ/Reference/Rows.lean), shifting one by one site, and applying this inverse gives a new profile with the original increment law, independent of all the reverse weights.  At each [time step](KPZ/Reference/Chain.lean) the used layer becomes the reverse layer at index $-1$.  Induction gives [the two exact updates](KPZ/Reference/Evolution.lean), each with centering two per layer.  Vertical translation preserves Lebesgue measure.  The [adjoint identity](KPZ/Reference/Adjoint.lean) also holds as an equality of joint probability laws after pinning at the input.
+
+The [endpoint estimate](KPZ/Modulus/Theorem.lean) takes a child interval of relative length $1/8$ at each split.  The height and width ratios are then $1/2$ and $1/4$.  The quadratic shape estimate gives a contraction for the displacement in units of the child width.  Changing an endpoint at the final cut bounds the decrease of the optimum.  Interchanging endpoints gives the other direction.
+
+- [ ] Pass the pinned identity to the limit.
+- [ ] Identify the normalized flat maximum in the reference process.
 
 ## From the passage field to real times
 
@@ -610,6 +619,8 @@ The maximal walk inequality follows by summing bounds for increments over dyadic
 
 Under the joint limits, the ratio of the spatial width to β has lower power growth.  With angular contraction this implies the superlinear bound for the loss.  The proof `Calibration.StandardLaw.flat_law_of_growth` now uses angular contraction, lower power growth of β, and the centered pointwise tail in place of the local passage and stationary moment assumptions.
 
+The [Gaussian walk coupling](KPZ/GaussianLimits/Steps.lean) uses a Brownian sample of variance $D$ on the mesh $1/W$ and multiplies the increments by $\sqrt{V W/D}$.  The walk has variance $V$ per lattice step for every mesh.  Compact convergence and localization give [joint convergence of current and endpoint increment](KPZ/GaussianLimits/Theorem.lean).  The [pressure calculation](KPZ/Drift/Flat.lean) makes $D=4\sqrt{3}$ common to all subsequences once the normalized flat maximum has the proposed law.
+
 ## Fixed coefficient
 
 The [final step in §39](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/kpz.tex#L13831-L13859) uses the response asymptotic, the doubling bound, and regular variation.  The Lean proof compares the logarithms of the response divided by time on each sequence `m * 2^k`.  The doubling bound makes the errors summable with a geometric bound uniform in the starting integer.  Regular variation makes all the limits equal.  The bound at the starting integer gives convergence through the integers.  Monotonicity of the scale extends convergence to all real times by rounding.
@@ -621,6 +632,8 @@ The implication `Calibration.SubsequenceLimits.flat_law` specializes the scale t
 The shorter reduction `Calibration.StandardLaw.flat_law` uses the GOE law with moments at the standard deviation scale and convergence of standard deviation ratios.  The pressure bound and a positive GOE right tail bound the ratio of the standard deviation to β.  The logarithmic pressure error rules out a subsequential ratio of zero.  Calibration determines the remaining possible limits.  This proof replaces the centered exponential bound and the subsequential-law assumption by the two standard-deviation hypotheses.
 
 In `Calibration.StandardLaw.flat_law_of_local`, the remaining passage estimate concerns starts in a single cell and absolute velocities up to 0.99.  Translation and a union bound add the spatial logarithm from §20.  Beyond that range, the exponential estimate of §4 gives a linear deficit.  These estimates bound the contribution of distant cells.  At times when β increases by a factor of at least two over a factor of 64 in time, the pressure bound forces the standard deviation to exceed a positive multiple of β.  At the other times the ratio of the standard deviation to β increases by the assumed scale ratios.  Together these facts give lower power growth and the logarithmic pressure estimate.
+
+The [conditional proof of Theorem 1.1](KPZ/GOE/Reduction.lean), `KPZ.GOE.flat_one_point`, assumes pointwise convergence of the Gaussian matrix edge probabilities to the order-one Fredholm formula, local exchange for some $0<ζ<1/2$, and identification of the normalized flat maximum.  The proof builds the stationary profile, identifies its Brownian limits, and derives the joint Gaussian limit used in §§38–39 from these inputs.
 
 ## Sources
 

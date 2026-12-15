@@ -52,7 +52,6 @@ private theorem cube_root (ha : 0 < a) (hb : 0 < b) :
   rw [div_rpow (by positivity) hb.le,← rpow_natCast_mul ha.le,← rpow_natCast_mul ha.le]
   norm_num
   rw [div_eq_inv_mul]
-  ring
 
 theorem canonical (hρ : StationarySlopes ρ) (hl : Converges ρ κ A₀ W₀ σ ν)
     (h : Brownian.Law σ V) (hV : 0 < V)

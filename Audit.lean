@@ -935,3 +935,25 @@ end
 #print axioms KPZ.Drift.zoom_limit
 #print axioms KPZ.Drift.zoom_stationary
 #print axioms KPZ.Drift.zoom_current
+#check KPZ.GOE.flat_one_point
+#print axioms KPZ.Drift.zoom_normalized
+#print axioms KPZ.Drift.comparison_rate
+#print axioms KPZ.GaussianLimits.steps_law
+#print axioms KPZ.GaussianLimits.drift
+#print axioms KPZ.GaussianLimits.distribution
+#print axioms KPZ.GaussianLimits.joint
+#print axioms KPZ.GOE.MatrixLimit.of_identification
+#print axioms KPZ.GOE.flat_one_point
+#print axioms KPZ.Reference.split_law
+#print axioms KPZ.Reference.swap_law
+#print axioms KPZ.Reference.undo
+#print axioms KPZ.Reference.tick_law
+#print axioms KPZ.Reference.forward_path
+#print axioms KPZ.Reference.reverse_path
+#print axioms KPZ.Reference.joint_law
+#print axioms KPZ.Reference.adjoint
+#print axioms KPZ.Reference.pin_law
+#print axioms KPZ.Reference.walk_mean
+#print axioms KPZ.Response.Coordinates.Annulus.Ratio.frequency
+#print axioms KPZ.Response.Coordinates.Annulus.Track.bound
+#print axioms KPZ.Modulus.endpoints

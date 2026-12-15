@@ -34,6 +34,12 @@ srcDir = "vendor/lpp"
 weakLeanArgs = ["-j2"]
 leanOptions = { autoImplicit = false, relaxedAutoImplicit = false }
 
+[[lean_lib]]
+name = "Martin2004"
+srcDir = "vendor/lpp"
+weakLeanArgs = ["-j2"]
+leanOptions = { autoImplicit = false, relaxedAutoImplicit = false }
+
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4.git"

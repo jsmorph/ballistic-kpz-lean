@@ -1,3 +1,4 @@
+import Martin2004.Probability.BurkeCell
 import ProbabilityBasics.Foundations.BK.Theorem16
 
 #print axioms ProbabilityBasics.BK.pairImage
@@ -24,3 +25,20 @@ import ProbabilityBasics.Foundations.BK.Theorem16
 #print axioms ProbabilityBasics.BK.measure_sumUpper_le
 #print axioms ProbabilityBasics.BK.theorem_1_6_ii
 #print axioms ProbabilityBasics.BK.theorem_1_6_iii
+
+#print axioms LPPDifferentiability.sigmaFinite_expMeasure
+#print axioms LPPDifferentiability.isProbabilityMeasure_expMeasure_one
+#print axioms LPPDifferentiability.expMeasure_one_map_div
+#print axioms LPPDifferentiability.expMeasure_Iio_zero
+#print axioms LPPDifferentiability.integrable_and_integral_pow_expMeasure
+#print axioms LPPDifferentiability.integrable_and_integral_id_expMeasure
+#print axioms LPPDifferentiability.integrable_and_integral_sq_expMeasure
+#print axioms LPPDifferentiability.expMeasure_one_Ioi
+#print axioms LPPDifferentiability.measurePreserving_shear_first
+#print axioms LPPDifferentiability.measurePreserving_swap_last
+#print axioms LPPDifferentiability.measurePreserving_swap_first
+#print axioms LPPDifferentiability.expMeasure_prod_prod_eq_withDensity
+#print axioms LPPDifferentiability.burkeMap
+#print axioms LPPDifferentiability.burkeLaw
+#print axioms LPPDifferentiability.map_burkeMap_burkeLaw
+#print axioms LPPDifferentiability.map_burkePair_burkeLaw

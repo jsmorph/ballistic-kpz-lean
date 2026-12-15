@@ -16,6 +16,8 @@ Chen’s [attribution notice](vendor/rmt-foundations/NOTICE) credits Adam Benens
 
 [Christopher Janjigian, Firas Rassoul-Agha, and Timo Seppäläinen, *LPP formalizations in Lean*](https://github.com/cjanjigi/LPP/blob/aed266c9cd28dde9f8b1744603dd37621472c0f7/CITATION.cff), revision `aed266c9cd28dde9f8b1744603dd37621472c0f7`, Apache-2.0.  Four [unchanged modules](vendor/lpp/README.md) prove the finite-product inequality for integer counts used in the disjoint occurrence argument of §27.  The source is J. van den Berg and H. Kesten, [*Inequalities with applications to percolation and reliability*](https://doi.org/10.2307/3213860), Theorem 1.6(ii).
 
+For §34, the same project supplies [the Burke identity for one cell](https://github.com/cjanjigi/LPP/blob/aed266c9cd28dde9f8b1744603dd37621472c0f7/Martin2004/Probability/BurkeCell.lean), [its density calculation](https://github.com/cjanjigi/LPP/blob/aed266c9cd28dde9f8b1744603dd37621472c0f7/Martin2004/Probability/BurkeDensity.lean), and [moments of exponential variables](https://github.com/cjanjigi/LPP/blob/aed266c9cd28dde9f8b1744603dd37621472c0f7/Martin2004/Probability/ExponentialLaw.lean).  The [module register](vendor/lpp/README.md#exponential-layers) lists the changes.  The [law of the exponential rows](KPZ/Reference/Rows.lean) and [reversal over all layers](KPZ/Reference/Adjoint.lean) use the resulting independent pair of exponential weights and the difference of the original pair.
+
 ## Mathematical arguments
 
 | Source | Use in this project |

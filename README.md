@@ -4,7 +4,7 @@ James Stephens directed the work.  [Theorem 1.1](https://github.com/jameshstephe
 
 ## Status
 
-[Theorem 1.1](KPZ/OnePoint.lean) remains open.  The [conditional proof](KPZ/GOE/Reduction.lean) lists the missing inputs.  Checkmarks identify results verified in Lean.  The [source register](SOURCES.md) records outside work and adaptations.
+[Theorem 1.1](KPZ/OnePoint.lean) remains open.  [The conditional proof](KPZ/GOE/Reduction.lean) uses three open inputs, the [GOE matrix limit](KPZ/GOE/Identification.lean), [local exchange](KPZ/Response/LocalExchange.lean), and the [normalized flat maximum law](KPZ/Drift/Flat.lean).  Checkmarks identify results verified in Lean.  The [source register](SOURCES.md) records outside work and adaptations.
 
 - [x] Construct the [Poisson clock law](KPZ/Clocks.lean) for each interval and prove [independence across disjoint site sets](KPZ/Independence.lean).
 - [x] Prove the [path formula](KPZ/Deposition.lean) and [stabilization and duality in law](KPZ/Height.lean) (§2).
@@ -22,9 +22,9 @@ James Stephens directed the work.  [Theorem 1.1](https://github.com/jameshstephe
 - [x] Prove the [passage field limit](KPZ/Intrinsic/FieldLimit.lean) (Theorem 19.4), [equilibrium bounds](KPZ/Intrinsic/Stationary.lean) (Proposition 20.1), [stationarity of the limiting profile](KPZ/Profiles/Theorem.lean) (Proposition 20.2), and [spatial mixing](KPZ/Mixing/Theorem.lean) (Theorem 21.1).
 - [ ] Prove the meeting and exchange estimates (§§22–30).  Lean proves [association](KPZ/Response/PoissonHarris.lean), [meeting for one start](KPZ/Intrinsic/Meeting.lean), [the cost of inserting extra rings](KPZ/Delay/RingCost.lean), [integrated truncation](KPZ/Response/IntegratedError.lean), [disjoint occurrence](KPZ/Response/ColorPaths.lean), and [the score and retention estimates for local changes](KPZ/Response/CoarseOutput.lean).  The [paired trial argument](KPZ/Response/LocalTrials.lean) requires [five local estimates](KPZ/Response/LocalExchange.lean).
 - [ ] Identify the stationary spatial law as Brownian (§§31–32).  Lean proves the [variance lower bound](KPZ/Delay/Theorem.lean).  Local exchange implies a [positive variance rate and Brownian limits](KPZ/Brownian/FromLocal.lean).
-- [ ] Identify the flat maximum of each limiting field (§§33–36).  For a Brownian profile limit, Lean proves [invariance under linear drift](KPZ/TiltLaw/Invariant.lean), [quadratic current and cost](KPZ/TiltLaw/Current.lean), and [normalization to variance two](KPZ/Drift/ZoomPair.lean).
+- [ ] Identify the flat maximum of each limiting field (§§33–36).  For a Brownian profile limit, Lean proves [invariance under linear drift](KPZ/TiltLaw/Invariant.lean), [quadratic current and cost](KPZ/TiltLaw/Current.lean), and [normalization to variance two](KPZ/Drift/ZoomPair.lean).  The reference process has a [discrete adjoint](KPZ/Reference/Adjoint.lean).
 - [x] Prove [Proposition 37.1 on the pressure error](KPZ/Slabs/Pressure.lean) and deduce [regular variation of β](KPZ/Slabs/Pressure.lean) and the [coefficient](KPZ/Slabs/Rate.lean) from the field comparison and GOE tail.
-- [ ] Prove the Gaussian response asymptotic and doubling estimate (§§38–39).  Lean derives [doubling](KPZ/Response/Doubling.lean) and the [asymptotic](KPZ/Response/Asymptotic.lean) using [Gaussian price comparison](KPZ/Response/Replacement.lean), joint convergence, the drift formula, stationarity, and height moments.  [Mixed price correlations](KPZ/Brownian/Exchange.lean) follow from the local exchange estimates.
+- [ ] Prove the Gaussian response asymptotic and doubling estimate (§§38–39).  Lean derives [joint convergence](KPZ/GaussianLimits/Theorem.lean), [doubling](KPZ/Response/Doubling.lean), and [the asymptotic](KPZ/Response/Asymptotic.lean) from the three open inputs.
 - [x] Deduce the [fixed coefficient](KPZ/FixedCoefficient.lean) $a^3=\kappa V_*^2/8$ and transfer all moments from the intrinsic limit, regular variation, monotonicity, and the response estimates.
 
 ## Proof dependencies
@@ -244,6 +244,7 @@ flowchart TD
     probe["Proved · §23<br/>Covariance bound for<br/>local score increases"]:::proved
     coarseGain["Proved · §27<br/>Score, retention, and packing<br/>after local changes"]:::proved
     coarseMoment["Proved · §27<br/>Conditional moments<br/>and projection of counts"]:::proved
+    annuli["Proved · §27<br/>Frequency of good scales<br/>at a fixed center"]:::proved
     delayGain["Proved · §25<br/>Gain and cost of inserting<br/>two extra rings"]:::proved
     positive["Proved · §25<br/>Stationary variance<br/>at least c m / log² m"]:::proved
     exchange["Open · §§22–30<br/>Meeting and exchange estimates"]:::pending
@@ -265,6 +266,10 @@ flowchart TD
     fredholm["Proved · Le Chen<br/>Order-one Fredholm<br/>right-tail asymptotic"]:::proved
     tail["Proved · §37<br/>Log tail coefficient −2/3<br/>for the Fredholm formula"]:::proved
     matrixBridge["Conditional proof<br/>Weak GOE limit, moments,<br/>and positive variance"]:::conditional
+    cellLaw["Proved · §34<br/>Exponential layer law<br/>with reverse weights"]:::proved
+    adjoint["Proved · §34<br/>Discrete adjoint and<br/>joint reversal at a pin"]:::proved
+    refLimit["Open · §34<br/>Reference process<br/>in the scaling limit"]:::pending
+    modulus["Proved · §34<br/>Endpoint modulus from<br/>quadratic shape bounds"]:::proved
     airy["Open · External<br/>Directed landscape and<br/>Airy maximum identity"]:::pending
     comparison["Open · §§33–36<br/>Law of the flat maximum<br/>of a limiting kernel"]:::pending
     realTime["Proved · §36<br/>Real-time height convergence<br/>from field convergence"]:::proved
@@ -289,7 +294,7 @@ flowchart TD
     localization["Conditional proof · §39<br/>Localization from one-site<br/>stationary moments"]:::conditional
     cuts["Conditional proof · §39<br/>Gaussian covariance limit<br/>from localization in L²"]:::conditional
     doubling["Conditional proof · §39<br/>Doubling of the Gaussian response"]:::conditional
-    jointLimit["Open · §39<br/>Joint convergence of gain and increment<br/>and the parabolic drift formula"]:::pending
+    jointLimit["Conditional proof · §39<br/>Joint convergence of gain<br/>and endpoint increment"]:::conditional
     response["Conditional proof · §39<br/>Response asymptotic and<br/>continuum covariance D²/2"]:::conditional
     coefficient["Conditional proof · §39<br/>Fixed coefficient a³ = κ V∗² / 8<br/>and transfer of all moments"]:::conditional
     target["Open · Theorem 1.1<br/>Flat GOE limit at scale ∛t<br/>with all fixed moments"]:::goal
@@ -476,7 +481,8 @@ flowchart TD
     intervals --> bins
     bins & localWeights --> paired
     paired --> opportunity
-    opportunity & coarseMoment & clipping --> localTrials
+    opportunity & coarseMoment & annuli & clipping --> localTrials
+    coarseMoment & shapeAll --> annuli
     localTrials & fields & selection & early --> exchange
     orderCouple & bins --> conditionClocks
     conditionClocks & local --> forceLoop
@@ -513,7 +519,10 @@ flowchart TD
     driftChange & driftBound --> driftTime
     driftTime --> driftCubic
     driftCubic --> quadraticCost --> normalizeLaw
-    normalizeLaw & airy & matrixBridge --> comparison
+    cellLaw --> adjoint --> refLimit
+    airy --> refLimit
+    normalizeLaw --> modulus
+    modulus & refLimit & matrixBridge --> comparison
     increments & localizeAll --> coding
     localization --> endpoint
     endpoint & standard --> blocks
