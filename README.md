@@ -2,13 +2,23 @@
 
 James Stephens directed the research draft.  [Theorem 1.1](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/kpz.tex#L80-L98) predicts $(h_0(t)-vt)/t^{1/3} \Rightarrow a\xi_1$ with $a>0$, GOE Tracy–Widom law, and convergence of all fixed moments.
 
-[Sources and adaptations](SOURCES.md) · [Development journal](devnotes.md) · [Build](#build)
+The [source register](SOURCES.md) credits the arguments and Lean code used here.  It identifies imported and adapted files, source revisions, and licenses.
+
+The [development journal](devnotes.md) records proof choices, including the [point-to-line proof of the GOE limit](devnotes.md#point-to-line-exponential-passage) in §34.
+
+The [build instructions](#build) cover Theorem 1.1 with the Poisson clock model, the full development through §40, and the separate computation for the stronger speed bound in Proposition 3.1.
+
+## Verification
+
+Lean 4.36.0 with Mathlib v4.36.0 built the project in a [clean checkout of 4585fdc](https://github.com/jsmorph/ballistic-kpz-lean/tree/4585fdc3afbc2dea30367ba32f85220b0119723f).  The [axiom audit](Audit.lean) found only `propext`, `Classical.choice`, and `Quot.sound`.  [Kernel replay](Replay.lean) checked 118,563 declarations for 116 results, including Theorems 1.1 and 40.1.  [Theorem 1.1 alone](devnotes.md#clean-checkout-of-theorem-11) required 107,191 declarations.
+
+[Nanoda 0.4.17](https://github.com/ammkrn/nanoda_lib/tree/4c544ed4099c8227f07d5de77ad1e69fb0740a27) checked 108,836 declarations for 16 results, including Theorem 1.1, at [d9e7564](https://github.com/jsmorph/ballistic-kpz-lean/tree/d9e75640c8f8cf8f995889ce8e1edbfcfbb04b02).  It reported zero type errors and [one error printing the axioms](devnotes.md#kernel-replay).
 
 ## Status
 
-Lean 4.36.0 and Mathlib v4.36.0 checked [Theorem 1.1](KPZ/Theorem.lean) and the [right-continuous model](KPZ/ClockPath/General.lean) in a [clean checkout](https://github.com/jsmorph/ballistic-kpz-lean/tree/4585fdc3afbc2dea30367ba32f85220b0119723f).  [Kernel replay](devnotes.md#clean-checkout-of-theorem-11) checked all 107,191 declarations needed for `KPZ.theorem_1_1`.  Its only axioms are `propext`, `Classical.choice`, and `Quot.sound`.
+[Theorem 1.1](KPZ/Theorem.lean#L14) has no hypotheses.  It uses the [infinite-line height and Gaussian matrix definition of the GOE law](KPZ/OnePoint.lean).  [`KPZ.ClockPath.flat_poisson`](KPZ/ClockPath/General.lean#L59) applies to any right-continuous solution driven by independent rate-one Poisson clocks.
 
-[The theorem](KPZ/OnePoint.lean) has no hypotheses.  It uses the infinite-line height and the Gaussian matrix definition of the GOE law.  [`KPZ.flat_asymptotics`](KPZ/Theorem.lean#L17) gives the mean expansion, variance asymptotic, and absolute moments for every real order $p\ge 0$.  [`KPZ.ClockPath.flat_poisson`](KPZ/ClockPath/General.lean) applies to any solution driven by independent rate-one Poisson clocks.
+[`KPZ.flat_asymptotics`](KPZ/Theorem.lean#L17) gives the mean expansion, variance asymptotic, and absolute moments for every real order $p\ge 0$.
 
 The checklist covers Theorem 1.1 and related results.  Some intermediate lemmas have only special cases in Lean.  The [paper-lemmas branch](https://github.com/jsmorph/ballistic-kpz-lean/tree/paper-lemmas) adds results from §§5, 14, 23, and 26.
 
