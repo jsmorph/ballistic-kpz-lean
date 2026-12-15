@@ -979,6 +979,10 @@ For a separate test I stated the result with Mathlib imports alone.  The stateme
 
 I ran a copy of the [replay program](Replay.lean) with `KPZ.Theorem` as the import and `KPZ.theorem_1_1` as the sole target.  The kernel checked 107,191 declarations from 4,771 modules in 6 minutes 24 seconds on one core.  This includes 26,722 declarations from 2,270 KPZ modules.  The proof uses `propext`, `Classical.choice`, and `Quot.sound`.
 
+After the focused build, `lake build` completed 25,476 jobs.  The [audit](Audit.lean) checked 39,221 declarations in 2,848 project modules and the imports from all seven libraries under `vendor/`.  All 1,517 explicit axiom reports matched the earlier run.  [Replay](Replay.lean) checked 118,563 declarations for 116 results in 7 minutes 40 seconds.  Its log matched the earlier run byte for byte.
+
+`lake env leanchecker --fresh KPZ.ClockPath.General` replayed the clock model and its imports in 24 minutes 33 seconds on one core.  The default kernel also accepted a LeanExport file with proofs of clock existence and the flat law stated in Mathlib terms, six project theorems including Theorem 1.1, and their dependencies.  I checked that the file contained all eight proof terms and exactly the three permitted axioms.
+
 ## Kernel replay
 
 A fresh checkout of [the process theorem](https://github.com/jsmorph/ballistic-kpz-lean/commit/d6693bdb17a694223ad95b4369853ea74c4f57be) passed all 23,660 build jobs and all 1,224 explicit axiom reports.  I compared the 31 PaperLib and 194 TauCeti files with their recorded hashes.
@@ -1021,7 +1025,9 @@ The [audit](Audit.lean) checks the transitive axiom dependencies of declarations
 
 ## Sources
 
-The [source register](SOURCES.md) records the uses of each reference, the imported files, and the pinned dependencies.
+I compared the [source files](SOURCES.md#adapted-and-imported-lean-code) at `4585fdc` with the pinned upstream Git blobs, including the license files and attribution notices.  I checked the bibliography of all 31 PaperLib modules against the corresponding `annotations/PaperLib` records.  A source scan initially missed 14 modules in the full build because it skipped `import all`.  After I fixed the parser, its module lists matched Lean’s for `KPZ.Theorem`, `KPZ.ClockPath.General`, and `KPZ`.
+
+The final column counts each module that contributed at least one declaration to the replay of Theorem 1.1.  The 153 modules under `vendor/` contributed 3,536 declarations.  The register lists adaptations in `KPZ/` separately.
 
 The [Armstrong and Bou-Rabee argument for real times](https://github.com/nitromannitol/FPP-variance/blob/95ee324efc21343ba0149ef092418dffaf728ace/IsotropicVariance/Infra/TimeConstant/Fekete.lean) uses integer subadditivity, rounding, and a limit along multiples.  The flat mean is superadditive.  The proof here takes arbitrary real block lengths.
 
