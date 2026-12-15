@@ -31,7 +31,7 @@ theorem realScale_dyadic (α : ℝ) (i : ℕ) :
 
 theorem realScale_pos (α : ℝ) (t : ℝ≥0) : 0 < realScale α t := exp_pos _
 
-private theorem bracket_scale (hα : 0 ≤ α) (ht : 1 ≤ t) :
+theorem bracket_scale (hα : 0 ≤ α) (ht : 1 ≤ t) :
     let j := Nat.log 2 ⌊(t:ℝ)⌋₊
     (2:ℝ≥0)^j ≤ t ∧ t ≤ 2^(j+1) ∧
     amplitude α j ≤ realScale α t ∧ realScale α t ≤ amplitude α (j+1) := by

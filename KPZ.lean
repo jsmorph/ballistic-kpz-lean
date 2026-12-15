@@ -14,6 +14,7 @@ public import KPZ.ClockPath.Theorem
 public import KPZ.CurrentDerivatives.Theorem
 public import KPZ.Delay.Uniform.Theorem
 public import KPZ.EndpointMoments.Theorem
+public import KPZ.GapMove.Theorem
 public import KPZ.Horizon.Monotone
 public import KPZ.Horizon.Theorem
 public import KPZ.InteriorDifferentiability
@@ -29,9 +30,13 @@ public import KPZ.RegularLoss.Standard
 public import KPZ.Response.LateMerger
 public import KPZ.Response.MarkedChange
 public import KPZ.Response.Unfavorable.Envelope
+public import KPZ.ScaleContact.Theorem
 public import KPZ.Separation.Factors
+public import KPZ.SlabGraph.Theorem
 public import KPZ.StationaryLimit.Theorem
 public import KPZ.StationaryTests.Theorem
+public import KPZ.StripMoments.Theorem
 public import KPZ.ThreeJump.Formal
 public import KPZ.Transition.Output
+public import KPZ.Unpinned.Comparison
 public import KPZ.Unpinned.Theorem

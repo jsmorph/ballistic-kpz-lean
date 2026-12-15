@@ -90,6 +90,27 @@ theorem regular (hδ : 0 ≤ δ) (hg : 0 < g₀) (hg' : g₀ ≤ 1/10)
   exact (abs_sub_le _ _ _).trans ((add_le_add h₂
     ((abs_sub_le _ _ _).trans (add_le_add h₃ h₁))).trans_eq (by ring))
 
+theorem regular_of_marginals [IsProbabilityMeasure μ]
+    (hL : Marginal μ (base σ P τ M) (Icc (-M-2) z) univ (2*ε))
+    (hR : Marginal μ (base σ Q₀ τ M) univ (Icc (z+g₀) (M+2)) ε)
+    (h : Normalized σ P) (h' : Normalized σ Q₀)
+    (hg : 0 < g₀) (hg' : g₀ ≤ 1/10) (hδ : 0 ≤ δ)
+    (hi : Except (σ : Measure Line) ε (Osc (M+2) g₀ δ))
+    (hl : Except (base σ P τ M) ε (Tracks (-(M+2)) (M+2) δ))
+    (hr : Except (base σ Q₀ τ M) ε (Tracks (-(M+2)) (M+2) δ))
+    (hz : z ∈ positions M g₀) :
+    Except μ (10*ε) (Regular M g₀ δ) := by
+  have h₁ := hR.input (source_osc h' τ (-M-2) hi).1
+  have h₂ := hL.output (source_osc h τ (-M-2) hi).2
+  have h₃ := hL.tracks Subset.rfl (subset_univ _)
+    (hl.imp (Q := Tracks (-M-2) z δ) (fun _ hw =>
+      hw.mono (by linarith) (by linarith [hz.2]) le_rfl))
+  have h₄ := hR.tracks (subset_univ _) Subset.rfl
+    (hr.imp (Q := Tracks (z + g₀) (M+2) δ)
+      (fun _ hw => hw.mono (by linarith [hz.1]) le_rfl le_rfl))
+  refine (((h₁.and h₂).and (h₃.and h₄)).mono (le_of_eq (by ring))).imp
+    (fun w hw => Jump.regular hδ hg hg' hz hw.1.1 hw.1.2 hw.2.1 hw.2.2)
+
 theorem Slide.regular (Γ : Slide (base σ P τ M) (base σ Q₀ τ M) M g₀ ε)
     (h : Normalized σ P) (h' : Normalized σ Q₀)
     (hM : 1 ≤ M) (hg : 0 < g₀) (hg' : g₀ ≤ 1/10) (hδ : 0 ≤ δ)
@@ -98,17 +119,8 @@ theorem Slide.regular (Γ : Slide (base σ P τ M) (base σ Q₀ τ M) M g₀ ε
     (hr : Except (base σ Q₀ τ M) ε (Tracks (-(M+2)) (M+2) δ))
     (hj : i ≤ count M g₀) :
     Except (Γ.law i) (10*ε) (Regular M g₀ δ) := by
-  have hz := location_mem hM hg hj
-  have h₁ := (Γ.right i hj).input (source_osc h' τ (-M-2) hi).1
-  have h₂ := (Γ.left i hj).output (source_osc h τ (-M-2) hi).2
-  have h₃ := (Γ.left i hj).tracks Subset.rfl (subset_univ _)
-    (hl.imp (Q := Tracks (-M-2) (location M g₀ i) δ) (fun _ hw =>
-      hw.mono (by linarith) (by linarith [hz.2]) le_rfl))
-  have h₄ := (Γ.right i hj).tracks (subset_univ _) Subset.rfl
-    (hr.imp (Q := Tracks (location M g₀ i + g₀) (M+2) δ)
-      (fun _ hw => hw.mono (by linarith [hz.1]) le_rfl le_rfl))
-  refine (((h₁.and h₂).and (h₃.and h₄)).mono (le_of_eq (by ring))).imp
-    (fun w hw => Jump.regular hδ hg hg' hz hw.1.1 hw.1.2 hw.2.1 hw.2.2)
+  exact regular_of_marginals (Γ.left i hj) (Γ.right i hj) h h' hg hg' hδ hi hl hr
+    (location_mem hM hg hj)
 
 end
 end KPZ.Jump

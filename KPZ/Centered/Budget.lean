@@ -68,43 +68,41 @@ private theorem ramp_test (a M : ℝ) (hf : Measurable F) : UnitTest (ramp a M �
 
 variable [DecidableEq ι]
 
+def DrawBudget (F : (ι → X) → ℝ) (E : ι → Set (Draw ι X)) (M : ℝ) : Prop :=
+  ∀ w, ∃ d : ι → ℝ, (∑ i, d i ^ 2) ≤ M^2 ∧
+    ∀ i, w ∉ E i → F (pick {i} w) - F (pick ∅ w) ≤ d i
+
 private theorem increase_bound (a : ℝ) (hM : 0 < M) (hf : Measurable F)
-    (hg : Budget F G M) (w : Draw ι X) :
+    {E : ι → Set (Draw ι X)} (hg : DrawBudget F E M) (w : Draw ι X) :
     (∑ i, increase (ramp a M ∘ F) i w) ≤
       (window F a M).indicator 1 (pick ∅ w) / 16 +
-      ∑ i : ι, (Gᶜ.indicator 1 (pick ∅ w) + Gᶜ.indicator 1 (pick {i} w)) := by
-  have hn (x : ι → X) : (0 : ℝ) ≤ Gᶜ.indicator 1 x :=
-    Set.indicator_nonneg (fun _ _ => zero_le_one) _
+      ∑ i : ι, (E i).indicator 1 w := by
   have hw := Set.indicator_nonneg (s := window F a M)
     (f := (1 : (ι → X) → ℝ)) (fun _ _ => zero_le_one) (pick ∅ w)
-  by_cases h : pick ∅ w ∈ G
-  case neg =>
-    apply le_add_of_nonneg_of_le (div_nonneg hw (by norm_num))
-    apply Finset.sum_le_sum
-    intro i _
-    rw [Set.indicator_of_mem (Set.mem_compl h)]
-    exact ((ramp_test a M hf).increase_le i w).trans (le_add_of_nonneg_right (hn _))
-  obtain ⟨d,h₁,h₂⟩ := hg _ h
+  obtain ⟨d,h₁,h₂⟩ := hg w
   let c := (window F a M).indicator (1 : (ι → X) → ℝ) (pick ∅ w)
   have hc : 0 ≤ c := hw
   have h₃ (i : ι) : increase (ramp a M ∘ F) i w ≤
-      c * d i ^ 2 / (4*M)^2 + (Gᶜ.indicator 1 (pick ∅ w) + Gᶜ.indicator 1 (pick {i} w)) := by
-    by_cases hi : pick {i} w ∈ G
-    case neg =>
-      rw [Set.indicator_of_mem (Set.mem_compl hi)]
+      c * d i ^ 2 / (4*M)^2 + ((E i).indicator 1 w) := by
+    by_cases hi : w ∈ E i
+    · rw [Set.indicator_of_mem hi,Pi.one_apply]
       exact ((ramp_test a M hf).increase_le i w).trans
-        (le_add_of_nonneg_of_le (by positivity) (le_add_of_nonneg_left (hn _)))
-    apply le_add_of_le_of_nonneg _ (add_nonneg (hn _) (hn _))
-    have hd : 0 ≤ d i := by simpa using h₂ i _ h (fun _ _ => rfl)
+        (le_add_of_nonneg_left (by positivity))
+    rw [Set.indicator_of_notMem hi,add_zero]
+    have hy := h₂ i hi
+    rcases le_or_gt (ramp a M (F (pick {i} w))) (ramp a M (F (pick ∅ w))) with he|he
+    · rw [increase,Function.comp_apply,Function.comp_apply,
+        max_eq_right (sub_nonpos.mpr he),sq,zero_mul]
+      positivity
+    have hd : 0 ≤ d i := by
+      by_contra! ht
+      have hu := ramp_step (a := a) hM le_rfl (hy.trans ht.le)
+      rw [zero_div] at hu
+      exact (not_lt.mpr ((le_max_left _ _).trans hu)) (sub_pos.mpr he)
     have hm : d i ≤ M := by
       have hu := (Finset.single_le_sum (f := fun j => d j ^ 2)
         (fun j _ => sq_nonneg (d j)) (Finset.mem_univ i)).trans h₁
       nlinarith
-    have hy := h₂ i _ hi (by intro j hj; simp [pick,hj])
-    rcases le_or_gt (ramp a M (F (pick {i} w))) (ramp a M (F (pick ∅ w))) with he|he
-    · simp only [increase,Function.comp_apply,max_eq_right (sub_nonpos.mpr he)]
-      rw [sq,zero_mul]
-      positivity
     have he' : c = 1 := Set.indicator_of_mem
       (show pick ∅ w ∈ window F a M from ramp_window hM (hy.trans hm) he) _
     rw [he',one_mul,← div_pow]
@@ -118,33 +116,58 @@ private theorem increase_bound (a : ℝ) (hM : 0 < M) (hf : Measurable F)
 
 variable (μ : ι → Measure X) [∀ i, IsProbabilityMeasure (μ i)]
 
-theorem Budget.separate (hg : Budget F G M) (hG : MeasurableSet G)
+theorem DrawBudget.separate {E : ι → Set (Draw ι X)} (hg : DrawBudget F E M)
+    (hE : ∀ i, MeasurableSet (E i))
     (hM : 0 < M) (hf : Measurable F) (a : ℝ) :
     (Measure.pi μ).real {x | F x ≤ a} * (Measure.pi μ).real {x | a+4*M ≤ F x} ≤
     (Measure.pi μ).real (window F a M) / 8 +
-      4 * Fintype.card ι * (Measure.pi μ).real Gᶜ := by
+      2 * ∑ i, (pairs μ).real (E i) := by
   have ht := ramp_test a M hf
   apply (ht.resampling μ (measurableSet_le hf measurable_const)
     (measurableSet_le measurable_const hf) (fun _ h => ramp_low hM h)
     (fun _ h => ramp_high hM h)).trans
   have hw : MeasurableSet (window F a M) :=
     (measurableSet_lt measurable_const hf).inter (measurableSet_lt hf measurable_const)
-  have hin (A : Set (ι → X)) (hA : MeasurableSet A) (S : Finset ι) :
-      Integrable (fun w => A.indicator (1 : (ι → X) → ℝ) (pick S w)) (pairs μ) :=
-    (pick_law μ S).integrable_comp_of_integrable ((integrable_const (1:ℝ)).indicator hA)
-  have hev (A : Set (ι → X)) (hA : MeasurableSet A) (S : Finset ι) :
-      ∫ w, A.indicator 1 (pick S w) ∂pairs μ = (Measure.pi μ).real A := by
-    rw [integral_pick μ S (measurable_one.indicator hA),integral_indicator_one hA]
-  have hd (i : ι) := (hin Gᶜ hG.compl ∅).add (hin Gᶜ hG.compl {i})
-  have ha := (hin _ hw ∅).div_const 16
+  have ha : Integrable (fun w => (window F a M).indicator 1 (pick ∅ w)/(16:ℝ)) (pairs μ) :=
+    ((pick_law μ ∅).integrable_comp_of_integrable
+      ((integrable_const (1:ℝ)).indicator hw)).div_const 16
+  have hd (i : ι) : Integrable ((E i).indicator (1 : Draw ι X → ℝ)) (pairs μ) :=
+    (integrable_const (1:ℝ)).indicator (hE i)
   have hb := integrable_finsetSum Finset.univ (fun i _ => hd i)
   have hincr := integrable_finsetSum Finset.univ (fun i _ => ht.int_increase μ i)
   apply (mul_le_mul_of_nonneg_left (integral_mono hincr (ha.add hb)
     (increase_bound a hM hf hg)) (show (0:ℝ) ≤ 2 by norm_num)).trans
-  rw [integral_add' ha hb,integral_div,hev _ hw,integral_finsetSum _ (fun i _ => hd i)]
-  simp only [integral_add' (hin Gᶜ hG.compl ∅) (hin Gᶜ hG.compl _),
-    hev _ hG.compl,Finset.sum_const,Finset.card_univ,nsmul_eq_mul]
+  have hev : ∫ w, (window F a M).indicator 1 (pick ∅ w) ∂pairs μ =
+      (Measure.pi μ).real (window F a M) := by
+    rw [integral_pick μ ∅ (measurable_one.indicator hw),integral_indicator_one hw]
+  rw [integral_add' ha hb,integral_div,integral_finsetSum _ (fun i _ => hd i)]
+  simp only [hev,integral_indicator_one (hE _)]
   exact le_of_eq (by ring)
+
+theorem Budget.separate (hg : Budget F G M) (hG : MeasurableSet G)
+    (hM : 0 < M) (hf : Measurable F) (a : ℝ) :
+    (Measure.pi μ).real {x | F x ≤ a} * (Measure.pi μ).real {x | a+4*M ≤ F x} ≤
+    (Measure.pi μ).real (window F a M) / 8 +
+      4 * Fintype.card ι * (Measure.pi μ).real Gᶜ := by
+  let E := fun i : ι => (pick ∅ ⁻¹' Gᶜ) ∪ (pick {i} ⁻¹' Gᶜ)
+  have hb : DrawBudget F E M := by
+    intro w
+    by_cases h : pick ∅ w ∈ G
+    · obtain ⟨d,h₁,h₂⟩ := hg _ h
+      refine ⟨d,h₁,fun i hi => h₂ i _ ?_ (fun j hj => by simp [pick,hj])⟩
+      exact by_contra fun he => hi (Or.inr he)
+    exact ⟨fun _ => 0,by simpa using sq_nonneg M,fun _ hi => (hi (Or.inl h)).elim⟩
+  have hm (i : ι) : MeasurableSet (E i) :=
+    ((pick_law μ ∅).measurable hG.compl).union ((pick_law μ {i}).measurable hG.compl)
+  have he (i : ι) : (pairs μ).real (E i) ≤ 2*(Measure.pi μ).real Gᶜ := by
+    apply (measureReal_union_le _ _).trans
+    rw [(pick_law μ ∅).measureReal_preimage hG.compl.nullMeasurableSet,
+      (pick_law μ {i}).measureReal_preimage hG.compl.nullMeasurableSet,two_mul]
+  apply (hb.separate μ hm hM hf a).trans
+  apply add_le_add le_rfl
+  apply (mul_le_mul_of_nonneg_left (Finset.sum_le_sum (fun i _ => he i)) zero_le_two).trans_eq
+  rw [Finset.sum_const,Finset.card_univ,nsmul_eq_mul]
+  ring
 
 end
 end KPZ.Centered

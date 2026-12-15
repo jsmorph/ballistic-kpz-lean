@@ -66,23 +66,20 @@ private theorem iterate_tail {p : ℕ → ℝ} {e : ℝ} (he : 0 ≤ e) (h₀ : 
 variable {ι X : Type*} [Fintype ι] [MeasurableSpace X] {F : (ι → X) → ℝ} {G : Set (ι → X)}
   {M : ℝ} (μ : ι → Measure X) [∀ i, IsProbabilityMeasure (μ i)]
 
-theorem Budget.median (hg : Budget F G M) (hG : MeasurableSet G)
-    (hM : 0 < M) (hf : Measurable F) (hi : Integrable F (Measure.pi μ)) :
-    ∃ m : ℝ, ∀ k : ℕ, (Measure.pi μ).real {x | (5*k+1)*M < |F x-m|} ≤
-      2 * exp (-(k:ℝ)/2) + 32 * Fintype.card ι * (Measure.pi μ).real Gᶜ := by
-  classical
+theorem median_tail {m e : ℝ} (hM : 0 < M) (he : 0 ≤ e)
+    (hm : 1/2 ≤ (Measure.pi μ).real {x | F x ≤ m+M})
+    (hₘ : 1/2 ≤ (Measure.pi μ).real {x | m-M ≤ F x})
+    (hsep : ∀ a, (Measure.pi μ).real {x | F x ≤ a} * (Measure.pi μ).real {x | a+4*M ≤ F x} ≤
+      (Measure.pi μ).real (window F a M) / 8 + 4*e) (k : ℕ) :
+    (Measure.pi μ).real {x | (5*k+1)*M < |F x-m|} ≤ 2*exp (-(k:ℝ)/2) + 32*e := by
   let ν := Measure.pi μ
-  let e := (Fintype.card ι:ℝ) * ν.real Gᶜ
-  have he : 0 ≤ e := by unfold e; positivity
-  obtain ⟨m,hm,hₘ⟩ := median_interval hf hi hM
   let r (n : ℕ) := (5*(n:ℝ)+1)*M
   have hp (n : ℕ) : M ≤ r n := by unfold r; nlinarith [Nat.cast_nonneg (α := ℝ) n]
   have hs (n : ℕ) : r (n+1) = r n + 5*M := by unfold r; push_cast; ring
-  refine ⟨m,fun k => ?_⟩
   have h₁ : ν.real {x | m+r k ≤ F x} ≤ exp (-(k:ℝ)/2) + 16*e := by
     refine iterate_tail (p := fun n => ν.real {x | m+r n ≤ F x}) he measureReal_le_one ?_ k
     intro n
-    have h := hg.separate μ hG hM hf (m+r n+M)
+    have h := hsep (m+r n+M)
     rw [show m+r n+M+4*M = m+r (n+1) by rw [hs]; ring] at h
     have hl : 1/2 ≤ ν.real {x | F x ≤ m+r n+M} :=
       hm.trans (measureReal_mono (fun x hx => by
@@ -96,12 +93,12 @@ theorem Budget.median (hg : Budget F G M) (hG : MeasurableSet G)
         linarith)
     have hu := mul_le_mul_of_nonneg_right hl
       (measureReal_nonneg (μ := ν) (s := {x | m+r (n+1) ≤ F x}))
-    unfold e ν at *
+    unfold ν at *
     linarith only [h,hu,hw]
   have h₂ : ν.real {x | F x ≤ m-r k} ≤ exp (-(k:ℝ)/2) + 16*e := by
     refine iterate_tail (p := fun n => ν.real {x | F x ≤ m-r n}) he measureReal_le_one ?_ k
     intro n
-    have h := hg.separate μ hG hM hf (m-r (n+1))
+    have h := hsep (m-r (n+1))
     have hl : 1/2 ≤ ν.real {x | m-r (n+1)+4*M ≤ F x} :=
       hₘ.trans (measureReal_mono (fun x hx => by
         change m-M ≤ F x at hx
@@ -114,7 +111,7 @@ theorem Budget.median (hg : Budget F G M) (hG : MeasurableSet G)
         linarith [hs n])
     have hu := mul_le_mul_of_nonneg_left hl
       (measureReal_nonneg (μ := ν) (s := {x | F x ≤ m-r (n+1)}))
-    unfold e ν at *
+    unfold ν at *
     linarith only [h,hu,hw]
   apply le_trans _ ((show ν.real ({x | m+r k ≤ F x} ∪ {x | F x ≤ m-r k}) ≤ _
     from measureReal_union_le _ _).trans ((add_le_add h₁ h₂).trans (le_of_eq ?_)))
@@ -124,8 +121,23 @@ theorem Budget.median (hg : Budget F G M) (hG : MeasurableSet G)
     rcases lt_abs.mp hx with h|h
     · left; change _ ≤ F x; linarith
     right; change F x ≤ _; linarith
-  unfold e ν
   ring
+
+theorem Budget.median (hg : Budget F G M) (hG : MeasurableSet G)
+    (hM : 0 < M) (hf : Measurable F) (hi : Integrable F (Measure.pi μ)) :
+    ∃ m : ℝ, ∀ k : ℕ, (Measure.pi μ).real {x | (5*k+1)*M < |F x-m|} ≤
+      2 * exp (-(k:ℝ)/2) + 32 * Fintype.card ι * (Measure.pi μ).real Gᶜ := by
+  classical
+  let e := (Fintype.card ι:ℝ) * (Measure.pi μ).real Gᶜ
+  have he : 0 ≤ e := by unfold e; positivity
+  obtain ⟨m,hm,hₘ⟩ := median_interval hf hi hM
+  refine ⟨m,fun k => ?_⟩
+  have hs := median_tail μ hM he hm hₘ (fun a => by
+    unfold e
+    rw [← mul_assoc 4]
+    exact hg.separate μ hG hM hf a) k
+  unfold e at hs
+  rwa [← mul_assoc 32] at hs
 
 end
 end KPZ.Centered

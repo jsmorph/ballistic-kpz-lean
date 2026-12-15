@@ -75,19 +75,23 @@ def Free (B : Box) (ω : Sample n) :=
   ∀ x ∈ B, Decision (20*n) x (slab 0 n ω)
 
 theorem free_prob (hR : 0 ≤ R) :
-    ∀ᶠ n : ℕ in atTop, ∀ B : Box, B ⊆ band 0 (R*n) →
-      (grid 1 n).real {ω | ¬Free B ω} ≤ exp (-(n:ℝ)/2) := by
+    ∀ᶠ n : ℕ in atTop, ∀ τ : ℝ≥0, τ ≤ 1 → ∀ B : Box, B ⊆ band 0 (R*n) →
+      (grid τ n).real {ω | ¬Free B ω} ≤ exp (-(n:ℝ)/2) := by
   filter_upwards [polynomial_decay (a := 1) zero_lt_one (d := 1/2) (by norm_num)
-    (2*R+1) 1 0,eventually_ge_atTop 1] with n he hn B hB
+    (2*R+1) 1 0,eventually_ge_atTop 1] with n he hn τ hτ B hB
   rw [pow_one,rpow_one,pow_zero,div_one] at he
   have hn' : 1 ≤ (n:ℝ) := by exact_mod_cast hn
-  have hslab : MeasurePreserving (slab 0 n) (grid 1 n) (clocks n) := by
-    simpa only [Nat.sub_zero] using slab_law (Nat.zero_le n) le_rfl
+  have hslab : MeasurePreserving (slab 0 n) (grid τ n) (clocks (n*τ)) := by
+    change MeasurePreserving (collapse ∘ part 0 (n-0)) (grid τ n) (clocks (n*τ))
+    simpa only [Nat.sub_zero] using
+      ((collapse_grid τ (n-0)).comp (part_grid τ (show 0+(n-0) ≤ n by omega)))
   let F (x : ℤ) := {ω : Sample n | ¬Decision (20*n) x (slab 0 n ω)}
-  have hF (x : ℤ) : (grid 1 n).real (F x) ≤ exp (-(n:ℝ)) := by
-    have h := (pull_bound hslab _).trans (decision_bound_prob n n x)
-    rw [NNReal.coe_natCast,show 10*((n:ℝ)+n)=20*n by ring] at h
-    exact h
+  have hF (x : ℤ) : (grid τ n).real (F x) ≤ exp (-(n:ℝ)) := by
+    apply le_trans _ ((pull_bound hslab _).trans (decision_bound_prob (n*τ) n x))
+    refine measureReal_mono (fun ω hw hd => hw fun B => (hd B).trans ?_) (measure_ne_top _ _)
+    rw [NNReal.coe_mul,NNReal.coe_natCast]
+    have hτ' : (τ:ℝ) ≤ 1 := by exact_mod_cast hτ
+    linarith only [mul_le_of_le_one_right (Nat.cast_nonneg n) hτ']
   have hc : (B.card:ℝ) ≤ (2*R+1)*n := by
     refine (Nat.cast_le.mpr (Finset.card_le_card hB)).trans ?_
     exact (card_band 0 (mul_nonneg hR (Nat.cast_nonneg _))).trans (by linarith)
@@ -106,15 +110,15 @@ theorem free_prob (hR : 0 ≤ R) :
     _ ≤ _ := mul_le_of_le_one_left (exp_pos _).le he
 
 theorem restrict_passage (hR : 0 ≤ R) :
-    ∀ᶠ n : ℕ in atTop, ∀ B : Box, B ⊆ band 0 (R*n) → ∀ U : Set ℤ, ∀ r : ℝ,
-      (grid 1 n).real {ω | ¬Crossing (region R n) ω B U r} ≤
-        (grid 1 n).real {ω | ¬Passage ω B U r} + exp (-(n:ℝ)/2) := by
-  filter_upwards [free_prob hR] with n he B hB U r
-  refine le_trans (b := (grid 1 n).real ({ω | ¬Passage ω B U r} ∪ {ω | ¬Free B ω})) ?_
-    ((measureReal_union_le _ _).trans (add_le_add le_rfl (he B hB)))
+    ∀ᶠ n : ℕ in atTop, ∀ τ : ℝ≥0, τ ≤ 1 → ∀ B : Box, B ⊆ band 0 (R*n) → ∀ U : Set ℤ, ∀ r : ℝ,
+      (grid τ n).real {ω | ¬Crossing (region R n) ω B U r} ≤
+        (grid τ n).real {ω | ¬Passage ω B U r} + exp (-(n:ℝ)/2) := by
+  filter_upwards [free_prob hR] with n he τ hτ B hB U r
+  refine le_trans (b := (grid τ n).real ({ω | ¬Passage ω B U r} ∪ {ω | ¬Free B ω})) ?_
+    ((measureReal_union_le _ _).trans (add_le_add le_rfl (he τ hτ B hB)))
   apply ENNReal.toReal_mono (measure_ne_top _ _)
   apply measure_mono_ae
-  filter_upwards [coherent_ae 1 n] with ω hc hω
+  filter_upwards [coherent_ae τ n] with ω hc hω
   by_cases hp : Passage ω B U r
   · refine Or.inr fun hf => ?_
     obtain ⟨D,P,ht,hx,hy,hl⟩ := hp

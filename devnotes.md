@@ -355,6 +355,14 @@ For [Lemma 17.3](KPZ/Baseline/Theorem.lean), choose the first level whose mean h
 
 The [box bounds](KPZ/BoxBounds/Maximum.lean) in Lemma 17.5 compare all pairs of endpoints with a finite set of outer pairs.  The [oscillation estimate](KPZ/BoxBounds/Continuity.lean) in Proposition 17.6 bounds the probability on a compact interval by $(2R+3)^2/n$ at a suitable mesh size for each $n$.
 
+[Proposition 17.7](KPZ/SlabGraph/Theorem.lean) uses the [confined graph](KPZ/SlabGraph/Graph.lean) with the zero-score option in each slab.  The later estimate $\beta(s)=O(s^{1/3})$ and the profile lower bound $a_s\ge s^{0.45}$ give a power saving in the [one-slab comparison](KPZ/SlabGraph/Deviation.lean).  [Resampling](KPZ/SlabGraph/Separation.lean) gives the moment bound for every translate.  The variance divided by the number of slabs tends to zero uniformly in that number and the averaging parameter.
+
+### Barrier moments and confined returns
+
+For [Lemma 18.2](KPZ/StripMoments/Theorem.lean) use $n=\lceil t\rceil$ steps of duration $t/n$.  The [change of law](KPZ/StripMoments/Comparison.lean) applies to the exceptional event for the local shape estimates.  Its dependence on the strip location affects the minimum duration.  The [moment constant](KPZ/StripMoments/Norm.lean) depends only on the success probability and the order.  Rounding a real interval inward to lattice sites can lose two units of width.
+
+[Proposition 18.5](KPZ/ScaleContact/Theorem.lean) follows from the upper growth of $\beta$ and Lemma 19.7.  The [envelope ratio](KPZ/ScaleContact/Ratio.lean) is at most $C\sqrt{t/s}$.  At any dyadic time with $a_s\le A\beta(s)$ the favorable event gives a return at time $s$ inside a band of radius $R W_s$ with cost at most $-a_s$.
+
 ## Pressure
 
 The stopping searches in `PressureBlocks.attach` apply to countable sets of sites and integer times.  If each prescribed starting and finishing connection has probability at least 1/2, their addition reduces the probability of a passage by at most a factor of four, with the thresholds added.
@@ -893,6 +901,8 @@ In [§§33–35 of the draft](https://github.com/jameshstephens/ballistic-kpz/bl
 Integrating the vertical offset against Lebesgue measure gives a [stationary measure](KPZ/Unpinned/Lift.lean) on unpinned profiles.  The [reverse minimum and adjoint](KPZ/Unpinned/Theorem.lean) describe time reversal on this measure.  The [reverse jump identity](KPZ/Unpinned/Current.lean) uses the signed reverse gain.
 
 For the two drift parameters on either side of the origin, [the derivative estimates](KPZ/CurrentDerivatives/Theorem.lean) cover every current moment in both time directions.  At time $h$ the order-$k$ derivative of the $m$th moment is bounded by $C h^{(m+k)/3}$ for bounded drifts and times.  Restricting the optimization to radius $R h^{2/3}$ incurs an error bounded by the same expression times $\exp(-cR^c)$.  [Convergence of the derivatives](KPZ/CurrentDerivatives/Convergence.lean) follows by summing the differences between successive windows.
+
+[Lemma 34.1 and Proposition 36.1](KPZ/Unpinned/Comparison.lean) now take arbitrary convergent subsequences.  The [operator comparison](KPZ/Unpinned/Equality.lean) uses equality of the transition laws on Brownian inputs.  [Proposition 35.2 and Lemma 35.3](KPZ/GapMove/Theorem.lean) give errors bounded by any prescribed power of $h$ on intervals growing at any prescribed polynomial rate.  The estimate holds for every version of each conditional input kernel.  For $g=h^{3/5}$ the uniform spatial error is at most $3\sqrt g\log^2(1/h)$ outside the exceptional event.
 
 ## Spatial limits in Theorems 32.1 and 33.1
 

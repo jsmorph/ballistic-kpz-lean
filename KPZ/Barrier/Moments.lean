@@ -15,11 +15,12 @@ open Real Calibration Response
 
 theorem norm_capped {p : ℝ≥0∞} {d C : ℝ} (hp : 1 ≤ p) (hp' : p ≠ ∞)
     (hd : 0 < d) (hC : 10 ≤ C) :
-    ∃ (K : ℝ) (M : ℕ), 0 < K ∧ ∀ (n : ℕ) (f : Sample n → ℝ) (r : ℝ),
+    ∃ (K : ℝ) (M : ℕ), 0 < K ∧ ∀ {Ω : Type} [MeasurableSpace Ω]
+      (μ : Measure Ω) [IsProbabilityMeasure μ] (n : ℕ) (f : Ω → ℝ) (r : ℝ),
       1 ≤ r → Measurable f → (∀ ω, |f ω| ≤ speed*n) →
-      (∀ u : ℝ, 1 ≤ u → (grid 1 n).real {ω | C*u*r < |f ω|} ≤
+      (∀ u : ℝ, 1 ≤ u → μ.real {ω | C*u*r < |f ω|} ≤
         exp (-d*u) + 3/(n:ℝ)^M) →
-      NormBound (grid 1 n) f p (K*r) := by
+      NormBound μ f p (K*r) := by
   obtain ⟨m,hm⟩ := exists_nat_gt (max 0 p.toReal)
   have hm₀ : 0 < m := by exact_mod_cast (le_max_left _ _).trans_lt hm
   have hm' : 1*p.toReal ≤ m := by rw [one_mul]; exact (le_max_right _ _).trans hm.le
@@ -28,7 +29,7 @@ theorem norm_capped {p : ℝ≥0∞} {d C : ℝ} (hp : 1 ≤ p) (hp' : p ≠ ∞
   have hS := shellSum_pos
   have hC' : 0 < C := by linarith
   refine ⟨(1+2^m*(A+3)*shellSum)^p.toReal⁻¹*C,m+2,by positivity,?_⟩
-  intro n f r hr hf hb ht
+  intro Ω _ μ _ n f r hr hf hb ht
   have hr' := zero_lt_one.trans_le hr
   rw [mul_assoc]
   apply norm_of_tail hp hp' hm₀ hm' (mul_pos hC' hr') (by positivity : 0 < A+3) hf
@@ -66,7 +67,7 @@ theorem signed_barrier (h : 0 < loss (1/4)) {p : ℝ≥0∞} (hp : 1 ≤ p) (hp'
   intro a ha
   filter_upwards [ht q hq hq' a ha M,eventually_ge_atTop 1] with n ht hn' r hr S U hS hs hf
   have hr' := (one_le_rpow (show 1 ≤ (n:ℝ) by exact_mod_cast hn') ha.le).trans hr
-  apply hn _ _ _ hr' (cost_measurable S U) _ (ht r hr S U hS hs hf)
+  apply hn (grid 1 n) n _ _ hr' (cost_measurable S U) _ (ht r hr S U hS hs hf)
   intro ω
   rw [abs_of_nonneg (show 0 ≤ cost S U ω from capped_nonneg _ _)]
   exact capped_upper _ _
@@ -85,7 +86,7 @@ theorem signed_barrier_strip (h : 0 < loss (1/4)) {p : ℝ≥0∞} (hp : 1 ≤ p
   filter_upwards [ht q hq hq' a ha M,eventually_ge_atTop 1] with
     n ht hn' r hr D S U l v hz hw hD hS hs hf
   have hr' := (one_le_rpow (show 1 ≤ (n:ℝ) by exact_mod_cast hn') ha.le).trans hr
-  apply hn _ _ _ hr' (stripCost_measurable D S U)
+  apply hn (grid 1 n) n _ _ hr' (stripCost_measurable D S U)
   · intro ω
     rw [abs_of_nonneg (show 0 ≤ stripCost D S U ω from capped_nonneg _ _)]
     exact capped_upper _ _

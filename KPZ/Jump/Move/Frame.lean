@@ -20,7 +20,7 @@ open Response (NormBound)
 
 variable {P Q₀ : FieldLaw} {g₀ : ℝ}
 
-def positions (M g : ℝ) := Icc (-M-g) (M+g)
+def positions (M g : ℝ) := Icc (-M-7*g) (M+7*g)
 
 def outside (M g z : ℝ) := Icc (-M) M ∩ {x | x ≤ z-3*g ∨ z+5*g ≤ x}
 
@@ -40,7 +40,7 @@ abbrev Frame (σ : LineLaw) (P Q : FieldLaw) (τ : Time) (M g ε z : ℝ) :=
 structure Ready (σ : LineLaw) (P Q : FieldLaw) (τ : Time) (M g d ε : ℝ) : Prop where
   radius : 1 ≤ M
   gap : 0 < g
-  small : g ≤ 1/10
+  narrow : g ≤ 1/20
   width : 0 < d
   ratio : 2*d ≤ g
   error : 0 ≤ ε
@@ -50,18 +50,20 @@ structure Ready (σ : LineLaw) (P Q : FieldLaw) (τ : Time) (M g d ε : ℝ) : P
   reverse : FreshBound σ Q τ d (2*M+4) ε
   frame : ∀ z ∈ positions M g, Nonempty (Frame σ P Q τ M g ε z)
 
-theorem ready (h : Normalized σ P) (h' : Normalized σ Q₀)
+theorem Ready.small (h : Ready σ P Q₀ τ M g₀ d ε) : g₀ ≤ 1/10 :=
+  h.narrow.trans (by norm_num)
+
+theorem ready_poly (h : Normalized σ P) (h' : Normalized σ Q₀)
     (hs : Spatial.OutputBound σ P) (hs' : Spatial.OutputBound σ Q₀)
-    (ha : Flat.Adjoint σ Q₀) (N : ℕ) :
-    ∀ᶠ t : ℝ in atTop, ∀ τ : Time, AtScale t τ → ∀ M : ℝ, 1 ≤ M → M ≤ t →
+    (ha : Flat.Adjoint σ Q₀) (L N : ℕ) :
+    ∀ᶠ t : ℝ in atTop, ∀ τ : Time, AtScale t τ → ∀ M : ℝ, 1 ≤ M → 2*M+4 ≤ t^L →
       Ready σ P Q₀ τ M (buffer t) (short t) (1/t^N) := by
-  filter_upwards [fresh_bound h hs 2 N,fresh_bound h' hs' 2 N,cut_rate h h' hs hs' 2 N,
-    eventually_ge_atTop (10:ℝ)] with t h₁ h₂ h₃ ht τ hτ M hM hM'
+  filter_upwards [fresh_bound h hs L N,fresh_bound h' hs' L N,cut_rate h h' hs hs' L N,
+    eventually_ge_atTop (20:ℝ)] with t h₁ h₂ h₃ ht τ hτ M hM he
   have ht' : 2 ≤ t := by linarith
   have ht₀ : 0 < t := by linarith
-  have he : 2*M+4 ≤ t^2 := by nlinarith
   have hg := buffer_pos ht₀
-  have hg' : buffer t ≤ 1/10 := one_div_le_one_div_of_le (by norm_num)
+  have hg' : buffer t ≤ 1/20 := one_div_le_one_div_of_le (by norm_num)
     (ht.trans (le_self_pow₀ (by linarith) (by decide)))
   refine ⟨hM,hg,hg',short_pos ht₀,buffer_short ht',by positivity,h.brownian,ha,
     (fun a b c e ha hb hc he' => h₁ τ hτ a b c e ha hb (hc.trans he) (he'.trans he)),
@@ -69,7 +71,16 @@ theorem ready (h : Normalized σ P) (h' : Normalized σ Q₀)
   rintro z ⟨hl,hr⟩
   apply Interpolation.exists_of_near (measurable_cut _ _ _ _)
   exact h₃ τ hτ _ _ _ _ (by linarith only [hl,hg']) (by ring) (by linarith only [hr,hg'])
-    (by linarith only [hl,he])
+    (by linarith only [hl,he,hg'])
+
+theorem ready (h : Normalized σ P) (h' : Normalized σ Q₀)
+    (hs : Spatial.OutputBound σ P) (hs' : Spatial.OutputBound σ Q₀)
+    (ha : Flat.Adjoint σ Q₀) (N : ℕ) :
+    ∀ᶠ t : ℝ in atTop, ∀ τ : Time, AtScale t τ → ∀ M : ℝ, 1 ≤ M → M ≤ t →
+      Ready σ P Q₀ τ M (buffer t) (short t) (1/t^N) := by
+  filter_upwards [ready_poly h h' hs hs' ha 2 N,eventually_ge_atTop (10:ℝ)]
+    with t hr ht τ hτ M hM hM'
+  exact hr τ hτ M hM (by nlinarith)
 
 namespace Ready
 
@@ -80,7 +91,7 @@ theorem forward_mean (h : Ready σ P Q₀ τ M g₀ d ε) (hz : z ∈ positions 
       ∫ w, ∫ F, φ (w.1,newLeft τ d (-M-1) (z-3*g₀) (w,F),portion (z+5*g₀) (M+1) w.2)
         ∂(P : Measure Passage) ∂base σ Q₀ τ M| ≤ ε+ε := by
   have h₁ := h.gap
-  have h₂ := h.small
+  have h₂ := h.narrow
   have h₃ := h.width
   have h₄ := h.ratio
   obtain ⟨hl,hr⟩ := hz
@@ -100,7 +111,7 @@ theorem reverse_mean (h : Ready σ P Q₀ τ M g₀ d ε) (hz : z ∈ positions 
       ∫ w, ∫ F, φ (w.2,portion (-M-1) (z-3*g₀) w.1,newRight τ d (z+5*g₀) (M+1) (w,F))
         ∂(Q₀ : Measure Passage) ∂base σ P τ M| ≤ ε+(ε+ε) := by
   have h₁ := h.gap
-  have h₂ := h.small
+  have h₂ := h.narrow
   have h₃ := h.width
   have h₄ := h.ratio
   obtain ⟨hl,hr⟩ := hz

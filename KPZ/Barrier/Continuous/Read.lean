@@ -85,9 +85,9 @@ theorem Steps.read (h : Steps D ω a) (hc : Coherent ω)
     (hp : Itinerary (a n) x y p) (hx : x ∈ S) (hy : y ∈ U) (hd : y ∈ D)
     (hu : ∀ i j : ℕ, i ≤ j → j ≤ n →
       speed*((j:ℝ)-i) - (earned p (a j).length - earned p (a i).length) ≤ r) :
-    Passage ω S U r := by
+    Crossing D ω S U r := by
   obtain ⟨z,h₀,h₁,hD,hr⟩ := h.record hc le_rfl hp hd
-  refine ⟨D,⟨z,fun i => speed*i - earned p (a i).length⟩,
+  refine ⟨⟨z,fun i => speed*i - earned p (a i).length⟩,
     ⟨hD,?_⟩,by simpa only [h₀],by simpa only [h₁],?_⟩
   · intro i
     obtain ⟨k,hk,he⟩ := hr i i.isLt
@@ -133,6 +133,7 @@ theorem to_grid (ht : (t:ℝ) ≤ n) (hn : (n:ℝ) ≤ t+1) (r : ℝ) (S U : Set
   filter_upwards [unit_steps hn,(rows_law n zero_lt_one).quasiMeasurePreserving.ae
     (coherent_ae 1 n)] with ξ hs hc h
   obtain ⟨D,p,⟨x,hx,y,hy,hd,hp⟩,hu⟩ := h
+  refine ⟨D,?_⟩
   refine (hs D).read (x := x) (y := y) (p := p) hc ?_ hx hy hd ?_
   · simpa only [stop,min_eq_right ht] using hp
   intro i j hij hj

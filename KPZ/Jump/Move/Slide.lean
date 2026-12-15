@@ -61,10 +61,15 @@ theorem location_end (hM : 1 ≤ M) (hg : 0 < g₀) :
   push_cast
   constructor <;> linarith
 
-theorem location_mem (hM : 1 ≤ M) (hg : 0 < g₀) (hi : i ≤ count M g₀) :
-    location M g₀ i ∈ positions M g₀ := by
+theorem location_range (hM : 1 ≤ M) (hg : 0 < g₀) (hi : i ≤ count M g₀) :
+    location M g₀ i ∈ Icc (-M-g₀) (M+g₀) := by
   refine ⟨le_add_of_nonneg_right (by positivity),le_trans ?_ (location_end hM hg).2⟩
   exact add_le_add le_rfl (mul_le_mul_of_nonneg_right (by exact_mod_cast hi) hg.le)
+
+theorem location_mem (hM : 1 ≤ M) (hg : 0 < g₀) (hi : i ≤ count M g₀) :
+    location M g₀ i ∈ positions M g₀ := by
+  obtain ⟨hl,hr⟩ := location_range hM hg hi
+  exact ⟨by linarith,by linarith⟩
 
 structure Slide (μ μ' : Measure Duo) (M g ε : ℝ) where
   law : ℕ → Measure Duo

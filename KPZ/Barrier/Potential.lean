@@ -131,11 +131,11 @@ theorem Uniform.return_source (h : Uniform Z L e c ω) (hb : Bounds Z L e c b r)
 def exceeds (Z : Zone) (S : Box) (U : Set ℤ) (B : ℝ) (ω : Sample n) :=
   B < speed*n ∧ ¬Success Z ω S U B
 
-theorem bound_of_shape (hb : Bounds Z L e c (k*(2*r)) r) (hr : 2*speed ≤ r)
+theorem bound_of_shape {τ : ℝ≥0} (hb : Bounds Z L e c (k*(2*r)) r) (hr : 2*speed ≤ r)
     (hS : S.Nonempty) (hs : S ⊆ Z.domain)
-    {p δ : ℝ} (hp : p < 1) (hd : (grid 1 n).real {ω | ¬Uniform Z L e c ω} ≤ δ)
-    (hf : (grid 1 n).real {ω | ¬Success Z ω S U r} ≤ p) :
-    (grid 1 n).real {ω | exceeds Z S U (speed*L+k*(2*r)) ω} ≤ p^k + δ/(1-p) + δ := by
+    {p δ : ℝ} (hp : p < 1) (hd : (grid τ n).real {ω | ¬Uniform Z L e c ω} ≤ δ)
+    (hf : (grid τ n).real {ω | ¬Success Z ω S U r} ≤ p) :
+    (grid τ n).real {ω | exceeds Z S U (speed*L+k*(2*r)) ω} ≤ p^k + δ/(1-p) + δ := by
   rcases le_or_gt L n with hn|hn
   · apply le_trans _ (barrier (G := {ω | Uniform Z L e c ω}) hr (entry_source c)
       (fun _ h => Uniform.nearby h hb hS) hd hf hp

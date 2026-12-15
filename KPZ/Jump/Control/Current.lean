@@ -41,40 +41,50 @@ theorem via_law {Ω Ξ : Type*} [MeasurableSpace Ω] [MeasurableSpace Ξ]
   rw [← h.measureReal_preimage hm.compl.nullMeasurableSet]
   exact he
 
-theorem current_control (h : Normalized σ ν) (N : ℕ) :
-    ∀ᶠ u : ℝ in atTop, ∀ τ : Time, AtScale (u^4) τ → ∀ M : ℝ, 0 ≤ M → M ≤ u+2 →
-      ∀ l : ℝ, Except (source σ ν τ l) (1/u^N) (Tracks (-M) M (fluct u)) := by
-  obtain ⟨C,p,hC,_,he⟩ := h.bounds 2 1
-  filter_upwards [union_rate p hC 80 N,eventually_ge_atTop (1:ℝ)] with u hu hu' τ hτ M hM hM' l
-  have hu₀ := zero_lt_one.trans_le hu'
-  have ht := hτ.small (one_le_pow₀ hu')
-  obtain ⟨v,hv,hw,hv'⟩ := hu
+theorem current_cover (h : Normalized σ ν) :
+    ∃ C p : ℝ, 1 ≤ C ∧ 1 ≤ p ∧ ∀ τ : Time, τ.val ≤ 1 → ∀ v : ℝ, 1 ≤ v →
+      ∀ M l : ℝ, Except (source σ ν τ l)
+        (count M (canonicalWidth τ)*(C*exp (-v)))
+        (Tracks (-M) M (C*v^p*canonicalHeight τ)) := by
+  obtain ⟨C,p,hC,hp,he⟩ := h.bounds 2 1
+  refine ⟨C,p,hC,hp,fun τ ht v hv M l => ?_⟩
   let d := canonicalWidth τ
   have hd := canonicalWidth_pos τ
-  have hw' : C*v^p*canonicalHeight τ ≤ fluct u := by
-    refine (mul_le_mul_of_nonneg_right hw (canonicalHeight_pos τ).le).trans ?_
-    rw [hτ.short_height hu₀,fluct]
-    field_simp
-    exact one_le_pow₀ hu'
   have hi := all_except (S := Finset.range (count M d))
     (P := fun (i : ℕ) (w : Pair) => ∀ y : ℝ, |y-(-M+i*d)| ≤ d →
-      |Profiles.evolve τ w y - w.1 y| ≤ fluct u) (C := C*exp (-v))
+      |Profiles.evolve τ w y - w.1 y| ≤ C*v^p*canonicalHeight τ) (C := C*exp (-v))
     (μ := (σ.prod ν : Measure Pair)) (by
       intro i _
       apply (he τ ht (-M+i*d) v hv).imp
       intro w hw y hy
-      simpa [addDrift] using (hw 0 zero_lip y hy).change.trans hw')
+      simpa [addDrift] using (hw 0 zero_lip y hy).change)
   rw [Finset.card_range] at hi
-  have hj : (count M d:ℝ) * (C*exp (-v)) ≤ 1/u^N := by
-    rw [show d = 1/u^80 from hτ.short_width hu₀]
-    exact hv' M hM hM'
   apply via_law (source_law _ _ _ _) (closed_tracks _ _ _).measurableSet
-  apply (hi.mono hj).imp
+  apply hi.imp
   intro w hw
   rw [Function.comp_apply,tracks_anchor]
   intro y hy
   obtain ⟨i,hi,hl,hr⟩ := grid_cover hd (abs_le.mpr hy)
   exact hw i hi y (abs_le.mpr ⟨by unfold d;linarith,by unfold d;linarith⟩)
+
+theorem current_control (h : Normalized σ ν) (N : ℕ) :
+    ∀ᶠ u : ℝ in atTop, ∀ τ : Time, AtScale (u^4) τ → ∀ M : ℝ, 0 ≤ M → M ≤ u+2 →
+      ∀ l : ℝ, Except (source σ ν τ l) (1/u^N) (Tracks (-M) M (fluct u)) := by
+  obtain ⟨C,p,hC,_,he⟩ := current_cover h
+  filter_upwards [union_rate p hC 80 N,eventually_ge_atTop (1:ℝ)] with u hu hu' τ hτ M hM hM' l
+  have hu₀ := zero_lt_one.trans_le hu'
+  have ht := hτ.small (one_le_pow₀ hu')
+  obtain ⟨v,hv,hw,hv'⟩ := hu
+  let d := canonicalWidth τ
+  have hw' : C*v^p*canonicalHeight τ ≤ fluct u := by
+    refine (mul_le_mul_of_nonneg_right hw (canonicalHeight_pos τ).le).trans ?_
+    rw [hτ.short_height hu₀,fluct]
+    field_simp
+    exact one_le_pow₀ hu'
+  have hj : (count M d:ℝ) * (C*exp (-v)) ≤ 1/u^N := by
+    rw [show d = 1/u^80 from hτ.short_width hu₀]
+    exact hv' M hM hM'
+  exact ((he τ ht v hv M l).mono hj).imp fun _ h => h.mono le_rfl le_rfl hw'
 
 theorem source_osc (h : Normalized σ ν) (τ : Time) (l : ℝ)
     (he : Except (σ : Measure Line) ε (Osc M d δ)) :

@@ -77,7 +77,7 @@ theorem center_mem (hM : 1 ≤ M) (g : ℝ) (i : ℕ) :
 
 theorem center_close {g : ℝ} (hM : 1 ≤ M) (hg : 0 < g) (hi : i ≤ count M g) :
     |center M g i-location M g i| ≤ g := by
-  obtain ⟨hl,hr⟩ := location_mem hM hg hi
+  obtain ⟨hl,hr⟩ := location_range hM hg hi
   unfold center clamp
   rcases le_total (location M g i) (-M) with h|h
   · rw [max_eq_right h,min_eq_left (by linarith : -M ≤ M)]

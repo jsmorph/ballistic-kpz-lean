@@ -35,7 +35,10 @@ private def targets : Array Name :=
     `KPZ.Baseline.linear, `KPZ.Baseline.lemma_17_3, `KPZ.BoxBounds.saving, `KPZ.BoxBounds.rapid, `KPZ.BoxBounds.exponential, `KPZ.BoxBounds.clear,
     `KPZ.BoxBounds.continuity,
     `KPZ.Response.lemma_19_7, `KPZ.Response.lemma_19_7_envelope,
-    `KPZ.CurrentDerivatives.derivatives]
+    `KPZ.CurrentDerivatives.derivatives,
+    `KPZ.Barrier.RealTime.strip_minimum, `KPZ.Barrier.RealTime.lemma_18_2, `KPZ.Centered.DrawBudget.separate, `KPZ.GapMove.proposition_35_2, `KPZ.GapMove.lemma_35_3, `KPZ.GapMove.reference,
+    `KPZ.Unpinned.lemma_34_1, `KPZ.Unpinned.proposition_36_1, `KPZ.Unpinned.subsequential, `KPZ.Fields.Contact.proposition_18_5,
+    `KPZ.SlabGraph.slab, `KPZ.SlabGraph.gain_limit]
 
 private def dependencies (env : Kernel.Environment) : IO (Std.HashMap Name ConstantInfo) := do
   let mut todo := targets

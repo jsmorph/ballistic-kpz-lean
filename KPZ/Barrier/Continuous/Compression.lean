@@ -17,7 +17,7 @@ variable {t τ : ℝ≥0} {n : ℕ} {S U : Set ℤ} {ω : Sample n}
 
 def budget (R : ℝ) := 2*(R+20)+1
 
-private theorem bound (hR : 0 ≤ R) (hn : 1 ≤ n) (hτ : τ ≤ 1)
+theorem region_bound (hR : 0 ≤ R) (hn : 1 ≤ n) (hτ : τ ≤ 1)
     (h : (n:ℝ) ≤ n*(τ:ℝ)+1) :
     Compression.cost (fun _ : Fin n => region R n) (fun _ => τ) (fun _ => 1) ≤ budget R := by
   have hn' : 1 ≤ (n:ℝ) := by exact_mod_cast hn
@@ -55,7 +55,7 @@ theorem change_law (hR : 0 ≤ R) (hn : 1 ≤ n) (hτ : τ ≤ 1)
   refine (pow_le_pow_left₀ measureReal_nonneg hs _).trans ?_
   refine (Compression.comparison D (fun _ => τ)
     (t := fun _ => 1) (fun _ => zero_lt_one) F).trans ?_
-  exact mul_le_mul_of_nonneg_right (exp_le_exp.mpr (bound hR hn hτ h)) measureReal_nonneg
+  exact mul_le_mul_of_nonneg_right (exp_le_exp.mpr (region_bound hR hn hτ h)) measureReal_nonneg
 
 theorem compression (hR : 0 ≤ R) :
     ∀ᶠ n : ℕ in atTop, ∀ τ : ℝ≥0, τ ≤ 1 → (n:ℝ) ≤ n*(τ:ℝ)+1 →
@@ -64,7 +64,7 @@ theorem compression (hR : 0 ≤ R) :
           exp (budget R) * ((grid 1 n).real {ω | ¬Passage ω B U r} + exp (-(n:ℝ)/2)) := by
   filter_upwards [restrict_passage hR,eventually_ge_atTop 1] with n he hn τ hτ h B hB U r
   exact (change_law hR hn hτ h B U r).trans
-    (mul_le_mul_of_nonneg_left (he B hB U r) (exp_pos _).le)
+    (mul_le_mul_of_nonneg_left (he 1 le_rfl B hB U r) (exp_pos _).le)
 
 end
 
