@@ -56,24 +56,25 @@ open Flat (readLine readLine_embedding)
 variable {σ : LineLaw} {Q : FieldLaw} {τ : Time} {p : ℝ}
 
 theorem joint_of_coordinates {u : ℕ → Ω → State} {v : Ω → Pair}
+    {κ : ℕ → ℕ} (hκ : Tendsto κ atTop atTop)
     (hm : ∀ n, Measurable (u n))
-    (hu : ∀ᶠ n in atTop, MeasurePreserving (u n) μ (process (rate p n)))
+    (hu : ∀ᶠ n in atTop, MeasurePreserving (u n) μ (process (rate p (κ n))))
     (hv : MeasurePreserving v μ (σ.prod Q : Measure Pair))
-    (hi : ∀ᵐ w ∂μ, Tendsto (fun n => (observe τ.val n (u n w)).1) atTop
+    (hi : ∀ᵐ w ∂μ, Tendsto (fun n => (observe τ.val (κ n) (u n w)).1) atTop
       (𝓝 (limitPair τ p (v w)).1))
-    (ho : ∀ q, TendstoInMeasure μ (fun n w => (observe τ.val n (u n w)).2 q)
+    (ho : ∀ q, TendstoInMeasure μ (fun n w => (observe τ.val (κ n) (u n w)).2 q)
       atTop (fun w => (limitPair τ p (v w)).2 q)) :
     Joint σ Q τ p := by
-  refine ⟨fun n => (measurable_observe _ _).aemeasurable,
+  refine ⟨κ,hκ,fun n => (measurable_observe _ _).aemeasurable,
     (measurable_limitPair _ _).aemeasurable,?_⟩
   apply tendsto_of_subseq_tendsto
   intro a ha
-  obtain ⟨k,hk,ht⟩ := diagonal (X := fun n w => (observe τ.val (a n) (u (a n) w)).2)
+  obtain ⟨k,hk,ht⟩ := diagonal (X := fun n w => (observe τ.val (κ (a n)) (u (a n) w)).2)
     (Y := fun w => (limitPair τ p (v w)).2) (μ := μ) (fun q => (ho q).comp ha)
   refine ⟨k,?_⟩
   have hb := ha.comp hk.tendsto_atTop
   have he := tendstoInDistribution_of_ae_tendsto (l := atTop) (μ' := μ)
-    (fun n => ((measurable_observe τ.val (a (k n))).comp (hm _)).aemeasurable)
+    (fun n => ((measurable_observe τ.val (κ (a (k n)))).comp (hm _)).aemeasurable)
     (((measurable_limitPair τ p).comp hv.measurable).aemeasurable)
     (by filter_upwards [hi,ht] with w hw hz using (hw.comp hb).prodMk_nhds hz)
   have hl := he.tendsto

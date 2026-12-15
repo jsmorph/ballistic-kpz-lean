@@ -15,12 +15,12 @@ open LPPDifferentiability
 open Profiles KPZDirectedLandscape Intrinsic Drift Geodesics Set
 
 variable {x : Row} {f : Line} {τ : Time} {p y M : ℝ}
-  {F : Passage} {z : ℕ → Environment} {k : ℕ → ℕ}
+  {F : Passage} {z : ℕ → Environment} {k κ : ℕ → ℕ}
 
-def KernelLimit (τ : Time) (z : ℕ → Environment) (F : Passage) :=
+def KernelLimit (τ : Time) (z : ℕ → Environment) (F : Passage) (κ : ℕ → ℕ) :=
   ∀ (y : ℚ) (k : ℕ → ℕ) (i : ℕ → ℤ) (r : ℝ), Tendsto k atTop atTop →
-    Tendsto (fun j => position (k j) (i j)) atTop (𝓝 r) →
-    Tendsto (fun j => kernel τ.val y (k j) (z (k j)) (i j)) atTop
+    Tendsto (fun j => position (κ (k j)) (i j)) atTop (𝓝 r) →
+    Tendsto (fun j => kernel τ.val y (κ (k j)) (z (κ (k j))) (i j)) atTop
       (𝓝 (fieldAt F 0 τ.val τ.property r y))
 
 def trial (p : ℝ) (n : ℕ) (x : Row) (f : Line) (z : ℕ → Environment) : State :=
@@ -39,12 +39,12 @@ theorem bid_max (p h y : ℝ) (x : Row) (f : Line) (z : ℕ → Environment) (n 
     ∃ i ∈ starts h y n, valueAt p h y x f z n = bid p h y x f z n i :=
   kernel_attained (trial p n x f z) h y n
 
-theorem bid_limit (hx : Regular x) (hf : f 0 = 0) (hz : KernelLimit τ z F)
+theorem bid_limit (hx : Regular x) (hf : f 0 = 0) (hκ : Tendsto κ atTop atTop) (hz : KernelLimit τ z F κ)
     (p : ℝ) (y : ℚ) {i : ℕ → ℤ} {r : ℝ} (hk : Tendsto k atTop atTop)
-    (hi : Tendsto (fun j => position (k j) (i j)) atTop (𝓝 r)) :
-    Tendsto (fun j => bid p τ.val y x f z (k j) (i j)) atTop
+    (hi : Tendsto (fun j => position (κ (k j)) (i j)) atTop (𝓝 r)) :
+    Tendsto (fun j => bid p τ.val y x f z (κ (k j)) (i j)) atTop
       (𝓝 (offer τ (addDrift (linearDrift p) (f,F)) y r)) := by
-  have ht := hx.input_limit p f (j := i) hk hi
+  have ht := hx.input_limit p f (j := i) (hκ.comp hk) hi
   rw [hf,sub_zero] at ht
   exact ht.add (hz y k i r hk hi)
 
@@ -63,33 +63,33 @@ theorem bid_local (hx : Regular x) (hf : Sublinear f) {g : Line} (hg : Sublinear
   exact he.trans (add_le_add_right (max_le_max (bid_le (x := x) (f := g) (z := z) (p := p+1) hi)
     (bid_le (x := x) (f := g) (z := z) (p := p-1) hi)) B)
 
-theorem bid_compact (hx : Regular x) (hf : f 0 = 0) (hz : KernelLimit τ z F)
+theorem bid_compact (hx : Regular x) (hf : f 0 = 0) (hκ : Tendsto κ atTop atTop) (hz : KernelLimit τ z F κ)
     (hl : localized τ (addDrift (linearDrift p) (f,F))) (y : ℚ)
     (R : ℝ) {ε : ℝ} (hε : 0 < ε) :
-    ∀ᶠ n in atTop, ∀ i, |position n i| ≤ R →
-      bid p τ.val y x f z n i < Profiles.evolve τ (addDrift (linearDrift p) (f,F)) y + ε := by
+    ∀ᶠ n in atTop, ∀ i, |position (κ n) i| ≤ R →
+      bid p τ.val y x f z (κ n) i < Profiles.evolve τ (addDrift (linearDrift p) (f,F)) y + ε := by
   by_contra hh
   rw [not_eventually] at hh
   obtain ⟨k,hk,he⟩ := extraction_of_frequently_atTop hh
   push Not at he
   choose i hi h using he
   obtain ⟨r,_,v,hv,ht⟩ := (isCompact_Icc (a := -R) (b := R)).tendsto_subseq
-    (x := fun n => position (k n) (i n)) (fun n => abs_le.mp (hi n))
-  have hs := bid_limit hx hf hz p y (i := i ∘ v) (k := k ∘ v)
+    (x := fun n => position (κ (k n)) (i n)) (fun n => abs_le.mp (hi n))
+  have hs := bid_limit hx hf hκ hz p y (i := i ∘ v) (k := k ∘ v)
     (hk.comp hv).tendsto_atTop ht
   have hu := (hl.maximizes y).2 (mem_range_self r)
   obtain ⟨n,hn⟩ := (hs.eventually_lt_const (lt_add_of_le_of_pos hu hε)).exists
   exact hn.not_ge (h (v n))
 
-theorem bid_lower (hx : Regular x) (hf : f 0 = 0) (hz : KernelLimit τ z F)
+theorem bid_lower (hx : Regular x) (hf : f 0 = 0) (hκ : Tendsto κ atTop atTop) (hz : KernelLimit τ z F κ)
     (hl : localized τ (addDrift (linearDrift p) (f,F))) (y : ℚ)
     {ε : ℝ} (hε : 0 < ε) :
     ∀ᶠ n in atTop, Profiles.evolve τ (addDrift (linearDrift p) (f,F)) y - ε <
-      valueAt p τ.val y x f z n := by
+      valueAt p τ.val y x f z (κ n) := by
   obtain ⟨r,hr⟩ := (hl.maximizes y).1
-  have ht := bid_limit hx hf hz p y (k := id) (i := site r) tendsto_id (site_limit r)
+  have ht := bid_limit hx hf hκ hz p y (k := id) (i := site r ∘ κ) tendsto_id ((site_limit r).comp hκ)
   rw [hr] at ht
-  filter_upwards [reachable τ.property y r,ht.eventually_const_lt (sub_lt_self _ hε)]
+  filter_upwards [hκ.eventually (reachable τ.property y r),ht.eventually_const_lt (sub_lt_self _ hε)]
     with n hn h using h.trans_le (bid_le (x := x) (f := f) (z := z) (p := p) hn)
 
 def excess (p h y : ℝ) (x : Row) (f : Line) (z : ℕ → Environment) (n : ℕ) :=
@@ -99,25 +99,25 @@ def total (p h y : ℝ) (x : Row) (f : Line) (z : ℕ → Environment) (n : ℕ)
   excess (p+1) h y x f z n + excess (p-1) h y x f z n
 
 theorem eventually_close (hx : Regular x) (hf : f 0 = 0) (hs : Sublinear f)
-    {g : Line} (hg : Sublinear g) (hz : KernelLimit τ z F)
+    {g : Line} (hg : Sublinear g) (hκ : Tendsto κ atTop atTop) (hz : KernelLimit τ z F κ)
     (hl : localized τ (addDrift (linearDrift p) (f,F))) (y : ℚ)
     (M : ℝ) {ε : ℝ} (hε : 0 < ε) :
-    ∀ᶠ n in atTop, total p τ.val y x g z n ≤ M →
-      dist (valueAt p τ.val y x f z n)
+    ∀ᶠ n in atTop, total p τ.val y x g z (κ n) ≤ M →
+      dist (valueAt p τ.val y x f z (κ n))
         (Profiles.evolve τ (addDrift (linearDrift p) (f,F)) y) < ε := by
   obtain ⟨B,_,hb⟩ := bid_local hx hs hg τ.val p y z
   let A := Profiles.evolve τ (addDrift (linearDrift p) (f,F)) y - ε
-  filter_upwards [hb,bid_compact hx hf hz hl y (2*(B+M-A)) hε,bid_lower hx hf hz hl y hε]
+  filter_upwards [hκ.eventually hb,bid_compact hx hf hκ hz hl y (2*(B+M-A)) hε,bid_lower hx hf hκ hz hl y hε]
     with n hu hc hd he
-  obtain ⟨i,hi,hi'⟩ := bid_max p τ.val y x f z n
-  have hm : max (valueAt (p+1) τ.val y x g z n) (valueAt (p-1) τ.val y x g z n) ≤ M := by
+  obtain ⟨i,hi,hi'⟩ := bid_max p τ.val y x f z (κ n)
+  have hm : max (valueAt (p+1) τ.val y x g z (κ n)) (valueAt (p-1) τ.val y x g z (κ n)) ≤ M := by
     refine le_trans ?_ he
     unfold total excess
     exact max_le ((le_max_left _ _).trans (le_add_of_nonneg_right (le_max_right _ _)))
       ((le_max_left _ _).trans (le_add_of_nonneg_left (le_max_right _ _)))
   have hb := hu i hi
   rw [← hi'] at hb
-  have hr : |position n i| ≤ 2*(B+M-A) := by
+  have hr : |position (κ n) i| ≤ 2*(B+M-A) := by
     unfold A
     linarith only [hb,hm,hd]
   have ht := hi'.trans_lt (hc i hr)

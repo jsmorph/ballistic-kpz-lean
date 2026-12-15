@@ -16,7 +16,7 @@ open LPPDifferentiability Reference Set
 variable {i j k l : ℤ} {n m r s t : ℕ} {a b c d p q u v x y h A B C D K M R : ℝ}
   {z z' : Environment}
 open Profiles KPZDirectedLandscape Intrinsic Geodesics Drift Spatial Comparison.Endpoint
-variable {Q : FieldLaw} {τ : Time} {γ : ProbabilityMeasure Realization} {ι : Type} [Fintype ι]
+variable {Q : FieldLaw} {τ : Time} {γ : ProbabilityMeasure Realization} {κ : ℕ → ℕ} {ι : Type} [Fintype ι]
 variable {lft rgt : ι → ℝ} {L ε δ : ℝ}
 
 def segment (a b L : ℝ) := Icc (a-L) (b+L)
@@ -79,16 +79,17 @@ omit [Fintype ι] in
 @[fun_prop] theorem measurable_project : Measurable (project (ι := ι)) := by
   unfold project;fun_prop
 
-theorem discrete_convergence (h : Coupled Q τ γ) (x : ℝ) (y : ℚ)
+theorem discrete_convergence (h : Coupled Q τ γ κ) (x : ℝ) (y : ℚ)
     (hε : 0 < ε) (hδ : 0 < δ) :
     ∀ᶠ n in atTop, Except (γ : Measure Realization) δ (fun v =>
-        |discrete τ n x y v - fieldAt v.2 0 τ.val τ.property x y| < ε) := by
+        |discrete τ (κ n) x y v - fieldAt v.2 0 τ.val τ.property x y| < ε) := by
   have hm (n : ℕ) : Measurable (discrete τ n x y) :=
     (continuous_kernel _ _ _ _).measurable.comp ((measurable_pi_apply n).comp measurable_fst)
-  have ht : TendstoInMeasure (γ : Measure Realization) (fun n => discrete τ n x y)
+  have ht : TendstoInMeasure (γ : Measure Realization) (fun n => discrete τ (κ n) x y)
       atTop (fun v => fieldAt v.2 0 τ.val τ.property x y) :=
-    tendstoInMeasure_of_tendsto_ae (fun n => (hm n).aestronglyMeasurable)
-      (h.limit.mono (fun _ hv => hv y id (site x) x tendsto_id (site_limit x)))
+    tendstoInMeasure_of_tendsto_ae (fun n => (hm (κ n)).aestronglyMeasurable)
+      (h.limit.mono (fun _ hv => hv y id (site x ∘ κ) x tendsto_id
+        ((site_limit x).comp h.diverges)))
   filter_upwards [(tendstoInMeasure_iff_measureReal_dist.mp ht ε hε).eventually_lt_const hδ]
     with n hn
   simpa only [Comparison.Endpoint.Except,not_lt,Real.dist_eq] using hn.le

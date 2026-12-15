@@ -31,8 +31,9 @@ def limitPair (τ : Time) (p : ℝ) :=
     ((Flat.measurable_along _).comp (continuous_addDrift _).measurable)
 
 def Joint (σ : LineLaw) (Q : FieldLaw) (τ : Time) (p : ℝ) :=
-  TendstoInDistribution (observe τ.val) atTop (limitPair τ p)
-    (fun n => process (rate p n)) (σ.prod Q : Measure Pair)
+  ∃ κ : ℕ → ℕ, Tendsto κ atTop atTop ∧
+    TendstoInDistribution (fun n => observe τ.val (κ n)) atTop (limitPair τ p)
+      (fun n => process (rate p (κ n))) (σ.prod Q : Measure Pair)
 
 theorem Joint.identity (h : Joint σ Q τ p) {E : Type}
     [TopologicalSpace E] [MeasurableSpace E] [BorelSpace E] [T2Space (ProbabilityMeasure E)]
@@ -41,11 +42,12 @@ theorem Joint.identity (h : Joint σ Q τ p) {E : Type}
       (process (rate p n)) (process (rate p n))) :
     IdentDistrib (f ∘ limitPair τ p) (g ∘ limitPair τ p)
       (σ.prod Q : Measure Pair) (σ.prod Q) := by
+  obtain ⟨κ,_,h⟩ := h
   have h₁ := h.continuous_comp hf
   have h₂ := h.continuous_comp hg
   refine ⟨h₁.aemeasurable_limit,h₂.aemeasurable_limit,?_⟩
   have heq := tendsto_nhds_unique_of_eventuallyEq h₁.tendsto h₂.tendsto
-    (Eventually.of_forall fun n => Subtype.ext (he n).map_eq)
+    (Eventually.of_forall fun n => Subtype.ext (he (κ n)).map_eq)
   exact congrArg Subtype.val heq
 
 theorem Joint.stationary (h : Joint σ Q τ p) :

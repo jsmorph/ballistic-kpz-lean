@@ -32,7 +32,7 @@ theorem reference {μ : ProbabilityMeasure ℝ} (hQ : Laws.Limit Q)
   have hq := quadratic_shape hQ ha
   have hc := coercivity hQ hq
   have hn := normalized hb hs hQ hc hq ha
-  exact ⟨Q,hn,(ReferenceSpatial.kernel ha hq).output hn.bounds,ha.adjoint hb hs hQ hc,hf⟩
+  exact ⟨Q,hn,(ReferenceSpatial.kernel ha).output hn.bounds,ha.adjoint hb hs hQ hc,hf⟩
 
 theorem one_point (h : GOE.MatrixLimit)
     (hl : ∃ ζ : ℝ, 0 < ζ ∧ ζ < 1/2 ∧ Response.LocalExchange ζ)

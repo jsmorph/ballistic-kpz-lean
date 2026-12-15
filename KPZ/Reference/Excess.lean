@@ -16,7 +16,7 @@ open LPPDifferentiability
 open Profiles KPZDirectedLandscape Intrinsic Drift Geodesics Set
 
 variable {σ : LineLaw} {Q : FieldLaw} {τ : Time} {p : ℝ}
-  {γ : ProbabilityMeasure Realization}
+  {γ : ProbabilityMeasure Realization} {κ : ℕ → ℕ}
 
 def gap (τ : Time) (p : ℝ) (y : ℚ) (n : ℕ) (w : Draw) :=
   excess p τ.val y w.1.1 w.1.2 w.2.1 n
@@ -30,7 +30,7 @@ theorem measurable_gap (τ : Time) (p : ℝ) (y : ℚ) (n : ℕ) :
     Measurable (gap τ p y n) :=
   (measurable_value _ _ _ _).sup measurable_const
 
-theorem Coupled.excess_bound (h : Coupled Q τ γ) (hb : Brownian.Law σ 2)
+theorem Coupled.excess_bound (h : Coupled Q τ γ κ) (hb : Brownian.Law σ 2)
     (p : ℝ) (y : ℚ) : BoundedMean (draws σ γ) (gap τ p y) := by
   let U (q : ℝ) := |q*y + τ.val*q^2/4| + 1
   have hp (q : ℝ) : 0 < U q := by unfold U; positivity
@@ -57,7 +57,7 @@ theorem Coupled.excess_bound (h : Coupled Q τ γ) (hb : Brownian.Law σ 2)
   have hg := hh.comp (h.discrete_law hb p hn)
   exact ⟨hg.1,ae_of_all _ fun w => le_max_right _ _,hg.2.trans_le he⟩
 
-theorem Coupled.total_bound (h : Coupled Q τ γ) (hb : Brownian.Law σ 2)
+theorem Coupled.total_bound (h : Coupled Q τ γ κ) (hb : Brownian.Law σ 2)
     (p : ℝ) (y : ℚ) :
     BoundedMean (draws σ γ) (fun n w => total p τ.val y w.1.1 w.1.2 w.2.1 n) :=
   (h.excess_bound hb (p+1) y).add (h.excess_bound hb (p-1) y)

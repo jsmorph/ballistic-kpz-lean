@@ -2,6 +2,7 @@ module
 
 public import KPZ.ReferenceSpatial.Reduction
 public import KPZ.ReferenceSpatial.Confinement
+public import KPZ.ReferenceShape.Scaled
 
 @[expose] public section
 
@@ -13,64 +14,30 @@ noncomputable section
 
 open LPPDifferentiability Reference Set
 
-variable {i j k l : ℤ} {n m r s t : ℕ} {a b c d p q u v x y h A B C D K M R : ℝ}
-  {z z' : Environment}
-open Profiles KPZDirectedLandscape Intrinsic Geodesics Drift Spatial Comparison.Endpoint
-variable {Q : FieldLaw} {τ : Time} {γ : ProbabilityMeasure Realization} {ι : Type} [Fintype ι]
-variable {lft rgt : ι → ℝ} {L ε δ : ℝ}
+open Profiles Drift Comparison.Endpoint ReferenceShape
 
-theorem shape_floor (hq : QuadraticShape Q) :
-    ∃ C p : ℝ, 1 ≤ C ∧ 1 ≤ p ∧ ∀ τ : Time, ∀ u : ℝ, 1 ≤ u →
-      Except (Q : Measure Passage) (C*exp (-u))
-        (fun F => -(C*u^p*canonicalHeight τ) ≤ fieldAt F 0 τ.val τ.property 0 0) := by
-  obtain ⟨C,p,hC,hp,h⟩ := hq 1 zero_lt_one
-  have h₂ : C ≤ C*2^p := le_mul_of_one_le_right (by linarith)
-    (Real.one_le_rpow (by norm_num) (by linarith))
-  refine ⟨C*2^p,p,hC.trans h₂,hp,fun τ u hu => ?_⟩
-  apply ((h τ 0 u hu).mono (mul_le_mul_of_nonneg_right h₂ (exp_pos _).le)).imp
-  intro F hF
-  have hh := (abs_le.mp (hF 0 0 0 (Or.inl rfl))).1
-  simp only [squareCost_apply,sub_self,zero_div,zero_pow (by decide : 2 ≠ 0),mul_zero,
-    abs_zero,zero_add,add_zero] at hh
-  apply le_trans _ hh
-  rw [neg_le_neg_iff,mul_assoc C (2^p),← Real.mul_rpow (by norm_num) (by linarith)]
-  have hl : 0 ≤ log 2 := log_nonneg (by norm_num)
-  have hℓ : log 2 ≤ 2-1 := log_le_sub_one_of_pos (by norm_num)
-  have hv := canonicalHeight_pos τ
-  have h₀ : 0 ≤ C := by linarith
-  have h₁ : 0 ≤ p := by linarith
-  have h₃ : 0 ≤ u := by linarith
-  gcongr
-  linarith
-
-theorem lattice_floor (h : Coupled Q τ γ) (hC : 1 ≤ C) (hp : 1 ≤ p) (hu : 1 ≤ u)
-    (hf : Except (Q : Measure Passage) (C*exp (-u))
-      (fun F => -(C*u^p*canonicalHeight τ) ≤ fieldAt F 0 τ.val τ.property 0 0)) :
-    ∀ᶠ n in atTop, Except field ((C+1)*exp (-u)) (fun z =>
-      -2*((C*u^p)*(2*canonicalHeight τ*n)) ≤
+theorem lattice_floor (τ : Time) {u : ℝ} (hu : 1 ≤ u) :
+    ∀ᶠ n : ℕ in atTop, Except field (36*exp (-u))
+      (fun z => -2*((15000128*u^(2:ℝ))*(2*canonicalHeight τ*n)) ≤
         Reference.point z 0 (2*half τ.val n) (half τ.val n)) := by
+  have hw := canonicalWidth_pos τ
   have ha := canonicalHeight_pos τ
-  filter_upwards [discrete_convergence h 0 0 ha (exp_pos (-u)),eventually_gt_atTop 0]
-    with n hn hn'
-  let P (z : Environment) :=
-    -2*((C*u^p)*(2*canonicalHeight τ*n)) ≤ Reference.point z 0 (2*half τ.val n) (half τ.val n)
-  have hm : MeasurableSet {z | ¬ P z} :=
-    (measurableSet_le measurable_const (continuous_point _ _ _).measurable).compl
-  change field.real {z | ¬ P z} ≤ _
-  rw [← (h.lattice n).measureReal_preimage hm.nullMeasurableSet]
-  change Except (γ : Measure Realization) _ (fun v => P (v.1 n))
-  rw [add_mul,one_mul]
-  apply ((hf.pull h.landscape).and hn).imp
-  rintro v ⟨hv,he⟩
-  have hl := (abs_lt.mp he).1
-  simp only [discrete,Reference.kernel,Rat.cast_zero,site,zero_mul,Int.floor_zero,add_zero] at hl
-  have hb : 1 ≤ C*u^p := one_le_mul_of_one_le_of_one_le hC
-    (Real.one_le_rpow hu (by linarith))
-  unfold P
-  rw [← div_le_div_iff_of_pos_right (show (0:ℝ) < 2*n by positivity)]
-  rw [show -2*(C*u^p*(2*canonicalHeight τ*n))/(2*n) =
-      -2*(C*u^p*canonicalHeight τ) by field_simp]
-  linarith only [hl,hv,mul_le_mul_of_nonneg_right hb ha.le]
+  have he := fixed_interval τ hu 0 (by norm_num : (1:ℝ) ≤ 2)
+    (by rw [abs_zero]; positivity) (by rw [zero_add,abs_of_pos hw]; linarith)
+  filter_upwards [he,eventually_gt_atTop 0] with n hn hp
+  refine hn.imp fun z hz => ?_
+  specialize hz 0 ⟨le_rfl,by linarith⟩
+  have h₀ : charge τ 0 n = 0 := by
+    simp [charge,quadratic,layers,ReferenceShape.terminal,site]
+  rw [h₀,add_zero] at hz
+  have hl := (abs_le.mp hz).1
+  simp only [Reference.kernel,site,zero_mul,Int.floor_zero,add_zero] at hl
+  rw [le_div_iff₀ (by positivity)] at hl
+  rw [rpow_two]
+  unfold slack at hl
+  apply le_trans _ hl
+  linarith only [mul_le_mul_of_nonneg_right (one_le_pow₀ hu (n := 2))
+    (show 0 ≤ canonicalHeight τ*n by positivity),show 0 ≤ canonicalHeight τ*n by positivity]
 
 end
 end KPZ.ReferenceSpatial

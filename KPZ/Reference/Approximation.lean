@@ -19,15 +19,16 @@ variable {σ : LineLaw} {Q : FieldLaw} {τ : Time} {p : ℝ}
 abbrev Realization := (ℕ → Environment) × Passage
 abbrev Draw := (Row × Line) × Realization
 
-structure Coupled (Q : FieldLaw) (τ : Time) (γ : ProbabilityMeasure Realization) : Prop where
+structure Coupled (Q : FieldLaw) (τ : Time) (γ : ProbabilityMeasure Realization) (κ : ℕ → ℕ) : Prop where
+  diverges : Tendsto κ atTop atTop
   lattice : ∀ n, MeasurePreserving (fun v => v.1 n) (γ : Measure Realization) field
   landscape : MeasurePreserving Prod.snd (γ : Measure Realization) Q
-  limit : ∀ᵐ v ∂(γ : Measure Realization), KernelLimit τ v.1 v.2
+  limit : ∀ᵐ v ∂(γ : Measure Realization), KernelLimit τ v.1 v.2 κ
 
 def Approximation (Q : FieldLaw) :=
-  ∀ τ : Time, ∃ γ : ProbabilityMeasure Realization, Coupled Q τ γ
+  ∀ τ : Time, ∃ (γ : ProbabilityMeasure Realization) (κ : ℕ → ℕ), Coupled Q τ γ κ
 
-variable {γ : ProbabilityMeasure Realization}
+variable {γ : ProbabilityMeasure Realization} {κ : ℕ → ℕ}
 
 def draws (σ : LineLaw) (γ : ProbabilityMeasure Realization) : Measure Draw :=
   ((iid (expMeasure 1)).prod (σ : Measure Line)).prod (γ : Measure Realization)
@@ -44,12 +45,12 @@ def limiting (w : Draw) : Pair := (w.1.2,w.2.2)
   ((measurable_sample _ _).comp measurable_fst).prodMk
     ((measurable_pi_apply n).comp (measurable_fst.comp measurable_snd))
 
-theorem Coupled.discrete_law (h : Coupled Q τ γ) (hb : Brownian.Law σ 2) (p : ℝ)
+theorem Coupled.discrete_law (h : Coupled Q τ γ κ) (hb : Brownian.Law σ 2) (p : ℝ)
     {n : ℕ} (hn : 0 < n) :
     MeasurePreserving (discrete p n) (draws σ γ) (process (rate p n)) :=
   (sample_law hb (rate p n) (by positivity : (0:ℝ) < 2*n)).prod (h.lattice n)
 
-theorem Coupled.limiting_law (h : Coupled Q τ γ) (σ : LineLaw) :
+theorem Coupled.limiting_law (h : Coupled Q τ γ κ) (σ : LineLaw) :
     MeasurePreserving limiting (draws σ γ) (σ.prod Q : Measure Pair) :=
   (measurePreserving_snd (μ := iid (expMeasure 1)) (ν := (σ : Measure Line))).prod h.landscape
 

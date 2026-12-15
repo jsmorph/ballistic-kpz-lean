@@ -78,8 +78,11 @@ theorem Approximation.realizes (ha : Approximation Q) (hs : Flat.Growth σ)
     (hn : Normalized σ Q) (hf : FlatLimit μ) :
     Slabs.Realizes Q μ (cubeScale 4)⁻¹ := by
   intro T hT
-  have hv := ha.flat hs hn ⟨T,hT⟩
-  have hu := hf.scaled hT
+  obtain ⟨κ,hκ,hv⟩ := ha.flat hs hn ⟨T,hT⟩
+  have hl := hf.scaled hT
+  have hu : TendstoInDistribution (fun n => scaledFlat T (κ n)) atTop
+      (fun x => (cubeScale 4)⁻¹*cubeScale T*x) (fun _ => field) (μ : Measure ℝ) :=
+    ⟨fun n => hl.forall_aemeasurable _,hl.aemeasurable_limit,hl.tendsto.comp hκ⟩
   exact ⟨hv.aemeasurable_limit,hu.aemeasurable_limit,tendstoInDistribution_unique _ hv hu⟩
 
 end

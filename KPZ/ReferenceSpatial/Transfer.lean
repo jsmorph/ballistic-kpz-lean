@@ -15,10 +15,10 @@ open LPPDifferentiability Reference Set
 variable {i j k l : ℤ} {n m r s t : ℕ} {a b c d p q u v x y h A B C D K M R : ℝ}
   {z z' : Environment}
 open Profiles KPZDirectedLandscape Intrinsic Geodesics Drift Spatial Comparison.Endpoint
-variable {Q : FieldLaw} {τ : Time} {γ : ProbabilityMeasure Realization} {ι : Type} [Fintype ι]
+variable {Q : FieldLaw} {τ : Time} {γ : ProbabilityMeasure Realization} {κ : ℕ → ℕ} {ι : Type} [Fintype ι]
 variable {lft rgt : ι → ℝ} {L ε δ : ℝ}
 
-theorem transfer (hc : Coupled Q τ γ) (hL : 0 < L) (hδ : 0 ≤ δ)
+theorem transfer (hc : Coupled Q τ γ κ) (hL : 0 < L) (hδ : 0 ≤ δ)
     (hm : ∀ᶠ n in atTop, ∃ P : ProbabilityMeasure (Ensemble ι),
       Joint γ P ∧ Except (P : Measure (Ensemble ι)) δ (Match lft rgt L τ n)) :
     ∃ P : ProbabilityMeasure (Family ι),
@@ -26,7 +26,7 @@ theorem transfer (hc : Coupled Q τ γ) (hL : 0 < L) (hδ : 0 ≤ δ)
       MeasurePreserving Prod.snd (P : Measure (Family ι))
         (Measure.pi fun _ => (Q : Measure Passage)) ∧
       Except (P : Measure (Family ι)) δ (Agree lft rgt L τ) := by
-  obtain ⟨N,hN⟩ := eventually_atTop.mp hm
+  obtain ⟨N,hN⟩ := eventually_atTop.mp (hc.diverges.eventually hm)
   choose P h₁ h₂ using fun n : ℕ => hN (n+N) (Nat.le_add_left _ _)
   let S := ProbabilityMeasure.pi fun _ : ι => Q
   obtain ⟨Z,k,hk,hZ,hf,hg⟩ := joint_subsequence

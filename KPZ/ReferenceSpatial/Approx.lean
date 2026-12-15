@@ -15,7 +15,7 @@ open LPPDifferentiability Reference Set
 variable {i j k l : ℤ} {n m r s t : ℕ} {a b c d p q u v x y h A B C D K M R : ℝ}
   {z z' : Environment}
 open Profiles KPZDirectedLandscape Intrinsic Geodesics Drift Spatial Comparison.Endpoint
-variable {Q : FieldLaw} {τ : Time} {γ : ProbabilityMeasure Realization} {ι : Type} [Fintype ι]
+variable {Q : FieldLaw} {τ : Time} {γ : ProbabilityMeasure Realization} {κ : ℕ → ℕ} {ι : Type} [Fintype ι]
 variable {lft rgt : ι → ℝ} {L ε δ : ℝ}
 
 structure Joint (γ : ProbabilityMeasure Realization) (P : ProbabilityMeasure (Ensemble ι)) : Prop where
@@ -29,13 +29,13 @@ theorem Joint.eval (h : Joint γ P) (i : ι) :
     MeasurePreserving (fun w : Ensemble ι => w.2 i) (P : Measure (Ensemble ι)) γ :=
   (measurePreserving_eval (fun _ => (γ : Measure Realization)) i).comp h.snd
 
-theorem Joint.first (h : Joint γ P) (hc : Coupled Q τ γ) :
+theorem Joint.first (h : Joint γ P) (hc : Coupled Q τ γ κ) :
     MeasurePreserving Prod.fst (P.map project : Measure (Family ι)) Q := by
   refine ⟨measurable_fst,?_⟩
   rw [ProbabilityMeasure.toMeasure_map,Measure.map_map measurable_fst measurable_project]
   exact (hc.landscape.comp h.fst).map_eq
 
-theorem Joint.second (h : Joint γ P) (hc : Coupled Q τ γ) :
+theorem Joint.second (h : Joint γ P) (hc : Coupled Q τ γ κ) :
     MeasurePreserving Prod.snd (P.map project : Measure (Family ι))
       (Measure.pi fun _ => (Q : Measure Passage)) := by
   refine ⟨measurable_snd,?_⟩
@@ -57,18 +57,19 @@ theorem Read.approx (r : Read lft rgt L) {w : Ensemble ι}
   exact abs_le.mpr ⟨by linarith only [(abs_lt.mp hf).2,(abs_lt.mp hg).1],
     by linarith only [(abs_lt.mp hf).1,(abs_lt.mp hg).2]⟩
 
-theorem finite_reads (hc : Coupled Q τ γ) (s : Finset (Read lft rgt L)) (hε : 0 < ε) :
+theorem finite_reads (hc : Coupled Q τ γ κ) (s : Finset (Read lft rgt L)) (hε : 0 < ε) :
     ∀ᶠ n in atTop, ∀ P : ProbabilityMeasure (Ensemble ι), Joint γ P →
-      Except (P : Measure (Ensemble ι)) δ (Match lft rgt L τ n) →
+      Except (P : Measure (Ensemble ι)) δ (Match lft rgt L τ (κ n)) →
       Except (P.map project : Measure (Family ι)) (δ+ε)
         (fun v => ∀ r ∈ s, r.agrees τ v) := by
   let d := ε/(2*(s.card+1))
   have hd : 0 < d := by unfold d;positivity
-  have ht : ∀ᶠ n in atTop, ∀ r ∈ s, Except (γ : Measure Realization) d (Close r τ n) :=
+  have ht : ∀ᶠ n in atTop, ∀ r ∈ s, Except (γ : Measure Realization) d (Close r τ (κ n)) :=
     (eventually_all_finset s).mpr fun r _ => discrete_convergence hc r.x r.y r.pos hd
   filter_upwards [ht] with n hn P hp hm
   have h₁ := all_except (μ := (P : Measure (Ensemble ι))) (C := d+d)
-    (P := fun (r : Read lft rgt L) (w : Ensemble ι) => Close r τ n w.1 ∧ Close r τ n (w.2 r.i))
+    (P := fun (r : Read lft rgt L) (w : Ensemble ι) =>
+      Close r τ (κ n) w.1 ∧ Close r τ (κ n) (w.2 r.i))
     (S := s) (fun r hr => ((hn r hr).pull hp.fst).and ((hn r hr).pull (hp.eval r.i)))
   have h₂ : s.card*(d+d) ≤ ε := by
     have he : 2*(s.card+1:ℝ)*d = ε := mul_div_cancel₀ _ (by positivity)

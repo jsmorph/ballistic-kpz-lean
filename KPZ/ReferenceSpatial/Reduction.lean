@@ -15,7 +15,7 @@ open LPPDifferentiability Reference Set
 variable {i j k l : ℤ} {n m r s t : ℕ} {a b c d p q u v x y h A B C D K M R : ℝ}
   {z z' : Environment}
 open Profiles KPZDirectedLandscape Intrinsic Geodesics Drift Spatial Comparison.Endpoint
-variable {Q : FieldLaw} {τ : Time} {γ : ProbabilityMeasure Realization} {ι : Type} [Fintype ι]
+variable {Q : FieldLaw} {τ : Time} {γ : ProbabilityMeasure Realization} {κ : ℕ → ℕ} {ι : Type} [Fintype ι]
 variable {lft rgt : ι → ℝ} {L ε δ : ℝ}
 
 def Diagonal : Prop :=
@@ -23,7 +23,7 @@ def Diagonal : Prop :=
     ∀ᶠ n in atTop, ∀ i : ℤ, Except field (C*exp (-u))
       (Confined i (half τ.val n) (C*u^p*canonicalWidth τ*n^2))
 
-theorem finite (hc : Coupled Q τ γ) (hL : 0 < L) (hδ : 0 ≤ δ)
+theorem finite (hc : Coupled Q τ γ κ) (hL : 0 < L) (hδ : 0 ≤ δ)
     (hB : 0 ≤ B) (hR : L+B+canonicalWidth τ ≤ R*canonicalWidth τ)
     (hd : Separated τ R lft rgt)
     (hw : ∀ᶠ n in atTop, ∀ i : ℤ, Except field δ
@@ -58,7 +58,7 @@ theorem reduction (ha : Approximation Q) (h : Diagonal) : Spatial.KernelBound Q 
   have ha' := zero_lt_one.trans_le hA
   refine ⟨4*C+A+1,max p q,by linarith,hp.trans (le_max_left _ _),?_⟩
   intro τ u M R hu hM hr ι _ a b _ _ hd
-  obtain ⟨γ,hγ⟩ := ha τ
+  obtain ⟨γ,κ,hγ⟩ := ha τ
   have hu' := zero_lt_one.trans_le hu
   have ht := canonicalWidth_pos τ
   have h₁ := Real.rpow_le_rpow_of_exponent_le hu (le_max_left p q)

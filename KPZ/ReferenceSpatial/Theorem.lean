@@ -40,21 +40,17 @@ theorem window (hn : 1 ≤ canonicalHeight τ*n) (hp : 1 ≤ p) (hu : 1 ≤ u) :
   rw [canonicalWidth_sq] at hh hw ⊢
   linarith only [hw,hh]
 
-theorem diagonal (ha : Approximation Q) (hq : QuadraticShape Q) : Diagonal := by
-  obtain ⟨C,p,hC,hp,h⟩ := shape_floor hq
-  refine ⟨8*C+7000,p,by linarith,hp,fun τ u hu => ?_⟩
-  obtain ⟨γ,hγ⟩ := ha τ
+theorem diagonal : Diagonal := by
+  refine ⟨8*15000128+7000,2,by norm_num,by norm_num,fun τ u hu => ?_⟩
   have ht := (tendsto_natCast_atTop_atTop (R := ℝ)).const_mul_atTop (canonicalHeight_pos τ)
-  filter_upwards [lattice_floor hγ hC hp hu (h τ u hu),ht.eventually_ge_atTop 1]
-    with n hs hn i
+  filter_upwards [lattice_floor τ hu,ht.eventually_ge_atTop 1] with n hs hn i
   change 1 ≤ canonicalHeight τ*n at hn
   have he := confinement (by linarith only [hn]) (duration hn) u hs i
-  refine (he.mono ?_).imp fun _ hv => hv.mono (window hn hp hu)
-  rw [← add_mul]
-  exact mul_le_mul_of_nonneg_right (by linarith) (exp_pos _).le
+  refine (he.mono ?_).imp fun _ hv => hv.mono (window hn (by norm_num : (1:ℝ) ≤ 2) hu)
+  linarith only [exp_pos (-u)]
 
-theorem kernel (ha : Approximation Q) (hq : QuadraticShape Q) : Spatial.KernelBound Q :=
-  reduction ha (diagonal ha hq)
+theorem kernel (ha : Approximation Q) : Spatial.KernelBound Q :=
+  reduction ha diagonal
 
 end
 end KPZ.ReferenceSpatial

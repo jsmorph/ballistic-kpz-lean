@@ -29,6 +29,12 @@ theorem BoundedMean.add {U : ℕ → Ω → ℝ} (h : BoundedMean μ Y) (h' : Bo
   exact ⟨hn.1.add hm.1,hn.2.1.and hm.2.1 |>.mono fun _ h => add_nonneg h.1 h.2,
     (integral_add hn.1 hm.1).trans_le (add_le_add hn.2.2 hm.2.2)⟩
 
+omit [IsProbabilityMeasure μ] in
+theorem BoundedMean.comp (h : BoundedMean μ Y) {κ : ℕ → ℕ} (hκ : Tendsto κ atTop atTop) :
+    BoundedMean μ (fun n => Y (κ n)) := by
+  obtain ⟨C,hC,he⟩ := h
+  exact ⟨C,hC,hκ.eventually he⟩
+
 theorem BoundedMean.convergence (hb : BoundedMean μ Y)
     (hx : ∀ n, Measurable (X n)) (hy : ∀ n, Measurable (Y n)) (hz : Measurable Z)
     (h : ∀ᵐ w ∂μ, ∀ M ε : ℝ, 0 < ε → ∀ᶠ n in atTop, Y n w ≤ M →

@@ -1122,3 +1122,12 @@ end
 #print axioms KPZ.ReferenceCompact.moments
 #print axioms KPZ.ReferenceCompact.tight
 #print axioms KPZ.ReferenceCompact.subsequence
+#print axioms KPZ.Encounter.all_cuts
+#print axioms KPZ.Response.Coordinates.Rings.capped
+#print axioms KPZ.Response.Coordinates.Cylinder.levels
+#print axioms KPZ.ReferenceSpatial.lattice_floor
+#print axioms KPZ.ReferenceCompact.Converges.moments
+#print axioms KPZ.ReferenceCompact.Converges.joint
+#print axioms KPZ.ReferenceCompact.Joint.approximation
+#print axioms KPZ.ReferenceCompact.Joint.monge
+#print axioms KPZ.ReferenceCompact.Joint.super
