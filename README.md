@@ -1,6 +1,6 @@
-# [KPZ scaling for ballistic deposition](https://github.com/jameshstephens/ballistic-kpz) in Lean 4.36
+# KPZ scaling for ballistic deposition in Lean 4.36
 
-James Stephens directed the research draft.  [Theorem 1.1](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/kpz.tex#L80-L98) predicts $(h_0(t)-vt)/t^{1/3} \Rightarrow a\xi_1$ with $a>0$, GOE Tracy–Widom law, and convergence of all fixed moments.
+This repository formalizes [Theorem 1.1](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/kpz.tex#L80-L98) of the [research draft](https://github.com/jameshstephens/ballistic-kpz) directed by James Stephens.  For a flat initial surface on the infinite line, the scaled height $(h_0(t)-vt)/t^{1/3}$ converges in distribution and in every fixed moment to $a\xi_1$, where $v,a>0$ and $\xi_1$ has the GOE Tracy–Widom distribution.
 
 The [source register](SOURCES.md) credits the arguments and Lean code used here.  It identifies imported and adapted files, source revisions, and licenses.
 
