@@ -1,6 +1,7 @@
 module
 
 public import KPZ.Intrinsic.Estimates
+public import KPZ.Superlinear.Theorem
 
 @[expose] public section
 
@@ -43,11 +44,11 @@ theorem grid_bound (hp : 1 ≤ p) (h : Bounds D C (ENNReal.ofReal p)) (hC : 0 < 
     (mul_le_mul_of_nonneg_right (le_max_right _ _) (by positivity)) hu.amplitude.le)
   exact le_of_eq (by ring)
 
-theorem Scaled.moments (hu : Scaled W A) (hc : Fields.CenteredTail) (hs : SuperlinearLoss) :
+theorem Scaled.moments (hu : Scaled W A) (hc : Fields.CenteredTail) :
     ∃ α : ℝ, 0 < α ∧ α ≤ 1 ∧ ∀ p : ℝ, 1 ≤ p → GridMoments W A p α := by
   obtain ⟨B,hB,hu⟩ := hu
   obtain ⟨α,R,hα,hα',hR,hr⟩ := short_growth
-  have hh : Hypotheses := ⟨angular_contraction,hc,beta_growth,hs⟩
+  have hh : Hypotheses := ⟨angular_contraction,hc,beta_growth,superlinear_loss⟩
   refine ⟨α,hα,hα',?_⟩
   intro p hp K hk hn
   obtain ⟨D,hD,hd⟩ := uniform_range hk hn B
@@ -62,9 +63,9 @@ theorem Scaled.moments (hu : Scaled W A) (hc : Fields.CenteredTail) (hs : Superl
   exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (le_max_right _ _)
     (by positivity)) (zero_le_one.trans (beta_one_le n))
 
-theorem Scaled.tight (hu : Scaled W A) (hc : Fields.CenteredTail) (hs : SuperlinearLoss) :
+theorem Scaled.tight (hu : Scaled W A) (hc : Fields.CenteredTail) :
     IsTightMeasureSet (range fun n => (law n (W n) (A n) : Measure Passage)) := by
-  obtain ⟨α,ha,ha',h⟩ := hu.moments hc hs
+  obtain ⟨α,ha,ha',h⟩ := hu.moments hc
   let p := 1 + 4/α
   have hp : 1 ≤ p := le_add_of_nonneg_right (by positivity)
   apply (h p hp).tight hp ha ha'
@@ -72,15 +73,15 @@ theorem Scaled.tight (hu : Scaled W A) (hc : Fields.CenteredTail) (hs : Superlin
   linarith
 
 /-- Compact-open tightness at the pressure scale in Theorem 19.4. -/
-theorem tight (hc : Fields.CenteredTail) (hs : SuperlinearLoss) :
+theorem tight (hc : Fields.CenteredTail) :
     IsTightMeasureSet (range fun n =>
       (law n (spatialWidth n) (beta n) : Measure Passage)) :=
-  pressure_scales.tight hc hs
+  pressure_scales.tight hc
 
-theorem subsequence (hc : Fields.CenteredTail) (hs : SuperlinearLoss) :
+theorem subsequence (hc : Fields.CenteredTail) :
     ∃ (ν : FieldLaw) (k : ℕ → ℕ), StrictMono k ∧
       Tendsto (fun j => law (k j) (spatialWidth (k j)) (beta (k j))) atTop (𝓝 ν) :=
-  exists_subseq_tendsto_of_tight _ (tight hc hs)
+  exists_subseq_tendsto_of_tight _ (tight hc)
 
 end
 end KPZ.Intrinsic

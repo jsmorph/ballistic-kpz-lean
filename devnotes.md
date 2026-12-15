@@ -16,7 +16,8 @@ The [research draft](https://github.com/jameshstephens/ballistic-kpz/blob/664382
 - [x] Bound the pressure by a quadratic near zero.
 - [x] Prove shape separation and polynomial variance growth.
 - [x] Prove lower power growth of β and angular contraction.
-- [ ] Bound the upper growth exponent of β away from 1/2 and prove superlinear loss.
+- [x] Prove superlinear loss and the two angular bounds.
+- [ ] Bound the upper growth exponent of β away from 1/2.
 - [x] Derive tightness, compact supremum moments, and the single-site meeting estimate from scale and tail estimates.
 - [ ] Prove centered tails.
 - [ ] Prove the GOE identification, the scale ratios, and the response estimates.
@@ -379,9 +380,15 @@ The same logarithmic error follows if the weights decay as `exp(−a|j|ʳ)` outs
 
 If the lower power bound for the loss fails, [the price selection](KPZ/Superlinear/Prices.lean) gives contacts between the envelope and β at which p/w(p) changes by a vanishing relative amount over arbitrarily large ratios of prices.  This follows by iterating a fixed improvement of that ratio and using convexity of the loss.  Halving the exponent of the upper envelope gives [bounded gaps between such envelope contacts](KPZ/Superlinear/Contact.lean).
 
-At these scales a row estimate at a larger price forces a [crossing with positive probability](KPZ/Superlinear/Trial.lean) for each fixed integral multiple d of the rounded spatial width.  The cost is at most (d + ε) times the amplitude.  The probability bound is independent of the length of the time slot as a fraction of the scale, once the scale is large enough for that fraction.  [Independent slots](KPZ/Superlinear/Repeat.lean) make the probability of failure geometrically small.  Searching forward from the end of the crossing and backward from the start controls the cost of [waiting at the endpoints](KPZ/Superlinear/Wait.lean).  This gives a short connection with cost at most (d + 3ε) times the amplitude, with arbitrarily small failure probability.  The remaining argument must contradict the upper bound on tilted speed at the smaller price.
+At these scales a row estimate at a larger price forces a [crossing with positive probability](KPZ/Superlinear/Trial.lean) for each fixed integral multiple d of the rounded spatial width.  The cost is at most (d + ε) times the amplitude.  The probability bound is independent of the length of the time slot as a fraction of the scale, once the scale is large enough for that fraction.  [Independent slots](KPZ/Superlinear/Repeat.lean) make the probability of failure geometrically small.  Searching forward from the end of the crossing and backward from the start controls the cost of [waiting at the endpoints](KPZ/Superlinear/Wait.lean).  This gives a short connection with cost at most (d + 3ε) times the amplitude, with arbitrarily small failure probability.
+
+The proof of [superlinear loss](KPZ/Superlinear/Theorem.lean) uses the tilted score with a free endpoint.  The draft connects two fixed endpoints through the site of a favorable vertical crossing.  With the tilted score, the path can stop in the favorable strip.  The tilt pays for the initial displacement to within a quarter of the amplitude.  A return saving of three quarters therefore gives a net gain of half an amplitude.  Disjoint copies of the strip make the probability of missing every saving arbitrarily small.  One initial interval suffices for [all the possible connections](KPZ/Superlinear/Connections.lean).  On the other hand, at the smaller price the tilted speed differs from the speed by at most that price.  The [second moment of the positive vertical cost](KPZ/Superlinear/Deficit.lean) then forces a positive probability of missing the net gain.  These two probability estimates contradict each other.
+
+[Doubling of the loss](KPZ/Fields/LossDoubling.lean) and superlinear growth give the [two power bounds](KPZ/Superlinear/Powers.lean) up to velocity one.  Taking inverse powers at the exact levels d(w(p)) = p gives [both inequalities in (cr-angle)](KPZ/Superlinear/Angular.lean) with a common positive exponent.
 
 The [mean estimate](KPZ/Centered/Classification.lean) classifies a displacement by comparing its velocity with the dyadic angles.  The signed barrier gives an [upper tail estimate](KPZ/Centered/Upper.lean) with an error that decays as a stretched exponential in time.  A second moment bound and the estimates for overlapping intervals give [simultaneous control of all endpoints](KPZ/Centered/Window.lean) in an interval of twice the rounded spatial width.
+
+For any fixed D ≥ 1, the [simultaneous lower bound](KPZ/Centered/Lower.lean) applies to every starting point within D spatial widths and every reachable end, except on a set of probability at most 14D exp(−u).  The reference cost is the mean inside the half-speed cone and vt outside it.
 
 ## Passage fields
 
@@ -389,9 +396,9 @@ The [interpolated field](KPZ/Intrinsic/Field.lean) uses [Scott Armstrong’s dom
 
 For the difference of two linear interpolants, [the weight calculation](KPZ/Interpolation/Weights.lean) pairs the two endpoints of each cell by rounding both arguments with the same uniform variable.  Each pair has weight times separation at most the original distance.  There are at most three pairs.  Repeating in four coordinates gives [the increment estimate](KPZ/Interpolation/Increment.lean) with a factor of 81 and the original Hölder exponent α.  When αp > 4 the [grid moment criterion](KPZ/Intrinsic/Moments.lean) gives tightness for local uniform convergence and weakly convergent subsequences.
 
-[Motion at one cut](KPZ/Comparison/Endpoint/Motion.lean) holds for all paths within β of the optimum at the shorter scale.  [The endpoint estimate](KPZ/Comparison/Endpoint/Theorem.lean) controls the difference of two truncated costs even when both endpoints move.  Both proofs use the centered tail and superlinear loss.
+[Motion at one cut](KPZ/Comparison/Endpoint/Motion.lean) holds for all paths within β of the optimum at the shorter scale.  [The endpoint estimate](KPZ/Comparison/Endpoint/Theorem.lean) controls the difference of two truncated costs even when both endpoints move.  Both use the centered tail estimate and [superlinear loss](KPZ/Superlinear/Theorem.lean).
 
-The [simultaneous estimate](KPZ/Comparison/Shape/Master.lean) gives the shape inequalities of Proposition 19.2 for any prescribed countable set of times, with exceptional probability at most C exp(−r).  The bound allows the spatial logarithm at either endpoint.  Arbitrary clock cuts require an extension beyond countable sets.
+The [simultaneous estimate](KPZ/Comparison/Shape/Master.lean) gives the shape inequalities of Proposition 19.2 for any prescribed countable set of times, with exceptional probability at most C exp(−r).  The bound allows the spatial logarithm at either endpoint.  The [localization estimate](KPZ/Comparison/Motion/Localization.lean) applies at all cuts in the same set.  Arbitrary clock cuts require an extension beyond countable sets.
 
 At the pressure scale, the [tightness proof](KPZ/Intrinsic/Tightness.lean) takes the exponent α from lower power growth of β and uses the endpoint bound on a compact neighborhood of the observation window.  Following [Armstrong’s proof on compact restrictions](vendor/kpz-directed-landscape/README.md), the [Hölder seminorm bound](KPZ/Intrinsic/Holder.lean) and a moment at one point control the supremum.  For a requested power p, the proof uses the larger of p and 1 + 4/α.  Each of the finitely many small scales uses [a finite sum of vertex bounds](KPZ/Intrinsic/Fixed.lean).  Portmanteau transfers the bound to [each subsequential limit](KPZ/Intrinsic/Theorem.lean).
 
@@ -420,6 +427,8 @@ In §27, at each fixed positive cut t up to n^(1−ε), simultaneous displacemen
 For §30, the probability of reaching a kth opportunity with no previous success obeys a geometric bound.  The proof charges failures at opportunity k to first successes there by a bounded change of measure.  Sampling one radius in each block gives an additional error at most exp(−k/4) times the mass when there are at least 3k blocks.  The signed integral bound in `Response.Trials.Tests.bound` uses invariance at previous tests and cancellation at success.  Its application requires those changes of measure for the paired clock histories.
 
 [The product representation](KPZ/Response/UnitCoordinates.lean) uses one array of dyadic counts per site and unit time interval.  [Reconstruction](KPZ/Response/ReadClocks.lean) is jointly measurable in the arrays and the endpoints.  For each fixed interval it recovers the observed history almost surely.  The induced law on all intervals agrees with the original law by equality on finite collections of intervals.
+
+For §30, [exchanging counts in a fixed set of cells](KPZ/Response/PairLaw.lean) preserves the joint law including the marked sites.  [The matching test](KPZ/Response/Matching.lean) makes the product of weights invariant and reverses the sign.  The [paired trial reduction](KPZ/Response/PairedTrials.lean) uses separated blocks of radii.  It requires a bounded density for each change to the four rows and a bound on the weighted mass where the original tests fail or more than one tenth of the opportunities are missing.
 
 ## Comparison on expanding windows
 
