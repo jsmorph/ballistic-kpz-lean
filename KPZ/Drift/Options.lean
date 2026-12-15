@@ -101,7 +101,7 @@ theorem options (hρ : StationarySlopes ρ) (hl : Converges ρ κ A₀ W₀ σ �
     filter_upwards [hs] with w hs hw'
     have h₃ := fun x => hw'.1 x 0 hy
     have h₄ := envelope (w := w) hD' hq' hu hw ha hw'.2 hy
-    have hb := h ha hw hu (hs τ).1 (control hd hM hY hη hu ha (fun x => hcost τ x 0) h₃ h₄)
+    have hb := h ha hw hu (hs τ).1 (control hd.zero hd.nonneg hM hY hη hu ha (fun x => hcost τ x 0) h₃ h₄)
     exact options_at hl' hd hu hb hM hY hC' p q h₃ h₄
   let S := {w | ¬Options τ (A₀ τ) (W₀ τ) K w}
   refine ⟨(toMeasurable (σ.prod ν : Measure Pair) S)ᶜ,(measurableSet_toMeasurable _ _).compl,?_,

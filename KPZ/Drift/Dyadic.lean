@@ -30,11 +30,16 @@ private theorem price (δ : ℝ) (u : ℝ) (j : ℕ) :
   exact (inv_le_inv₀ (exp_pos _) (by positivity)).mpr
     (le_trans (le_add_of_nonneg_right zero_le_one) (add_one_le_exp _))
 
-theorem bands_tail (hρ : StationarySlopes ρ) (hl : Converges ρ κ A₀ W₀ σ ν) :
+def WideTail (σ : LineLaw) (A₀ W₀ : Curve) :=
+    ∃ C p : ℝ, 0 < C ∧ 0 < p ∧ ∀ (τ : Time) (z r u : ℝ), 1 ≤ r → 1 ≤ u →
+      Except (σ : Measure Line) (C*exp (-u))
+        (fun f => ∀ x : ℝ, |x-z| ≤ r*W₀ τ → |f x - f z| ≤ C*u^p*r*A₀ τ)
+
+theorem WideTail.bands_tail (ht : WideTail σ A₀ W₀) :
     ∃ C p : ℝ, 0 < C ∧ 0 < p ∧ ∀ δ : ℝ, 0 < δ → ∃ K : ℝ, 0 < K ∧
       ∀ (τ : Time) (z u : ℝ), 1 ≤ u →
         Except (σ : Measure Line) (K*exp (-u)) (bands A₀ W₀ C p δ τ z u) := by
-  obtain ⟨C,p,hC,hp,h⟩ := wide_tail hρ hl
+  obtain ⟨C,p,hC,hp,h⟩ := ht
   refine ⟨C,p,hC,hp,fun δ hδ => ?_⟩
   let q := (2:ℝ)^(-δ)
   have hq : 0 < q := by unfold q; positivity
@@ -99,20 +104,30 @@ theorem bands.bound (hb : bands A₀ W₀ C p δ τ z u f)
   have hv := mul_le_mul_of_nonneg_right (extension hδ hp hu j hj) (mul_nonneg hC.le ha.le)
   linarith only [hv]
 
-theorem growth (hρ : StationarySlopes ρ) (hl : Converges ρ κ A₀ W₀ σ ν)
+theorem WideTail.growth (ht : WideTail σ A₀ W₀) (ha : ∀ t, 0 < A₀ t)
+    (hw : ∀ t, 0 < W₀ t)
     (hη : 0 < η) :
     ∃ C p K : ℝ, 0 < C ∧ 0 < p ∧ 0 < K ∧
     ∀ (τ : Time) (z u : ℝ), 1 ≤ u →
       Except (σ : Measure Line) (K*exp (-u)) (fun f =>
         ∀ x y : ℝ, |y-z| ≤ W₀ τ →
           |f x-f y| ≤ C*u^p*(radius (W₀ τ) x y)^(1+η)*A₀ τ) := by
-  obtain ⟨C,p,hC,hp,h⟩ := bands_tail hρ hl
+  obtain ⟨C,p,hC,hp,h⟩ := ht.bands_tail
   obtain ⟨K,hK,hb⟩ := h _ (div_pos hη hp)
   refine ⟨8*C*2^p,p,K,by positivity,hp,hK,fun τ z u hu => ?_⟩
   apply (hb τ z u hu).imp
   intro f hf x y hy
   simpa only [div_mul_cancel₀ _ hp.ne'] using
-    hf.bound hC hp (div_pos hη hp) hu (hl.height_pos τ) (hl.width_pos τ) hy x
+    hf.bound hC hp (div_pos hη hp) hu (ha τ) (hw τ) hy x
+
+theorem growth (hρ : StationarySlopes ρ) (hl : Converges ρ κ A₀ W₀ σ ν)
+    (hη : 0 < η) :
+    ∃ C p K : ℝ, 0 < C ∧ 0 < p ∧ 0 < K ∧
+    ∀ (τ : Time) (z u : ℝ), 1 ≤ u →
+      Except (σ : Measure Line) (K*exp (-u)) (fun f =>
+        ∀ x y : ℝ, |y-z| ≤ W₀ τ →
+          |f x-f y| ≤ C*u^p*(radius (W₀ τ) x y)^(1+η)*A₀ τ) :=
+  WideTail.growth (wide_tail hρ hl) hl.height_pos hl.width_pos hη
 
 end
 end KPZ.Drift

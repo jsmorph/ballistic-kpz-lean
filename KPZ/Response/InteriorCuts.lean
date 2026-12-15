@@ -36,17 +36,17 @@ theorem pieces_law (hv : StrictMono v) (B : Box) :
   simp only [he] at ht
   exact (measurePreserving_pi _ _ fun i => clocks_in (spans v i) B).comp ht
 
-private def initial {α : Type*} (W : Fin n → List α) (i : Fin (n+1)) :=
+def initial {α : Type*} (W : Fin n → List α) (i : Fin (n+1)) :=
   ((List.ofFn W).take i.val).flatten
 
-private theorem initial_succ {α : Type*} (W : Fin n → List α) (i : Fin n) :
+theorem initial_succ {α : Type*} (W : Fin n → List α) (i : Fin n) :
     initial W i.succ = initial W i.castSucc ++ W i := by
   have h : i.val < (List.ofFn W).length := by simp
   rw [initial,Fin.val_succ,List.take_succ_eq_append_getElem h,List.flatten_append,
     List.flatten_singleton,List.getElem_ofFn]
   rfl
 
-private theorem initial_path {R : Sequence n} {x : ℤ} {W : Itinerary n}
+theorem initial_path {R : Sequence n} {x : ℤ} {W : Itinerary n}
     (h : Follows x W R) (i : Fin (n+1)) : Path (initial R i) x (initial W i) := by
   induction i using Fin.induction with
   | zero => exact .nil _
@@ -54,7 +54,7 @@ private theorem initial_path {R : Sequence n} {x : ℤ} {W : Itinerary n}
     rw [initial_succ,initial_succ]
     exact ih.append (h i)
 
-private theorem initial_pieces (hv : StrictMono v) (i : Fin (n+1)) :
+theorem initial_pieces (hv : StrictMono v) (i : Fin (n+1)) :
     ∀ᵐ ξ ∂process, ∀ B, initial (pieces v B ξ) i = ξ (v 0,v i) B := by
   induction i using Fin.induction with
   | zero =>

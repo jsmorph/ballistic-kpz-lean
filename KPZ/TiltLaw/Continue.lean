@@ -24,7 +24,7 @@ variable {s t : ℝ} {α β : Time} {F : Passage}
 def restart (α β : Time) (p : ℝ) (w : Pair) : Pair :=
   (advance α p w, remaining α β w.2)
 
-theorem restart_law (hl : Converges ρ κ A₀ W₀ σ ν)
+theorem restart_law (hl : Geodesics.Laws.Limit ν)
     (hi : MeasurePreserving (advance α p) (σ.prod ν : Measure Pair) σ) (β : Time) :
     IdentDistrib (frame β) (restart α β p) (σ.prod ν : Measure Pair) (σ.prod ν) := by
   have hr : Measurable (fun w : Pair => remaining α β w.2) :=
@@ -34,21 +34,21 @@ theorem restart_law (hl : Converges ρ κ A₀ W₀ σ ν)
   have hm : (σ.prod ν : Measure Pair).map (fun w => remaining α β w.2) =
       (ν : Measure Passage).map (slice 0 β.val β.property) := by
     rw [remaining_eq]
-    have hh := (hl.field.translations 0 α.val).comp hs
+    have hh := (hl.translations 0 α.val).comp hs
     exact ((Measure.map_map (measurable_slice _) hh.measurable).symm.trans
       (congrArg (Measure.map _) hh.map_eq))
   unfold restart
-  rw [(next_independent hl.field.slabs σ α β p).map_prod_eq_prod_map_map
+  rw [(next_independent hl.slabs σ α β p).map_prod_eq_prod_map_map
     hi.measurable.aemeasurable hr.aemeasurable,hi.map_eq,hm,ProbabilityMeasure.toMeasure_prod,
     frame,← Measure.map_prod_map _ _ measurable_id (measurable_slice _),Measure.map_id]
 
-theorem restart_localized (hρ : StationarySlopes ρ) (hl : Converges ρ κ A₀ W₀ σ ν)
-    (hi : MeasurePreserving (advance α p) (σ.prod ν : Measure Pair) σ) (β : Time) :
+theorem restart_localized (hl : Geodesics.Laws.Limit ν)
+    (hi : MeasurePreserving (advance α p) (σ.prod ν : Measure Pair) σ)
+    (ho : ∀ᵐ w ∂(σ.prod ν : Measure Pair), localized β (addDrift (linearDrift p) w)) :
     ∀ᵐ w ∂(σ.prod ν : Measure Pair), localized β (addDrift (linearDrift p) (restart α β p w)) := by
   apply ((restart_law hl hi β).comp (continuous_addDrift (linearDrift p)).measurable).ae_snd
     (p := localized β) (measurable_localized β)
-  filter_upwards [Drift.optimized hρ hl] with w hw
-  exact hw β _ (linearDrift_lipschitz (Real.le_coe_toNNReal _))
+  exact ho
 
 theorem offer_later (α β : Time) (p : ℝ) (w : Pair) (x y : ℝ) :
     offer β (addDrift (linearDrift p) (restart α β p w)) y x =

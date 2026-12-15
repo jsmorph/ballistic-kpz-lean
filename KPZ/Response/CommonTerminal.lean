@@ -17,7 +17,7 @@ open Calibration Intervals Fields
 
 variable {ζ a C p δ : ℝ}
 
-private theorem extra_budget (hg : BetaGrowth) (hζ : 0 < ζ)
+theorem extra_budget (hg : BetaGrowth) (hζ : 0 < ζ)
     (hp : 0 < p) (hδ : 0 < δ) :
     ∃ b : ℝ, 0 < b ∧ b ≤ δ ∧ ∀ᶠ n : ℝ≥0 in atTop,
       C*beta n*((n:ℝ)^b)^p ≤ beta ((n^(1+ζ))^(1-ζ/(2+2*ζ))) := by
@@ -48,7 +48,7 @@ private theorem extra_budget (hg : BetaGrowth) (hζ : 0 < ζ)
   rw [mul_right_comm,← rpow_mul hn₀.le]
   exact (le_div_iff₀ (beta_pos n)).mp (h₂.trans (by rw [mul_comm]; exact h₅))
 
-private theorem rare_motion (ha : 0 < a) (c d C : ℝ) :
+theorem rare_motion (ha : 0 < a) (c d C : ℝ) :
     ∀ᶠ n : ℝ≥0 in atTop, C*(n:ℝ)^c*exp (-(n:ℝ)^a) ≤ (n:ℝ)^(-d) := by
   have ht := NNReal.tendsto_coe_atTop.mpr tendsto_id
   have h := (((tendsto_rpow_mul_exp_neg_mul_atTop_nhds_zero ((c+d)/a) 1 (by norm_num)).comp

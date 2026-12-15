@@ -29,7 +29,7 @@ theorem early_subset (hn : 1 ≤ (n:ℝ)) (hε : 0 < ε) (hN : n ≤ N) :
   exact le_trans (by simpa using rpow_le_rpow_of_exponent_le hn (show 1-ε ≤ 1 by linarith))
     (NNReal.coe_le_coe.mpr hN)
 
-private theorem clipped_small (hn : 1 ≤ (n:ℝ)) (hN : (N:ℝ) ≤ (n:ℝ)^2)
+theorem clipped_small (hn : 1 ≤ (n:ℝ)) (hN : (N:ℝ) ≤ (n:ℝ)^2)
     (hC : 0 < C) (hL : L ≤ n) (hL' : 1 ≤ L)
     (hd : 6*C*(n:ℝ)^15*exp (-scale n/2) ≤ ((n:ℝ)^m)⁻¹) :
     6*L^2 * (C*(n:ℝ)^10*exp (-scale n)) * N ≤ ((n:ℝ)^m)⁻¹ := by

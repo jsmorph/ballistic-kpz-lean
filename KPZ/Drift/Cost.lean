@@ -48,16 +48,14 @@ theorem deterministic (hl : Converges ρ κ A₀ W₀ σ ν) (hd : CostLimit κ 
   rw [mul_left_comm _ τ.val]
   exact mul_le_mul_of_nonneg_left hh ht.le
 
-theorem drift (hl : Converges ρ κ A₀ W₀ σ ν) (ht : τ.val ≤ T)
+theorem drift (ha : 0 < A₀ τ) (hw : 0 < W₀ τ) (ht : W₀ τ ≤ (T+1)*A₀ τ)
     (hu : 1 ≤ u) (hp : 0 < p) (hη : 0 < η) (hg : LipschitzWith A g)
     (hf : |f x-f y| ≤ C*u^p*(radius (W₀ τ) x y)^(1+η)*A₀ τ) :
     |(f+g) x-(f+g) y| ≤
       (C+A*(T+1))*u^p*(radius (W₀ τ) x y)^(1+η)*A₀ τ := by
-  have ha := hl.height_pos τ
-  have hw := hl.width_pos τ
   have hr := radius_one (W₀ τ) x y
   have hv := (displacement hw x y).trans (mul_le_mul_of_nonneg_left
-    (width_le hl ht) (zero_le_one.trans hr))
+    ht (zero_le_one.trans hr))
   have he := hg.dist_le_mul x y
   rw [Real.dist_eq,Real.dist_eq] at he
   have hs : radius (W₀ τ) x y ≤ u^p*(radius (W₀ τ) x y)^(1+η) := by
@@ -100,7 +98,7 @@ theorem combine (hM : 0 < M) (hD : 0 < D) (hη : 0 < η) (hu : 1 ≤ u)
     exact le_mul_of_one_le_right (by positivity) (one_le_rpow hr (by positivity))
   linarith only [h₁,mul_le_mul_of_nonneg_right h₂ ha.le]
 
-theorem control (hd : CostLimit κ d) (hM : 0 < M) (hD : 0 < D)
+theorem control (h₀ : d 0 = 0) (hd : ∀ x, 0 ≤ d x) (hM : 0 < M) (hD : 0 < D)
     (hη : 0 < η) (hu : 1 ≤ u) (ha : 0 < A₀ τ)
     (hcost : ∀ x : ℝ, 1 < radius (W₀ τ) x y →
       c*(radius (W₀ τ) x y)^(1+2*η)*A₀ τ ≤ τ.val*d ((y-x)/τ.val))
@@ -113,7 +111,7 @@ theorem control (hd : CostLimit κ d) (hM : 0 < M) (hD : 0 < D)
   have hu' := zero_lt_one.trans_le hu
   have hv : |offer τ w y y-w.1 y| ≤ D*u^q*A₀ τ := by
     rw [offer,add_sub_cancel_left]
-    simpa only [sub_self,zero_div,hd.zero,mul_zero,add_zero,zero_add] using hfield y
+    simpa only [sub_self,zero_div,h₀,mul_zero,add_zero,zero_add] using hfield y
   have hD' : 0 < D*u^q*A₀ τ := by positivity
   constructor
   · have hh := combine hM hD hη hu (le_refl 1) ha p q
@@ -123,7 +121,7 @@ theorem control (hd : CostLimit κ d) (hM : 0 < M) (hD : 0 < D)
   have hh := combine hM hD hη hu (radius_one (W₀ τ) x y) ha p q
   have ht := (abs_le.mp (hfield x)).2
   have hp := (abs_le.mp (hprofile x)).2
-  have hc := mul_nonneg (le_of_lt τ.property) (hd.nonneg ((y-x)/τ.val))
+  have hc := mul_nonneg (le_of_lt τ.property) (hd ((y-x)/τ.val))
   constructor
   · rw [offer]
     linarith only [hh,ht,hp,hD',hc]

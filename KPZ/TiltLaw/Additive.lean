@@ -39,23 +39,31 @@ theorem mean_bounded (hρ : StationarySlopes ρ) (hl : Converges ρ κ A₀ W₀
   exact ((hg _ (linearDrift_lipschitz (Real.le_coe_toNNReal _))).mean le_rfl).trans
     (mul_le_mul_of_nonneg_left (hl.height_mono (show τ ≤ unitTime from hτ)) (zero_le_one.trans hC))
 
-theorem mean_add (hρ : StationarySlopes ρ) (hl : Converges ρ κ A₀ W₀ σ ν)
-    (h : Brownian.Law σ V) (hV : 0 < V) (p : ℝ) (α β : Time) :
+theorem mean_add_of (hl : Geodesics.Laws.Limit ν)
+    (hi : MeasurePreserving (advance α p) (σ.prod ν : Measure Pair) σ)
+    (ho : ∀ τ, ∀ᵐ w ∂(σ.prod ν : Measure Pair), localized τ (addDrift (linearDrift p) w))
+    (hint : ∀ τ, Integrable (gain τ (linearDrift p) 0) (σ.prod ν : Measure Pair)) (β : Time) :
     mean σ ν p (more α β) = mean σ ν p α + mean σ ν p β := by
-  have hi := stationary hρ hl h hV α p
   have hd := (restart_law hl hi β).comp (measurable_gain β (linearDrift p) 0)
-  have hi₂ := hd.integrable_iff.mp (integrable_gain hρ hl p β)
-  have hp := linearDrift_lipschitz (Real.le_coe_toNNReal |p|)
+  have hi₂ := hd.integrable_iff.mp (hint β)
   have hh : ∀ᵐ w ∂(σ.prod ν : Measure Pair), Geodesics.Geometry w.2 :=
-    (measurePreserving_snd (μ := (σ : Measure Line))).quasiMeasurePreserving.ae hl.field.geometry
+    (measurePreserving_snd (μ := (σ : Measure Line))).quasiMeasurePreserving.ae hl.geometry
   have he : mean σ ν p β = ∫ w, gain β (linearDrift p) 0 (restart α β p w)
       ∂(σ.prod ν : Measure Pair) := hd.integral_eq
   rw [he]
   unfold mean
-  erw [← integral_add (integrable_gain hρ hl p α) hi₂]
+  erw [← integral_add (hint α) hi₂]
   apply integral_congr_ae
-  filter_upwards [hh,Drift.optimized hρ hl,restart_localized hρ hl hi β] with w hw ho hr
-  exact gain_add hw (ho α _ hp) hr (ho _ _ hp)
+  filter_upwards [hh,ho α,ho (more α β),restart_localized hl hi (ho β)] with w hw ha ht hr
+  exact gain_add hw ha hr ht
+
+theorem mean_add (hρ : StationarySlopes ρ) (hl : Converges ρ κ A₀ W₀ σ ν)
+    (h : Brownian.Law σ V) (hV : 0 < V) (p : ℝ) (α β : Time) :
+    mean σ ν p (more α β) = mean σ ν p α + mean σ ν p β := by
+  apply mean_add_of hl.field (stationary hρ hl h hV α p) _ (integrable_gain hρ hl p)
+  intro τ
+  filter_upwards [Drift.optimized hρ hl] with w hw
+  exact hw τ _ (linearDrift_lipschitz (Real.le_coe_toNNReal _))
 
 theorem additive (f : Time → ℝ) (ha : ∀ α β, f (more α β) = f α + f β)
     (hb : ∃ C, ∀ τ : Time, τ.val ≤ 1 → |f τ| ≤ C) (τ : Time) :
