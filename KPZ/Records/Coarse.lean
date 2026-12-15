@@ -15,11 +15,11 @@ def MeshEstimate (b K p : ℝ) : Prop :=
     ∀ k₀ L, Ready b K p k₀ k L → ∀ c : ℝ, ∀ᶠ B : Box in atTop,
       (grid 1 (5*L)).real {ω | ¬ MeshGood c b C k L J (slices ω B)} ≤ q
 
-def coarseTest (c b m ε : ℝ) (k i n : ℕ) (rs : List History) : Prop :=
-  Fast (c+b*i) b (9*2^k) (-m) ((profile b-m*b)*n + ε*2^k/2) ((rs.drop i).take n)
+def coarseTest (c b R m ε : ℝ) (k i n : ℕ) (rs : List History) : Prop :=
+  Fast (c+b*i) b ((R+10)*2^k) (-m) ((profile b-m*b)*n + ε*2^k/2) ((rs.drop i).take n)
 
-def CoarseFast (c b m ε : ℝ) (k L J : ℕ) (rs : List History) : Prop :=
-  ∃ i n : ℕ, mesh L J ∣ i ∧ mesh L J ∣ n ∧ 0 < n ∧ i+n ≤ 5*L ∧ coarseTest c b m ε k i n rs
+def CoarseFast (c b R m ε : ℝ) (k L J : ℕ) (rs : List History) : Prop :=
+  ∃ i n : ℕ, mesh L J ∣ i ∧ mesh L J ∣ n ∧ 0 < n ∧ i+n ≤ 5*L ∧ coarseTest c b R m ε k i n rs
 
 def count (J : ℕ) := 20*16^J
 

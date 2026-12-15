@@ -39,7 +39,7 @@ theorem decay (K : ℝ) (m : ℕ) :
     apply le_of_eq
     field_simp
 
-variable {e : Experiment} {n N : ℝ≥0} {B C D L g : ℝ}
+variable {κ : RightList} {e : Experiment κ} {n N : ℝ≥0} {B C D L : ℝ}
 
 theorem marked_cuts (N : ℝ≥0) :
     ∀ᵐ s ∂volume.restrict (Set.Ioc (0:ℝ) N), ∀ᵐ p ∂cutsLaw N s, Marked p := by
@@ -48,7 +48,7 @@ theorem marked_cuts (N : ℝ≥0) :
   exact Measure.ae_ae_of_ae_bind (measurable_cutsLaw N).aemeasurable h
 
 theorem discarded_integral (hn : 8 ≤ (n:ℝ)) (hN : (N:ℝ) ≤ (n:ℝ)^2)
-    (he : e.Admissible ⌊(n:ℝ)^2⌋₊ g) (hD : 0 ≤ D) (hL : 4+3*D ≤ L)
+    (he : e.Supported ⌊(n:ℝ)^2⌋₊) (hD : 0 ≤ D) (hL : 4+3*D ≤ L)
     (hC : 1 ≤ C) (h : ∀ t : ℝ≥0, (t:ℝ) ≤ (n:ℝ)^2 →
       (clocks t).real (badSlope n D) ≤ C*(n:ℝ)^10*exp (-scale n))
     (hW : ∀ s t : ℝ≥0, (t:ℝ) ≤ (n:ℝ)^2 →
@@ -73,11 +73,11 @@ theorem discarded_integral (hn : 8 ≤ (n:ℝ)) (hN : (N:ℝ) ≤ (n:ℝ)^2)
 
 /-- The integrated loss from clipping §26's weights is smaller than each inverse
 power of n, uniformly over durations through n² and starts within distance n² of zero. -/
-theorem integrated (ha : AngularContraction) (hc : Fields.CenteredTail) (hg : BetaGrowth)
+theorem integrated_supported (ha : AngularContraction) (hc : Fields.CenteredTail) (hg : BetaGrowth)
     (hs : SuperlinearLoss) :
     ∃ b₀ : ℝ, 0 < b₀ ∧ ∀ m : ℕ, ∀ᶠ n : ℝ≥0 in atTop,
       ∀ L : ℝ, (log (n:ℝ))^b₀ ≤ L → ∀ N : ℝ≥0, (N:ℝ) ≤ (n:ℝ)^2 →
-      ∀ (e : Experiment) (g : ℝ), e.Admissible ⌊(n:ℝ)^2⌋₊ g →
+      ∀ {κ : RightList} (e : Experiment κ), e.Supported ⌊(n:ℝ)^2⌋₊ →
         Experiment.weightMass N (e.discarded n L) ≤ ENNReal.ofReal (((n:ℝ)^m)⁻¹) := by
   obtain ⟨b₀,C,hb,hC,h⟩ := slope_control ha hc hg hs
   obtain ⟨B,hB,hW⟩ := weight_norm
@@ -88,7 +88,7 @@ theorem integrated (ha : AngularContraction) (hc : Fields.CenteredTail) (hg : Be
   change 8 ≤ (n:ℝ) at hn
   have hn₁ : 1 ≤ (n:ℝ) := by linarith
   obtain ⟨D,hD,hL,h⟩ := h
-  intro L hl N hN e g he
+  intro L hl N hN κ e he
   refine (discarded_integral hn hN he hD ((hL b₀ le_rfl).trans hl) hC h (hW n hn₁)).trans
     (ENNReal.ofReal_le_ofReal (le_trans ?_ hd))
   have hh := errorScale_nonneg n C
@@ -96,6 +96,17 @@ theorem integrated (ha : AngularContraction) (hc : Fields.CenteredTail) (hg : Be
     (by positivity : 0 ≤ B*(n:ℝ)^4*errorScale n C)) hN (by positivity) (by positivity)).trans_eq ?_
   unfold errorScale
   ring
+
+theorem integrated (ha : AngularContraction) (hc : Fields.CenteredTail) (hg : BetaGrowth)
+    (hs : SuperlinearLoss) :
+    ∃ b₀ : ℝ, 0 < b₀ ∧ ∀ m : ℕ, ∀ᶠ n : ℝ≥0 in atTop,
+      ∀ L : ℝ, (log (n:ℝ))^b₀ ≤ L → ∀ N : ℝ≥0, (N:ℝ) ≤ (n:ℝ)^2 →
+      ∀ (e : Experiment) (g : ℝ), e.Admissible ⌊(n:ℝ)^2⌋₊ g →
+        Experiment.weightMass N (e.discarded n L) ≤ ENNReal.ofReal (((n:ℝ)^m)⁻¹) := by
+  obtain ⟨b,hb,h⟩ := integrated_supported ha hc hg hs
+  refine ⟨b,hb,fun m => ?_⟩
+  filter_upwards [h m] with n hn L hl N hN e g he
+  exact hn L hl N hN e he.supported
 
 end Truncation
 

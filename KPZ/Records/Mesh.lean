@@ -15,7 +15,10 @@ def mesh (L j : ℕ) := 2^(Nat.log 2 L - (4*j+1))
 def cutoff (k : ℕ) := (k+7)/8
 def last (k L : ℕ) := (Nat.log 2 L - cutoff k - 1)/4
 
-structure Ready (b K p : ℝ) (k₀ k L : ℕ) : Prop extends Record b K p k₀ k L where
+structure Ready (b K p : ℝ) (k₀ k L : ℕ) : Prop where
+  cubic : L ≤ (2^k)^3
+  subcritical : ∀ {j n : ℕ}, j ≤ k-k₀ → 1 ≤ n → 16^j*n < L →
+    p < crossingChance b K (2^(k-j)) n
   base : 4*k₀ ≤ k
   large : 2 ≤ k
   linear : 2^k ≤ L
@@ -30,6 +33,9 @@ theorem mesh_dvd (L : ℕ) (h : i ≤ j) : mesh L j ∣ mesh L i :=
 
 theorem mesh_antitone (L : ℕ) : Antitone (mesh L) :=
   fun _ _ h => Nat.le_of_dvd (mesh_pos _ _) (mesh_dvd L h)
+
+theorem Ready.positive (h : Ready b K p k₀ k L) : 1 ≤ L :=
+  (one_le_pow₀ (by decide : 1 ≤ (2:ℕ))).trans h.linear
 
 theorem Ready.log_lower (h : Ready b K p k₀ k L) : k ≤ Nat.log 2 L :=
   Nat.le_log_of_pow_le (by decide) h.linear
@@ -87,7 +93,7 @@ theorem Ready.mesh_upper (h : Ready b K p k₀ k L) (hj : j ≤ last k L) :
   have := h.active hj
   rw [mesh,show (16 : ℕ) = 2^4 by decide,← pow_mul,← pow_add]
   exact lt_of_lt_of_le (Nat.pow_lt_pow_right (by decide) (by omega))
-    (Nat.pow_log_le_self 2 (Nat.ne_of_gt h.first.1))
+    (Nat.pow_log_le_self 2 (Nat.ne_of_gt h.positive))
 
 theorem Ready.mesh_lower (h : Ready b K p k₀ k L) (hj : j ≤ last k L) :
     L < 4*16^j * mesh L j := by
@@ -102,7 +108,7 @@ theorem Ready.crossing (h : Ready b K p k₀ k L) (hj : j ≤ last k L)
     p < crossingChance b K (width k j) n := by
   have := h.level_bound hj
   have := h.base
-  exact h.toRecord.subcritical (j := j) (by omega) hn
+  exact h.subcritical (j := j) (by omega) hn
     ((Nat.mul_le_mul_left _ hl).trans_lt (h.mesh_upper hj))
 
 theorem eventually_ready (hb : |b| < 1) (hK : 100 ≤ K) (hp : p < 1) (k₀ : ℕ) :
@@ -112,7 +118,7 @@ theorem eventually_ready (hb : |b| < 1) (hK : 100 ≤ K) (hp : p < 1) (k₀ : �
     ht.eventually (above_linear hb hK hp 1)] with k hk hl hs L hL
   have he := hs L hL.first
   rw [one_mul] at he
-  exact ⟨hL,hk,hl,Nat.cast_le.mp he.le⟩
+  exact ⟨hL.cubic,hL.subcritical,hk,hl,Nat.cast_le.mp he.le⟩
 
 theorem eventually_last (J : ℕ) :
     ∀ᶠ k : ℕ in atTop, ∀ L, 2^k ≤ L → J ≤ last k L := by
@@ -123,11 +129,11 @@ theorem eventually_last (J : ℕ) :
 
 theorem ready_records (hb : |b| < 1) (hK : 100 ≤ K) (hp : 0 < p) (hp' : p < 1)
     (hf : FastStrip b (slopePlus b)) :
-    ∃ k₀, ∃ᶠ k : ℕ in atTop, ∃ L, Ready b K p k₀ k L := by
+    ∃ k₀, ∃ᶠ k : ℕ in atTop, ∃ L, FirstRare b K p (2^k) L ∧ Ready b K p k₀ k L := by
   obtain ⟨k₀,h⟩ := exists_records hb hK hp hf
   refine ⟨k₀,(h.and_eventually (eventually_ready hb hK hp' k₀)).mono ?_⟩
   rintro k ⟨⟨L,hL⟩,hr⟩
-  exact ⟨L,hr L hL⟩
+  exact ⟨L,hL.first,hr L hL⟩
 
 theorem cutoff_small {δ : ℝ} (hδ : 0 < δ) :
     ∀ᶠ k : ℕ in atTop, 16*(2:ℝ)^cutoff k ≤ δ*2^k := by

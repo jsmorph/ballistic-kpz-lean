@@ -12,23 +12,25 @@ noncomputable section
 
 namespace Response
 
+variable {κ : RightList}
+
 open Marks
 
 namespace Experiment
 
-variable {e : Experiment} {p : Slices} {x y j : ℤ} {b : ℝ}
+variable {e : Experiment κ} {p : Slices} {x y j : ℤ} {b : ℝ}
 
-def comparison (e : Experiment) (b : ℝ) (p : Slices) (j : ℤ) : WithBot ℝ :=
+def comparison (e : Experiment κ) (b : ℝ) (p : Slices) (j : ℤ) : WithBot ℝ :=
   max (↑(e.G b (after j p))) (max (e.lossAt b p j (j-1)) (e.lossAt b p j (j+1)))
 
-theorem neighbor_le_advance (e : Experiment) (h : Marked p) (b : ℝ)
+theorem neighbor_le_advance (e : Experiment κ) (h : Marked p) (b : ℝ)
     (hy : y = j-1 ∨ y = j+1) :
     max (e.candidate b y (after j p)) (e.lossAt b p j y) ≤ ↑(e.advanceGap b p j) := by
   rw [e.after_neighbor h b hy]
   exact max_le (e.move_neighbor h b hy)
     (e.candidate_le_before h b y (e.imageSite b p j))
 
-theorem comparison_le (e : Experiment) (h : Marked p) (b : ℝ) (j : ℤ) :
+theorem comparison_le (e : Experiment κ) (h : Marked p) (b : ℝ) (j : ℤ) :
     e.comparison b p j ≤ ↑(e.advanceGap b p j) := by
   have hl := e.neighbor_le_advance h b (j := j) (Or.inl rfl)
   have hr := e.neighbor_le_advance h b (j := j) (Or.inr rfl)
@@ -43,7 +45,7 @@ theorem comparison_le (e : Experiment) (h : Marked p) (b : ℝ) (j : ℤ) :
   rw [candidate,e.offer_away h b (show x < j-1 ∨ j+1 < x by omega)]
   exact e.candidate_le_before h b x _
 
-theorem neighbor_le_comparison (e : Experiment) (h : Marked p) (b : ℝ)
+theorem neighbor_le_comparison (e : Experiment κ) (h : Marked p) (b : ℝ)
     (hy : y = j-1 ∨ y = j+1) :
     max ((e.offer b j p.1).payoff y (continuation p)) (e.candidate b y p) ≤
       e.comparison b p j := by
@@ -54,7 +56,7 @@ theorem neighbor_le_comparison (e : Experiment) (h : Marked p) (b : ℝ)
   · exact le_max_left _ _
   · exact le_max_right _ _
 
-theorem other_le_comparison (e : Experiment) (h : Marked p) (b : ℝ) (hx : x ≠ j) :
+theorem other_le_comparison (e : Experiment κ) (h : Marked p) (b : ℝ) (hx : x ≠ j) :
     e.candidate b x p ≤ e.comparison b p j := by
   by_cases h₁ : x = j-1 ∨ x = j+1
   · exact (le_max_right _ _).trans (e.neighbor_le_comparison h b h₁)
@@ -63,7 +65,7 @@ theorem other_le_comparison (e : Experiment) (h : Marked p) (b : ℝ) (hx : x �
   rw [candidate,e.offer_away h b (show x < j-1 ∨ j+1 < x by omega)] at hg
   exact hg
 
-theorem source_le_comparison (e : Experiment) (h : Marked p) (b : ℝ) (j : ℤ) :
+theorem source_le_comparison (e : Experiment κ) (h : Marked p) (b : ℝ) (j : ℤ) :
     e.candidate b j (before (e.imageSite b p j) p) ≤ e.comparison b p j := by
   let u := e.offer b j p.1
   let r := u.target j

@@ -12,28 +12,30 @@ noncomputable section
 
 namespace Response
 
+variable {κ : RightList}
+
 open Marks
 
 namespace Experiment
 
 open scoped Classical
 
-def capped (e : Experiment) (L : ℝ) (z j y : ℤ) (b : ℝ) (p : Slices) :=
+def capped (e : Experiment κ) (L : ℝ) (z j y : ℤ) (b : ℝ) (p : Slices) :=
   if |b - e.freeGap p| ≤ L ∧ e.Seam z b p.1 then
     min L (max (e.extra z y b p - max (e.G b (after j p)) (e.benchmark b p - L)) 0)
   else 0
 
-def truncatedDensity (e : Experiment) (L : ℝ) (z : ℤ) (b : ℝ) (p : Slices) :=
+def truncatedDensity (e : Experiment κ) (L : ℝ) (z : ℤ) (b : ℝ) (p : Slices) :=
   e.capped L z z (z+1) b p + e.capped L z (z+1) z b p
 
 /-- The weight X after restricting prices, raising the competing score to
 the floor, and capping each gain as in Proposition (plc-local). -/
-def truncatedX (e : Experiment) (L : ℝ) (z : ℤ) (p : Slices) :=
+def truncatedX (e : Experiment κ) (L : ℝ) (z : ℤ) (p : Slices) :=
   ∫ b, e.truncatedDensity L z b p
 
-variable {e : Experiment} {z j y : ℤ} {b L R : ℝ} {p : Slices}
+variable {e : Experiment κ} {z j y : ℤ} {b L R : ℝ} {p : Slices}
 
-theorem capped_measurable (e : Experiment) (L : ℝ) (z j y : ℤ) :
+theorem capped_measurable (e : Experiment κ) (L : ℝ) (z j y : ℤ) :
     Measurable (fun r : ℝ × Slices => e.capped L z j y r.1 r.2) := by
   have hg := e.G_joint.comp (show Measurable (fun r : ℝ × Slices => (r.1,after j r.2)) from
     measurable_fst.prodMk ((measurable_after j).comp measurable_snd))
@@ -45,23 +47,23 @@ theorem capped_measurable (e : Experiment) (L : ℝ) (z j y : ℤ) :
     (((e.extra_measurable z y).sub (hg.sup (e.benchmark_measurable.sub measurable_const))).sup
       measurable_const)) measurable_const
 
-theorem truncatedDensity_measurable (e : Experiment) (L : ℝ) (z : ℤ) :
+theorem truncatedDensity_measurable (e : Experiment κ) (L : ℝ) (z : ℤ) :
     Measurable (fun r : ℝ × Slices => e.truncatedDensity L z r.1 r.2) :=
   (e.capped_measurable L _ _ _).add (e.capped_measurable L _ _ _)
 
-theorem truncatedX_measurable (e : Experiment) (L : ℝ) (z : ℤ) :
+theorem truncatedX_measurable (e : Experiment κ) (L : ℝ) (z : ℤ) :
     Measurable (e.truncatedX L z) :=
   (StronglyMeasurable.integral_prod_left (μ := volume) (f := e.truncatedDensity L z)
     (e.truncatedDensity_measurable L z).stronglyMeasurable).measurable
 
-theorem capped_nonneg (e : Experiment) (hL : 0 ≤ L) (z j y : ℤ) (b : ℝ) (p : Slices) :
+theorem capped_nonneg (e : Experiment κ) (hL : 0 ≤ L) (z j y : ℤ) (b : ℝ) (p : Slices) :
     0 ≤ e.capped L z j y b p := by
   unfold capped
   split
   · exact le_min hL (le_max_right _ _)
   · exact le_rfl
 
-theorem capped_le (e : Experiment) (L : ℝ) (z j y : ℤ) (b : ℝ) (p : Slices) :
+theorem capped_le (e : Experiment κ) (L : ℝ) (z j y : ℤ) (b : ℝ) (p : Slices) :
     e.capped L z j y b p ≤ e.xTerm z j y b p := by
   unfold capped
   split
@@ -70,21 +72,21 @@ theorem capped_le (e : Experiment) (L : ℝ) (z j y : ℤ) (b : ℝ) (p : Slices
     exact (min_le_right _ _).trans (max_le_max (sub_le_sub_left (le_max_left _ _) _) le_rfl)
   next => exact e.xTerm_nonneg _ _ _ _ _
 
-theorem truncatedDensity_nonneg (e : Experiment) (hL : 0 ≤ L) (z : ℤ) (b : ℝ) (p : Slices) :
+theorem truncatedDensity_nonneg (e : Experiment κ) (hL : 0 ≤ L) (z : ℤ) (b : ℝ) (p : Slices) :
     0 ≤ e.truncatedDensity L z b p :=
   add_nonneg (e.capped_nonneg hL _ _ _ _ _) (e.capped_nonneg hL _ _ _ _ _)
 
-theorem truncatedDensity_le (e : Experiment) (L : ℝ) (z : ℤ) (b : ℝ) (p : Slices) :
+theorem truncatedDensity_le (e : Experiment κ) (L : ℝ) (z : ℤ) (b : ℝ) (p : Slices) :
     e.truncatedDensity L z b p ≤ e.density z b p :=
   add_le_add (e.capped_le _ _ _ _ _ _) (e.capped_le _ _ _ _ _ _)
 
-theorem truncatedX_nonneg (e : Experiment) (hL : 0 ≤ L) (z : ℤ) (p : Slices) :
+theorem truncatedX_nonneg (e : Experiment κ) (hL : 0 ≤ L) (z : ℤ) (p : Slices) :
     0 ≤ e.truncatedX L z p := integral_nonneg fun _ => e.truncatedDensity_nonneg hL _ _ _
 
-def priceBand (e : Experiment) (p : Slices) (L : ℝ) :=
+def priceBand (e : Experiment κ) (p : Slices) (L : ℝ) :=
   Set.Icc (e.freeGap p - L) (e.freeGap p + L)
 
-theorem truncatedDensity_bound (e : Experiment) (hL : 0 ≤ L) (z : ℤ) (b : ℝ) (p : Slices) :
+theorem truncatedDensity_bound (e : Experiment κ) (hL : 0 ≤ L) (z : ℤ) (b : ℝ) (p : Slices) :
     e.truncatedDensity L z b p ≤ (e.priceBand p L).indicator (fun _ => 2*L) b := by
   by_cases hb : b ∈ e.priceBand p L
   · have h (j y : ℤ) : e.capped L z j y b p ≤ L := by
@@ -100,7 +102,7 @@ theorem truncatedDensity_bound (e : Experiment) (hL : 0 ≤ L) (z : ℤ) (b : �
       exact hb ⟨by linarith,by linarith⟩
     simp [hb,truncatedDensity,capped,hn]
 
-theorem truncatedDensity_integrable (e : Experiment) (hL : 0 ≤ L) (z : ℤ) (p : Slices) :
+theorem truncatedDensity_integrable (e : Experiment κ) (hL : 0 ≤ L) (z : ℤ) (p : Slices) :
     Integrable (fun b => e.truncatedDensity L z b p) volume := by
   have hi : Integrable ((e.priceBand p L).indicator (fun _ => 2*L)) volume :=
     (integrable_indicator_iff measurableSet_Icc).mpr (integrableOn_const isCompact_Icc.measure_lt_top.ne)
@@ -109,7 +111,7 @@ theorem truncatedDensity_integrable (e : Experiment) (hL : 0 ≤ L) (z : ℤ) (p
       (ae_of_all _ fun _ => e.truncatedDensity_nonneg hL _ _ _)
       (ae_of_all _ fun _ => e.truncatedDensity_bound hL _ _ _)
 
-theorem truncatedX_bound (e : Experiment) (hL : 0 ≤ L) (z : ℤ) (p : Slices) :
+theorem truncatedX_bound (e : Experiment κ) (hL : 0 ≤ L) (z : ℤ) (p : Slices) :
     e.truncatedX L z p ≤ 4*L^2 := by
   have hi : Integrable ((e.priceBand p L).indicator (fun _ => 2*L)) volume :=
     (integrable_indicator_iff measurableSet_Icc).mpr (integrableOn_const isCompact_Icc.measure_lt_top.ne)
@@ -119,7 +121,7 @@ theorem truncatedX_bound (e : Experiment) (hL : 0 ≤ L) (z : ℤ) (p : Slices) 
     volume_real_Icc,max_eq_left (by linarith)]
   exact le_of_eq (by ring)
 
-theorem truncatedX_le (e : Experiment) (hL : 0 ≤ L) (h : Marked p) (z : ℤ) :
+theorem truncatedX_le (e : Experiment κ) (hL : 0 ≤ L) (h : Marked p) (z : ℤ) :
     e.truncatedX L z p ≤ e.X z p :=
   integral_mono (e.truncatedDensity_integrable hL z p) (e.density_integrable h z)
     (fun _ => e.truncatedDensity_le _ _ _ _)
@@ -150,7 +152,7 @@ theorem truncatedX_eq (hg : e.Gradient p R) (h : Marked p) (hL : R+2*P z p ≤ L
   exact ae_of_all _ fun b => congrArg₂ (· + ·) (capped_eq hg h hL (Or.inl ⟨rfl,rfl⟩) b)
     (capped_eq hg h hL (Or.inr ⟨rfl,rfl⟩) b)
 
-theorem truncated_weight_bound (e : Experiment) (hL : 1 ≤ L) (z : ℤ) (p : Slices) :
+theorem truncated_weight_bound (e : Experiment κ) (hL : 1 ≤ L) (z : ℤ) (p : Slices) :
     e.truncatedX L z p + e.Y z p ≤ 6*L^2 := by
   linarith only [e.truncatedX_bound (zero_le_one.trans hL) z p,e.Y_bound z p,
     one_le_pow₀ hL (n := 2)]

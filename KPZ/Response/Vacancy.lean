@@ -12,11 +12,13 @@ noncomputable section
 
 namespace Response
 
+variable {κ : RightList}
+
 open Marks
 
 namespace Experiment
 
-variable {e f : Experiment} {p q : Slices} {z y j t : ℤ} {L b b' θ d : ℝ}
+variable {e f : Experiment κ} {p q : Slices} {z y j t : ℤ} {L b b' θ d : ℝ}
 
 theorem Seam.left_score (h : e.Seam z b p.1) : (e.offer b z p.1).left = ↑(e.u z p.1) :=
   (Offer.lower_value h.lower).symm.trans h.left_eq

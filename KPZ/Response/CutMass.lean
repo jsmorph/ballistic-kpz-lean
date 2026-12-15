@@ -12,6 +12,8 @@ noncomputable section
 
 namespace Response
 
+variable {κ : RightList}
+
 open Marks Intervals
 
 variable {p : Slices} {x y z j : ℤ}
@@ -38,7 +40,7 @@ theorem Prizes.Last.erase {J : Prizes} (h : J.Last x (before j p)) (hp : Marked 
 
 namespace Experiment
 
-variable {e : Experiment} {b L : ℝ}
+variable {e : Experiment κ} {b L : ℝ}
 
 private theorem seam_le (he : e.Separated) (hp : Marked p)
     (hx : e.Seam x b p.1) (hy : e.Seam y b p.1) : y ≤ x := by
@@ -60,7 +62,7 @@ private theorem sum_single {F : ℤ → ℝ} {B : ℝ} (S : Box) (hB : 0 ≤ B)
     exact hu _
   · exact (Finset.sum_nonpos (fun i hi => not_lt.mp (fun h' => h ⟨i,hi,h'⟩))).trans hB
 
-theorem Y_sum_bound (e : Experiment) (hp : Marked p) (S : Box) : ∑ z ∈ S, e.Y z p ≤ 2 := by
+theorem Y_sum_bound (e : Experiment κ) (hp : Marked p) (S : Box) : ∑ z ∈ S, e.Y z p ≤ 2 := by
   have hm (j z : ℤ) : e.mergerTerm j z p ≤ 1 := by
     simp [mergerTerm,Set.indicator]
     split <;> norm_num

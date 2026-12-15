@@ -17,6 +17,9 @@ public import KPZ.EndpointMoments.Theorem
 public import KPZ.EnvelopeBoxes.Theorem
 public import KPZ.EnvelopeMarks.Theorem
 public import KPZ.EnvelopeMotion.Theorem
+public import KPZ.FreeWindow.Cuts
+public import KPZ.FreeWindow.Length
+public import KPZ.FreeWindow.Translated
 public import KPZ.GapMove.Theorem
 public import KPZ.Horizon.Monotone
 public import KPZ.Horizon.Theorem
@@ -28,6 +31,7 @@ public import KPZ.Local.Common
 public import KPZ.Lower.Exact
 public import KPZ.Matching.Theorem
 public import KPZ.ObservedPaths.Outside
+public import KPZ.Offers.Theorem
 public import KPZ.OnePoint.Distribution
 public import KPZ.Panels.CutPrice
 public import KPZ.RealMotion.Fixed
@@ -38,6 +42,7 @@ public import KPZ.Response.LateMerger
 public import KPZ.Response.MarkedChange
 public import KPZ.Response.Unfavorable.Envelope
 public import KPZ.ScaleContact.Theorem
+public import KPZ.SelectedPaths.Arms.Indexed
 public import KPZ.SelectedPaths.Assumptions
 public import KPZ.Separation.Factors
 public import KPZ.SharpMean.Theorem

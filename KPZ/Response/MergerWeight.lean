@@ -13,38 +13,40 @@ noncomputable section
 
 namespace Response
 
+variable {κ : RightList}
+
 open Marks Intervals
 
 namespace Experiment
 
 /-- Occupation of z and z+1 immediately before the forced ring, followed by a common site. -/
-def MergeAt (e : Experiment) (j z : ℤ) (p : Slices) : Prop :=
+def MergeAt (e : Experiment κ) (j z : ℤ) (p : Slices) : Prop :=
   e.A.Last z (before j p) ∧ e.B.Last (z+1) (before j p) ∧ e.Coincident (after j p)
 
-def mergerTerm (e : Experiment) (j z : ℤ) : Slices → ℝ :=
+def mergerTerm (e : Experiment κ) (j z : ℤ) : Slices → ℝ :=
   {p | e.MergeAt j z p}.indicator (fun _ => 1)
 
-def Y (e : Experiment) (z : ℤ) (p : Slices) :=
+def Y (e : Experiment κ) (z : ℤ) (p : Slices) :=
   e.mergerTerm z z p + e.mergerTerm (z+1) z p
 
-variable {e : Experiment} {j z w : ℤ} {p : Slices}
+variable {e : Experiment κ} {j z w : ℤ} {p : Slices}
 
-theorem mergeAt_measurable (e : Experiment) (j z : ℤ) : MeasurableSet {p | e.MergeAt j z p} :=
+theorem mergeAt_measurable (e : Experiment κ) (j z : ℤ) : MeasurableSet {p | e.MergeAt j z p} :=
   ((e.A.last_measurable z).preimage (measurable_before j)).inter
     (((e.B.last_measurable _).preimage (measurable_before j)).inter
       (e.coincident_measurable.preimage (measurable_after j)))
 
-@[fun_prop] theorem mergerTerm_measurable (e : Experiment) (j z : ℤ) :
+@[fun_prop] theorem mergerTerm_measurable (e : Experiment κ) (j z : ℤ) :
     Measurable (e.mergerTerm j z) := measurable_const.indicator (e.mergeAt_measurable j z)
 
-@[fun_prop] theorem Y_measurable (e : Experiment) (z : ℤ) : Measurable (e.Y z) :=
+@[fun_prop] theorem Y_measurable (e : Experiment κ) (z : ℤ) : Measurable (e.Y z) :=
   (e.mergerTerm_measurable _ _).add (e.mergerTerm_measurable _ _)
 
-theorem mergerTerm_nonneg (e : Experiment) (j z : ℤ) (p : Slices) :
+theorem mergerTerm_nonneg (e : Experiment κ) (j z : ℤ) (p : Slices) :
     0 ≤ e.mergerTerm j z p :=
   Set.indicator_nonneg (fun _ _ => zero_le_one) p
 
-theorem Y_nonneg (e : Experiment) (z : ℤ) (p : Slices) : 0 ≤ e.Y z p :=
+theorem Y_nonneg (e : Experiment κ) (z : ℤ) (p : Slices) : 0 ≤ e.Y z p :=
   add_nonneg (e.mergerTerm_nonneg _ _ _) (e.mergerTerm_nonneg _ _ _)
 
 theorem Coincident.forward (hc : e.Coincident (before j p)) (h : Marked p) :
@@ -97,7 +99,7 @@ theorem jump_coincide (he : e.Separated) (h : Marked p) (j : ℤ) :
   simp only [jump,coincide,mergerTerm,Set.indicator,Set.mem_ofPred_eq]
   split_ifs <;> norm_num <;> tauto
 
-theorem mergerTerm_summable (e : Experiment) (h : Marked p) (f : ℤ → ℤ) :
+theorem mergerTerm_summable (e : Experiment κ) (h : Marked p) (f : ℤ → ℤ) :
     Summable (fun z => e.mergerTerm (f z) z p) := by
   apply summable_of_hasFiniteSupport
   apply (e.A.arrive_finite h.legal.left).subset
@@ -107,7 +109,7 @@ theorem mergerTerm_summable (e : Experiment) (h : Marked p) (f : ℤ → ℤ) :
   intro hm
   exact hm.1.1.reached hn
 
-theorem Y_summable (e : Experiment) (h : Marked p) : Summable (fun z => e.Y z p) :=
+theorem Y_summable (e : Experiment κ) (h : Marked p) : Summable (fun z => e.Y z p) :=
   (e.mergerTerm_summable h id).add (e.mergerTerm_summable h (· + 1))
 
 theorem Y_total (he : e.Separated) (h : Marked p) :

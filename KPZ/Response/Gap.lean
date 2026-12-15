@@ -13,40 +13,42 @@ noncomputable section
 
 namespace Response
 
+variable {κ : RightList}
+
 open Marks Intervals
 
 namespace Experiment
 
-def offer (e : Experiment) (b : ℝ) (x : ℤ) (ω : Slice) : Offer :=
+def offer (e : Experiment κ) (b : ℝ) (x : ℤ) (ω : Slice) : Offer :=
   ⟨e.A.arrive x ω, e.B.arrive x ω + ↑b⟩
 
-def candidate (e : Experiment) (b : ℝ) (x : ℤ) (p : Slices) : WithBot ℝ :=
+def candidate (e : Experiment κ) (b : ℝ) (x : ℤ) (p : Slices) : WithBot ℝ :=
   (e.offer b x p.1).payoff x (fun i => flatLevel i p.2)
 
-def G (e : Experiment) (b : ℝ) (p : Slices) : ℝ :=
+def G (e : Experiment κ) (b : ℝ) (p : Slices) : ℝ :=
   (⨆ x, e.candidate b x p).unbotD 0
 
-variable {e : Experiment} {x y : ℤ} {b : ℝ} {ω : Slice} {p : Slices}
+variable {e : Experiment κ} {x y : ℤ} {b : ℝ} {ω : Slice} {p : Slices}
 
 theorem active_iff : (e.offer b x ω).Active ↔
     e.A.arrive x ω ≠ ⊥ ∨ e.B.arrive x ω ≠ ⊥ := by
   simp [Offer.Active,Offer.value,offer]
   tauto
 
-theorem active_finite (e : Experiment) (b : ℝ) (hd : ∀ i, FiniteDepth ω i) :
+theorem active_finite (e : Experiment κ) (b : ℝ) (hd : ∀ i, FiniteDepth ω i) :
     {x | (e.offer b x ω).Active}.Finite := by
   simp_rw [active_iff,Set.ofPred_or]
   exact (e.A.arrive_finite hd).union (e.B.arrive_finite hd)
 
-theorem active_nonempty (e : Experiment) (b : ℝ) (hd : ∀ i, FiniteDepth ω i) :
+theorem active_nonempty (e : Experiment κ) (b : ℝ) (hd : ∀ i, FiniteDepth ω i) :
     ∃ x, (e.offer b x ω).Active := by
-  obtain ⟨k,hk,_⟩ := score_above ((Reversal.score_threshold (hd e.right) (y := e.right)
+  obtain ⟨i,hi⟩ := e.B.nonempty
+  obtain ⟨k,hk,_⟩ := score_above ((Reversal.score_threshold (hd (e.B.site i)) (y := e.B.site i)
     (k := 0)).mpr ⟨∅,Leg.wait _ _⟩)
-  refine ⟨e.right,active_iff.mpr (Or.inr ?_)⟩
-  rw [arrive_B,extended_eq hk]
-  exact WithBot.coe_ne_bot
+  exact ⟨_,active_iff.mpr (Or.inr
+    (lt_of_lt_of_le (WithBot.bot_lt_coe _) (Prizes.le_arrive hi hk)).ne')⟩
 
-theorem candidate_measurable (e : Experiment) (x : ℤ) :
+theorem candidate_measurable (e : Experiment κ) (x : ℤ) :
     Measurable (fun r : ℝ × Slices => e.candidate r.1 x r.2) := by
   let a := fun r : ℝ × Slices => (e.offer r.1 x r.2.1).left
   let b := fun r : ℝ × Slices => (e.offer r.1 x r.2.1).right
@@ -65,15 +67,15 @@ theorem candidate_measurable (e : Experiment) (x : ℤ) :
     ((measurable_flatLevel _).comp measurable_snd.snd)
     ((measurable_flatLevel _).comp measurable_snd.snd)))
 
-theorem G_joint (e : Experiment) : Measurable (fun r : ℝ × Slices => e.G r.1 r.2) :=
+theorem G_joint (e : Experiment κ) : Measurable (fun r : ℝ × Slices => e.G r.1 r.2) :=
   (measurable_unbotD 0).comp (Measurable.iSup e.candidate_measurable)
 
-theorem G_measurable (e : Experiment) (b : ℝ) : Measurable (e.G b) := by
+theorem G_measurable (e : Experiment κ) (b : ℝ) : Measurable (e.G b) := by
   have h := e.G_joint.comp (show Measurable (fun p : Slices => (b,p)) from
     measurable_const.prodMk measurable_id)
   simpa only [Function.comp_def] using h
 
-theorem G_greatest (e : Experiment) (b : ℝ) (hd : ∀ i, FiniteDepth p.1 i) :
+theorem G_greatest (e : Experiment κ) (b : ℝ) (hd : ∀ i, FiniteDepth p.1 i) :
     IsGreatest (Set.range fun x => e.candidate b x p) (↑(e.G b p)) := by
   let f := fun x => e.candidate b x p
   have hf : (Set.range f).Finite := by
@@ -95,11 +97,11 @@ theorem G_greatest (e : Experiment) (b : ℝ) (hd : ∀ i, FiniteDepth p.1 i) :
   rw [he,ha]
   exact hm
 
-theorem le_G (e : Experiment) (b : ℝ) (hd : ∀ i, FiniteDepth p.1 i) (x : ℤ) :
+theorem le_G (e : Experiment κ) (b : ℝ) (hd : ∀ i, FiniteDepth p.1 i) (x : ℤ) :
     e.candidate b x p ≤ ↑(e.G b p) :=
   (e.G_greatest b hd).2 (Set.mem_range_self x)
 
-theorem G_attained (e : Experiment) (b : ℝ) (hd : ∀ i, FiniteDepth p.1 i) :
+theorem G_attained (e : Experiment κ) (b : ℝ) (hd : ∀ i, FiniteDepth p.1 i) :
     ∃ x, (e.offer b x p.1).Active ∧ e.candidate b x p = ↑(e.G b p) := by
   obtain ⟨x,hx⟩ := (e.G_greatest b hd).1
   refine ⟨x,?_,hx⟩

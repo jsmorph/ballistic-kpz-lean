@@ -12,13 +12,15 @@ noncomputable section
 
 namespace Response
 
+variable {κ : RightList}
+
 open Marks
 
 namespace Experiment
 
 open Intervals
 
-variable {e : Experiment} {j x z : ℤ} {R : ℝ} {p : Slices}
+variable {e : Experiment κ} {j x z : ℤ} {R : ℝ} {p : Slices}
 
 /-- At an adjacent pair of optimizers the left optimizer's rightmost
 selection supplies the strict inequality needed for an open price interval. -/
@@ -83,7 +85,7 @@ theorem Y_pos (h : Marked p) (hy : 0 < e.Y z p) : e.Near z p (2*P z p) := by
   · unfold Y at hy
     exact (mergerTerm_pos (by linarith : 0 < e.mergerTerm (z+1) z p)).near h
 
-theorem Y_bound (e : Experiment) (z : ℤ) (p : Slices) : e.Y z p ≤ 2 := by
+theorem Y_bound (e : Experiment κ) (z : ℤ) (p : Slices) : e.Y z p ≤ 2 := by
   have h (j : ℤ) : e.mergerTerm j z p ≤ 1 := by simp [mergerTerm,Set.indicator]; split <;> norm_num
   unfold Y
   linarith [h z,h (z+1)]

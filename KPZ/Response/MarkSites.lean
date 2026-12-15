@@ -27,6 +27,7 @@ instance (N : ℝ≥0) : SigmaFinite (siteLaw N) := by unfold siteLaw; infer_ins
 variable {e : Experiment} {N : ℝ≥0} {g : ℝ} {R : ℕ}
 
 theorem Admissible.separated (h : e.Admissible R g) (hg : 0 < g) : e.Separated := by
+  rw [separated_iff]
   intro i hi
   exact_mod_cast sub_pos.mp (hg.trans_le (h.2 i hi).2)
 
@@ -44,12 +45,12 @@ theorem site_integral {F : ℤ → Slices → ℝ} {a : ℝ}
     (h.trans_lt ENNReal.ofReal_lt_top)⟩,(integral_eq_lintegral_of_nonneg_ae hn'
       hm'.aestronglyMeasurable).trans ((congrArg ENNReal.toReal h).trans (ENNReal.toReal_ofReal ha))⟩
 
-theorem site_X (he : e.Separated) (N : ℝ≥0) :
+theorem site_X {κ : RightList} {e : Experiment κ} (he : e.Separated) (N : ℝ≥0) :
     Integrable (Function.uncurry e.X) (siteLaw N) ∧
       (∫ q, e.X q.1 q.2 ∂siteLaw N) = e.response N :=
   site_integral e.X_measurable e.X_nonneg (response_nonneg he N) (response_sum he N)
 
-theorem site_Y (he : e.Separated) (N : ℝ≥0) :
+theorem site_Y {κ : RightList} {e : Experiment κ} (he : e.Separated) (N : ℝ≥0) :
     Integrable (Function.uncurry e.Y) (siteLaw N) ∧
       (∫ q, e.Y q.1 q.2 ∂siteLaw N) = e.merger N :=
   site_integral e.Y_measurable e.Y_nonneg measureReal_nonneg (merger_sum he N)

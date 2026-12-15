@@ -6,7 +6,7 @@ James Stephens directed the research draft.  [Theorem 1.1](https://github.com/ja
 
 Lean 4.36.0 and Mathlib v4.36.0 check [`KPZ.theorem_1_1`](KPZ/Theorem.lean) without hypotheses.  Its [statement](KPZ/OnePoint.lean) uses the infinite-line height and the Gaussian matrix definition of the limit law.  [`KPZ.flat_asymptotics`](KPZ/Theorem.lean#L17) includes the mean expansion, variance asymptotic, and absolute moments of all real orders $p\ge 0$.  [`KPZ.ClockPath.flat_poisson`](KPZ/ClockPath/General.lean) applies on any probability space with the stated clocks and evolution.  The [axiom audit](Audit.lean) and [kernel replay](Replay.lean) found only `propext`, `Classical.choice`, and `Quot.sound`.  The [source register](SOURCES.md) lists outside materials and adaptations.
 
-The checklist tracks the proof of Theorem 1.1 and related results.  Some intermediate lemmas in the draft have only special cases in Lean.
+The `paper-lemmas` branch extends the [proof on main](https://github.com/jsmorph/ballistic-kpz-lean/tree/4585fdc3afbc2dea30367ba32f85220b0119723f) with results from §§5, 14, 23, and 26.  Some intermediate lemmas in the draft have only special cases in Lean.
 
 - [x] [Independent rate-one Poisson processes](KPZ/ClockPath/Counts.lean), [their joint law](KPZ/ClockPath/Poisson.lean), and an [adapted solution](KPZ/ClockPath/Adapted.lean).
 - [x] [Path formula](KPZ/Deposition.lean), [duality](KPZ/Height.lean), [updates at every ring](KPZ/ClockPath/Dynamics.lean), and [pathwise uniqueness](KPZ/ClockPath/Uniqueness.lean) (§2).
@@ -16,13 +16,13 @@ The checklist tracks the proof of Theorem 1.1 and related results.  Some interme
 - [x] [Passage times](KPZ/MeanPassageTimes.lean) and [scores](KPZ/Scores.lean) (§2).
 - [x] [$v\ge 1.951157$](KPZ/SpeedBound.lean) from 2,273 states and [$v\ge 2.004877$](KPZ/Folded/Fourteen.lean) from 511,958 states (Proposition 3.1).
 - [x] [Edge gap](KPZ/EdgeGap.lean) $g(a)+|a|\le v(1)<2.94<v+1$ (§4).
-- [x] [Interior differentiability](KPZ/InteriorDifferentiability.lean) of $g$ and $v(p)>v(0)$ for $p\ne0$ (§5).
+- [x] [Interior differentiability](KPZ/InteriorDifferentiability.lean) of $g$, $v(p)>v(0)$ for $p\ne0$, and strip estimates at [fixed times](KPZ/FreeWindow/Translated.lean) and [times chosen from the clocks](KPZ/FreeWindow/Theorem.lean) (§5).
 - [x] [Stationary mean-zero slopes with current $v$](KPZ/Equilibrium/Theorem.lean) (§6).
-- [x] [Shape separation and polynomial variance growth](KPZ/ShapeSeparation.lean), [selected paths](KPZ/SelectedPaths/Rules.lean), and [symmetric truncation of the road cost](KPZ/SelectedPaths/Levels.lean) (§§7–16).
+- [x] [Shape separation and polynomial variance growth](KPZ/ShapeSeparation.lean), [selected paths](KPZ/SelectedPaths/Rules.lean), and [symmetric truncation with independent wall phases](KPZ/SelectedPaths/Arms/Indexed.lean) (§§7–16).
 - [x] [Pressure limit](KPZ/Pressure.lean), [inverse scale bound](KPZ/Quadratic.lean), [exponential moments](KPZ/EndpointMoments/Theorem.lean), [speed bound on subpaths](KPZ/Avoidance/Theorem.lean), [centered moments](KPZ/Baseline/Theorem.lean), [signed barriers](KPZ/Barrier/Continuous/Theorem.lean), [box estimates](KPZ/BoxBounds/Maximum.lean), [continuity in probability](KPZ/BoxBounds/Continuity.lean), and [slab fluctuations](KPZ/SlabGraph/Theorem.lean) (§17).
 - [x] [Power bounds on height and width, mean deficits, and variances](KPZ/Gain/Theorem.lean), [strip moments](KPZ/StripMoments/Theorem.lean), [box estimates](KPZ/EnvelopeBoxes/Theorem.lean), [time comparison](KPZ/TimeDelay/Theorem.lean), [confined return paths](KPZ/ScaleContact/Theorem.lean), and [centered moments in a bin](KPZ/EnvelopeMarks/Theorem.lean) (§18).
 - [x] [Mean error](KPZ/SharpMean/Theorem.lean), [shape bounds and motion at all real cuts in the interpolated units](KPZ/EnvelopeMotion/Theorem.lean), [passage field limit](KPZ/Intrinsic/FieldLimit.lean), [favorable and unfavorable intervals](KPZ/Response/Unfavorable/Envelope.lean), [stationarity](KPZ/Profiles/Theorem.lean), and [spatial mixing](KPZ/Mixing/Theorem.lean) (§§19–21).
-- [x] [Conditional comparison after observing a path](KPZ/ObservedPaths/Outside.lean), [multiscale meeting](KPZ/Response/NestTheorem.lean), and [local exchange](KPZ/Encounter/Local.lean) (§§22–30).
+- [x] [Conditional comparison after observing a path](KPZ/ObservedPaths/Outside.lean), [diameter of near-optimal paths](KPZ/Offers/Theorem.lean), [weights for two lists](KPZ/Response/Experiment.lean), [multiscale meeting](KPZ/Response/NestTheorem.lean), and [local exchange](KPZ/Encounter/Local.lean) (§§22–30).
 - [x] [Finite-time and stationary variance increments](KPZ/Delay/Uniform/Theorem.lean) (Theorem 25.1), [positive variance rate](KPZ/Brownian/FromLocal.lean), [equivalence of the lattice tests](KPZ/StationaryTests/Theorem.lean) (Propositions 20.3 and 31.1), and [Brownian limit with mixed moments](KPZ/StationaryLimit/Theorem.lean) (Theorem 32.1).
 - [x] [Regular variation and the GOE scale](KPZ/RegularLoss/Standard.lean) $a^3=V_*^2/(16\chi)$ (Theorem 33.1), [reverse transition, current derivatives, and operator equality](KPZ/Unpinned/Comparison.lean), [jump identity](KPZ/ThreeJump/Formal.lean), [gap movement](KPZ/GapMove/Theorem.lean), [flat exponential limit](KPZ/Triangle/Limit.lean), and [identification of the flat maximum](KPZ/Flat/Comparison.lean) (§§33–36).
 - [x] [Pressure error and regular variation](KPZ/Slabs/Pressure.lean) (§37).
@@ -239,7 +239,7 @@ flowchart TD
     forceLoop["Proved · §30<br/>Local loop gain and<br/>density bound"]:::proved
     harris["Proved · §22<br/>Poisson association and<br/>comparison after path exposure"]:::proved
     insertion["Proved · §26<br/>Poisson insertion and<br/>integrated generator identity"]:::proved
-    merger["Proved · §26<br/>First merger for a priced list<br/>and a singleton"]:::proved
+    merger["Proved · §26<br/>First merger for two lists<br/>with arbitrary rewards"]:::proved
     priceChange["Proved · §26<br/>Second-moment response<br/>integrated over prices"]:::proved
     near["Proved · §26<br/>Ordering of maximizing prefixes<br/>and truncation of weights"]:::proved
     localWeights["Proved · §26<br/>Local determination of truncated<br/>weights under confinement"]:::proved
@@ -755,7 +755,10 @@ flowchart TD
     strongTail["Proved · §18.9<br/>Centered tails for every<br/>exponent between ¼ and ½"]:::proved
     envelopeMarks["Proved · Lemma 18.9<br/>All real moment orders p ≥ 2<br/>and one mark per starting bin"]:::proved
     sharpMean["Proved · Lemma 19.1<br/>Mean error in any interior cone<br/>at every real duration t ≥ 1"]:::proved
+    realCuts["Proved · §5<br/>Paths at real cuts and<br/>measurability by finite words"]:::proved
+    freeWindow["Proved · Lemmas 5.2 and 5.3<br/>Translated strips and<br/>two free times on record scales"]:::proved
     selectedPaths["Proved · §14<br/>Selected paths with<br/>an integrable defect bound"]:::proved
+    signedArms["Proved · Lemma 14.2<br/>One cutoff for all rows<br/>averaged over wall phases"]:::proved
     symmetricMenu["Proved · §14<br/>Finite dyadic levels for the<br/>symmetric cutoff of Sharp.mean"]:::proved
     envelopeMotion["Proved · Proposition 19.2 and Lemmas 19.3, 19.5<br/>Interpolated units and both<br/>excess-cost thresholds"]:::proved
     realShape["Proved · Proposition 19.2<br/>Fixed intervals and all pairs<br/>in a slab, in pressure units"]:::proved
@@ -767,6 +770,7 @@ flowchart TD
     interpolated["Proved · §18<br/>Envelope comparison<br/>at real durations"]:::proved
     localForcing["Proved · Lemma 19.7<br/>Favorable and unfavorable<br/>intervals at every center"]:::proved
     currentDerivatives["Proved · §34<br/>Derivatives of current moments<br/>and cutoff errors in both directions"]:::proved
+    offerLists["Proved · Theorem 23.1<br/>Small intervals and path diameter<br/>on both sides of every ring"]:::proved
     observedPaths["Proved · Lemma 22.1<br/>Conditional comparison given the<br/>optimizer and its encountered rings"]:::proved
     testTransfer["Proved · Proposition 20.3<br/>Separation test and<br/>Brownian subsequential limits"]:::proved
     testCriterion["Proved · Proposition 31.1<br/>Equivalent mean, separation,<br/>and spatial martingale tests"]:::proved
@@ -807,7 +811,8 @@ flowchart TD
     realBarrier --> stripMoments
     boxBounds & interpolated --> envelopeBoxes
     regularLoss & confinedReturn & fieldDL --> timeDelay
-    selectedPaths --> symmetricMenu
+    realCuts --> freeWindow
+    selectedPaths --> symmetricMenu --> signedArms
     units & realShape & realMotion & interpolated --> envelopeMotion
     baseline --> realShape --> realMotion
     units & baseline --> strongTail
@@ -819,6 +824,7 @@ flowchart TD
     referenceBounds & generalInput --> operatorEquality
     jointDL --> currentDerivatives
     realShape --> observedPaths
+    coneTail --> offerLists
     testTransfer --> testCriterion
     threeCycle & jointDL --> realJump --> formalJump
     units & delayUniform --> stationaryLimit --> regularLoss

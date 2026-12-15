@@ -16,6 +16,7 @@ variable {ρ : ProbabilityMeasure Profile} {ω : Slice} {t n s T : ℝ≥0} {m M
 
 theorem step_nonneg (T : ℝ≥0) (hd : 0 < d) : 0 ≤ flatStep T (flatLevel 0) d := by
   have he : (Experiment.pair 0 d).Separated := by
+    rw [Experiment.separated_iff]
     rintro i hi
     obtain rfl : i = 0 := Finset.mem_singleton.mp hi
     exact hd

@@ -41,6 +41,7 @@ theorem prices_le (hd : 0 < d) (t : ℝ≥0) (U : ℕ) :
       flatStep t (flatLevel 0) d / 2 := by
   let e := Experiment.pair 0 d
   have he : e.Separated := by
+    rw [Experiment.separated_iff]
     rintro i hi
     obtain rfl : i = 0 := Finset.mem_singleton.mp hi
     exact hd

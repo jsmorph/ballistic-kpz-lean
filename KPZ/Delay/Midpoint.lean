@@ -43,7 +43,7 @@ theorem priced (t : ℝ≥0) (d : ℤ) (b : ℝ) :
     (Experiment.pair 0 d).priceChange t b = flatMean t (-1) d b - flatMean t 0 d b := by
   have he := (Experiment.pair 0 d).shifted_mean t
   rw [shifted_pair,Experiment.pair_left] at he
-  rw [Experiment.priceChange,shifted_pair,Experiment.pair_left,as_excess,as_excess,he]
+  rw [Experiment.priceChange,Experiment.free_B,shifted_pair,Experiment.pair_left,as_excess,as_excess,he]
   exact (add_sub_add_right_eq_sub _ _ _).symm
 
 theorem increment_limit (t : ℝ≥0) (d : ℤ) (b : ℝ) :

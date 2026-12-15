@@ -42,7 +42,8 @@ theorem first_eventually (hb : |b| < 1) (hK : 100 ≤ K) (hp : 0 < p)
     (hf : FastStrip b (slopePlus b)) :
     ∀ᶠ s : ℕ in atTop, ∃ L, FirstRare b K p s L ∧ L ≤ s^3 := by
   classical
-  have hr := Compression.cubic_rare hb ⟨le_rfl,slope_order hb⟩ hf (show 0 ≤ K by linarith) hp
+  have hr := Compression.cubic_rare (le_refl 1) hb ⟨le_rfl,slope_order hb⟩ hf (show 0 ≤ K by linarith) hp
+  simp only [one_mul] at hr
   filter_upwards [hr,eventually_ge_atTop 1] with s h hs
   have hc : 1 ≤ s^3 ∧ crossingChance b K s (s^3) ≤ p := ⟨Nat.one_le_pow _ s hs,h.le⟩
   have h₀ : ∃ n, 1 ≤ n ∧ crossingChance b K s n ≤ p := ⟨_,hc⟩

@@ -15,6 +15,14 @@ namespace Response
 
 open Marks Fields Calibration
 
+def Experiment.Supported {κ : RightList} (e : Experiment κ) (R : ℕ) :=
+  (∀ i ∈ e.A.indices, e.A.site i ∈ window 0 R) ∧
+  (∀ j ∈ e.B.indices, e.B.site j ∈ window 0 R)
+
+theorem Experiment.Admissible.supported {e : Experiment} {R : ℕ} {g : ℝ}
+    (h : e.Admissible R g) : e.Supported R :=
+  ⟨fun i hi => (h.2 i hi).1,by simpa [B,singletonRight] using h.1⟩
+
 namespace Truncation
 
 def sources (n : ℝ≥0) : Box := window 0 ⌊(n:ℝ)^2⌋₊
@@ -24,7 +32,7 @@ def distanceLimit (n : ℝ≥0) (z : ℤ) := max ((n:ℝ)^4) (z.natAbs:ℝ) / 2
 def longStart (n : ℝ≥0) (z : ℤ) : Set Slice :=
   ⋃ i ∈ sources n, {ω | ∃ B w, Path (ω B) i w ∧ distanceLimit n z < (w.length:ℝ)}
 
-variable {n s : ℝ≥0} {z y : ℤ} {g : ℝ} {ω : Slice}
+variable {n s : ℝ≥0} {z y : ℤ} {ω : Slice}
 
 theorem longStart_measurable (n : ℝ≥0) (z : ℤ) : MeasurableSet (longStart n z) := by
   refine Finset.measurableSet_biUnion _ fun i _ => ?_
@@ -76,13 +84,13 @@ theorem arrive_short {J : Prizes} (hn : 8 ≤ (n:ℝ))
   unfold distanceLimit at hl
   linarith only [hy',hx,hl,hh,le_max_left ((n:ℝ)^4) (z.natAbs:ℝ)]
 
-variable {e : Experiment} {p : Slices} {D L : ℝ}
+variable {κ : RightList} {e : Experiment κ} {p : Slices} {D L : ℝ}
 
-theorem absent (hn : 8 ≤ (n:ℝ)) (he : e.Admissible ⌊(n:ℝ)^2⌋₊ g) (hz : z ∉ sites n)
+theorem absent (hn : 8 ≤ (n:ℝ)) (he : e.Supported ⌊(n:ℝ)^2⌋₊) (hz : z ∉ sites n)
     (h : p.1 ∉ longStart n z) : e.X z p = 0 ∧ e.Y z p = 0 := by
   have ha : e.A.arrive z p.1 = ⊥ := by
     by_contra hr
-    have hh := arrive_short hn (J := e.A) (fun i hi => (he.2 i hi).1) h hr
+    have hh := arrive_short hn (J := e.A) he.1 h hr
     rw [max_eq_right (le_of_not_ge (mt mem_sites.mpr hz))] at hh
     exact hh.false
   have hx (b : ℝ) : ¬ e.Seam z b p.1 := fun hs => hs.left ha
@@ -90,17 +98,14 @@ theorem absent (hn : 8 ≤ (n:ℝ)) (he : e.Admissible ⌊(n:ℝ)^2⌋₊ g) (hz
   simp [Experiment.X,Experiment.density,Experiment.xTerm,hx,
     Experiment.Y,Experiment.mergerTerm,hy]
 
-theorem good_gradient (hn : 8 ≤ (n:ℝ)) (he : e.Admissible ⌊(n:ℝ)^2⌋₊ g)
+theorem good_gradient (hn : 8 ≤ (n:ℝ)) (he : e.Supported ⌊(n:ℝ)^2⌋₊)
     (hz : z ∈ sites n) (hD : 0 ≤ D) (h : p.1 ∉ longStart n z) (hs : p.2 ∉ badSlope n D) :
     e.Gradient p D ∧ Experiment.P z p ≤ D+2 := by
   have hr (x : ℤ) (hx : e.A.arrive x p.1 ≠ ⊥ ∨ e.B.arrive x p.1 ≠ ⊥) : x ∈ sites n := by
     have hh : (x.natAbs:ℝ) < max ((n:ℝ)^4) (z.natAbs:ℝ) := by
       rcases hx with ha|hb
-      · exact arrive_short hn (J := e.A) (fun i hi => (he.2 i hi).1) h ha
-      · apply arrive_short hn _ h hb
-        intro i hi
-        have hi' : i = e.right := Finset.mem_singleton.mp hi
-        exact hi'.symm ▸ he.1
+      · exact arrive_short hn (J := e.A) he.1 h ha
+      · exact arrive_short hn (J := e.B) he.2 h hb
     rw [max_eq_left (mem_sites.mp hz)] at hh
     exact mem_sites.mpr hh.le
   refine ⟨⟨hD,fun x hx => (le_abs_self _).trans (slope_le hs (hr x hx) (by omega))⟩,?_⟩
@@ -112,7 +117,7 @@ theorem good_gradient (hn : 8 ≤ (n:ℝ)) (he : e.Admissible ⌊(n:ℝ)^2⌋₊
   rw [mem_window] at hy
   omega
 
-theorem good_eq (hn : 8 ≤ (n:ℝ)) (he : e.Admissible ⌊(n:ℝ)^2⌋₊ g) (hp : Marked p)
+theorem good_eq (hn : 8 ≤ (n:ℝ)) (he : e.Supported ⌊(n:ℝ)^2⌋₊) (hp : Marked p)
     (hz : z ∈ sites n) (hD : 0 ≤ D) (hL : 4+3*D ≤ L)
     (h : p.1 ∉ longStart n z) (hs : p.2 ∉ badSlope n D) :
     e.truncatedX L z p = e.X z p := by

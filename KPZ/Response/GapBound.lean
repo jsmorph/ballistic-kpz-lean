@@ -12,11 +12,13 @@ noncomputable section
 
 namespace Response
 
+variable {κ : RightList}
+
 open Marks Intervals
 
 namespace Experiment
 
-variable {e : Experiment} {x : ℤ} {ω : Slice} {b a : ℝ} {L c : ℕ}
+variable {e : Experiment κ} {x : ℤ} {ω : Slice} {b a : ℝ} {L c : ℕ}
 
 theorem offer_support (hA : e.A.Fits c) (hB : e.B.Fits c) (h : Tame L ω)
     (hx : (e.offer b x ω).Active) : x.natAbs ≤ 2*c + L := by
@@ -86,7 +88,7 @@ theorem G_local (hc : 1 ≤ c) (hA : e.A.Fits c) (hB : e.B.Fits c) (b : ℝ)
     · rw [Offer.inactive_payoff hx,Offer.inactive_payoff hx]
   exact congrArg (WithBot.unbotD 0) (iSup_congr he')
 
-theorem G_controlled (e : Experiment) (b : ℝ) : ∃ c, Controlled (e.G b) c := by
+theorem G_controlled (e : Experiment κ) (b : ℝ) : ∃ c, Controlled (e.G b) c := by
   obtain ⟨c,hc,hA,hB,hb⟩ := ((eventually_ge_atTop 1).and
     (e.A.fits_eventually.and (e.B.fits_eventually.and
       (tendsto_natCast_atTop_atTop.eventually (eventually_ge_atTop |b|))))).exists

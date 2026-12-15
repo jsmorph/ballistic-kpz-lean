@@ -14,19 +14,21 @@ noncomputable section
 
 namespace Response
 
+variable {κ : RightList}
+
 open Marks
 
 namespace Experiment
 
 open scoped ENNReal
 
-variable {e : Experiment}
+variable {e : Experiment κ}
 
 theorem response_nonneg (he : e.Separated) (N : ℝ≥0) : 0 ≤ e.response N := by
   rw [← (e.priceChange_integral N).2]
   exact integral_nonneg_of_ae ((ordinary e).mono fun _ => priceChange_nonneg he N)
 
-theorem density_integral (e : Experiment) {p : Slices} (h : Marked p) :
+theorem density_integral (e : Experiment κ) {p : Slices} (h : Marked p) :
     ∫⁻ b, ∑' z, ENNReal.ofReal (e.density z b p) =
       ∑' z, ENNReal.ofReal (e.X z p) := by
   have hm (z : ℤ) : Measurable (fun b => e.density z b p) := by

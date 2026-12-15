@@ -13,6 +13,8 @@ noncomputable section
 
 namespace Response
 
+variable {κ : RightList}
+
 open Marks
 
 namespace Experiment
@@ -20,64 +22,64 @@ namespace Experiment
 open Truncation
 open scoped ENNReal
 
-def clipX (e : Experiment) (n : ℝ≥0) (L : ℝ) (z : ℤ) (p : Slices) :=
+def clipX (e : Experiment κ) (n : ℝ≥0) (L : ℝ) (z : ℤ) (p : Slices) :=
   if z ∈ sites n then e.truncatedX L z p else 0
 
-def clipY (e : Experiment) (n : ℝ≥0) (z : ℤ) (p : Slices) :=
+def clipY (e : Experiment κ) (n : ℝ≥0) (z : ℤ) (p : Slices) :=
   if z ∈ sites n then e.Y z p else 0
 
-def discarded (e : Experiment) (n : ℝ≥0) (L : ℝ) (z : ℤ) (p : Slices) :=
+def discarded (e : Experiment κ) (n : ℝ≥0) (L : ℝ) (z : ℤ) (p : Slices) :=
   (e.X z p - e.clipX n L z p) + (e.Y z p - e.clipY n z p)
 
-variable {e : Experiment} {n s t : ℝ≥0} {z : ℤ} {L g C D B : ℝ} {p : Slices}
+variable {e : Experiment κ} {n s t : ℝ≥0} {z : ℤ} {L C D B : ℝ} {p : Slices}
 
-theorem clipX_measurable (e : Experiment) (n : ℝ≥0) (L : ℝ) (z : ℤ) :
+theorem clipX_measurable (e : Experiment κ) (n : ℝ≥0) (L : ℝ) (z : ℤ) :
     Measurable (e.clipX n L z) :=
   Measurable.ite (MeasurableSet.const _) (e.truncatedX_measurable L z) measurable_const
 
-theorem clipY_measurable (e : Experiment) (n : ℝ≥0) (z : ℤ) :
+theorem clipY_measurable (e : Experiment κ) (n : ℝ≥0) (z : ℤ) :
     Measurable (e.clipY n z) :=
   Measurable.ite (MeasurableSet.const _) (e.Y_measurable z) measurable_const
 
-theorem discarded_measurable (e : Experiment) (n : ℝ≥0) (L : ℝ) (z : ℤ) :
+theorem discarded_measurable (e : Experiment κ) (n : ℝ≥0) (L : ℝ) (z : ℤ) :
     Measurable (e.discarded n L z) :=
   ((e.X_measurable z).sub (e.clipX_measurable n L z)).add
     ((e.Y_measurable z).sub (e.clipY_measurable n z))
 
-theorem clipX_nonneg (e : Experiment) (n : ℝ≥0) (hL : 0 ≤ L) (z : ℤ) (p : Slices) :
+theorem clipX_nonneg (e : Experiment κ) (n : ℝ≥0) (hL : 0 ≤ L) (z : ℤ) (p : Slices) :
     0 ≤ e.clipX n L z p := by
   unfold clipX
   split
   · exact e.truncatedX_nonneg hL _ _
   · exact le_rfl
 
-theorem clipY_nonneg (e : Experiment) (n : ℝ≥0) (z : ℤ) (p : Slices) :
+theorem clipY_nonneg (e : Experiment κ) (n : ℝ≥0) (z : ℤ) (p : Slices) :
     0 ≤ e.clipY n z p := by
   unfold clipY
   split
   · exact e.Y_nonneg _ _
   · exact le_rfl
 
-theorem clipX_le (e : Experiment) (n : ℝ≥0) (hL : 0 ≤ L) (hp : Marked p) (z : ℤ) :
+theorem clipX_le (e : Experiment κ) (n : ℝ≥0) (hL : 0 ≤ L) (hp : Marked p) (z : ℤ) :
     e.clipX n L z p ≤ e.X z p := by
   unfold clipX
   split
   · exact e.truncatedX_le hL hp _
   · exact e.X_nonneg _ _
 
-theorem clipY_le (e : Experiment) (n : ℝ≥0) (z : ℤ) (p : Slices) :
+theorem clipY_le (e : Experiment κ) (n : ℝ≥0) (z : ℤ) (p : Slices) :
     e.clipY n z p ≤ e.Y z p := by
   unfold clipY
   split
   · exact le_rfl
   · exact e.Y_nonneg _ _
 
-theorem discarded_le (e : Experiment) (n : ℝ≥0) (hL : 0 ≤ L) (hp : Marked p) (z : ℤ) :
+theorem discarded_le (e : Experiment κ) (n : ℝ≥0) (hL : 0 ≤ L) (hp : Marked p) (z : ℤ) :
     e.discarded n L z p ≤ weightBound z p :=
   add_le_add ((sub_le_self _ (e.clipX_nonneg n hL z p)).trans (e.X_bound hp z))
     ((sub_le_self _ (e.clipY_nonneg n z p)).trans (e.Y_bound _ _))
 
-theorem discarded_zero (hn : 8 ≤ (n:ℝ)) (he : e.Admissible ⌊(n:ℝ)^2⌋₊ g)
+theorem discarded_zero (hn : 8 ≤ (n:ℝ)) (he : e.Supported ⌊(n:ℝ)^2⌋₊)
     (hp : Marked p) (hD : 0 ≤ D) (hL : 4+3*D ≤ L) (h : p ∉ exception n z D) :
     e.discarded n L z p = 0 := by
   have h₀ : p.1 ∉ longStart n z := fun h₀ => h (.inl h₀)
@@ -87,7 +89,7 @@ theorem discarded_zero (hn : 8 ≤ (n:ℝ)) (he : e.Admissible ⌊(n:ℝ)^2⌋�
   · obtain ⟨hx,hy⟩ := absent hn he hz h₀
     simp [discarded,clipX,clipY,hz,hx,hy]
 
-theorem discarded_at_site (hn : 8 ≤ (n:ℝ)) (he : e.Admissible ⌊(n:ℝ)^2⌋₊ g)
+theorem discarded_at_site (hn : 8 ≤ (n:ℝ)) (he : e.Supported ⌊(n:ℝ)^2⌋₊)
     (hD : 0 ≤ D) (hL : 4+3*D ≤ L) (hs : (s:ℝ) ≤ (n:ℝ)^2)
     (hC : 1 ≤ C) (h : (clocks t).real (badSlope n D) ≤ C*(n:ℝ)^10*exp (-scale n))
     (hp : ∀ᵐ p ∂(clocks s).prod (clocks t), Marked p)
@@ -99,7 +101,7 @@ theorem discarded_at_site (hn : 8 ≤ (n:ℝ)) (he : e.Admissible ⌊(n:ℝ)^2�
     (exception_bound hn hs hC h z) hW (fun _ => by unfold weightBound; positivity) ?_
   exact hp.mono fun p hp => ⟨e.discarded_le n (by linarith) hp z,discarded_zero hn he hp hD hL⟩
 
-theorem discarded_at_cut (hn : 8 ≤ (n:ℝ)) (he : e.Admissible ⌊(n:ℝ)^2⌋₊ g)
+theorem discarded_at_cut (hn : 8 ≤ (n:ℝ)) (he : e.Supported ⌊(n:ℝ)^2⌋₊)
     (hD : 0 ≤ D) (hL : 4+3*D ≤ L) (hs : (s:ℝ) ≤ (n:ℝ)^2)
     (hC : 1 ≤ C) (h : (clocks t).real (badSlope n D) ≤ C*(n:ℝ)^10*exp (-scale n))
     (hp : ∀ᵐ p ∂(clocks s).prod (clocks t), Marked p)

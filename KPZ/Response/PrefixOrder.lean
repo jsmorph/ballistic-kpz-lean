@@ -12,6 +12,8 @@ noncomputable section
 
 namespace Response
 
+variable {κ : RightList}
+
 open Marks Intervals
 
 namespace Prizes
@@ -59,7 +61,7 @@ end Prizes
 
 namespace Experiment
 
-variable {e : Experiment} {x y z : ℤ} {b r : ℝ} {p q : Slices}
+variable {e : Experiment κ} {x y z : ℤ} {b r : ℝ} {p q : Slices}
 
 /-- At every cut through the prefixes all maximizing positions for the left
 list lie strictly below every maximizing position for the right list. -/

@@ -12,6 +12,8 @@ noncomputable section
 
 namespace Response
 
+variable {κ : RightList}
+
 open Marks
 
 namespace Experiment
@@ -19,13 +21,13 @@ namespace Experiment
 open Intervals
 
 /-- Classwise agreement for options with slack at most 5L. -/
-structure OptionData (e f : Experiment) (p q : Slices) (z t : ℤ) (L : ℝ) : Prop where
+structure OptionData (e f : Experiment κ) (p q : Slices) (z t : ℤ) (L : ℝ) : Prop where
   left : e.A.OptionMatch f.A p q z t (e.A.free (join p) - 5*L)
     (f.A.free (join q) - e.A.free (join p))
   right : e.B.OptionMatch f.B p q z t (e.B.free (join p) - 5*L)
     (f.B.free (join q) - e.B.free (join p))
 
-variable {e f : Experiment} {p q : Slices} {j z t : ℤ} {L : ℝ}
+variable {e f : Experiment κ} {p q : Slices} {j z t : ℤ} {L : ℝ}
 
 theorem OptionData.symm (h : e.OptionData f p q z t L) :
     f.OptionData e q p (z+t) (-t) L := by

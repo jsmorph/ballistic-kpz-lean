@@ -52,9 +52,9 @@ theorem has_near (hn : 8 ≤ (n:ℝ)) (he : e.Admissible ⌊(n:ℝ)^2⌋₊ g)
   have hs : p.2 ∉ badSlope n D := fun h' => h (.inr ⟨mem_sites.mpr (by simp),h'⟩)
   have hi : z ∈ sites n := by
     by_contra hi
-    obtain ⟨hx,hy⟩ := absent hn he hi h₀
+    obtain ⟨hx,hy⟩ := absent hn he.supported hi h₀
     simp [combined,hx,hy] at hz
-  obtain ⟨hg,hh⟩ := good_gradient hn he hi hD h₀ hs
+  obtain ⟨hg,hh⟩ := good_gradient hn he.supported hi hD h₀ hs
   obtain ⟨ht,hl,hr⟩ := near hg hp hz
   exact ⟨hi,ht,hl.trans (by linarith),hr.trans (by linarith)⟩
 
