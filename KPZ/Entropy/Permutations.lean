@@ -46,7 +46,7 @@ theorem Grid.best_mean (h : Grid μ Z B C M) (hA : 0 < A) (hB : 0 < B) (D : ℕ)
     Integrable (bestAllowance Z D A z L hs e x n) μ ∧
       (∫ ω, bestAllowance Z D A z L hs e x n ω ∂μ) ≤
         3*C*(n+1) + (collisionRate D M + 1)*(L+1)/A + B * Real.log s.card := by
-  obtain ⟨hi,hu⟩ := h.collisions_mean hA D z L
+  obtain ⟨hi,hu⟩ := collisions_mean h.independent h.measurable h.tail hA D z L
   obtain ⟨he,hv⟩ := h.permutations hB hs e x n
   refine ⟨he.add hi,?_⟩
   unfold bestAllowance

@@ -276,9 +276,13 @@ For a nonnegative field f, let V(x) be the maximum sum over sequences from the o
 
 The independent samples in `Narrow.Grid.site` come from a sublattice of spacing ρ greater than twice the dependence radius.  A square of side mr maps injectively into a rectangle of height a = ρr and length b = 32m²a.  Distinct ordered sites more than mr apart map into strictly later rectangles.  Failure means that either the initial vertical traversal of duration b − 4a costs more than a or some saving within distance b exceeds A.  For fixed m the dependence radius in rectangle coordinates is independent of r.  With zero cost at zero speed, choosing r large and then A large gives an expected number of failures at most (L + 1)a/b on the best list of length L.
 
-- [ ] Group ordered sites in squares and charge repeated large sites in one square to the collision estimate.
-- [ ] Use the zero-velocity realization for most of each corresponding rectangular block.
-- [ ] Transfer the bound to arbitrary lists using the independent comparison.
+In `Narrow.Grid.retained_price` the price differences telescope along the ordered sites that survive deletion of close pairs.  The two residuals have the same integral by translation invariance.  The cost of a chain in a square of side n is at most
+`(1 + 8Hk) a (2⌊n/(mr)⌋ + 2) + C(mr)(2n + 1)/A`
+in expectation.  Here H depends only on P.  Taking m = k² makes the first coefficient of n tend to zero.  The same choice makes the light-tail bound of order k⁻¹⁵ sufficient on rectangles of aspect ratio 32k⁴.  After fixing k and r, increasing A controls the second coefficient.  `Narrow.all_lists` applies the independent comparison of §9.  The bound is bε(L + 1) for all multiplicities b, origins, and lengths L once A and then the setup index are large enough.
+
+- [x] Transfer the bound to arbitrary lists using the independent comparison.
+- [ ] Apply the estimate to the fixed-velocity optimizer.
+- [ ] Compare the supporting line with the price at the second period.
 
 ## Improvement at a larger period
 
@@ -287,6 +291,8 @@ If improvement fails for a fixed grid, `Sharp.rigid_exists` gives a sequence of 
 The proof of `Sharp.omit_flat` covers a nearly straight path by a curve after changing coordinates, then controls negative costs on small collections of intervals.  `Sharp.Link.bounds` locates every vertex between walls.  Averaging the truncated costs over the finite phases gives the same mean at every wall in `Sharp.field_mean`.
 
 For a positive mean truncated cost, the variance estimate along each row makes a row of low average cost rare.  Finite dependence gives a simultaneous bound on the number of such rows along every itinerary of bounded variation without repetitions.  Averaging the remaining costs over phases gives one phase with a positive total cost in `Sharp.high_phase`.
+
+For a sequence from failure of improvement, `Sharp.Rigid.clip` bounds the truncated mean by any positive ζ when the ratio of the lower to upper cutoff magnitudes is sufficiently large.  The proof `Sharp.Rigid.menu` selects the cutoffs so that all primary paths have small upper-tail charges.  The proof `Sharp.Output.Route.mean_le` cancels the boundary corrections for a road assembled from groups of variable length.  `Sharp.Choice.improves` combines these estimates under the path assumptions in `Sharp.Choice.Available`.
 
 ## One-point concentration
 
@@ -330,7 +336,7 @@ For any positive `ε`, summing the free score probabilities with tilt `v(z+ε)` 
 
 For `d(x) = v − g(x)`, the width at level `u` is the last point of `[0,1]` with `d(x) ≤ u`.  Convexity gives monotonicity of `W(t) = t width(β(t)/t)` and of `β(t)/W(t)`.  Regular variation of `d` with index two is equivalent to the parabolic limit at the angular width.  Together with regular variation of β at index one third, this would give index two thirds for W.
 
-For the dyadic envelope a in §17, a strict increase in `log aᵢ − α i log 2` implies that aᵢ equals β at that scale.  An angular drop near each such contact bounds the increase before the next scale with a prescribed drop.  Initial power growth and growth on bands starting at those scales give bounded gaps between contacts.  Monotonicity then gives lower power growth of β and contraction of the angular width.  The anti-concentration estimate in §16 gives the initial exponent assuming a bound on the mean deficit by the envelope.  The band estimate follows from the upper and lower road bounds and the price comparisons.  The proof uses the price count on an interval of scales and allows an arbitrarily large ratio between consecutive price scales.  The mean bound follows from `PressureBlocks.mean_bound` under positive loss at slope 1/4.  The angular drop, road bounds, and Propositions 8.3–8.4 remain open.
+For the dyadic envelope a in §17, a strict increase in `log aᵢ − α i log 2` implies that aᵢ equals β at that scale.  An angular drop near each such contact bounds the increase before the next scale with a prescribed drop.  Initial power growth and growth on bands starting at those scales give bounded gaps between contacts.  Monotonicity then gives lower power growth of β and contraction of the angular width.  The anti-concentration estimate in §16 gives the initial exponent assuming a bound on the mean deficit by the envelope.  The band estimate follows from the upper and lower road bounds and the price comparisons.  The proof uses the price count on an interval of scales and allows an arbitrarily large ratio between consecutive price scales.  The mean bound follows from `PressureBlocks.mean_bound` under positive loss at slope 1/4.  The proofs of the angular drop and the upper road bound use the same loss hypothesis.  The lower road bound and Propositions 8.3–8.4 remain open.
 
 Inside any fixed cone of speed less than one, inaccessible pairs cost an exponentially small error in the mean.  The upper score bound gives a lower bound on the mean cost in terms of the shape deficit.  The planar exchange inequality for pairs gives discrete convexity after adding an exponentially small multiple of the squared displacement.
 
@@ -353,6 +359,8 @@ The same logarithmic error follows if the weights decay as `exp(−a|j|ʳ)` outs
 ## Exposure along a path
 
 The [comparison in §22](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/kpz.tex#L8019-L8037) uses Poisson association for histories in a finite box.  Splitting at the first ring of each successive site, the proof compares increasing tests of the unobserved rings under a trajectory weight with the same tests on independent clocks.  The weight must vanish off the trajectory and can only increase under deletion of missed rings.
+
+For §23 the exposure estimate applies successively to a chosen itinerary.  With upper and lower growth of β and the local passage estimate, `Response.Exposure.Fresh.avoidance` gives the bound exp(E − c|S|) on avoidance through a set S of panels at total error E.  Under lower growth and the local estimate, `Response.Usable.usable_panels` supplies at least half the panels with bounded saving and displacement on near-optimal paths, except on an event of probability at most exp(−n).  For a family S of local tests of overlap at most D, `Response.Ramp.estimate` bounds the chance of frequent opportunities by 4√(|S|D)/(pn), where p bounds the success probabilities from below.
 
 ## Poisson insertion
 
@@ -384,7 +392,7 @@ For `Calibration.StandardLaw.flat_law_of_trials`, the geometric estimate of §30
 
 [Le Chen’s exact ratio](vendor/rmt-foundations/RMTFoundations/TracyWidom/TW1SharpRightTail.lean) has denominator exp(−2x^{3/2}/3)/(4√π x^{3/4}).  Taking logarithms and dividing by x√x removes both the prefactor and the relative error.  The proof `GOE.fredholm_log_tail` uses the order-one determinant directly.  The proof `GOE.right_tail` transfers it to any probability measure with that distribution function.
 
-For a probability measure with `log P(X > x) ∼ −(2/3) x√x`, the event `X > q²` gives a lower bound for `log E exp(qX)` with leading term `q³/3`.  For `0 < a < 1`, the upper tail makes `exp((2a/3)(X−1)₊^{3/2})` integrable.  Young’s inequality gives a matching upper bound as `a` increases to one.  This proves the implication used in [§37](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/kpz.tex#L13175-L13294).  The GOE tail estimate remains open in Lean.
+For a probability measure with `log P(X > x) ∼ −(2/3) x√x`, the event `X > q²` gives a lower bound for `log E exp(qX)` with leading term `q³/3`.  For `0 < a < 1`, the upper tail makes `exp((2a/3)(X−1)₊^{3/2})` integrable.  Young’s inequality gives a matching upper bound as `a` increases to one.  This proves the implication used in [§37](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/kpz.tex#L13175-L13294).  The matrix input `GOE.MatrixLimit` requires convergence of the distribution functions at each real argument.  The limit inherits monotonicity, and Chen’s continuity and endpoint theorems give a probability measure.  Subtraction gives convergence on every bounded interval (a,b], hence weak convergence.  The left-tail trace estimate gives a negative exponential moment.  Together with the right-tail limit this gives all moments and positive variance.  The proof `GOE.MatrixLimit.flat_law` also supplies the stationary slopes by Theorem 6.1.
 
 If β grows at least as a positive power, the pressure bounds control second moments of the tilted exponentials.  Clipping at a fixed height transfers expectations through weak convergence.  Assuming the upper bound in Proposition 37.1, taking the slab duration to infinity then identifies every subsequential coefficient as ∛3 and gives `n ψ(z/β(n)) → z³`.  Inversion gives `β(un)/β(n) → ∛u`.  The lower inequality in Proposition 37.1 follows from the supremum formula for pressure.
 

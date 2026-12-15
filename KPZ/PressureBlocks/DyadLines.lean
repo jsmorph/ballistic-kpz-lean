@@ -108,11 +108,11 @@ theorem line (A : Setup α) :
   rw [← mul_assoc,mul_div_cancel₀ _ hp.ne'] at h₅
   linarith
 
-
-theorem cell_decay (A : Setup α) {δ : ℝ} (hδ : 0 < δ) :
+theorem free_decay (A : Setup α) {δ : ℝ} (hδ : 0 < δ) :
     ∃ C c : ℝ, 1 ≤ C ∧ 0 < c ∧ ∀ᶠ i : ℕ in atTop, ∀ w : ℤ,
       δ*radius α i ≤ w → (w:ℝ) ≤ radius α i →
-      Decay (duration i) w (4/amplitude α i) C (2*c) := by
+      ∀ D : Box, ∀ x y : ℤ, meanFree D (duration i) (4/amplitude α i) (cell w x) (cell w y) ≤
+        factor (C-2*c*|(y:ℝ)-x|) := by
   obtain ⟨L,hL,hl⟩ := A.line
   obtain ⟨M,hM,hm⟩ := A.free_bound Nat.one_pos (by norm_num : (0:ℝ) < 4)
   obtain ⟨d,hd⟩ := exists_int_gt (L/δ)
@@ -132,8 +132,18 @@ theorem cell_decay (A : Setup α) {δ : ℝ} (hδ : 0 < δ) :
   have ha' := amplitude_pos α i
   have hs : 4/amplitude α i*speed ≤ 1 := by
     rwa [div_mul_eq_mul_div,div_le_iff₀ ha',one_mul]
+  intro D x y
   rw [mul_div_cancel₀ _ (show (2:ℝ) ≠ 0 by norm_num)]
-  exact hb.decay_with (zero_le_one.trans hM) hw₀ (by positivity) hs hd₀ (hl _ hl')
+  exact hb.free_decay_with (zero_le_one.trans hM) hw₀ (by positivity) hs hd₀ (hl _ hl') D x y
+
+theorem cell_decay (A : Setup α) {δ : ℝ} (hδ : 0 < δ) :
+    ∃ C c : ℝ, 1 ≤ C ∧ 0 < c ∧ ∀ᶠ i : ℕ in atTop, ∀ w : ℤ,
+      δ*radius α i ≤ w → (w:ℝ) ≤ radius α i →
+      Decay (duration i) w (4/amplitude α i) C (2*c) := by
+  obtain ⟨C,c,hC,hc,h⟩ := A.free_decay hδ
+  refine ⟨C,c,hC,hc,?_⟩
+  filter_upwards [h] with i hi w hw hw' D x y
+  exact (meanFixed_le_free _ _ _ _ _).trans (hi w hw hw' D x y)
 
 end Setup
 end Dyad

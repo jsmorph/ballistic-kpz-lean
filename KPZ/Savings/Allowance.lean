@@ -35,7 +35,7 @@ theorem Grid.allowance_mean (h : Grid μ Z B C M) (hA : 0 < A) (D : ℕ) (z : Po
     (e : Point ≃ Point) (x : Point) (n : ℕ) :
     Integrable (allowance Z D A z L e x n) μ ∧
       ∫ ω, allowance Z D A z L e x n ω ∂μ ≤ C*(n+1) + collisionRate D M * (L+1) / A := by
-  obtain ⟨hi,hu⟩ := h.collisions_mean hA D z L
+  obtain ⟨hi,hu⟩ := collisions_mean h.independent h.measurable h.tail hA D z L
   have he := h.integrable e.symm x n
   refine ⟨he.add hi,?_⟩
   unfold allowance

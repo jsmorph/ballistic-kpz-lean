@@ -4,23 +4,23 @@ James Stephens directed the work.  [Theorem 1.1](https://github.com/jameshstephe
 
 ## Status
 
-[Theorem 1.1](KPZ/OnePoint.lean) remains open.  The [conditional proof](KPZ/Response/FromTrials.lean) lists the missing inputs.  Checkmarks identify results verified in Lean.  The [source register](SOURCES.md) records outside work and adaptations.
+[Theorem 1.1](KPZ/OnePoint.lean) remains open.  The [conditional proof](KPZ/GOE/Reduction.lean) lists the missing inputs.  Checkmarks identify results verified in Lean.  The [source register](SOURCES.md) records outside work and adaptations.
 
 - [x] Construct the [Poisson clock law](KPZ/Clocks.lean) for each interval and prove [independence across disjoint site sets](KPZ/Independence.lean).
 - [x] Prove the [path formula](KPZ/Deposition.lean) and [stabilization and duality in law](KPZ/Height.lean) (§2).
 - [x] Bound [path depth](KPZ/Depth.lean), prove finiteness of all moments, and prove $h_0(t)/t\to v$ [in probability and in $L^1$](KPZ/LawOfLargeNumbers.lean), with $v\le 3e$.
 - [x] Define the [Gaussian matrix edge law](KPZ/GOE.lean) and prove uniqueness of its limit.
-- [ ] Prove existence and nondegeneracy of the GOE limit.  Lean derives the [logarithmic right tail](KPZ/GOE/Tail.lean) from [Le Chen’s Fredholm estimate](vendor/rmt-foundations/README.md).  The matrix identification remains open.
+- [ ] Prove [pointwise convergence of matrix edge probabilities](KPZ/GOE/Identification.lean) to the Fredholm formula.  This implies weak convergence, [positive variance and all moments](KPZ/GOE/Moments.lean), and the [logarithmic right tail](KPZ/GOE/Tail.lean) via [Le Chen’s estimates](vendor/rmt-foundations/README.md).
 - [x] Prove [Theorem 2.1](KPZ/MeanPassageTimes.lean) on passage times and [Corollary 2.2](KPZ/Scores.lean) on interior scores, free tails, and the mean deficit.
 - [x] Prove [$v\ge 1.951157$](KPZ/SpeedBound.lean) using 2,273 states (§3).  The stronger 511,958-state bound remains open.
 - [x] Prove [Proposition 4.1](KPZ/EdgeGap.lean), including $g(a)+|a|\le v(1)<2.94<v+1$.
 - [x] Prove [Theorem 5.1](KPZ/InteriorDifferentiability.lean) on interior differentiability of $g$ and $v(p)>v(0)$ for $p\ne0$.
 - [x] Construct [stationary mean-zero slopes with current $v$](KPZ/Equilibrium/Theorem.lean) (Theorem 6.1).
-- [ ] Control deviations from the optimal direction (§§7–16).  Lean proves [Lemma 7.1](KPZ/MeshComparison.lean), [Lemma 8.2](KPZ/Road/Floor.lean), [Lemmas 9.1–9.2](KPZ/Local/Common.lean), [Lemma 9.3](KPZ/Savings/Theorem.lean), [Lemmas 10.1–10.2](KPZ/Lower/Exact.lean), [Lemma 11.1](KPZ/Panels/CutLength.lean), [Lemma 11.2](KPZ/Panels/WindowsExact.lean), and [Proposition 11.4](KPZ/Panels/CutPrice.lean).  Under §10’s support bound and the period comparisons, Lean proves [Lemma 12.1 and Proposition 13.1](KPZ/Later/Intervals.lean) on slow intervals, large savings along the later path, and zero cost at zero velocity.  [Failure of improvement](KPZ/Sharp/Straight.lean) would give paths with vanishing cost and transverse oscillation per period.  A positive truncated wall cost would force [a positive cost at some phase](KPZ/Sharp/AlarmTours.lean) along each admissible itinerary with high probability.  [Shape separation](KPZ/Separation/Power.lean) requires Propositions 8.3–8.4 and implies [Theorem 16.1’s concentration and variance bounds](KPZ/Spread/Theorem.lean).
+- [ ] Control deviations from the optimal direction (§§7–16).  Lean proves [Lemma 7.1](KPZ/MeshComparison.lean), [Lemma 8.2](KPZ/Road/Floor.lean), [Lemmas 9.1–9.2](KPZ/Local/Common.lean), [Lemma 9.3](KPZ/Savings/Theorem.lean), [Lemmas 10.1–10.2](KPZ/Lower/Exact.lean), [Lemma 11.1](KPZ/Panels/CutLength.lean), [Lemma 11.2](KPZ/Panels/WindowsExact.lean), and [Proposition 11.4](KPZ/Panels/CutPrice.lean).  Under §10’s support bound and the period comparisons, Lean proves [Lemma 12.1 and Proposition 13.1](KPZ/Later/Intervals.lean) on slow intervals, large savings along the later path, and zero cost at zero velocity.  [Lemma 13.2](KPZ/Narrow/Lists.lean) extends the tail estimate to all lists.  [Clipping](KPZ/Sharp/Clip.lean) and [replacement](KPZ/Sharp/Choice/Improve.lean) reduce improvement to constructing primary and replacement paths.  [Shape separation](KPZ/Separation/Power.lean) requires Propositions 8.3–8.4 and implies [Theorem 16.1’s concentration and variance bounds](KPZ/Spread/Theorem.lean).
 - [x] Prove the [pressure limit](KPZ/Pressure.lean) and bound its [inverse scale](KPZ/Quadratic.lean) by $v\sqrt{s}$ (§17).
-- [ ] Compare fluctuation scales and prove tail bounds (§§17–18).  Lean proves the [central mean bound](KPZ/PressureBlocks/Central.lean) and [sublinear growth of the dyadic envelope](KPZ/PressureBlocks/Sublinear.lean) assuming positive loss at slope $1/4$.  Under the same hypothesis, [confined paths](KPZ/Turns/Linear.lean) give an [angular drop at contacts](KPZ/Turns/Theorem.lean).  The [scale growth proof](KPZ/Fields/PriceGrowth.lean) still requires road estimates.  The [local passage estimate](KPZ/Fields/Relative.lean) requires two scale bounds and a centered tail estimate.
+- [ ] Compare fluctuation scales and prove tail bounds (§§17–18).  Lean proves the [central mean bound](KPZ/PressureBlocks/Central.lean) and [sublinear growth of the dyadic envelope](KPZ/PressureBlocks/Sublinear.lean) assuming positive loss at slope $1/4$.  Under the same hypothesis, [confined paths](KPZ/Turns/Linear.lean) give an [angular drop at contacts](KPZ/Turns/Theorem.lean).  The [upper road bound](KPZ/RoadUpper/Theorem.lean) follows from the same loss condition.  The [scale growth proof](KPZ/Fields/PriceGrowth.lean) still requires the lower road bound.  The [local passage estimate](KPZ/Fields/Relative.lean) requires two scale bounds and a centered tail estimate.
 - [ ] Construct limiting passage fields and stationary profiles (§§19–21).  Lean constructs [stationary heights](KPZ/Intervals/Variational.lean) and proves [stationary moment bounds](KPZ/Fields/Moments.lean), an [optimizer tail bound](KPZ/Fields/EscapeIteration.lean), and [gradient coupling](KPZ/Response/Coding.lean) under scale, tail, and localization hypotheses.
-- [ ] Prove the meeting and exchange estimates (§§22–30).  Lean proves [Poisson association](KPZ/Response/PoissonHarris.lean), [domination of unobserved rings along a path](KPZ/Response/Exposure.lean), the [Poisson insertion formula](KPZ/Response/MarkTime.lean) and [integrated generator identity](KPZ/Response/MarkGenerator.lean) for observables with controlled growth and dependence.  The [first-merger](KPZ/Response/MergerWeight.lean) and [second-moment](KPZ/Response/ResponseWeight.lean) identities cover a priced list on the left and a singleton on the right.  [Matching local data](KPZ/Response/LocalWeights.lean) determine the truncated weights under confinement.  The [integrated truncation error](KPZ/Response/IntegratedError.lean) and [early-time mass](KPZ/Response/EarlyMass.lean) decay faster than any inverse power under the scale, tail, and loss hypotheses.
+- [ ] Prove the meeting and exchange estimates (§§22–30).  Lean proves [Poisson association](KPZ/Response/PoissonHarris.lean), [domination of unobserved rings along a path](KPZ/Response/Exposure.lean), [conditional bounds on avoiding the path](KPZ/Response/FreshEstimate.lean), the [Poisson insertion formula](KPZ/Response/MarkTime.lean) and [integrated generator identity](KPZ/Response/MarkGenerator.lean) for observables with controlled growth and dependence.  The [first-merger](KPZ/Response/MergerWeight.lean) and [second-moment](KPZ/Response/ResponseWeight.lean) identities cover a priced list on the left and a singleton on the right.  [Matching local data](KPZ/Response/LocalWeights.lean) determine the truncated weights under confinement.  The [integrated truncation error](KPZ/Response/IntegratedError.lean) and [early-time mass](KPZ/Response/EarlyMass.lean) decay faster than any inverse power under the scale, tail, and loss hypotheses.
 - [ ] Identify the stationary spatial law as Brownian (§§31–32).
 - [ ] Derive the GOE limit with moments in standard deviation units (§§33–36).
 - [x] Derive the [pressure error and regular variation](KPZ/Calibration/Reduction.lean) (§37) from the [local passage estimate](KPZ/Calibration/LocalKernel.lean), the standardized law and scale ratios, and the GOE upper tail.
@@ -106,12 +106,16 @@ flowchart TD
     later["Proved · §12<br/>Path price and avoidance<br/>of the resampled region"]:::proved
     slow["Proved · Lemma 12.1<br/>Frequency of slow intervals<br/>under the support bound"]:::proved
     trace["Proved · Proposition 13.1<br/>Trace tail of the later path<br/>and zero price at velocity zero"]:::proved
-    lists["Open · Lemma 13.2<br/>Uniform tail bound<br/>on arbitrary lists"]:::pending
+    orderedPrice["Proved · §13<br/>Cost of separated sites<br/>on an increasing chain"]:::proved
+    lists["Proved · Lemma 13.2<br/>Uniform tail bound on lists<br/>from zero cost at zero speed"]:::proved
     adjusted["Proved · §13<br/>Payment for slow connections<br/>and individual savings"]:::proved
     rareGrid["Proved · §13<br/>Sparse failed rectangles<br/>from zero cost at zero speed"]:::proved
     rigid["Proved · §§14–15<br/>Nearly straight paths from<br/>failure of improvement"]:::proved
     walls["Proved · §§14–15<br/>Wall geometry and<br/>mean of truncated link costs"]:::proved
     alarms["Proved · §§14–15<br/>Uniform phase bound under<br/>a positive mean cost"]:::proved
+    clipMean["Proved · §14<br/>Small truncated mean<br/>if improvement fails"]:::proved
+    routes["Proved · §15<br/>Stationary road from<br/>groups of variable length"]:::proved
+    improve["Conditional proof · §15<br/>Improvement given primary<br/>and replacement paths"]:::conditional
     direction["Open · §§8–15<br/>Improvement and comparison<br/>at two periods"]:::pending
     separation["Conditional proof · Theorem 8.1<br/>Shape separation from<br/>the price inequalities"]:::conditional
     atom["Proved · §16<br/>Single-score probability<br/>in a finite box"]:::proved
@@ -133,6 +137,7 @@ flowchart TD
     nearEdge["Conditional proof · §18<br/>Confined paths and<br/>independent choices of strips"]:::conditional
     angular["Conditional proof · §18<br/>Angular drop near contact<br/>assuming positive loss at 1/4"]:::conditional
     width["Proved · §17<br/>Width inequalities"]:::proved
+    upperRoad["Conditional proof · §17<br/>Upper road price from<br/>positive loss at 1/4"]:::conditional
     roadBand["Conditional proof · §17<br/>Growth on bands<br/>from road prices"]:::conditional
     contact["Conditional proof · §17<br/>Growth and angular contraction<br/>from contact estimates"]:::conditional
     scales["Open · §§17–18<br/>Scale comparisons<br/>and fluctuation bounds"]:::pending
@@ -164,6 +169,9 @@ flowchart TD
     clipping["Conditional proof · §26<br/>Integrated truncation error<br/>and sum at a fixed cut"]:::conditional
     early["Conditional proof · §27<br/>Displacement at early cuts<br/>and integrated early mass"]:::conditional
     selection["Proved · §30<br/>Selection and cancellation<br/>under a bounded change of law"]:::proved
+    panelAvoid["Conditional proof · §23<br/>Exponential bound on avoiding<br/>a path on selected panels"]:::conditional
+    usable["Conditional proof · §23<br/>Bounded displacement and<br/>saving on half the panels"]:::conditional
+    probe["Proved · §23<br/>Covariance bound for<br/>local score increases"]:::proved
     exchange["Open · §§22–30<br/>Meeting and exchange estimates"]:::pending
     brownian["Open · §§31–32<br/>Brownian spatial law<br/>and variance rate V∗"]:::pending
 
@@ -229,11 +237,15 @@ flowchart TD
     longPrice --> trace
     connect & deletion --> adjusted
     trace & realize & deletion & permutation --> rareGrid
-    rareGrid & greedy & collisions & adjusted --> lists
+    rareGrid & collisions & adjusted --> orderedPrice
+    orderedPrice & greedy --> lists
     floor & panels & mesh --> rigid
     rigid & omitted & compression & marks --> walls
     walls & deletion --> alarms
-    geometry & resize & common & lists & longPrice & alarms --> direction
+    alarms & rigid --> clipMean
+    walls --> routes
+    clipMean & routes --> improve
+    geometry & resize & common & lists & longPrice & improve --> direction
     scores & separation --> uniformStrip
     trial & uniformStrip --> product --> barrierMoments --> scales
     count --> cutProduct
@@ -248,7 +260,8 @@ flowchart TD
     direction & fixedPrice & meshLower & floor & resize --> separation
     paths & clocks --> atom
     separation & scores & atom --> spread
-    width & separation --> roadBand
+    meanBound & sublinear & separation --> upperRoad
+    width & separation & upperRoad --> roadBand
     spread & width & roadBand --> contact --> scales
     edgeGap --> far
     scores & width --> meanCost
@@ -274,6 +287,7 @@ flowchart TD
     edge["Open · External<br/>GOE matrix convergence<br/>to the Fredholm distribution"]:::pending
     fredholm["Proved · Le Chen<br/>Order-one Fredholm<br/>right-tail asymptotic"]:::proved
     tail["Proved · §37<br/>Log tail coefficient −2/3<br/>for the Fredholm formula"]:::proved
+    matrixBridge["Conditional proof<br/>Weak GOE limit, moments,<br/>and positive variance"]:::conditional
     airy["Open · External<br/>Directed landscape and<br/>Airy maximum identity"]:::pending
     comparison["Open · §§33–36<br/>Flat GOE law in standard<br/>deviation units, with moments"]:::pending
     laplace["Conditional proof · §37<br/>log E exp(qξ₁) ∼ q³/3"]:::conditional
@@ -302,7 +316,10 @@ flowchart TD
     scales & cutGap --> flatMotion
     flatMotion & coding --> flatTransfer
     intervals & clocks --> harris
-    harris & scales & local --> meeting
+    harris & scales & local --> panelAvoid
+    scales & local --> usable
+    harris --> probe
+    panelAvoid & usable & probe --> meeting
     meeting & flatMotion --> endProb
     exchange & endProb & flatMotion --> scalar
     endProb & scalar & flatMotion --> steps
@@ -312,9 +329,10 @@ flowchart TD
     endpoint & mixed & calibration & jointLimit --> blocks
     blocks & stationaryH --> prices
     gumbel --> replace --> prices
-    airy & edge --> comparison
     fredholm --> tail
-    edge & tail --> laplace
+    edge & tail --> matrixBridge
+    airy & matrixBridge --> comparison
+    matrixBridge --> laplace
     pressure & comparison & tail & local & far --> finite
     comparison & laplace & finite --> calibration
     prices & equilibrium & scales --> preserve
@@ -325,7 +343,7 @@ flowchart TD
     calibration & brownian & fields --> jointLimit
     jointLimit & cuts --> response
     calibration & response & doubling & scales --> coefficient
-    coefficient --> target
+    coefficient & matrixBridge --> target
 
     classDef proved fill:#e0f2eb,stroke:#21705a,color:#123c31,stroke-width:2px
     classDef pending fill:#f4f6f9,stroke:#64748b,color:#202f43,stroke-dasharray:5 3

@@ -92,12 +92,11 @@ theorem LocalBound.separated (h : LocalBound n w z C) (hw : 0 < w) (hz : 0 ≤ z
   rw [← factor_add,← factor_add]
   exact factor_mono (by linarith)
 
-theorem LocalBound.decay_with (h : LocalBound n w z C) (hC : 0 ≤ C) (hw : 0 < w) (hz : 0 ≤ z)
+theorem LocalBound.free_decay_with (h : LocalBound n w z C) (hC : 0 ≤ C) (hw : 0 < w) (hz : 0 ≤ z)
     (hz' : z*speed ≤ 1) (hd : 0 < d) (ha : LineBound n (d*w) z)
     (D : Box) (i j : ℤ) :
-    meanFixed D n z (cell w i) (cell w j) ≤
+    meanFree D n z (cell w i) (cell w j) ≤
       factor (7+2*C-3*(1/(d:ℝ))*|(j:ℝ)-i|) := by
-  apply (meanFixed_le_free _ _ _ _ _).trans
   by_cases he : i = j
   · subst j
     exact (h D _ _).trans (factor_mono (by simp; linarith))
@@ -117,6 +116,14 @@ theorem LocalBound.decay_with (h : LocalBound n w z C) (hC : 0 ≤ C) (hw : 0 < 
   field_simp
   unfold k
   linarith
+
+theorem LocalBound.decay_with (h : LocalBound n w z C) (hC : 0 ≤ C) (hw : 0 < w) (hz : 0 ≤ z)
+    (hz' : z*speed ≤ 1) (hd : 0 < d) (ha : LineBound n (d*w) z)
+    (D : Box) (i j : ℤ) :
+    meanFixed D n z (cell w i) (cell w j) ≤
+      factor (7+2*C-3*(1/(d:ℝ))*|(j:ℝ)-i|) := by
+  apply (meanFixed_le_free _ _ _ _ _).trans
+  exact h.free_decay_with hC hw hz hz' hd ha D i j
 
 theorem LocalBound.decay (h : LocalBound n w z) (hw : 0 < w) (hz : 0 ≤ z)
     (hz' : z*speed ≤ 1) (hd : 0 < d) (ha : LineBound n (d*w) z)

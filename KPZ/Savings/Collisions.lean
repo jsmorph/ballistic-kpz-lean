@@ -34,11 +34,13 @@ private theorem sum_rate {f : Point → ℝ}
   rw [nsmul_eq_mul,collisionRate]
   exact le_of_eq (by ring)
 
-theorem Grid.collisions_mean (h : Grid μ Z B C M) (hA : 0 < A) (D : ℕ) (z : Point) (L : ℕ) :
+theorem collisions_mean (hi : iIndepFun Z μ) (hm : ∀ x, Measurable (Z x))
+    (ht : ∀ x u, 0 < u → μ.real {ω | u ≤ Z x ω} ≤ M/u^2)
+    (hA : 0 < A) (D : ℕ) (z : Point) (L : ℕ) :
     Integrable (collisions Z D A z L) μ ∧
     ∫ ω, collisions Z D A z L ω ∂μ ≤ collisionRate D M * (L+1) / A := by
-  have he (k : Point) (hk : k ∈ offsets D) := pair_sparse h.independent h.measurable
-    (mem_offsets.mp hk).2 (mem_offsets.mp hk).1 h.tail hA z L
+  have he (k : Point) (hk : k ∈ offsets D) := pair_sparse hi hm
+    (mem_offsets.mp hk).2 (mem_offsets.mp hk).1 ht hA z L
   have hi := fun k hk => (he k hk).1
   unfold collisions
   refine ⟨integrable_finsetSum _ hi,?_⟩
