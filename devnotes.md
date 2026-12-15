@@ -83,6 +83,16 @@ The probability of exactly one ring at a specified representative and none at th
 
 Lean generates the 2,273 rows at elaboration.  The kernel checks the initial state, each transition up to a cycle symmetry, and the integer inequality in every row.  The generator computes the potential after 99 iterations.  The proof uses the largest potential among all rows representing a given state.  The resulting bound `v ≥ 1.951157` suffices for §§4 and 7.
 
+### Second row of Proposition 3.1
+
+At width 14 and cutoff 4, the [generator](KPZ/Folded/GenerateFourteen.lean) enumerates 511,958 states up to rotation and reflection.  Each step of the potential recursion uses integer division by 14.  I checked the recurrence with an independent C++ calculation that updates each site individually.  The two implementations agree on all 31,741,396 bytes of state, potential, and edge data.  The [drift proof](KPZ/Folded/Verify.lean) accepts any table satisfying the checks, regardless of its origin.
+
+A [packed state](KPZ/Folded/Packed.lean) contains a potential, the 14 gaps, the gaps raised by one and capped at five, and the reversed gaps.  [Rotation](KPZ/Folded/Rotations.lean) places the ringing site at digit one in base eight.  The [update](KPZ/Folded/Advance.lean) changes the three low digits.  The other eleven digits agree with either the original or the raised word.  A transition records a row index and one of 28 orientations.  The kernel checks the gap bounds, the two auxiliary words, the oriented target of every transition, and the drift inequality.
+
+- [x] Prove that passing the row checks suffices for drift at least 2,004,877 at denominator one million.
+- [x] Compare the Lean and C++ tables.
+- [ ] Check all 511,958 rows in the kernel and derive the speed bound.
+
 ## Tilted path comparisons
 
 For slope one, write `F(r,x)` for the best score plus endpoint from site `x` through the remaining rings `r`.  The invariant in [§4](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/kpz.tex#L463-L624) has a backward formulation.  For each active offset `j` the comparison bound `a(j)` satisfies `F(r,x) ≥ a(j) + F(r,x+j)`.  At a ring of the current site, choose a maximizing move with ties resolved in the order stay, right, left.  This move survives and preserves the invariant.  At all other rings, the update preserves the same inequality.

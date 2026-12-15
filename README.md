@@ -12,7 +12,7 @@ Lean 4.36.0 and Mathlib v4.36.0 check [`KPZ.theorem_1_1`](KPZ/Theorem.lean) with
 - [x] [Gaussian matrix normalization and uniqueness of the edge law](KPZ/GOE.lean).
 - [x] [GOE matrix limit](KPZ/GOE/Limit.lean), positive variance, finite moments, and the logarithmic right tail.
 - [x] [Passage times](KPZ/MeanPassageTimes.lean) and [scores](KPZ/Scores.lean) (§2).
-- [x] [$v\ge 1.951157$](KPZ/SpeedBound.lean) from 2,273 states (first row of Proposition 3.1).
+- [x] [$v\ge 1.951157$](KPZ/SpeedBound.lean) from 2,273 states (first row of Proposition 3.1).  The [second row](KPZ/Folded/Verify.lean) awaits the full numerical check.
 - [x] [Edge gap](KPZ/EdgeGap.lean) $g(a)+|a|\le v(1)<2.94<v+1$ (§4).
 - [x] [Interior differentiability](KPZ/InteriorDifferentiability.lean) of $g$ and $v(p)>v(0)$ for $p\ne0$ (§5).
 - [x] [Stationary mean-zero slopes with current $v$](KPZ/Equilibrium/Theorem.lean) (§6).
