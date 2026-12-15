@@ -18,7 +18,7 @@ namespace Truncation
 
 open scoped ENNReal
 
-private theorem decay (K : ℝ) (m : ℕ) :
+theorem decay (K : ℝ) (m : ℕ) :
     ∀ᶠ n : ℝ≥0 in atTop, K*(n:ℝ)^15*exp (-scale n/2) ≤ ((n:ℝ)^m)⁻¹ := by
   have ht := NNReal.tendsto_coe_atTop.mpr tendsto_id
   filter_upwards [ht.eventually_ge_atTop K,ht.eventually_ge_atTop 1,

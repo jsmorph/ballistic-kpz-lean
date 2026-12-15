@@ -13,9 +13,9 @@ public import KPZ.Panels.CutPrice
 public import KPZ.Panels.WindowsExact
 public import KPZ.PressureBlocks.Sublinear
 public import KPZ.Response.MeasurableExterior
-public import KPZ.Slow.Theorem
-public import KPZ.Sharp.Straight
 public import KPZ.Response.ClippedBulk
-public import KPZ.Response.CutMass
-public import KPZ.Turns.Excess
-public import KPZ.Later.Budget
+public import KPZ.Sharp.Omission
+public import KPZ.Later.Intervals
+public import KPZ.Sharp.Field
+public import KPZ.Response.EarlyMass
+public import KPZ.Turns.Connecting

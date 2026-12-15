@@ -12,7 +12,7 @@ noncomputable section
 variable {A B C D : Type*} [MeasurableSpace A] [MeasurableSpace B]
   [MeasurableSpace C] [MeasurableSpace D]
 
-private theorem exchange_products (μ : Measure A) (ν : Measure B) (κ : Measure C) (ρ : Measure D)
+theorem exchange_products (μ : Measure A) (ν : Measure B) (κ : Measure C) (ρ : Measure D)
     [IsFiniteMeasure μ] [IsFiniteMeasure ν] [IsFiniteMeasure κ] [IsFiniteMeasure ρ] :
     MeasurePreserving (fun p : (A × B) × (C × D) => ((p.1.1,p.2.1),(p.1.2,p.2.2)))
       ((μ.prod ν).prod (κ.prod ρ)) ((μ.prod κ).prod (ν.prod ρ)) := by

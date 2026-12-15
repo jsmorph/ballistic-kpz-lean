@@ -260,15 +260,27 @@ The event G in `Access.Beats` asks for a path costing at least r/2 less than eve
 
 At layer 4jL, a road with slope of alternating sign has its anchor at spatial coordinate zero.  On each interval of length 4L, `Later.arc` takes the maximum of the two roads from adjacent anchors if the left road slopes down and their minimum otherwise.  The ordering at the endpoints gives exact agreement across joins.  The sorting inequality bounds the expected defect by the sum for the two roads.  This gives 8β on a full interval.  Nonnegativity bounds the last partial interval, so `Later.partial_budget` gives (2n/L+8)β over n layers.  The same bound of 8gβ holds for one arc between opposite slopes g intervals apart.
 
+In `Later.enclosed`, the earlier and later periods have ℓ and L layers, and W is the ratio of their spatial displacements.  A trial lasts Tℓ layers.  Take m = 1 + ⌊L/(Tℓ)⌋.  From Wℓ ≤ CL and T ≤ sW we get W ≤ CmT and mTℓ ≤ (1+sC)L.  Hence a block uses O(m²) possible bins.  An arc starting at an even anchor more than 100 periods before the block and ending at an odd anchor far enough after the block passes below all the resampled cells.  Both endpoint labels depend on the exterior.  The two defects divided by the earlier price bound the cost in `Access.Ends.Detour` and `Access.Ends.Spans`.
+
+At a fixed mesh the path stays in a bounded interval.  Comparing the potential at its endpoints to a passage from zero to zero costs a bounded number of layers at either end.  The interior shape estimate and Markov’s inequality for the defect prove the upper bound on long-run price as ℓ/L tends to zero.  Under the support hypothesis, `Later.Periods.no_slow` now proves Lemma 12.1.  Proposition 13.1 follows in `Later.Periods.trace`.  The long-path lower bound applied to the zero support then gives the other half of `Later.Periods.price_limit`.
+
 ## Large savings on the trace
 
 For [§13](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/kpz.tex#L2761-L2788), δ is positive and r is the largest integer between A and H for which `P(Y ≥ r) ≥ r^(−2−2δ)`, or zero for an empty set.  For weights between A and H that exceed 2r, the square root of the upper tail at u is at most `(max(A,u)/2)^(−1−δ)`.  Integration gives `2^(1+δ) (1+1/δ) A^(−δ)`.  This argument avoids dyadic levels.  The sparse-list bound controls these weights and the one-site tail controls weights above H in a deterministic tube.
 
 The remaining weights belong to [A,2r].  For at most `1+N/(Kr)` signs, the expected maximum divided by N has leading terms of order `1/K` and `1/F` under the curve bound.  The fixed-mesh term tends to zero.  In `Trace.savings_small` the order of choices is the tube cutoff factor, F and K, the cover tolerances including δ, the threshold A, the mesh, then the path duration N.  In `Trace.NoSlow.small_tail`, confinement and the tour bound give `InTube`.  If some attainable speed exceeds the bound D on total movement per unit time by two, the slow-interval estimate at speed D+2 forces each sufficiently high retained level to be absent.  Otherwise the supremum of absolute attainable speeds, including zero, is finite.  Approaching it from below bounds the sum of absolute displacements.  The final incomplete interval costs at most one interval of length Kr in this comparison.  Together with the excess estimate this gives `Covered`.  The proof `SlowIntervals.later_trace` derives the tour and excess estimates from §11 and uses the bound on slow intervals.  Applying the long-path price inequality at zero slope shows that every support constant at that slope is nonnegative.  Reflection and convexity then give `(0,0)` in the attainable set.
 
+For [Lemma 13.2](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/kpz.tex#L2869-L2953), the marginal inverse-square bound allows logarithmic divergence of the square-root tail integral.  The [Martin estimates in Janjigian’s LPP library](https://github.com/cjanjigi/LPP/blob/aed266c9cd28dde9f8b1744603dd37621472c0f7/docs/guides/martin-2004.md) use this integral.  The zero-cost path estimate supplies additional information.
+
+- [ ] Group ordered sites in squares and charge repeated large sites in one square to the collision estimate.
+- [ ] Use the zero-velocity realization for most of each corresponding rectangular block.
+- [ ] Transfer the bound to arbitrary lists using the independent comparison.
+
 ## Improvement at a larger period
 
 If improvement fails for a fixed grid, `Sharp.rigid_exists` gives a sequence of second periods for which no grouping by a factor up to D achieves the prescribed saving.  With probability tending to one as the length increases, there are paths with arbitrarily small upper bounds on cost and transverse oscillation per period along this sequence.  The proof applies the excess estimate at the original period to the point-to-point optimizer and changes units.
+
+The proof of `Sharp.omit_flat` covers a nearly straight path by a curve after changing coordinates, then controls negative costs on small collections of intervals.  `Sharp.Link.bounds` locates every vertex between walls.  Averaging the truncated costs over the finite phases gives the same mean at every wall in `Sharp.field_mean`.
 
 ## One-point concentration
 
@@ -299,6 +311,8 @@ At near contact `aᵢ ≤ 4 β(2ⁱ)`, the exponential moment at the higher ampl
 Two independent histories of duration t give a strict decrease of the expected positive cost per unit time whenever the saving has probability at least p and the second moment has a uniform bound at the saving scale.  Indeed, a saving in the first interval cancels the positive cost in the second up to the saving threshold.  Nonnegative mean cost and the moment bound give a lower bound on this clipped expectation.  At other indices the envelope divided by time drops by at least a quarter.  Applying the two bounds to the sum of the normalized envelope and a shifted expected positive cost gives `PressureBlocks.Dyad.envelope_sublinear`, under positive loss at slope 1/4 and `0 < α ≤ 1/2`.
 
 For durations in a fixed compact range of multiples of 2ⁱ, `Turns.edge` finds a site within η widths below the predicted displacement with mean cost bounded by a constant times the envelope.  Along a sequence witnessing failure of angular contraction, `Turns.Flat.weight_small` bounds every fixed positive exponential moment of the centered crossing weight beyond the predicted displacement plus η widths by a quantity tending to zero.  A positive crossing probability there would give a mean bound and a vanishing probability of inaccessibility.  Tilting at the earlier index contradicts that bound.
+
+Under angular flatness, paths crossing either boundary of a static interval have a negligible contribution by the excess estimate.  On the remaining paths `Turns.Flat.strip` gives mean at least −ε for the centered, scaled, and truncated score, with a uniform second moment of its positive part.  `Turns.Strip.joined` concatenates an outward path and a reflected return with three independent connecting intervals.
 
 The [definition in §17](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/kpz.tex#L3741-L3769) uses the centered seed score.  The proof of `super_rate` applies to the mean and the logarithm of the uncentered exponential moment.  Both are nonnegative and superadditive.  Subtracting the speed term after dividing by time gives the pressure.  Jensen’s inequality and the single-site Poisson law give its two lower bounds.
 
@@ -337,6 +351,8 @@ For positive combined weight, one-sided control R of the gradient at reachable s
 Under confinement of all optimizers within slack 5L, the exterior data consist of two prefix arrays and one shared suffix array modulo additive constants.  If these data and the interior histories agree after translation, `Response.Experiment.Exterior.weights` gives equality of both truncated weights.  The comparison includes tied prices and windows where an entire prefix array is unreachable.
 
 Under angular contraction, growth of β, the centered tail estimate, and superlinear loss, `Response.Truncation.integrated` bounds the discarded mass by n⁻ᵐ for each fixed m.  The bound holds for durations up to n² and admissible experiments with starting sites between −n² and n² when L exceeds a fixed power of log n.  At one marked cut, `Response.Experiment.cut_mass` bounds the sum over any finite set of sites by 6L².  For each price there is a unique rightmost optimizer.  For each orientation of a first merger the untouched optimizer determines the site.
+
+In §27, at each fixed positive cut t up to n^(1−ε), simultaneous displacement bounds for all near-optimal paths give a bound on the probability of any active site.  Integration and truncation give `Response.Experiment.early_mass` for n ≤ N ≤ n² and gaps of at least W(n)n⁻ᵃ for a sufficiently small positive a.  The result controls the first moment.
 
 For §30, the probability of reaching a kth opportunity with no previous success obeys a geometric bound.  The proof charges failures at opportunity k to first successes there by a bounded change of measure.  Sampling one radius in each block gives an additional error at most exp(−k/4) times the mass when there are at least 3k blocks.  The signed integral bound in `Response.Trials.Tests.bound` uses invariance at previous tests and cancellation at success.  Its application requires those changes of measure for the paired clock histories.
 
@@ -405,5 +421,7 @@ In `Calibration.StandardLaw.flat_law_of_local`, the remaining passage estimate c
 ## Sources
 
 The [Armstrong and Bou-Rabee argument for real times](https://github.com/nitromannitol/FPP-variance/blob/95ee324efc21343ba0149ef092418dffaf728ace/IsotropicVariance/Infra/TimeConstant/Fekete.lean) uses integer subadditivity, rounding, and a limit along multiples.  The flat mean is superadditive.  The proof here takes arbitrary real block lengths.
+
+[Le Chen’s sharp tail estimate](https://github.com/chenle02/rmt-foundations-lean/blob/11ad927a9ff0bc7eee8648333dd8e81769603cd0/RMTFoundations/TracyWidom/TW1SharpRightTail.lean#L63-L81) uses the Airy Fredholm determinant definition of F₁ and gives the exponential coefficient 2/3 in §37.  The link to the matrix edge definition in Theorem 1.1 remains open.
 
 [Armstrong’s landscape code](https://github.com/scottnarmstrong/KPZ-directed-landscape) targets GUE.  Theorem 1.1 uses the GOE edge law with diagonal variance two and off-diagonal variance one.
