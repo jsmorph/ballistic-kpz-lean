@@ -4,7 +4,7 @@ James Stephens directed the research draft.  [Theorem 1.1](https://github.com/ja
 
 The [source register](SOURCES.md) credits the arguments and Lean code used here.  It identifies imported and adapted files, source revisions, and licenses.
 
-The margins of the [annotated paper (PDF)](ballistic-kpz-lean.pdf) link statements to their Lean declarations.  Pages 3–4 index differences in scope and proof.
+The [annotated paper (PDF)](ballistic-kpz-lean.pdf) links statements in the draft to Lean declarations at the earlier commit [4585fdc](https://github.com/jsmorph/ballistic-kpz-lean/tree/4585fdc3afbc2dea30367ba32f85220b0119723f).  Pages 3–4 index differences in scope and proof.
 
 The [development journal](devnotes.md) records proof choices, including the [point-to-line proof of the GOE limit](devnotes.md#point-to-line-exponential-passage) in §34.
 
