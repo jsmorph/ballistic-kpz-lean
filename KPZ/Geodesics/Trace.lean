@@ -52,13 +52,15 @@ theorem Optimal.location (h : Optimal Y s t x y Z) (hR : 1 ≤ R)
   rw [Model.position,abs_div,abs_of_pos Y.law.width,div_le_iff₀ Y.law.width,mul_assoc]
   exact le_trans he (mul_le_mul_of_nonneg_left (Y.scale hK) (zero_le_one.trans hR))
 
-theorem Optimal.motion (h : Optimal Y s t x y Z)
+theorem Optimal.motion (h : Optimal Y s t x y Z) (hr : 1 ≤ r)
     (hu : s ≤ u) (hv : v ≤ t) (h₀ : Y.time u < Y.time v) :
     |(Z (Y.time v):ℝ)-Z (Y.time u)| ≤
       C*bracket (horizon K Y.n) (duration (Y.time u) (Y.time v)) r^p*
         spatialWidth (duration (Y.time u) (Y.time v)) := by
   have hp := h.2.portion (Y.time_mono hu) h₀ (Y.time_mono hv)
-  have h₁ := (Y.regular.motion h.1 hp (beta_pos _).le).1
+  have h₁ := (Y.regular.motion h.1 hp
+    ⟨mul_nonneg zero_le_two (beta_pos _).le,
+      mul_nonneg (zero_le_one.trans hr) (beta_pos _).le⟩).1
   have ht : 1 ≤ duration (Y.time u) (Y.time v) := by
     rw [← NNReal.coe_le_coe,NNReal.coe_one,span (Int.cast_le.mpr h₀.le)]
     exact_mod_cast (show 1 ≤ Y.time v-Y.time u by omega)

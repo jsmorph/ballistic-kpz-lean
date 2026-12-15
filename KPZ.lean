@@ -15,6 +15,8 @@ public import KPZ.CurrentDerivatives.Theorem
 public import KPZ.Delay.Uniform.Theorem
 public import KPZ.EndpointMoments.Theorem
 public import KPZ.EnvelopeBoxes.Theorem
+public import KPZ.EnvelopeMarks.Theorem
+public import KPZ.EnvelopeMotion.Theorem
 public import KPZ.GapMove.Theorem
 public import KPZ.Horizon.Monotone
 public import KPZ.Horizon.Theorem
@@ -35,6 +37,7 @@ public import KPZ.Response.LateMerger
 public import KPZ.Response.MarkedChange
 public import KPZ.Response.Unfavorable.Envelope
 public import KPZ.ScaleContact.Theorem
+public import KPZ.SelectedPaths.Assumptions
 public import KPZ.Separation.Factors
 public import KPZ.SharpMean.Theorem
 public import KPZ.SlabGraph.Theorem

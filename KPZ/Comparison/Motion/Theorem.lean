@@ -19,7 +19,7 @@ variable {q r z x y p v w b α ε η δ D M A H C R K L U E B P F G : ℝ} {t h 
 
 def Moving (A D G : ℝ) (S : Set ℝ) (n : ℝ≥0) (r : ℝ) (ρ : Timeline) :=
   ∀ {a d e f : ℝ} {i o j k : ℤ} {Δ : ℝ}, Problem S n A a d i o ρ →
-    Portion S a d e f i o j k Δ ρ → Δ ≤ beta (spanScale e f) →
+    Portion S a d e f i o j k Δ ρ → Allowance n (spanScale e f) r Δ →
       |(k:ℝ)-j| ≤ D*bracket n (spanScale e f) r^G*spatialWidth (spanScale e f) ∧
       |passage e f j k ρ| ≤ D*bracket n (spanScale e f) r^G*beta (spanScale e f)
 
@@ -29,17 +29,19 @@ theorem Moving.restrict (h : Moving A D G V n r ρ) (hS : S ⊆ V) : Moving A D 
     exact h (hp.mono hS) (hx.mono hS)
 
 theorem Moving.cost (h : Moving A D G S n r ρ) (hp : Problem S n A a d i o ρ)
-    (hx : Portion S a d e f i o j k Δ ρ) (hΔ : Δ ≤ beta (spanScale e f))
+    (hx : Portion S a d e f i o j k Δ ρ) (hΔ : Allowance n (spanScale e f) r Δ)
     (hy : passage e f j k ρ ≤ y)
     (hy' : passage a e i j ρ + y + passage f d k o ρ ≤ passage a d i o ρ + Δ)
-    (hc : Coherent S ρ) (hr : 1 ≤ r) (hG : 0 ≤ G) :
+    (hc : Coherent S ρ) (hr : 1 ≤ r) (hG : 1 ≤ G) :
     |y| ≤ (D+1)*bracket n (spanScale e f) r^G*beta (spanScale e f) := by
   have h₀ := abs_le.mp (h hp hx hΔ).2
   have h₁ := hx.total hc hp.start hp.finish
-  have h₂ := le_mul_of_one_le_left (beta_pos (spanScale e f)).le
-    (one_le_rpow (hr.trans (bracket_ge n (spanScale e f) r)) hG)
+  have h₂ := hΔ.fee hr hG
+  unfold costScale at h₂
+  have hb := zero_le_one.trans (hr.trans (bracket_ge n (spanScale e f) r))
+  have hg := mul_nonneg (rpow_nonneg hb G) (beta_pos (spanScale e f)).le
   rw [abs_le]
-  constructor <;> linarith only [h₀,h₁,h₂,hy,hy',hΔ,beta_pos (spanScale e f)]
+  constructor <;> linarith only [h₀,h₁,h₂,hy,hy',hg]
 
 theorem moving (hh : Endpoint.Hypotheses) (hs : Step q B κ ε) (hq' : 1/2 ≤ q)
     (hw : ∀ᶠ t : ℝ≥0 in atTop, B*angularWidth (κ*t) ≤ angularWidth t)
@@ -53,7 +55,7 @@ theorem moving (hh : Endpoint.Hypotheses) (hs : Step q B κ ε) (hq' : 1/2 ≤ q
   refine ⟨max D E,max G P,hE.trans (le_max_right _ _),hG.trans (le_max_left _ _),?_⟩
   intro S n r ρ hS h a d e f i o j k Δ hv hx hΔ
   have h₀ := hd hS h hv hx hΔ
-  have h₁ := he h (hx.slab hv) (Or.inl (h.sites hv hx hΔ).1) h₀
+  have h₁ := he h (hx.slab hv) (Or.inl (hx.sites hv h.coherent h.localized hΔ.total).1) h₀
   have hr := h.tail.trans (bracket_ge n (spanScale e f) r)
   rw [costScale,← mul_assoc] at h₁
   exact ⟨h₀.trans (mul_le_mul_of_nonneg_right (power_mono hr (zero_le_one.trans hD)

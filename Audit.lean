@@ -1558,3 +1558,13 @@ end
 #print axioms KPZ.EnvelopeMarks.strong_uniform
 #print axioms KPZ.SharpMean.uniform
 #print axioms KPZ.SharpMean.sharp_mean
+#print axioms KPZ.Sharp.flat_of_excess
+#print axioms KPZ.Sharp.frequent_of_excess
+#print axioms KPZ.Sharp.clip_frequent
+#print axioms KPZ.EnvelopeMotion.proposition_19_2
+#print axioms KPZ.EnvelopeMotion.lemmas_19_3_19_5
+#print axioms KPZ.EnvelopeMarks.lemma_18_9
+#print axioms KPZ.SelectedPaths.fast_witness
+#print axioms KPZ.SelectedPaths.subsequence
+#print axioms KPZ.SelectedPaths.Abrupt.estimates
+#print axioms KPZ.SelectedPaths.Estimates.clip

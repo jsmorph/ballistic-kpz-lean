@@ -70,8 +70,8 @@ theorem clip_contra (hs : Spacing J P) (hg : FrameAt g c) (hh : 4*J+100 ≤ h)
     (hpay.trans (mul_le_mul_of_nonneg_right hη (Nat.cast_nonneg _))) he
     (hU _ (Straight.mono ⟨hY,h₀,hpay,F,hm,hf₀,hf₁,hF⟩ hε)) ha
 
-theorem Rigid.clip (h : Rigid g D C) (hz : 0 < ζ) {U : Ultrafilter ℕ}
-    (hU : (U : Filter ℕ) ≤ atTop) :
+theorem clip_frequent {U : Ultrafilter ℕ} (hf : ∀ n, FrameAt g (C n))
+    (hflat : ∀ ε > (0:ℝ), ∀ᶠ n in (U:Filter ℕ), Frequent g (C n) ε) (hz : 0 < ζ) :
     ∃ R ≥ (1:ℝ), ∀ A > (0:ℝ), ∀ B ≥ R*A,
       ∀ᶠ n in (U : Filter ℕ), mean g (C n) A B ≤ ζ := by
   have hs : Spacing 400000 4800000 := ⟨le_rfl,by decide⟩
@@ -80,27 +80,33 @@ theorem Rigid.clip (h : Rigid g D C) (hz : 0 < ζ) {U : Ultrafilter ℕ}
   have ht' : 0 < t := by decide
   let z := ζ/2
   have hz' : 0 < z := half_pos hz
-  obtain ⟨ε,α,hε,hα,hu⟩ := safe_paths hs h.frame (by positivity : 0 < z/64) U
+  obtain ⟨ε,α,hε,hα,hu⟩ := safe_paths hs hf (by positivity : 0 < z/64) U
   obtain ⟨R,hr,hs'⟩ := settings hz' hα ht'
   refine ⟨R,hr,?_⟩
   intro A hA B hB
   have hB' : 0 < B := lt_of_lt_of_le (mul_pos (zero_lt_one.trans_le hr) hA) hB
   obtain ⟨δ,hδ,hd⟩ := hs' A hA B hB
-  have hf : Tendsto (fun m : ℕ => (m+1)*t) atTop atTop :=
+  have htend : Tendsto (fun m : ℕ => (m+1)*t) atTop atTop :=
     tendsto_atTop_mono (f := id) (fun m => (Nat.le_succ m).trans
       (Nat.le_mul_of_pos_right _ ht')) tendsto_id
-  obtain ⟨m,hM,hc⟩ := (hd.and (hf.eventually (alarms_few g hA.le hB'.le hz'
+  obtain ⟨m,hM,hc⟩ := (hd.and (htend.eventually (alarms_few g hA.le hB'.le hz'
     (by positivity : 0 < z/2/(z+3*(A+B)))))).exists
   let H := (m+1)*t
   have hh : 0 < (H:ℝ) := hM.length
   let η := min ε (min (z/64) (δ*g.σ/(2*H)))
   have hη : 0 < η := by have := g.σ_pos; unfold η; positivity
   have he : η ≤ min (z/64) (δ*g.σ/(2*H)) := min_le_right _ _
-  filter_upwards [hu,(h.flat _ hη).filter_mono hU] with n hn hn'
+  filter_upwards [hu,hflat _ hη] with n hn hn'
   by_contra! hh'
-  exact clip_contra hs (h.frame n) ht hM rfl hη (he.trans (min_le_left _ _))
+  exact clip_contra hs (hf n) ht hM rfl hη (he.trans (min_le_left _ _))
     (min_le_left _ _) ((le_div_iff₀ (by positivity : 0 < 2*(H:ℝ))).mp
-      (he.trans (min_le_right _ _))) hn' hn (hc _ (h.frame n) (by unfold z; linarith only [hh']))
+      (he.trans (min_le_right _ _))) hn' hn (hc _ (hf n) (by unfold z; linarith only [hh']))
+
+theorem Rigid.clip (h : Rigid g D C) (hz : 0 < ζ) {U : Ultrafilter ℕ}
+    (hU : (U : Filter ℕ) ≤ atTop) :
+    ∃ R ≥ (1:ℝ), ∀ A > (0:ℝ), ∀ B ≥ R*A,
+      ∀ᶠ n in (U : Filter ℕ), mean g (C n) A B ≤ ζ :=
+  clip_frequent h.frame (fun _ he => (h.flat _ he).filter_mono hU) hz
 
 end
 end KPZ.Sharp

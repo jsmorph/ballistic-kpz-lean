@@ -63,7 +63,7 @@ theorem TraceLimit.modulus [l₀.NeBot] (hγ : TraceLimit l₀ X s t x y γ)
     rw [← NNReal.coe_le_coe,NNReal.coe_natCast,← div_le_one (X i).positive,
       (X i).duration_ratio h₄]
     exact h₅.le
-  have h₆ := hmod (X i) _ ht hv' _ (h₃.motion hu.1 hv.2 h₄)
+  have h₆ := hmod (X i) _ ht hv' _ (h₃.motion hr hu.1 hv.2 h₄)
   rw [(X i).duration_ratio h₄] at h₆
   unfold trace Model.position
   rw [← sub_div,abs_div,abs_of_pos (X i).law.width]

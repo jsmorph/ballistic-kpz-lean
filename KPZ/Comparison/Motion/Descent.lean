@@ -43,7 +43,7 @@ theorem Expansion.parent_long {hx : Portion S a d e f i o j k Δ ρ} (g : Expans
 
 theorem Expansion.descend {hx : Portion S a d e f i o j k Δ ρ}
     (g : Expansion K hx) (hs : Step q B K ε) (h : Region q ε A C p H S n r ρ)
-    (hp : Problem S n A a d i o ρ) (ht : 1 ≤ duration e f) (hΔ : Δ ≤ beta (duration e f))
+    (hp : Problem S n A a d i o ρ) (ht : 1 ≤ duration e f) (hΔ : Allowance n (duration e f) r Δ)
     (hl : Radial q L) (hL : 1 ≤ L) (hF : L*(1+4*(3*C*K+1)) ≤ F)
     (hR : bracket n (duration e f) r ≤ R)
     (hw : B*angularWidth (duration g.start g.finish) ≤ angularWidth (duration e f))

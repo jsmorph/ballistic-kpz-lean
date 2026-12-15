@@ -39,13 +39,12 @@ theorem amplitude_cube (ha : α ≤ 1/3) {C : ℝ}
         rw [pow_succ' _ i,mul_rpow (by norm_num) (by positivity)]
         ring
 
-theorem span_upper (ha : 0 < α) (ha' : α ≤ 1/3) :
-    ∃ U : ℝ, 0 < U ∧ ∀ᶠ t : ℝ≥0 in atTop, realSpan α t ≤ U*(t:ℝ)^(2/3:ℝ) := by
+theorem dyadic_control (ha' : α ≤ 1/3) :
+    ∃ K : ℝ, 1 ≤ K ∧ ∀ᶠ i : ℕ in atTop, amplitude α i ≤ K*beta (2^i) := by
   obtain ⟨c,C,hc,hC,hb,h⟩ := beta_limits
   let K := max 1 (C/c)
   have hK : 1 ≤ K := le_max_left _ _
   have hK' := zero_lt_one.trans_le hK
-  have hC' := zero_lt_one.trans_le hC
   have he : ∀ᶠ i : ℕ in atTop, amplitude α i ≤ K*beta (2^i) := by
     filter_upwards [(tendsto_pow_atTop_atTop_of_one_lt (by norm_num : (1:ℝ≥0) < 2)).eventually h]
       with i hi
@@ -54,6 +53,14 @@ theorem span_upper (ha : 0 < α) (ha' : α ≤ 1/3) :
       (mul_nonneg hc.le (cubeScale_pos (by positivity)).le) hK'.le
     rw [← mul_assoc,div_mul_cancel₀ _ hc.ne'] at hx
     exact hx
+  exact ⟨K,hK,he⟩
+
+theorem span_upper (ha : 0 < α) (ha' : α ≤ 1/3) :
+    ∃ U : ℝ, 0 < U ∧ ∀ᶠ t : ℝ≥0 in atTop, realSpan α t ≤ U*(t:ℝ)^(2/3:ℝ) := by
+  obtain ⟨_,C,_,hC,_,h⟩ := beta_limits
+  obtain ⟨K,hK,he⟩ := dyadic_control ha'
+  have hK' := zero_lt_one.trans_le hK
+  have hC' := zero_lt_one.trans_le hC
   refine ⟨2*K*C,by positivity,?_⟩
   filter_upwards [h,comparable_real ha.le (by linarith) hK he] with t ht hh
   rw [mul_assoc (2*K)]

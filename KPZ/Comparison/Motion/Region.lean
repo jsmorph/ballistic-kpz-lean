@@ -53,11 +53,28 @@ theorem region (h : Endpoint.Hypotheses) (hq : Cone q) (hq' : 1/2 ≤ q)
   rw [← mul_assoc]
   exact mul_le_mul_of_nonneg_right hD' (zero_le_one.trans (hr.trans (bracket_ge _ _ _)))
 
-theorem Region.sites (h : Region q ε A C p H S n r ρ) (hp : Problem S n A a d i o ρ)
+structure Allowance (n t : ℝ≥0) (r Δ : ℝ) : Prop where
+  total : Δ ≤ 2*beta n
+  localCost : Δ ≤ r*beta t
+
+theorem Allowance.of_le (hn : 1 ≤ n) (hr : 1 ≤ r) (hp : Problem S n A a d i o ρ)
     (hx : Portion S a d e f i o j k Δ ρ) (hΔ : Δ ≤ beta (spanScale e f)) :
-    Near n (H*r^p) j ∧ Near n (H*r^p) k :=
-  hx.sites hp h.coherent h.localized (hΔ.trans (beta_twice (zero_lt_one.trans_le h.horizon)
-    (spanScale_pos _ _) ((hx.slab hp).bound h.horizon)))
+    Allowance n (spanScale e f) r Δ :=
+  ⟨hΔ.trans (beta_twice (zero_lt_one.trans_le hn) (spanScale_pos _ _)
+      ((hx.slab hp).bound hn)),
+    hΔ.trans (le_mul_of_one_le_left (beta_pos _).le hr)⟩
+
+theorem Allowance.mono (h : Allowance n t r Δ) (hr : 1 ≤ r) (ht : 0 < t) (hs : t ≤ s) :
+    Allowance n s r Δ :=
+  ⟨h.total,h.localCost.trans (mul_le_mul_of_nonneg_left (beta_mono ht hs)
+    (zero_le_one.trans hr))⟩
+
+theorem Allowance.fee (h : Allowance n t r Δ) (hr : 1 ≤ r) (hp : 1 ≤ p) :
+    Δ ≤ costScale n t r p := by
+  have hg := bracket_ge n t r
+  have hh : bracket n t r ≤ bracket n t r ^ p := by
+    simpa using rpow_le_rpow_of_exponent_le (hr.trans hg) hp
+  exact h.localCost.trans (mul_le_mul_of_nonneg_right (hg.trans hh) (beta_pos _).le)
 
 theorem Region.larger (h : Region q ε A C p H S n r ρ) (ht : 1 ≤ t) (hs : Slab S n e f)
     (hi : Near n (H*r^p) j ∨ Near n (H*r^p) k)

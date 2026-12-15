@@ -58,8 +58,9 @@ private theorem rescale (hT : 1 ≤ T) (hα : 0 < α) (hn : 1 ≤ n) (hr : 1 ≤
         (spatialWidth_pos hn').le
   · intro a d e f i o j k y Δ h hb hΔ
     have h₁ := h.problem hT hα hn'
-    have h₂ := Moving.cost hc.move h₁ hb.portion hΔ hb.minimum hb.budget hc.coherent hr hp
-    have h₃ := (hc.move h₁ hb.portion hΔ).1
+    have hu := Allowance.of_le (hn.trans ht) hr h₁ hb.portion hΔ
+    have h₂ := Moving.cost hc.move h₁ hb.portion hu hb.minimum hb.budget hc.coherent hr hC
+    have h₃ := (hc.move h₁ hb.portion hu).1
     have h₄ := fee_scale hT' hs (spanScale e f) hr hC hD
     have h₅ := (power_mono (hr.trans (bracket_ge _ _ _)) hp
       (le_add_of_nonneg_right zero_le_one) le_rfl).trans h₄

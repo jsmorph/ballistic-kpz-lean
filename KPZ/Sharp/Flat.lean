@@ -95,12 +95,12 @@ theorem flat_of_charge {G : ℕ → ℝ}
   simp only [min_eq_left hj,min_eq_left (hi.trans hj),sub_sub_sub_cancel_right]
   exact h₂ _ _ hi hj _ _ hv hw
 
-theorem flat_scaled (h : Second g D m c d) (hm : 0 < m)
+theorem flat_of_excess (h : d.f = c.f.mul m) (hm : 0 < m)
     (he : ordinate g d (siteAt d X N) = ordinate g d (siteAt d X 0))
     (hc : totalExcess c X g.speed (N*m) m ≤ ε*(↑(N*m):ℝ)) (hl : 1 ≤ ε*m) :
     Flat g d X N (14*ε*N) := by
   apply flat_of_charge (G := chargeGap g c X N m) he _
-    (fun _ _ hi hj _ _ hv hw ht => chargeGap_bound g h.frame hm hi hj hv hw ht)
+    (fun _ _ hi hj _ _ hv hw ht => chargeGap_bound g h hm hi hj hv hw ht)
   have h₁ := prefixGap_mono c X g.speed (N*m) m (Nat.le_succ N)
   have h₂ := prefixGap_total c X g.speed (N*m) hm
   rw [Nat.mul_div_cancel _ hm] at h₂
@@ -109,6 +109,12 @@ theorem flat_scaled (h : Second g D m c d) (hm : 0 < m)
   rw [chargeGap,chargeGap,h₃,Nat.cast_zero,mul_zero,add_zero,zero_div,sub_zero,
     ← mul_div_assoc,div_le_iff₀ (by positivity)]
   linarith only [h₁,h₂,hc,mul_le_mul_of_nonneg_right hl (Nat.cast_nonneg (α := ℝ) N)]
+
+theorem flat_scaled (h : Second g D m c d) (hm : 0 < m)
+    (he : ordinate g d (siteAt d X N) = ordinate g d (siteAt d X 0))
+    (hc : totalExcess c X g.speed (N*m) m ≤ ε*(↑(N*m):ℝ)) (hl : 1 ≤ ε*m) :
+    Flat g d X N (14*ε*N) :=
+  flat_of_excess h.frame hm he hc hl
 
 end
 end KPZ.Sharp

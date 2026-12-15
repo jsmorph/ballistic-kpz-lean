@@ -73,6 +73,25 @@ private theorem compare_span (ht : 0 < t) (hK : 1 ≤ K) {a b : ℝ}
   rw [← mul_div_assoc]
   exact div_le_div_of_nonneg_right h t.coe_nonneg
 
+theorem comparable_at (hα : 0 ≤ α) (hα' : α ≤ 1) (hK : 1 ≤ K)
+    {t : ℝ≥0} (ht₀ : 1 ≤ t) (hd : let j := Nat.log 2 ⌊(t:ℝ)⌋₊
+      amplitude α j ≤ K*beta (2^j)) :
+    beta t ≤ 2*realScale α t ∧ realScale α t ≤ 2*K*beta t ∧
+      spatialWidth t ≤ 2*realSpan α t ∧ realSpan α t ≤ 2*K*spatialWidth t := by
+  let j := Nat.log 2 ⌊(t:ℝ)⌋₊
+  obtain ⟨hl,hu,h₀,h₁⟩ := bracket_scale hα ht₀
+  have hh := zero_lt_one.trans_le ht₀
+  have hb : beta t ≤ 2*realScale α t := (beta_mono hh hu).trans
+    ((beta_le_amplitude α (j+1)).trans ((slow_growth hα' j).trans (by gcongr)))
+  have ha : realScale α t ≤ 2*K*beta t := by
+    apply h₁.trans ((slow_growth hα' j).trans ?_)
+    rw [mul_assoc]
+    exact mul_le_mul_of_nonneg_left (hd.trans
+      (mul_le_mul_of_nonneg_left (beta_mono (by positivity) hl) (zero_le_one.trans hK)))
+      (by norm_num)
+  exact ⟨hb,ha,compare_span hh (by norm_num) (beta_pos _) (realScale_pos _ _) hb,
+    compare_span hh (by linarith) (realScale_pos _ _) (beta_pos _) ha⟩
+
 theorem comparable_real (hα : 0 ≤ α) (hα' : α ≤ 1) (hK : 1 ≤ K)
     (hd : ∀ᶠ i : ℕ in atTop, amplitude α i ≤ K*beta (2^i)) :
     ∀ᶠ t : ℝ≥0 in atTop, beta t ≤ 2*realScale α t ∧ realScale α t ≤ 2*K*beta t ∧
@@ -82,18 +101,7 @@ theorem comparable_real (hα : 0 ≤ α) (hα' : α ≤ 1) (hK : 1 ≤ K)
   let j := Nat.log 2 ⌊(t:ℝ)⌋₊
   have hj : L ≤ j := (Nat.log_pow (by norm_num : 1 < 2) L).ge.trans
     (Nat.log_mono_right (Nat.le_floor (by exact_mod_cast ht)))
-  obtain ⟨hl,hu,h₀,h₁⟩ := bracket_scale hα ht₀
-  have hh := zero_lt_one.trans_le ht₀
-  have hb : beta t ≤ 2*realScale α t := (beta_mono hh hu).trans
-    ((beta_le_amplitude α (j+1)).trans ((slow_growth hα' j).trans (by gcongr)))
-  have ha : realScale α t ≤ 2*K*beta t := by
-    apply h₁.trans ((slow_growth hα' j).trans ?_)
-    rw [mul_assoc]
-    exact mul_le_mul_of_nonneg_left ((hL j hj).trans
-      (mul_le_mul_of_nonneg_left (beta_mono (by positivity) hl) (zero_le_one.trans hK)))
-      (by norm_num)
-  exact ⟨hb,ha,compare_span hh (by norm_num) (beta_pos _) (realScale_pos _ _) hb,
-    compare_span hh (by linarith) (realScale_pos _ _) (beta_pos _) ha⟩
+  exact comparable_at hα hα' hK ht₀ (hL j hj)
 
 end
 end KPZ.Fields.Contact

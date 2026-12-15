@@ -35,40 +35,52 @@ theorem Frequent.mono (h : Frequent g d ε) (he : ε ≤ η) : Frequent g d η :
   apply measureReal_mono _ (measure_ne_top _ _)
   exact fun ω hω ⟨X,hX⟩ => hω ⟨X,hX.mono he⟩
 
-theorem Second.payment_eq (h : Second g D m c d) (N : ℕ) (X : ℤ → ℤ) (ω : Inputs) :
+theorem payment_scale (hΛ : d.Λ = c.Λ) (hf : d.f = c.f.mul m) (N : ℕ) (X : ℤ → ℤ) (ω : Inputs) :
     payment d X N ω = payment c X (N*m) ω * (c.β/d.β) := by
   have := c.positive
-  simp only [payment,h.mesh,h.frame,Frame.mul,Nat.mul_assoc]
+  simp only [payment,hΛ,hf,Frame.mul,Nat.mul_assoc]
   field_simp
 
-theorem Second.end_position (h : Second g D m c d) (N : ℕ)
+theorem Second.payment_eq (h : Second g D m c d) (N : ℕ) (X : ℤ → ℤ) (ω : Inputs) :
+    payment d X N ω = payment c X (N*m) ω * (c.β/d.β) :=
+  payment_scale h.mesh h.frame N X ω
+
+theorem optimizer_ordinate (hf : d.f = c.f.mul m) (hg : FrameAt g d) (N : ℕ)
     (hv : |pace c*g.speed| < (c.Λ:ℝ)^10) (ω : Inputs) :
     ordinate g d (siteAt d (optimizer c g.speed (N*m) ω) N) =
       ordinate g d (siteAt d (optimizer c g.speed (N*m) ω) 0) := by
-  obtain ⟨q,hq⟩ := h.geometry.speed_int
+  obtain ⟨q,hq⟩ := hg.speed_int
   have he : ⌊g.speed*(↑(N*m):ℝ)*c.f.drift⌋ = (N:ℤ)*q := by
     have hx : g.speed*(↑(N*m):ℝ)*c.f.drift = ((↑N*q:ℤ):ℝ) := by
-      simp only [Int.cast_mul,Int.cast_natCast,hq,h.frame,Frame.mul,Nat.cast_mul]
+      simp only [Int.cast_mul,Int.cast_natCast,hq,hf,Frame.mul,Nat.cast_mul]
       ring
     rw [hx,Int.floor_intCast]
   rw [ordinate_eq,ordinate_eq,time_at,time_at,space_at,space_at,
-    scale_layer h.frame,optimizer_end c hv,he,show Panels.layer d 0 = 0 by simp [Panels.layer],
+    scale_layer hf,optimizer_end c hv,he,show Panels.layer d 0 = 0 by simp [Panels.layer],
     optimizer_start]
   have := d.drift
   simp only [Int.cast_mul,Int.cast_natCast,hq,Nat.cast_zero,Int.cast_zero]
   field_simp
   ring
 
-theorem Selected.frequent (h : Selected g D ε d) (hε : 0 < ε) (hu : ε ≤ 1) :
-    Frequent g d (16*ε) := by
-  obtain ⟨c,m,hm,h₂,hl,hv,hp,hc⟩ := h.chosen
+theorem Second.end_position (h : Second g D m c d) (N : ℕ)
+    (hv : |pace c*g.speed| < (c.Λ:ℝ)^10) (ω : Inputs) :
+    ordinate g d (siteAt d (optimizer c g.speed (N*m) ω) N) =
+      ordinate g d (siteAt d (optimizer c g.speed (N*m) ω) 0) :=
+  optimizer_ordinate h.frame h.geometry N hv ω
+
+theorem frequent_of_excess {A : ℝ} (hΛ : d.Λ = c.Λ) (hf : d.f = c.f.mul m)
+    (hb : c.β ≤ A*d.β) (hg : FrameAt g d) (h₂ : 2 ≤ m)
+    (hε : 0 < ε) (hu : ε ≤ 1) (hl : 1 ≤ ε*m)
+    (hv : |pace c*g.speed| < (c.Λ:ℝ)^10) (hp : penalty c g.speed*m ≤ ε)
+    (hc : Controlled g ε c m) : Frequent g d (max 14 (2*A)*ε) := by
   have hm' : 0 < m := by omega
   have ht : Tendsto (fun N : ℕ => N*m) atTop atTop :=
     tendsto_atTop_mono (f := id) (fun _ => Nat.le_mul_of_pos_right _ hm') tendsto_id
   intro η hη
   filter_upwards [ht.eventually (optimizer_price c hv (show 0 < ε/m by positivity)
     (half_pos hη)),ht.eventually (hc.measure (half_pos hη))] with N hN hN'
-  rw [hm.mesh]
+  rw [hΛ]
   refine (measureReal_mono ?_ (measure_ne_top _ _)).trans
     ((measureReal_union_le _ _).trans ((add_le_add hN hN').trans_eq (add_halves _)))
   intro ω hω
@@ -87,12 +99,20 @@ theorem Selected.frequent (h : Selected g D ε d) (hε : 0 < ε) (hu : ε ≤ 1)
     exact mul_le_mul_of_nonneg_right (by linarith only [hu,
       (show (2:ℝ) ≤ m by exact_mod_cast h₂)]) (Nat.cast_nonneg _)
   apply hω
-  refine ⟨X,hx,hx₀,?_,(flat_scaled hm hm' (hm.end_position N hv ω) (hy.2 X he) hl).mono ?_⟩
-  · rw [hm.payment_eq]
-    apply (mul_le_mul hq ((div_le_iff₀ d.positive).mpr hm.budget)
-      (div_nonneg c.positive.le d.positive.le) (by positivity)).trans_eq
-    ring
-  linarith only [mul_nonneg hε.le (Nat.cast_nonneg (α := ℝ) N)]
+  refine ⟨X,hx,hx₀,?_,(flat_of_excess hf hm' (optimizer_ordinate hf hg N hv ω) (hy.2 X he) hl).mono ?_⟩
+  · rw [payment_scale hΛ hf]
+    apply (mul_le_mul hq ((div_le_iff₀ d.positive).mpr hb)
+      (div_nonneg c.positive.le d.positive.le) (by positivity)).trans
+    linarith only [mul_le_mul_of_nonneg_right (le_max_right (14:ℝ) (2*A))
+      (mul_nonneg hε.le (Nat.cast_nonneg (α := ℝ) N))]
+  gcongr
+  exact le_max_left _ _
+
+theorem Selected.frequent (h : Selected g D ε d) (hε : 0 < ε) (hu : ε ≤ 1) :
+    Frequent g d (16*ε) := by
+  obtain ⟨c,m,hm,h₂,hl,hv,hp,hc⟩ := h.chosen
+  simpa only [show max 14 (2*(8:ℝ)) = 16 by norm_num] using
+    frequent_of_excess hm.mesh hm.frame hm.budget hm.geometry h₂ hε hu hl hv hp hc
 
 structure Rigid (g : Grid) (D : ℕ) (C : ℕ → Setup) : Prop where
   frame : ∀ n, FrameAt g (C n)

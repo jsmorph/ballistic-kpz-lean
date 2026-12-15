@@ -85,7 +85,7 @@ theorem prepare (hh : Endpoint.Hypotheses) (hq : Cone q) (hq' : 1/2 ≤ q)
       (hd.trans (mul_le_mul_of_nonneg_right h₄ (spatialWidth_pos hs.duration_pos).le))
     exact ⟨h₅,h₆.trans (mul_le_mul_of_nonneg_right hLt (beta_pos _).le)⟩
   intro a d e f i o j k hs hx hu
-  obtain ⟨h₃,h₄⟩ := hm hs hx (beta_pos _).le
+  obtain ⟨h₃,h₄⟩ := hm hs hx (Allowance.of_le h.horizon h.tail hs hx (beta_pos _).le)
   rw [show spanScale e f = duration e f from max_eq_right (ht.trans hu)] at h₃ h₄
   have h₅ := mul_le_mul_of_nonneg_left (rpow_le_rpow
     (zero_le_one.trans (h.tail.trans (bracket_ge n (duration e f) r)))

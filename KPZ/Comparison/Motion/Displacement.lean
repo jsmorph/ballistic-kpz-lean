@@ -19,7 +19,7 @@ variable {q r z x y p v w b α ε η δ D M A H C R K L U E B P F G : ℝ} {t h 
 
 def Travels (A D G : ℝ) (S : Set ℝ) (n : ℝ≥0) (r : ℝ) (ρ : Timeline) :=
   ∀ {a d e f : ℝ} {i o j k : ℤ} {Δ : ℝ}, Problem S n A a d i o ρ →
-    Portion S a d e f i o j k Δ ρ → Δ ≤ beta (spanScale e f) →
+    Portion S a d e f i o j k Δ ρ → Allowance n (spanScale e f) r Δ →
       |(k:ℝ)-j| ≤ D*bracket n (spanScale e f) r^G*spatialWidth (spanScale e f)
 
 theorem displacement (hh : Endpoint.Hypotheses) (hs : Step q B κ ε)
@@ -55,7 +55,7 @@ theorem displacement (hh : Endpoint.Hypotheses) (hs : Step q B κ ε)
     rw [← he] at hv'
     exact hv'.trans (mul_le_mul_of_nonneg_right
       (power_mono hr (zero_le_one.trans hF) hD hG) h₁.le)
-  have hj := (h.sites hv hx hΔ).1
+  have hj := (hx.sites hv h.coherent h.localized hΔ.total).1
   have h₂ := short_bill h hs.cone (by linarith only [hs.small]) (hx.slab hv) hj hx.path
     hG (large_parameter hδ hG' hr hu)
   have h₃ : |(k:ℝ)-j| ≤ L*(1+J)*R^G*spatialWidth t :=

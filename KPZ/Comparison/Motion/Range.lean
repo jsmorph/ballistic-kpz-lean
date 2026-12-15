@@ -23,7 +23,7 @@ theorem expand_bound (ha : AngularContraction) (hs : Step q B κ ε)
     ∃ F δ : ℝ, 1 ≤ F ∧ 0 < δ ∧ ∃ T : ℝ≥0, 1 < T ∧
       ∀ {S : Set ℝ} {n : ℝ≥0} {r : ℝ} {ρ : Timeline} {a d e f : ℝ} {i o j k : ℤ} {Δ : ℝ},
         Stable S κ → Region q ε A C p H S n r ρ → Problem S n A a d i o ρ →
-        Portion S a d e f i o j k Δ ρ → Δ ≤ beta (duration e f) →
+        Portion S a d e f i o j k Δ ρ → Allowance n (duration e f) r Δ →
         T ≤ duration e f → bracket n (duration e f) r ≤ (duration e f:ℝ)^δ →
         |(k:ℝ)-j| ≤ F*bracket n (duration e f) r^p*spatialWidth (duration e f) := by
   let F := max (L*(1+4*(3*C*κ+1))) ((H+H)*(A*(2*κ)))

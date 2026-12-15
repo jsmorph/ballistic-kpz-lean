@@ -19,7 +19,7 @@ variable {q r z x y p v w b α ε η δ D M A H C R K L U E B P F G : ℝ} {t h 
 
 theorem Portion.large (hx : Portion S a d e f i o j k Δ ρ) (h : Region q ε A C p H S n r ρ)
     (hp : Problem S n A a d i o ρ) (hA : 1 ≤ A) (hK : 2 ≤ K)
-    (hΔ : Δ ≤ beta (duration e f)) (hR : bracket n (duration e f) r ≤ R)
+    (hΔ : Allowance n (duration e f) r Δ) (hR : bracket n (duration e f) r ≤ R)
     (hF : (H+H)*(A*(2*K)) ≤ F) (hl : d-a ≤ 2*K*(f-e)) :
     |(k:ℝ)-j| ≤ F*R^p*spatialWidth (duration e f) := by
   have ht := span_pos hx.time
@@ -29,8 +29,7 @@ theorem Portion.large (hx : Portion S a d e f i o j k Δ ρ) (h : Region q ε A 
     rw [span hx.time.le,mul_assoc]
     exact hp.long.trans (mul_le_mul_of_nonneg_left hl (zero_le_one.trans hA))
   have h₂ := compare_width hn ht hK' h₁
-  have h₃ := beta_mono ht (show duration e f ≤ spanScale e f from le_max_right _ _)
-  obtain ⟨h₄,h₅⟩ := h.sites hp hx (hΔ.trans h₃)
+  obtain ⟨h₄,h₅⟩ := hx.sites hp h.coherent h.localized hΔ.total
   have h₆ := bracket_ge n (duration e f) r
   have h₇ := (zero_lt_one.trans_le h.tail)
   have h₈ := zero_lt_one.trans_le h.radius
@@ -53,7 +52,7 @@ theorem iterate (hs : Step q B κ ε) (h : Region q ε A C p H S n r ρ)
     (hw : ∀ s : ℝ≥0, T ≤ s → B*angularWidth (κ*s) ≤ angularWidth s)
     (hq : ∀ s : ℝ≥0, T ≤ s → B*(F*R^p)*angularWidth s ≤ q) (hT : 1 ≤ T)
     (hx : Portion S a d e f i o j k Δ ρ)
-    (ht : T ≤ duration e f) (hΔ : Δ ≤ beta (duration e f))
+    (ht : T ≤ duration e f) (hΔ : Allowance n (duration e f) r Δ)
     (hR : bracket n (duration e f) r ≤ R) (hm : d-a ≤ (2:ℝ)^m*(f-e)) :
     |(k:ℝ)-j| ≤ F*R^p*spatialWidth (duration e f) := by
   induction m generalizing e f j k with
@@ -67,7 +66,7 @@ theorem iterate (hs : Step q B κ ε) (h : Region q ε A C p H S n r ρ)
     obtain ⟨g⟩ := hx.expand h.coherent hp.start hp.finish hS hs.ratio h₀
     have h₁ := g.parent_long hs.ratio
     have h₂ := span_pos hx.time
-    have h₃ := hΔ.trans (beta_mono h₂ h₁)
+    have h₃ := hΔ.mono h.tail h₂ h₁
     have h₄ := (bracket_mono h₂ h₁ n r).trans hR
     have h₅ : d-a ≤ (2:ℝ)^m*(g.finish-g.start) := by
       apply hm.trans

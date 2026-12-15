@@ -80,7 +80,7 @@ theorem Sampled.move (h : Sampled S y) (h₀ : 0 ∈ S) (hN : (N:ℝ) ∈ S)
   have h₃ := h.free_problem h₀ hN hn hw (hl.trans (beta_mono (span_pos hab') h₂))
   have h₄ := h.free_portion h₀ hN ha hb hs hab' ht hw hj hk
   have he : spanScale a b = duration a b := max_eq_right h₁
-  have h₅ := (hm h₃ h₄ (by rwa [he])).1
+  have h₅ := (hm h₃ h₄ (Allowance.of_le (h₁.trans h₂) hY h₃ h₄ (by rwa [he]))).1
   simp only [he,Int.cast_sub,sub_sub_sub_cancel_right] at h₅
   have h₆ := bracket_mono (by norm_num) h₁ N Y
   simp only [bracket,NNReal.coe_one,div_one] at h₆
