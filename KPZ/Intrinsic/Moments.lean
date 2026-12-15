@@ -29,9 +29,10 @@ def GridMoments (W A : ℕ → ℝ) (p α : ℝ) :=
   ∀ K : Set R4up, IsCompact K → K.Nonempty →
     ∃ C : ℝ, 0 < C ∧ ∀ᶠ n in atTop, OnGrid K n (W n) (A n) p α C
 
-theorem moment_of_norm {f : Timeline → ℝ} (hf : Measurable f) (hp : 0 < p)
-    (hC : 0 ≤ C) (h : eLpNorm f (ENNReal.ofReal p) process ≤ ENNReal.ofReal C) :
-    (∫⁻ ω, ENNReal.ofReal (|f ω|^p) ∂process) ≤ ENNReal.ofReal (C^p) := by
+theorem moment_of_norm {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
+    {f : Ω → ℝ} (hf : Measurable f) (hp : 0 < p)
+    (hC : 0 ≤ C) (h : eLpNorm f (ENNReal.ofReal p) μ ≤ ENNReal.ofReal C) :
+    (∫⁻ ω, ENNReal.ofReal (|f ω|^p) ∂μ) ≤ ENNReal.ofReal (C^p) := by
   rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal (ENNReal.ofReal_pos.mpr hp).ne'
     ENNReal.ofReal_ne_top hf.aestronglyMeasurable,ENNReal.toReal_ofReal hp.le,one_div] at h
   have h' := ENNReal.rpow_le_rpow h hp.le

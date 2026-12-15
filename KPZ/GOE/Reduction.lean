@@ -1,7 +1,7 @@
 module
 
 public import KPZ.GOE.Moments
-public import KPZ.Centered.Theorem
+public import KPZ.Intrinsic.Meeting
 public import KPZ.Response.LocalTrials
 public import KPZ.Response.ExchangeReduction
 
@@ -18,8 +18,14 @@ theorem MatrixLimit.flat_law (h : MatrixLimit) (hl : StandardLaw h.limit)
     {ζ : ℝ} (hζ : 0 < ζ) (hζ' : ζ < 1/2) (he : LocalExchange ζ)
     (hj : JointLimits V D) : FlatOnePointLaw := by
   obtain ⟨ρ,hρ⟩ := stationary_slopes
-  exact hl.flat_law_of_exchange_trials h.identify h.tail angular_contraction beta_growth
-    Centered.tail hV hD hρ hζ hζ' (he.trials Centered.tail (by linarith)) hj
+  have hd : 0 < D := NNReal.coe_pos.mp (by rw [hD]; positivity)
+  obtain ⟨K,_,hK,_,hw⟩ := hj.width_comparison hV hd beta_growth
+  have hm := common_endpoints hζ
+  have hp := flat_oscillation angular_contraction Centered.tail beta_growth superlinear_loss
+  have htr := he.trials Centered.tail (by linarith)
+  have hx := htr.relative.absolute hζ hζ' hm hp beta_growth hK (hw.mono fun _ h => h.1)
+  exact hl.flat_law_of_exchange h.identify h.tail angular_contraction beta_growth
+    Centered.tail hV hD hρ hζ hζ' hx hm hj
 
 end
 end KPZ.GOE

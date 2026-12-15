@@ -25,11 +25,7 @@ theorem total_mean :
   have hs' : 0 < s := zero_lt_one.trans_le hs
   have ht : s ≤ n*s := le_mul_of_one_le_left hs'.le (by exact_mod_cast hn)
   have hβ : beta (n*s) ≤ n * beta s := by
-    have hp := NNReal.coe_pos.mpr hs'
-    have hz := beta_ratio hs' ht
-    rw [div_le_div_iff₀ (by positivity) (beta_pos _),NNReal.coe_mul,NNReal.coe_natCast] at hz
-    apply le_of_mul_le_mul_left _ hp
-    linarith only [hz]
+    simpa using beta_scale_upper hs' (show (1:ℝ≥0) ≤ n by exact_mod_cast hn)
   have hi := first_measure s (le_refl n)
   refine ⟨(hi.integrable_comp_of_integrable (Q0_integrable _ 0 0)).div_const _,?_⟩
   have hm : (∫ ω, Q0 (n*s) 0 0 ω ∂clocks (n*s)) ≤ K*beta (n*s) := by

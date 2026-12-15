@@ -806,3 +806,34 @@ end
 #print axioms KPZ.Response.Coordinates.Rings.separated_line
 #print axioms KPZ.Gain.selections
 #print axioms KPZ.Gain.Selection.distance
+
+section
+
+open KPZ KPZ.Fields KPZ.Response
+
+#check singleton_meeting angular_contraction beta_growth Centered.tail superlinear_loss beta_upper_growth
+#check Exposure.fresh beta_growth beta_upper_growth (local_passage (by norm_num))
+#check Coordinates.loop_change (Force.loop_probability_two beta_upper_growth)
+#check Profiles.lower stationary_slopes.choose_spec beta_upper_growth
+
+end
+
+#print axioms KPZ.Range.discrepancy
+#print axioms KPZ.MarkedRows.Coupling.changes
+#print axioms KPZ.Gain.small_changes
+#print axioms KPZ.Gain.Coding.chance_sum
+#print axioms KPZ.Gain.Coding.chance_one
+#print axioms KPZ.Gain.Selection.miss_probability
+#print axioms KPZ.Gain.Selection.hidden_probability
+#print axioms KPZ.Gain.Coding.failure_bound
+#print axioms KPZ.Gain.Coding.chance_rows
+#print axioms KPZ.Gain.resampling_bound
+#print axioms KPZ.Fields.beta_upper_growth
+#print axioms KPZ.Fields.intrinsic_scales
+#print axioms KPZ.Profiles.lower
+#print axioms KPZ.Response.Coordinates.Band.high_change
+#print axioms KPZ.Response.Coordinates.Band.high_repeated
+#print axioms KPZ.Response.Coordinates.Band.separated_cover
+#print axioms KPZ.Response.Coordinates.Band.force_eventually
+#print axioms KPZ.Fields.meeting
+#print axioms KPZ.Fields.common_endpoints

@@ -18,24 +18,26 @@ variable {n : ℕ} {s : ℝ≥0} {ω : Sample n} {x : ℕ → ℤ} {R : Fin n �
 
 open ProbabilityTheory
 
-private theorem marks_bound (hA : 1 ≤ A) (hp : 1 ≤ p) {ε : ℝ} (hε : 0 < ε) :
-    ∃ L : ℝ, 0 < L ∧ ∀ s : ℝ≥0, ∀ n : ℕ, ∀ C D Y, Marks s C D p A Y →
+theorem marks_bound (hA : 1 ≤ A) (hp : 1 ≤ p) {ε : ℝ} (hε : 0 < ε) :
+    ∃ L : ℝ, 0 < L ∧ ∀ s : ℝ≥0, ∀ n : ℕ, ∀ Y : ℤ → Slice → ℝ,
+      (∀ z, Measurable (Y z)) → (∀ z ω, 0 ≤ Y z ω) →
+      (∀ z, ∀ u : ℝ, 1 ≤ u → (clocks s).real {ω | u < Y z ω} ≤ A*exp (-u)) →
       ∃ Z : Sample n → ℝ, Integrable Z (grid s n) ∧ (∫ ω, Z ω ∂grid s n) ≤ L*n ∧
         ∀ᵐ ω ∂grid s n, ∀ z : ℕ → ℤ, z 0 = 0 →
           (∑ i : Fin n, Y (z i.val) (ω i)^p) ≤ Z ω + ε*variation n z := by
   obtain ⟨L,hL,h⟩ := sparse hA hp hε
-  refine ⟨L,hL,fun s n C D Y hY => ?_⟩
+  refine ⟨L,hL,fun s n Y hY h₀ hb => ?_⟩
   let V (i : Fin n) (z : ℤ) (ω : Sample n) := Y z (ω i)
-  have hm (i z) : Measurable (V i z) := (hY.measurable z).comp (measurable_pi_apply i)
+  have hm (i z) : Measurable (V i z) := (hY z).comp (measurable_pi_apply i)
   have ht (i z) (u : ℝ) (hu : 1 ≤ u) :
       (grid s n).real {ω | u < V i z ω} ≤ A*exp (-u) :=
     ((grid_eval s i).measureReal_preimage
-      (measurableSet_lt measurable_const (hY.measurable z)).nullMeasurableSet).trans_le
-      (hY.bound z u hu)
+      (measurableSet_lt measurable_const (hY z)).nullMeasurableSet).trans_le
+      (hb z u hu)
   have hi : iIndepFun (fun i ω z => V i z ω) (grid s n) :=
     iIndepFun_pi (μ := fun _ : Fin n => clocks s) (X := fun _ ν z => Y z ν)
-      (fun _ => (measurable_pi_iff.mpr hY.measurable).aemeasurable)
-  obtain ⟨Z,_,hj,hk,hs⟩ := h (grid s n) V hm (fun _ _ _ => hY.nonneg _ _) ht hi
+      (fun _ => (measurable_pi_iff.mpr hY).aemeasurable)
+  obtain ⟨Z,_,hj,hk,hs⟩ := h (grid s n) V hm (fun _ _ _ => h₀ _ _) ht hi
   exact ⟨Z,hj,hk,hs⟩
 
 theorem selected :
@@ -53,7 +55,7 @@ theorem selected :
   refine ⟨2*(1+C+(C+D)*K+(C^2+D^2)*L),by positivity,?_⟩
   filter_upwards [h,eventually_ge_atTop 1,(spatialWidth_tendsto beta_growth).eventually
     (eventually_ge_atTop 2)] with s ⟨Y,hY⟩ hs hs' n hn
-  obtain ⟨Z,hZ,hZ',hz⟩ := hl s n C D Y hY
+  obtain ⟨Z,hZ,hZ',hz⟩ := hl s n Y hY.measurable hY.nonneg hY.bound
   obtain ⟨X,hX,hx⟩ := starts s n
   let R (i : Fin n) (ω : Sample n) := radii s C D p Y (X ω) ω i
   have hm (i : Fin n) : Measurable (R i) := radii_measurable hX hY i

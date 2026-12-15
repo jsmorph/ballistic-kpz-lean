@@ -18,9 +18,9 @@ James Stephens directed the work.  [Theorem 1.1](https://github.com/jameshstephe
 - [x] Construct [stationary mean-zero slopes with current $v$](KPZ/Equilibrium/Theorem.lean) (Theorem 6.1).
 - [x] Prove [shape separation and polynomial variance growth](KPZ/ShapeSeparation.lean) (Theorems 8.1 and 16.1).  The proof uses the [penalty approximation](KPZ/MeshComparison.lean), [improvement at a sharp change](KPZ/Separation/Factors.lean), and [comparison at two periods](KPZ/Recovery/Sequence.lean).
 - [x] Prove the [pressure limit](KPZ/Pressure.lean) and bound its [inverse scale](KPZ/Quadratic.lean) by $v\sqrt{s}$ (§17).
-- [ ] Complete Theorem 18.1.  Lean proves [lower growth of β](KPZ/Fields/Scales.lean), [both angular bounds](KPZ/Superlinear/Angular.lean), [centered tails](KPZ/Centered/Theorem.lean), [joint exponential moments](KPZ/HeightMoments/Joint.lean), and [both variance bounds](KPZ/HeightMoments/Theorem.lean).  The [upper growth bound](KPZ/Gain/Saving.lean) and hence the [lower mean deficits](KPZ/HeightMoments/Mean.lean) still require the integrated resampling estimates.  Lean proves the [path range bound](KPZ/MarkedRows/Selection.lean) and the [effect of retaining a block label](KPZ/Gain/Active.lean).
-- [ ] Complete the stationary profile limit and mixing estimates (§§19–21).  Lean proves [Theorem 19.4 at the interpolated scales](KPZ/Intrinsic/FieldLimit.lean), including [slab independence, geodesics, and convergence of the flat height with all moments](KPZ/Geodesics/Laws/Theorem.lean), and [Proposition 20.1](KPZ/Intrinsic/Stationary.lean).
-- [ ] Prove the meeting and exchange estimates (§§22–30).  Lean proves [association](KPZ/Response/PoissonHarris.lean), [the diameter bound](KPZ/Response/Diameter.lean), [integrated truncation](KPZ/Response/IntegratedError.lean), [disjoint occurrence for separated paths](KPZ/Response/ColorPaths.lean), and [a local change of measure](KPZ/Response/LoopChange.lean).  The [paired trial reduction](KPZ/Response/LocalTrials.lean) requires [five local estimates](KPZ/Response/LocalExchange.lean).
+- [x] Prove [Theorem 18.1](KPZ/Gain/Theorem.lean), including both power bounds for β and angular width, both mean deficits and variances, and a joint exponential moment.  The [resampling bound](KPZ/Gain/Resampling.lean) uses [finite labels](KPZ/Range/Letters.lean) and [row replacement](KPZ/Gain/RowsHidden.lean).
+- [ ] Complete the stationary profile limit and mixing estimates (§§19–21).  Lean proves [Theorem 19.4 at the interpolated scales](KPZ/Intrinsic/FieldLimit.lean), including [slab independence, geodesics, and convergence of the flat height with all moments](KPZ/Geodesics/Laws/Theorem.lean), [Proposition 20.1](KPZ/Intrinsic/Stationary.lean), and a [lower bound on equilibrium increments](KPZ/Profiles/Lower.lean).
+- [ ] Prove the meeting and exchange estimates (§§22–30).  Lean proves [association](KPZ/Response/PoissonHarris.lean), [the single-start meeting and common endpoint bounds](KPZ/Intrinsic/Meeting.lean), [integrated truncation](KPZ/Response/IntegratedError.lean), [disjoint occurrence for separated paths](KPZ/Response/ColorPaths.lean), and [a local change of measure](KPZ/Response/LoopChange.lean).  The [paired trial reduction](KPZ/Response/LocalTrials.lean) requires [five local estimates](KPZ/Response/LocalExchange.lean).
 - [ ] Identify the stationary spatial law as Brownian (§§31–32).
 - [ ] Derive the GOE limit with moments in standard deviation units (§§33–36).
 - [x] Derive the [pressure error and regular variation](KPZ/Calibration/Reduction.lean) (§37) from the [local passage estimate](KPZ/Calibration/LocalKernel.lean), the standardized law and scale ratios, and the GOE upper tail.
@@ -162,8 +162,8 @@ flowchart TD
     centerInd["Proved · §18<br/>Centered tails with<br/>cost exponent below 1/2"]:::proved
     scoreLower["Proved · §18<br/>Variance lower bounds<br/>for both endpoint laws"]:::proved
     shiftedScore["Proved · §18<br/>Variance lower bound<br/>after averaging translations"]:::proved
-    growthStep["Conditional proof · §18<br/>Upper growth of β from<br/>resampling estimates"]:::conditional
-    deficitMean["Conditional proof · §18<br/>Mean deficits from<br/>the upper growth bound"]:::conditional
+    growthStep["Proved · §18<br/>Upper growth of β from<br/>resampling estimates"]:::proved
+    deficitMean["Proved · §18<br/>Mean deficits from<br/>the upper growth bound"]:::proved
     barrierExp["Proved · §18<br/>Exponential moment of the<br/>integer barrier cost"]:::proved
     clockCost["Proved · §18<br/>Minimum of the maximal cost<br/>over all real time cuts"]:::proved
     scoreUpper["Proved · §18<br/>Joint exponential moment and<br/>upper moment bounds"]:::proved
@@ -176,7 +176,11 @@ flowchart TD
     decode["Proved · §18<br/>Conditional sampling and<br/>reconstruction of the clocks"]:::proved
     affected["Proved · §18<br/>Cost increases confined to<br/>blocks within the path radius"]:::proved
     priced["Proved · §18<br/>Variance estimate from<br/>row and block probabilities"]:::proved
-    scales["Open · §§17–18<br/>Resampling bounds for<br/>translated passage costs"]:::pending
+    blockProb["Proved · §18<br/>Probabilities of hitting a block<br/>or meeting its boundary"]:::proved
+    changes["Proved · §18<br/>Second moments of increases<br/>under row replacement"]:::proved
+    retention["Proved · §18<br/>Failure probability after<br/>retaining a set of labels"]:::proved
+    resampling["Proved · §18<br/>Resampling bounds for<br/>translated passage costs"]:::proved
+    scales["Proved · Theorem 18.1<br/>Intrinsic scales, deficits,<br/>variances, and moments"]:::proved
     geodesics["Proved · §19<br/>Planarity, composition,<br/>and continuous geodesics"]:::proved
     coercive["Proved · §19<br/>Superlinear decay as the<br/>terminal position diverges"]:::proved
     freeTerminal["Proved · §19<br/>Flat height converges to the<br/>maximum in law and moments"]:::proved
@@ -212,9 +216,11 @@ flowchart TD
     holderMoments["Proved · §19<br/>Compact supremum moments<br/>before and after taking limits"]:::proved
     fieldLimit["Proved · Theorem 19.4<br/>Passage fields at the<br/>interpolated scales"]:::proved
     slabsLaw["Proved · §19<br/>Independence of disjoint<br/>time slabs in the limit"]:::proved
+    pinLower["Proved · §20<br/>First absolute moment of a<br/>stationary increment from below"]:::proved
     fields["Open · §§19–21<br/>Stationary profile limits<br/>and mixing"]:::pending
     disjointClock["Proved · §27<br/>Disjoint occurrence for<br/>Poisson count arrays"]:::proved
     disjointPaths["Proved · §27<br/>Product bound for<br/>separated paths"]:::proved
+    bandTest["Conditional proof · §27<br/>Threshold selection and<br/>a local test from tail bounds"]:::conditional
     forceLoop["Proved · §30<br/>Local loop gain and<br/>density bound"]:::proved
     harris["Proved · §22<br/>Poisson association and<br/>comparison after path exposure"]:::proved
     insertion["Proved · §26<br/>Poisson insertion and<br/>integrated generator identity"]:::proved
@@ -228,7 +234,7 @@ flowchart TD
     opportunity["Conditional proof · §§28–30<br/>Row frequencies and<br/>exceptional mass bounds"]:::conditional
     paired["Conditional proof · §30<br/>Swaps and paired trials under<br/>a bound on exceptional mass"]:::conditional
     selection["Proved · §30<br/>Selection and cancellation<br/>under a bounded change of law"]:::proved
-    panelAvoid["Conditional proof · §23<br/>Exponential bound on avoiding<br/>a path on selected panels"]:::conditional
+    panelAvoid["Proved · §23<br/>Exponential bound on avoiding<br/>a path on selected panels"]:::proved
     usable["Proved · §23<br/>Bounded displacement and<br/>saving on half the panels"]:::proved
     probe["Proved · §23<br/>Covariance bound for<br/>local score increases"]:::proved
     exchange["Open · §§22–30<br/>Meeting and exchange estimates"]:::pending
@@ -333,7 +339,7 @@ flowchart TD
     scores & width --> meanCost
     deletion --> resample
     resample & lowerTail & centralTail --> slabTail --> centerInd --> scales
-    poincare --> selectionCost --> influenceBound --> priced --> growthStep
+    poincare --> selectionCost --> influenceBound --> priced --> resampling --> growthStep
     scoreLower & endpointMotion --> shiftedScore --> growthStep --> deficitMean --> scales
     barrierMoments & contact --> barrierExp --> clockCost --> scoreUpper --> scales
     freeTail --> scoreUpper
@@ -342,7 +348,10 @@ flowchart TD
     scoreUpper & greedyMarks --> rangeMean
     endpointMotion --> finiteLetter
     bins & finiteLetter --> decode
-    rangeMean & spatialBlocks & decode --> affected --> scales
+    rangeMean & spatialBlocks & decode --> affected --> blockProb
+    greedyMarks & rangeMean & endpointMotion --> changes
+    blockProb & greedyMarks --> retention
+    retention & changes & blockProb --> resampling
     labelLoss --> influenceBound
     verticalGain --> scoreLower --> scales
     contact & barrierMoments --> centralTail --> scales
@@ -360,6 +369,7 @@ flowchart TD
     stationaryH & local --> firstMoment
     lossGrowth & contact & local & far --> cutGap
     cutGap & firstMoment --> escape --> increments --> fields
+    increments & deficitMean --> pinLower --> fields
     clocks & scores --> gridField
     cutGap & centerInd & local --> endpointMotion
     endpointMotion --> shapeAll --> localizeAll --> perturb --> geodesics --> coercive --> freeTerminal --> fieldLimit --> fields
@@ -380,7 +390,8 @@ flowchart TD
     bins & localWeights --> paired --> opportunity --> localTrials --> exchange
     orderCouple & bins --> conditionClocks
     conditionClocks & local --> forceLoop --> localTrials
-    bins --> disjointClock --> disjointPaths --> localTrials
+    bins --> disjointClock --> disjointPaths --> bandTest --> localTrials
+    forceLoop --> bandTest
     clipping --> localTrials
     fields & localWeights & selection & early --> exchange --> brownian
 
@@ -399,8 +410,8 @@ flowchart TD
     verticalGain["Proved · §19<br/>Positive chance of a local gain<br/>in a fixed number of cells"]:::proved
     divided["Proved · §23<br/>Near maximizers confined<br/>to disjoint intervals"]:::proved
     cutDiameter["Proved · §23<br/>Diameter of near maximizers<br/>at a fixed interior cut"]:::proved
-    meeting["Conditional proof · §23<br/>Near-optimal paths from<br/>one starting site meet"]:::conditional
-    endProb["Conditional proof · §32<br/>Common rightmost endpoint"]:::conditional
+    meeting["Proved · §23<br/>Near-optimal paths from<br/>one starting site meet"]:::proved
+    endProb["Proved · §32<br/>Common rightmost endpoint"]:::proved
     scalar["Conditional proof · §§26, 30<br/>Scalar exchange from paired trials<br/>and meeting estimates"]:::conditional
     steps["Conditional proof · §32<br/>Differences of second moments<br/>for flat profiles"]:::conditional
     mixed["Conditional proof · §§32, 38<br/>Mixed price correlations"]:::conditional

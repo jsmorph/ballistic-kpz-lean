@@ -17,7 +17,7 @@ The [research draft](https://github.com/jameshstephens/ballistic-kpz/blob/664382
 - [x] Prove shape separation and polynomial variance growth.
 - [x] Prove lower power growth of β and angular contraction.
 - [x] Prove superlinear loss and the two angular bounds.
-- [ ] Bound the upper growth exponent of β away from 1/2.
+- [x] Bound the upper growth exponent of β away from 1/2.
 - [x] Derive tightness, compact supremum moments, and the single-site meeting estimate from scale and tail estimates.
 - [x] Prove centered tails and both variance lower bounds.
 - [x] Establish Proposition 20.1 and the geometry of subsequential limits.
@@ -396,8 +396,8 @@ For any fixed D ≥ 1, the [simultaneous lower bound](KPZ/Centered/Lower.lean) a
 - [x] Prove the modified Poincaré bound for the auxiliary finite product.
 - [x] Bound the variance by selecting which block variables to average out.
 - [x] Construct finite labels, recover the joint clock law, and bound changes outside the selected path radius.
-- [ ] Approximate the averaged passage cost in mean square by the block labels.
-- [ ] Deduce a strict improvement over square-root growth at a fixed scale ratio.
+- [x] Bound the mean-square loss from retaining a selected set of labels.
+- [x] Deduce a strict improvement over square-root growth at a fixed scale ratio.
 
 [Armstrong and Bou-Rabee’s proof](vendor/fpp-variance/README.md) gives the logarithmic bound on a product of finite alphabets.  For $D=\sum_i \|f-E_i f\|_1^2$, $A=\sum_i \|f-E_i f\|_2^2$, $k>0$, and positive atom masses at least $a$, [the finite-product estimate](KPZ/Gain/Poincare.lean) reads $\operatorname{Var}(f)\le e^k D+4A/(ak)$.  The logarithmic bound applies if the variance exceeds the first term and $D>0$.  If $D=0$, every martingale increment has zero first absolute moment.  Summing the squared increments gives zero variance.  This step accommodates product measures with missing letters.
 
@@ -416,6 +416,12 @@ Each [finite label](KPZ/Range/Letters.lean) records which pairs of endpoint bins
 The [confinement estimate](KPZ/Range/Theorem.lean) bounds every visited site in terms of the cost of the path and a random error.  The [sparse estimate](KPZ/MarkedRows/Theorem.lean) sums powers of exponentially tailed errors along a sequence of cells, allowing an arbitrarily small multiple of the total variation of the cell indices.  For a [measurably chosen optimizer](KPZ/MarkedRows/Selection.lean) the sum of the radii controls that variation.  Absorbing its contribution gives an expected sum of radii at most a constant times the number of rows.
 
 [Replacing a single label](KPZ/Gain/Active.lean) can increase the cost only inside this radius.  Replacing every auxiliary variable in a row and a subset of the labels costs at most the quantization error if the starting block retains its label, contains the entire radius, and both samples belong to the good set.  The [variance bound](KPZ/Gain/Priced.lean) discards rows with too many expected block hits, then tests the largest second moment in each remaining row.
+
+Let $C n$ bound the sum of the expected radii and $B$ denote a block width in cells.  The [mean total hit count](KPZ/Gain/Frequency.lean) is at most $24 C n$.  For a fixed choice of one block per row and a uniform choice among $M$ translations, the expected number of hits is at most $24(B+C)n/M$.  Padding the finite partition by $nB$ gives at most $48 C n/B$ [boundary failures](KPZ/Gain/Boundary.lean) in expectation.  For each of the original and resampled clock grids, the [rare-event estimate](KPZ/Gain/Failures.lean) contributes at most $ε(1+3C)n$ more.  The event intersects a path chosen using the clocks.  A bound simultaneous over all paths allows both estimates to use the original path.
+
+The [discrepancy estimate](KPZ/Range/Discrepancy.lean) bounds the square of the normalized error from the shape by a constant plus an arbitrarily small multiple of the radius and a power of an exponential mark.  A fourth moment controls the exceptional set at each fixed number of rows.  Thus the [sum of second moments of increases](KPZ/MarkedRows/Changes.lean) is bounded by $an$ plus a multiple of the expected number exceeding a fixed threshold.  The [parameter choices](KPZ/Gain/Parameters.lean) fix the width and alphabet before the number of translates.  Combining these estimates gives [Theorem 18.1](KPZ/Gain/Theorem.lean) with common constants for all three displays.
+
+The [lower bound on equilibrium increments](KPZ/Profiles/Lower.lean) in §20 uses the mean deficit at time $Lt$ for large fixed $L$.  Stationarity and localization force an initial height of order $β(Lt)$ with positive probability in an interval of length $O(W_{Lt})$.  On a partition of that interval into lengths $m$ comparable to $W_t$, the maximal internal oscillation has mean at most $C_p L^{1/p} β(t)$.  Choose $1/p$ below the lower growth exponent for β.  Some grid point must contribute to the large height event.  Stationarity and the triangle inequality bound each grid height in first moment by a fixed multiple of the first absolute moment at $m$.
 
 ## Centered estimates and variance
 
@@ -471,7 +477,9 @@ For [disjoint occurrence](KPZ/Response/ManyRings.lean), the witnesses are regula
 
 [Disjoint subwords](KPZ/Response/HistoryBK.lean) lift to regular arrays by refining the time mesh.  Assigning distinct colors to nonmeeting paths gives [a product bound on the whole line](KPZ/Response/ColorPaths.lean) for any condition on the start, end, and score that is increasing in the score.
 
-The [local change on one box](KPZ/Response/LoopChange.lean) forces a loop with gain $Hβ(4t)$ above $vt$ at density cost at most $\exp(LH^q)$.  The [loop estimate](KPZ/Response/LoopGain.lean) gives some positive $q$ from angular contraction and $q=2$ under the upper growth bound on β.
+The [local change on one box](KPZ/Response/LoopChange.lean) forces a loop with gain $Hβ(4t)$ above $vt$ at density cost at most $\exp(LH^q)$.  The [loop estimate](KPZ/Response/LoopGain.lean) gives $q=2$ using Theorem 18.1.
+
+For §27, [disjoint segment witnesses](KPZ/Response/FreeDisjoint.lean) in any two of $J$ translated windows cost at most $J^2p(H)^2$ in probability, where $p(H)$ is the single-window probability.  The [threshold argument](KPZ/Response/BandCondition.lean) uses upper and lower bounds on $p$, separation of the two thresholds, and a bound on a local exceptional set.  It gives a change of measure with a local input test.  The test fails with probability at most $4η$ and guarantees conditional success probability at least one half.
 
 ## Poisson insertion
 
@@ -499,7 +507,7 @@ For a flat field H and a priced maximum U, write `F(s) = E (U − H(s))²`.  On 
 
 The exchange comparison uses singleton references with right endpoints at distances m through 2m−1.  The responses sum to half the difference between two second moments.  Flat oscillation bounds this difference.  Averaging the exchange inequalities thus avoids a separate bound on the total mass in §32.  The proof `Calibration.StandardLaw.flat_law_of_exchange` assumes the scalar exchange inequality and a common rightmost endpoint with high probability.
 
-A cut before one third of the horizon and the prefix displacement bound reduce the common rightmost endpoint estimate to the singleton meeting estimate of [§23](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/kpz.tex#L8292-L8307).  The proof uses planarity to pass from the two extremes of the initial window to the intervening sites.  In `Calibration.StandardLaw.flat_law_of_meeting`, the two open inputs to the comparison are `SingletonMeeting` and `ScalarExchange`.
+A cut before one third of the horizon and the prefix displacement bound reduce the common rightmost endpoint estimate to the singleton meeting estimate of [§23](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/kpz.tex#L8292-L8307).  The proof uses planarity to pass from the two extremes of the initial window to the intervening sites.  The [meeting and endpoint estimates](KPZ/Intrinsic/Meeting.lean) now follow from Theorem 18.1 and the local passage estimates.  The scalar exchange estimate still requires the paired trials and a bound on $β(t)^2/W_t$.
 
 For `Calibration.StandardLaw.flat_law_of_trials`, the geometric estimate of §30 on logarithmically many blocks gives a relative error in the exchange comparison.  The singleton references and the meeting estimate bound the individual responses and give the absolute error.  [The single-site meeting proof](KPZ/Response/SingletonMeeting.lean) combines the diameter bound with conditional avoidance in disjoint time panels.  For 0 < κ < 1/2 it applies to any deterministic cut in the first third of the interval.  In [the reduction from paired trials](KPZ/Response/ExchangeReduction.lean) the width ratios from the joint limits imply the required upper bound on β and superlinear loss.  Constructing the paired trials in `Response.ExchangeTrials` remains open.
 
