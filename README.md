@@ -19,11 +19,11 @@ James Stephens directed the work.  [Theorem 1.1](https://github.com/jameshstephe
 - [x] Prove [shape separation and polynomial variance growth](KPZ/ShapeSeparation.lean) (Theorems 8.1 and 16.1).  The proof uses the [penalty approximation](KPZ/MeshComparison.lean), [improvement at a sharp change](KPZ/Separation/Factors.lean), and [comparison at two periods](KPZ/Recovery/Sequence.lean).
 - [x] Prove the [pressure limit](KPZ/Pressure.lean) and bound its [inverse scale](KPZ/Quadratic.lean) by $v\sqrt{s}$ (§17).
 - [x] Prove [Theorem 18.1](KPZ/Gain/Theorem.lean), including both power bounds for β and angular width, both mean deficits and variances, and a joint exponential moment.  The [resampling bound](KPZ/Gain/Resampling.lean) uses [finite labels](KPZ/Range/Letters.lean) and [row replacement](KPZ/Gain/RowsHidden.lean).
-- [ ] Complete the stationary profile limit and mixing estimates (§§19–21).  Lean proves [Theorem 19.4 at the interpolated scales](KPZ/Intrinsic/FieldLimit.lean), including [slab independence, geodesics, and convergence of the flat height with all moments](KPZ/Geodesics/Laws/Theorem.lean), [Proposition 20.1](KPZ/Intrinsic/Stationary.lean), and a [lower bound on equilibrium increments](KPZ/Profiles/Lower.lean).
-- [ ] Prove the meeting and exchange estimates (§§22–30).  Lean proves [association](KPZ/Response/PoissonHarris.lean), [the single-start meeting and common endpoint bounds](KPZ/Intrinsic/Meeting.lean), [integrated truncation](KPZ/Response/IntegratedError.lean), [disjoint occurrence for separated paths](KPZ/Response/ColorPaths.lean), and [a local change of measure](KPZ/Response/LoopChange.lean).  The [paired trial reduction](KPZ/Response/LocalTrials.lean) requires [five local estimates](KPZ/Response/LocalExchange.lean).
+- [ ] Complete the [stationary profile limit](KPZ/Profiles/Sequence.lean) (§20).  Lean proves [Theorem 19.4 on passage fields](KPZ/Intrinsic/FieldLimit.lean), [Proposition 20.1](KPZ/Intrinsic/Stationary.lean), [a lower bound on equilibrium increments](KPZ/Profiles/Lower.lean), and [Theorem 21.1 on spatial mixing](KPZ/Mixing/Theorem.lean).
+- [ ] Prove the meeting and exchange estimates (§§22–30).  Lean proves [association](KPZ/Response/PoissonHarris.lean), [the single-start meeting and common endpoint bounds](KPZ/Intrinsic/Meeting.lean), [integrated truncation](KPZ/Response/IntegratedError.lean), [disjoint occurrence for separated paths](KPZ/Response/ColorPaths.lean), and [local conditioning on a high score](KPZ/Response/BandPreparation.lean).  The [paired trial reduction](KPZ/Response/LocalTrials.lean) requires [five local estimates](KPZ/Response/LocalExchange.lean).
 - [ ] Identify the stationary spatial law as Brownian (§§31–32).
-- [ ] Derive the GOE limit with moments in standard deviation units (§§33–36).
-- [x] Derive the [pressure error and regular variation](KPZ/Calibration/Reduction.lean) (§37) from the [local passage estimate](KPZ/Calibration/LocalKernel.lean), the standardized law and scale ratios, and the GOE upper tail.
+- [ ] Identify the flat maximum of each limiting field (§§33–36).  Lean derives [convergence for real times](KPZ/Slabs/Limit.lean) and the [standardized law with moments](KPZ/Slabs/Pressure.lean) from this identification.
+- [x] Prove [Proposition 37.1 on the pressure error](KPZ/Slabs/Pressure.lean) and deduce [regular variation of β](KPZ/Slabs/Pressure.lean) and the [coefficient](KPZ/Slabs/Rate.lean) from the field comparison and GOE tail.
 - [ ] Prove the Gaussian response asymptotic and doubling estimate (§§38–39).  Lean derives [doubling](KPZ/Response/Doubling.lean) and the [asymptotic](KPZ/Response/Asymptotic.lean) using [Gaussian price comparison](KPZ/Response/Replacement.lean), joint convergence, the drift formula, stationarity, and height moments.  The [reduction](KPZ/Response/ExchangeReduction.lean) derives mixed correlations from paired trials and the joint limits using the proved centered tails.
 - [x] Deduce the [fixed coefficient](KPZ/FixedCoefficient.lean) $a^3=\kappa V_*^2/8$ and transfer all moments from the intrinsic limit, regular variation, monotonicity, and the response estimates.
 
@@ -203,7 +203,9 @@ flowchart TD
     cutGap["Proved · §20<br/>Optimizer displacement<br/>from the scale estimates"]:::proved
     escape["Proved · §20<br/>Tail bound for all<br/>maximizing starting sites"]:::proved
     increments["Proved · §20<br/>Stationary moments<br/>in space and time"]:::proved
-    coding["Conditional proof · §21<br/>Coupling flat and<br/>stationary gradients"]:::conditional
+    coding["Proved · §21<br/>Coupling flat and<br/>stationary gradients"]:::proved
+    mixing["Proved · Theorem 21.1<br/>Spatial mixing for<br/>interpolated heights"]:::proved
+    tightProfile["Proved · §20<br/>Profile and field limits,<br/>stationary increments"]:::proved
     endpoint["Conditional proof · §21<br/>Covariance decay for<br/>endpoint tests"]:::conditional
     flatMotion["Proved · §32<br/>Free displacement and<br/>flat height oscillation"]:::proved
     flatTransfer["Conditional proof · §32<br/>Flat and stationary profiles<br/>on expanding windows"]:::conditional
@@ -217,10 +219,11 @@ flowchart TD
     fieldLimit["Proved · Theorem 19.4<br/>Passage fields at the<br/>interpolated scales"]:::proved
     slabsLaw["Proved · §19<br/>Independence of disjoint<br/>time slabs in the limit"]:::proved
     pinLower["Proved · §20<br/>First absolute moment of a<br/>stationary increment from below"]:::proved
-    fields["Open · §§19–21<br/>Stationary profile limits<br/>and mixing"]:::pending
+    fields["Open · §20<br/>Invariance of the profile<br/>under the limiting field"]:::pending
     disjointClock["Proved · §27<br/>Disjoint occurrence for<br/>Poisson count arrays"]:::proved
     disjointPaths["Proved · §27<br/>Product bound for<br/>separated paths"]:::proved
-    bandTest["Conditional proof · §27<br/>Threshold selection and<br/>a local test from tail bounds"]:::conditional
+    bandTail["Proved · §27<br/>Exponential bound on excess<br/>over a time interval"]:::proved
+    bandTest["Proved · §27<br/>Threshold selection and<br/>a local conditioning test"]:::proved
     forceLoop["Proved · §30<br/>Local loop gain and<br/>density bound"]:::proved
     harris["Proved · §22<br/>Poisson association and<br/>comparison after path exposure"]:::proved
     insertion["Proved · §26<br/>Poisson insertion and<br/>integrated generator identity"]:::proved
@@ -369,7 +372,9 @@ flowchart TD
     stationaryH & local --> firstMoment
     lossGrowth & contact & local & far --> cutGap
     cutGap & firstMoment --> escape --> increments --> fields
-    increments & deficitMean --> pinLower --> fields
+    increments & deficitMean --> pinLower --> tightProfile --> fields
+    fieldLimit --> tightProfile
+    coding & pinLower --> mixing --> fields
     clocks & scores --> gridField
     cutGap & centerInd & local --> endpointMotion
     endpointMotion --> shapeAll --> localizeAll --> perturb --> geodesics --> coercive --> freeTerminal --> fieldLimit --> fields
@@ -391,7 +396,8 @@ flowchart TD
     orderCouple & bins --> conditionClocks
     conditionClocks & local --> forceLoop --> localTrials
     bins --> disjointClock --> disjointPaths --> bandTest --> localTrials
-    forceLoop --> bandTest
+    forceLoop & bandTail --> bandTest
+    shapeAll & disjointClock --> bandTail
     clipping --> localTrials
     fields & localWeights & selection & early --> exchange --> brownian
 
@@ -401,9 +407,11 @@ flowchart TD
     tail["Proved · §37<br/>Log tail coefficient −2/3<br/>for the Fredholm formula"]:::proved
     matrixBridge["Conditional proof<br/>Weak GOE limit, moments,<br/>and positive variance"]:::conditional
     airy["Open · External<br/>Directed landscape and<br/>Airy maximum identity"]:::pending
-    comparison["Open · §§33–36<br/>Flat GOE law in standard<br/>deviation units, with moments"]:::pending
+    comparison["Open · §§33–36<br/>Law of the flat maximum<br/>of a limiting kernel"]:::pending
+    realTime["Proved · §36<br/>Real-time height convergence<br/>from field convergence"]:::proved
+    standard["Conditional proof · §§36–37<br/>Standardized GOE law and<br/>convergence of all moments"]:::conditional
     laplace["Conditional proof · §37<br/>log E exp(qξ₁) ∼ q³/3"]:::conditional
-    finite["Conditional proof · Proposition 37.1<br/>Logarithmic pressure error"]:::conditional
+    finite["Proved · Proposition 37.1<br/>Logarithmic pressure error"]:::proved
     calibration["Conditional proof · §37<br/>GOE law at the intrinsic scale<br/>and regular variation of index 1/3"]:::conditional
     gumbel["Proved · §38<br/>Gumbel perturbation identity<br/>and cubic Taylor error"]:::proved
     replace["Conditional proof · §38<br/>Error of replacing one<br/>Gaussian increment"]:::conditional
@@ -443,16 +451,19 @@ flowchart TD
     endProb & scalar & flatMotion --> steps
     flatTransfer & steps & jointLimit --> mixed
     brownian --> comparison
-    increments & localization & local --> coding --> endpoint
-    endpoint & mixed & calibration & jointLimit --> blocks
+    increments & localizeAll & local --> coding --> endpoint
+    localization --> endpoint
+    endpoint & mixed & standard & jointLimit --> blocks
     blocks & stationaryH --> prices
     gumbel --> replace --> prices
     fredholm --> tail
     edge & tail --> matrixBridge
     airy & matrixBridge --> comparison
     matrixBridge --> laplace
-    pressure & comparison & tail & local & far --> finite
-    comparison & laplace & finite --> calibration
+    pressure & contact & local & far --> finite
+    fieldLimit & localizeAll --> realTime
+    comparison & realTime & laplace & finite --> calibration
+    calibration & scoreUpper --> standard
     prices & equilibrium & scales --> preserve
     local & contact --> excursion
     increments & excursion & jointLimit --> localization

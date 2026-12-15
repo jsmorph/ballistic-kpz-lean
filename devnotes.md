@@ -457,6 +457,10 @@ For disjoint time intervals the finite arrays of interior evaluations use disjoi
 
 [Proposition 20.1](KPZ/Intrinsic/Stationary.lean) applies the optimizer tail and the two moment bounds to any stationary slope law satisfying Theorem 6.1.  [Theorem 6.1](KPZ/Equilibrium/Theorem.lean) supplies such a law.
 
+The [stationary profile and field](KPZ/Profiles/Sequence.lean) converge jointly on a subsequence to a product measure.  The limiting profile is pinned, centered, and has stationary increments.  The [first absolute moment](KPZ/Profiles/Mean.lean) of an increment of length $b(t)$ has a uniform lower bound proportional to $a(t)$.
+
+For [Theorem 21.1](KPZ/Mixing/Theorem.lean), the sum of the absolute gradient differences over one spatial width is bounded using the two extreme starting rows.  The sum of their differences telescopes.  The [uniform estimate](KPZ/Mixing/Coding.lean) for one edge follows by stationarity.  For intervals of length at most $M$ separated by $D$, choose a time with width $Md$, where $d=(D/M)^{1/(p+2)}$ and $p$ bounds the growth of the localization radius.  The flat observations agree with those computed in boxes of radius $D/4$ outside an exceptional set.  Independence in these boxes gives a mixing bound of $Ck(M/D)^{2η}$ for $k$ functions of interpolated profiles.
+
 ## Exposure along a path
 
 The [comparison in §22](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/kpz.tex#L8019-L8037) uses Poisson association for histories in a finite box.  Splitting at the first ring of each successive site, the proof compares increasing tests of the unobserved rings under a trajectory weight with the same tests on independent clocks.  The weight must vanish off the trajectory and can only increase under deletion of missed rings.
@@ -479,7 +483,7 @@ For [disjoint occurrence](KPZ/Response/ManyRings.lean), the witnesses are regula
 
 The [local change on one box](KPZ/Response/LoopChange.lean) forces a loop with gain $Hβ(4t)$ above $vt$ at density cost at most $\exp(LH^q)$.  The [loop estimate](KPZ/Response/LoopGain.lean) gives $q=2$ using Theorem 18.1.
 
-For §27, [disjoint segment witnesses](KPZ/Response/FreeDisjoint.lean) in any two of $J$ translated windows cost at most $J^2p(H)^2$ in probability, where $p(H)$ is the single-window probability.  The [threshold argument](KPZ/Response/BandCondition.lean) uses upper and lower bounds on $p$, separation of the two thresholds, and a bound on a local exceptional set.  It gives a change of measure with a local input test.  The test fails with probability at most $4η$ and guarantees conditional success probability at least one half.
+For §27, [disjoint segment witnesses](KPZ/Response/FreeDisjoint.lean) in any two of $J$ translated windows cost at most $J^2p(H)^2$ in probability, where $p(H)$ is the single-window probability.  The [threshold argument](KPZ/Response/BandCondition.lean) uses upper and lower bounds on $p$, separation of the two thresholds, and a bound on a local exceptional set.  It gives a change of measure with a local input test.  The test fails with probability at most $4η$ and guarantees conditional success probability at least one half.  The [bound on all paths](KPZ/Response/BandEstimate.lean) holds at every prescribed countable family of cuts.  The [local construction](KPZ/Response/BandPreparation.lean) chooses a time interval of width at most $t/2$ with the required gain, upper bound, and exclusion of disjoint witnesses in seven translated windows.
 
 ## Poisson insertion
 
@@ -510,6 +514,12 @@ The exchange comparison uses singleton references with right endpoints at distan
 A cut before one third of the horizon and the prefix displacement bound reduce the common rightmost endpoint estimate to the singleton meeting estimate of [§23](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/kpz.tex#L8292-L8307).  The proof uses planarity to pass from the two extremes of the initial window to the intervening sites.  The [meeting and endpoint estimates](KPZ/Intrinsic/Meeting.lean) now follow from Theorem 18.1 and the local passage estimates.  The scalar exchange estimate still requires the paired trials and a bound on $β(t)^2/W_t$.
 
 For `Calibration.StandardLaw.flat_law_of_trials`, the geometric estimate of §30 on logarithmically many blocks gives a relative error in the exchange comparison.  The singleton references and the meeting estimate bound the individual responses and give the absolute error.  [The single-site meeting proof](KPZ/Response/SingletonMeeting.lean) combines the diameter bound with conditional avoidance in disjoint time panels.  For 0 < κ < 1/2 it applies to any deterministic cut in the first third of the interval.  In [the reduction from paired trials](KPZ/Response/ExchangeReduction.lean) the width ratios from the joint limits imply the required upper bound on β and superlinear loss.  Constructing the paired trials in `Response.ExchangeTrials` remains open.
+
+## From the passage field to real times
+
+For a real base time $r$, the [two adjacent integer times](KPZ/Slabs/Timed.lean) on either side of $Tr$ bound the free score on a common clock sample.  In the field at $n=⌊r⌋$, both time coordinates tend to $T$, the correction to the centering is at most $v/β(r)$, and $β(n)/β(r)$ tends to one.  Both maxima lie in a fixed large window with high probability.  For a bounded continuous test, taking its supremum on the interval between the two bounds gives a continuous function of the bounds.  Applying this to the test and its negative proves [weak convergence for all real times](KPZ/Slabs/Limit.lean) along any sequence with convergent field laws.
+
+[Proposition 37.1](KPZ/Slabs/Pressure.lean) follows from the local passage bound and lower growth of β.  Assume that for each subsequential field law, the maximum at time $T$ has distribution $aT^{1/3}ξ_1$ for one positive $a$ and every $T>0$.  The logarithmic pressure error and GOE right tail give $a^3=3$.  The upper moment bounds imply convergence of moments, including the variance.  Dividing by the standard deviation gives the standardized law of Theorem 33.1.  If the field comparison gives $a^3=D^2/16$, the [Brownian variance rate](KPZ/Slabs/Rate.lean) must equal $4√3$.
 
 ## GOE exponential moments
 
