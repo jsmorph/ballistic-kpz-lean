@@ -10,7 +10,7 @@ private def targets : Array Name :=
     `KPZ.ClockPath.unique_ae, `KPZ.ClockPath.poisson_count, `KPZ.ClockPath.PoissonFamily.solves,
     `KPZ.ClockPath.PoissonFamily.unique_solution_ae, `KPZ.ClockPath.PoissonFamily.path_law,
     `KPZ.ClockPath.PoissonFamily.adapted, `KPZ.ClockPath.PoissonFamily.adapted_solves,
-    `KPZ.ClockPath.flat_poisson]
+    `KPZ.ClockPath.flat_poisson, `KPZ.Profiles.stationary_limit, `KPZ.point_source]
 
 private def dependencies (env : Kernel.Environment) : IO (Std.HashMap Name ConstantInfo) := do
   let mut todo := targets

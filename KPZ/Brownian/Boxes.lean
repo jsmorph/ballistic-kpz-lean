@@ -16,7 +16,7 @@ open MeasurableSpace
 variable {ι Ω : Type} [Finite ι] [MeasurableSpace Ω] {μ : Measure Ω}
     {U : Ω → ι → ℝ} {Y : Ω → ℝ}
 
-private theorem boxes_ext {ν ξ : Measure (ι → ℝ)} [IsFiniteMeasure ν]
+theorem boxes_ext {ν ξ : Measure (ι → ℝ)} [IsFiniteMeasure ν]
     (h : ∀ v, ν (Set.Iic v) = ξ (Set.Iic v)) : ν = ξ := by
   let C : ι → Set (Set ℝ) := fun _ => Set.range Set.Iic
   have hc (i) : IsCountablySpanning (C i) := by

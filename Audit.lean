@@ -1306,3 +1306,13 @@ end
 #print axioms KPZ.ClockPath.PoissonFamily.adapted_solves
 #print axioms KPZ.FlatLimit.coefficient_unique
 #print axioms KPZ.fixed_units
+#print axioms KPZ.Brownian.boxes_ext
+#print axioms KPZ.Brownian.Law.unique
+#print axioms KPZ.Profiles.stationary_limit
+#print axioms KPZ.Flat.Tents.limit
+#print axioms KPZ.Flat.Agreement.sources
+#print axioms KPZ.Flat.Agreement.column_law
+#print axioms KPZ.Flat.Agreement.from_point
+#print axioms KPZ.PointSource.deposit_limit
+#print axioms KPZ.PointSource.exponential_limit
+#print axioms KPZ.point_source

@@ -761,6 +761,18 @@ For fixed $t$, the [depth bound](KPZ/ResponseTilt/Depth.lean) gives all exponent
 
 The [second derivative](KPZ/ResponseTilt/Derivative.lean) at zero weights the gain by $((B_R-B_{-R})/V)^2-2R/V$.  A tilt restricted to the first $R$ increments on each side has the same effect on the gain as one restricted to $\min(R,D)$.  This gives an integrable bound for [passage to the limit](KPZ/ResponseTilt/Dominated.lean) in the covariance formula.  The [identity](KPZ/ResponseTilt/Limit.lean) holds at each real $t\ge 0$.  [The height coefficient](KPZ/ResponseTilt/Theorem.lean) uses the limit of the second derivative divided by time at positive integer times.
 
+## Point-source profiles
+
+The [argument with finitely many starting sites in §40](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/kpz.tex#L13923-L13950) needs equality of the transition laws on individual initial profiles.  For a single endpoint, equality for almost every Brownian input suffices.  The Cameron–Martin formula for one interval permits [finitely many triangular peaks](KPZ/Flat/Tents.lean) of heights $n+d_i$ at distinct sites $z_i$, each with half-width $1/(n+1)$.  Pinning subtracts their value at zero.  The Brownian small-ball argument gives an input within $(1+|x|)/(n+1)$ of this pinned function for which the two conditional laws agree.
+
+After restoring the pin and subtracting $n$, the [maximum converges](KPZ/Flat/PeakLimit.lean) to $\max_i\{d_i+F(z_i,0,0,t)\}$.  The field’s linear upper bound controls all points outside the peaks.  Continuity controls the error inside the peaks.  Setting $d_i=-v_i$ gives the probability that each field value is at most $v_i$, so [the columns have the same law](KPZ/Flat/Sources.lean) on continuous functions.  [Reversal and translation](KPZ/Flat/Rows.lean) give the corresponding law from a single starting point.
+
+The Gaussian covariance determines the [stationary profile limit](KPZ/Profiles/Canonical.lean) for the whole sequence.  Its variance rate $4\sqrt3$ in pressure units gives the factors $12^{1/6}$ for distance and $12^{1/3}$ for height.  For every positive duration, [both point-source profiles](KPZ/PointSource.lean) converge in distribution in $C(\mathbb R)$ to the same law.  The proof compares every subsequential limit with a fixed limit of exponential last passage.  The common law describes one spatial profile at a time.
+
+- [x] Compare finite sets of starting sites at one endpoint.
+- [x] Prove convergence for a single starting site and all endpoints at one time.
+- [ ] Identify the Airy process marginals and the joint law over starting points and times.
+
 ## Fixed units for the flat marginal
 
 [Uniqueness of the height coefficient](KPZ/OnePoint/Units.lean) follows from convergence of the standard deviation divided by $t^{1/3}$ and the positive variance of the GOE law.  For two stationary slope laws, Theorem 39.1 gives the same limit $P_*$ of $\beta(t)^3/t$.  Comparing the limits of the spatial width divided by $t^{2/3}$ then gives the same positive variance rate $V_*$, hence the same response rate $\kappa$.
@@ -804,6 +816,10 @@ After adding adaptedness, the build passed 23,672 jobs and the audit checked 34,
 The full `lake env leanchecker --fresh -v KPZ` run on the [arbitrary-clock version](https://github.com/jsmorph/ballistic-kpz-lean/commit/d9e75640c8f8cf8f995889ce8e1edbfcfbb04b02) passed in 24 minutes 57 seconds on one core with 10.3 GiB of peak resident memory.  It included the imports outside the dependency set selected by `Replay.lean`.
 
 The build with fixed units passed 23,674 jobs.  The audit checked 34,421 declarations in 2,391 KPZ modules and produced 1,250 axiom reports.
+
+Replaying the fixed-unit version checked 107,507 declarations for 19 targets in 3 minutes 44 seconds.  On the arbitrary-clock version, the Lean kernel also accepted a 1,343,942,307-byte export of the 16 proof terms and their dependencies in 10 minutes 26 seconds.
+
+The build with the point-source profile passed 23,688 jobs.  The audit checked 34,493 declarations in 2,398 KPZ modules and produced 1,260 axiom reports.
 
 ## Gaussian matrix edge
 

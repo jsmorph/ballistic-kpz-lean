@@ -21,11 +21,13 @@ Lean 4.36.0 and Mathlib v4.36.0 check [`KPZ.theorem_1_1`](KPZ/Theorem.lean) with
 - [x] [Power bounds on height and width, mean deficits, and variances](KPZ/Gain/Theorem.lean) (§18).
 - [x] [Passage field limit](KPZ/Intrinsic/FieldLimit.lean), [stationarity](KPZ/Profiles/Theorem.lean), and [spatial mixing](KPZ/Mixing/Theorem.lean) (§§19–21).
 - [x] [Multiscale meeting](KPZ/Response/NestTheorem.lean) and [local exchange](KPZ/Encounter/Local.lean) (§§22–30).
-- [x] [Variance lower bound](KPZ/Delay/Theorem.lean), [positive variance rate, and Brownian spatial limits](KPZ/Brownian/FromLocal.lean) (§§31–32).
-- [x] [Flat exponential limit](KPZ/Triangle/Limit.lean) and [identification of the flat maximum](KPZ/Flat/Comparison.lean) (§§33–36).
+- [x] [Variance lower bound](KPZ/Delay/Theorem.lean), [positive variance rate](KPZ/Brownian/FromLocal.lean), and [Brownian profile limit](KPZ/Profiles/Canonical.lean) (§§31–32).
+- [x] [Flat exponential limit](KPZ/Triangle/Limit.lean) and [identification of the flat maximum](KPZ/Flat/Comparison.lean) (§§33–36).  [Finite starting sites](KPZ/Flat/Sources.lean) give equality in law of a full column.
 - [x] [Pressure error and regular variation](KPZ/Slabs/Pressure.lean) (§37).
 - [x] [Second derivative under a tilt](KPZ/ResponseTilt/Limit.lean), [Gaussian response asymptotic](KPZ/Response/Asymptotic.lean), and [doubling estimate](KPZ/Response/Doubling.lean) (§§38–39).
 - [x] [Scale limits](KPZ/OnePoint/Coefficient.lean), [fixed coefficient](KPZ/ResponseTilt/Theorem.lean) $a^3=\kappa V_*^2/8$, [integer thresholds](KPZ/OnePoint/Distribution.lean), [standard deviation units](KPZ/OnePoint/Deviation.lean), [fixed units for the flat marginal](KPZ/OnePoint/Units.lean), and [Theorem 1.1 for independent Poisson clocks](KPZ/ClockPath/General.lean).
+
+For §40, [the point-source profiles](KPZ/PointSource.lean) in deposition and exponential last passage have the same limit in law on compact intervals.  The Airy process identities and the joint directed-landscape limit remain open.
 
 ## Proof dependencies
 
@@ -359,7 +361,7 @@ flowchart TD
     pairTests["Proved · §36<br/>Averaged comparison<br/>for one output height"]:::proved
     pinTests["Proved · §36<br/>Zero-sum tests determine<br/>the pinned joint law"]:::proved
     flatZero["Proved · §36<br/>From stationary pairs<br/>to flat initial data"]:::proved
-    comparison["Proved · §§33–36<br/>Law of the flat maximum<br/>of a limiting kernel"]:::proved
+    comparison["Proved · §§33–36<br/>Flat maximum and<br/>single-column law"]:::proved
     realTime["Proved · §36<br/>Real-time height convergence<br/>from field convergence"]:::proved
     standard["Proved · §§36–37<br/>Standardized GOE law and<br/>convergence of all moments"]:::proved
     laplace["Proved · §37<br/>log E exp(qξ₁) ∼ q³/3"]:::proved

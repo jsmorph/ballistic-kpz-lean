@@ -11,6 +11,7 @@ public import KPZ.Matching.Theorem
 public import KPZ.OnePoint.Distribution
 public import KPZ.OnePoint.Units
 public import KPZ.Panels.CutPrice
+public import KPZ.PointSource
 public import KPZ.Response.LateMerger
 public import KPZ.Response.MarkedChange
 public import KPZ.Separation.Factors

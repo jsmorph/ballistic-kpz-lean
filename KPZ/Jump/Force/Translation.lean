@@ -23,13 +23,13 @@ namespace Force
 open Flat (form readLine readLine_embedding determine)
 
 theorem linear_variance {ι : Type} [Fintype ι] {X Y : ι → Line → ℝ}
-    (σ : LineLaw) (a : ι → ℝ)
+    (σ σ' : LineLaw) (a : ι → ℝ)
     (hx : ∀ i, MemLp (X i) 2 (σ : Measure Line))
-    (hy : ∀ i, MemLp (Y i) 2 (σ : Measure Line))
+    (hy : ∀ i, MemLp (Y i) 2 (σ' : Measure Line))
     (hc : ∀ i j, ProbabilityTheory.covariance (X i) (X j) (σ : Measure Line) =
-      ProbabilityTheory.covariance (Y i) (Y j) (σ : Measure Line)) :
+      ProbabilityTheory.covariance (Y i) (Y j) (σ' : Measure Line)) :
     variance (∑ i, fun w => a i * X i w) (σ : Measure Line) =
-    variance (∑ i, fun w => a i * Y i w) (σ : Measure Line) := by
+    variance (∑ i, fun w => a i * Y i w) (σ' : Measure Line) := by
   have hp (i) := (hx i).const_mul (a i)
   have hq (i) := (hy i).const_mul (a i)
   have h₁ := memLp_finsetSum' Finset.univ (fun i _ => hp i)
@@ -105,7 +105,7 @@ theorem translated_form (h : Brownian.Law σ V) (a : ℝ)
   obtain ⟨d,hd⟩ := representation s L
   have hi : form s L = ∑ i : s, fun f => d i * f (i.val:ℝ) := hd id
   rw [hd,hi]
-  exact congrArg Real.toNNReal (linear_variance σ d
+  exact congrArg Real.toNNReal (linear_variance σ σ d
     (fun _ => (ht.hasGaussianLaw_eval _).memLp (by norm_num))
     (fun _ => Drift.finite h _) (fun _ _ => translated_cov h a _ _))
 
