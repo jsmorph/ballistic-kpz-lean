@@ -21,8 +21,8 @@ James Stephens directed the work.  [Theorem 1.1](https://github.com/jameshstephe
 - [x] Prove [Theorem 18.1](KPZ/Gain/Theorem.lean), including both power bounds for β and angular width, both mean deficits and variances, and a joint exponential moment.  The [resampling bound](KPZ/Gain/Resampling.lean) uses [finite labels](KPZ/Range/Letters.lean) and [row replacement](KPZ/Gain/RowsHidden.lean).
 - [x] Prove the [passage field limit](KPZ/Intrinsic/FieldLimit.lean) (Theorem 19.4), [equilibrium bounds](KPZ/Intrinsic/Stationary.lean) (Proposition 20.1), [stationarity of the limiting profile](KPZ/Profiles/Theorem.lean) (Proposition 20.2), and [spatial mixing](KPZ/Mixing/Theorem.lean) (Theorem 21.1).
 - [ ] Prove the meeting and exchange estimates (§§22–30).  Lean proves [association](KPZ/Response/PoissonHarris.lean), [meeting for one start](KPZ/Intrinsic/Meeting.lean), [the cost of inserting extra rings](KPZ/Delay/RingCost.lean), [integrated truncation](KPZ/Response/IntegratedError.lean), [disjoint occurrence](KPZ/Response/ColorPaths.lean), and [the score and retention estimates for local changes](KPZ/Response/CoarseOutput.lean).  The [paired trial argument](KPZ/Response/LocalTrials.lean) requires [five local estimates](KPZ/Response/LocalExchange.lean).
-- [ ] Identify the stationary spatial law as Brownian (§§31–32).  Local exchange implies a [variance rate](KPZ/Brownian/Exchange.lean).  The §25 growth estimate then gives [positivity and Brownian profile limits](KPZ/Brownian/Positive.lean) with [variance determined by the width](KPZ/Brownian/Width.lean).
-- [ ] Identify the flat maximum of each limiting field (§§33–36).  Lean proves [localization for Lipschitz drifts](KPZ/Drift/Current.lean), [the Cameron–Martin formula on an interval](KPZ/Drift/Cameron.lean), and [convergence for real times](KPZ/Slabs/Limit.lean).
+- [ ] Identify the stationary spatial law as Brownian (§§31–32).  Lean proves the [variance lower bound](KPZ/Delay/Theorem.lean).  Local exchange implies a [positive variance rate and Brownian limits](KPZ/Brownian/FromLocal.lean).
+- [ ] Identify the flat maximum of each limiting field (§§33–36).  For a Brownian profile limit, Lean proves [invariance under linear drift](KPZ/TiltLaw/Invariant.lean), [quadratic current and cost](KPZ/TiltLaw/Current.lean), and [normalization to variance two](KPZ/Drift/ZoomPair.lean).
 - [x] Prove [Proposition 37.1 on the pressure error](KPZ/Slabs/Pressure.lean) and deduce [regular variation of β](KPZ/Slabs/Pressure.lean) and the [coefficient](KPZ/Slabs/Rate.lean) from the field comparison and GOE tail.
 - [ ] Prove the Gaussian response asymptotic and doubling estimate (§§38–39).  Lean derives [doubling](KPZ/Response/Doubling.lean) and the [asymptotic](KPZ/Response/Asymptotic.lean) using [Gaussian price comparison](KPZ/Response/Replacement.lean), joint convergence, the drift formula, stationarity, and height moments.  [Mixed price correlations](KPZ/Brownian/Exchange.lean) follow from the local exchange estimates.
 - [x] Deduce the [fixed coefficient](KPZ/FixedCoefficient.lean) $a^3=\kappa V_*^2/8$ and transfer all moments from the intrinsic limit, regular variation, monotonicity, and the response estimates.
@@ -243,8 +243,9 @@ flowchart TD
     usable["Proved · §23<br/>Bounded displacement and<br/>saving on half the panels"]:::proved
     probe["Proved · §23<br/>Covariance bound for<br/>local score increases"]:::proved
     coarseGain["Proved · §27<br/>Score, retention, and packing<br/>after local changes"]:::proved
+    coarseMoment["Proved · §27<br/>Conditional moments<br/>and projection of counts"]:::proved
     delayGain["Proved · §25<br/>Gain and cost of inserting<br/>two extra rings"]:::proved
-    positive["Open · §25<br/>Lower bound on stationary<br/>variance growth"]:::pending
+    positive["Proved · §25<br/>Stationary variance<br/>at least c m / log² m"]:::proved
     exchange["Open · §§22–30<br/>Meeting and exchange estimates"]:::pending
     meanTest["Conditional proof · §32<br/>Conditional mean from mixed<br/>price correlations"]:::conditional
     variation["Conditional proof · §31<br/>Covariance and quadratic variation<br/>from the conditional mean"]:::conditional
@@ -253,7 +254,9 @@ flowchart TD
     brownian["Conditional proof · §§31–32<br/>Brownian spatial law<br/>and positive rate V∗"]:::conditional
     driftBound["Proved · §33<br/>Localization and moment bounds<br/>for Lipschitz drifts"]:::proved
     driftChange["Proved · §33<br/>Cameron–Martin formula<br/>on an interval"]:::proved
-    driftTime["Open · §33<br/>Invariance under linear drift<br/>and additivity of the current"]:::pending
+    driftTime["Proved · Lemma 33.3<br/>Brownian invariance under drift<br/>and additivity of the current"]:::proved
+    quadraticCost["Proved · Lemma 33.4<br/>Current p²/4 and cost x²<br/>for Brownian profile limits"]:::proved
+    normalizeLaw["Proved · §33<br/>Normalization to Brownian<br/>variance two"]:::proved
     driftCubic["Conditional proof · §33<br/>Cubic bound on height scale<br/>from additive current"]:::conditional
 
 
@@ -473,7 +476,7 @@ flowchart TD
     intervals --> bins
     bins & localWeights --> paired
     paired --> opportunity
-    opportunity & coarseGain & clipping --> localTrials
+    opportunity & coarseMoment & clipping --> localTrials
     localTrials & fields & selection & early --> exchange
     orderCouple & bins --> conditionClocks
     conditionClocks & local --> forceLoop
@@ -481,9 +484,9 @@ flowchart TD
     disjointClock --> disjointPaths
     disjointPaths & forceLoop & bandTail --> bandTest
     bandTest --> commonRing
-    commonRing --> coarseGain
+    commonRing --> coarseGain --> coarseMoment
     paths --> delayGain
-    delayGain --> positive
+    delayGain & endProb & flatTransfer --> positive
     shapeAll & disjointClock --> bandTail
     mixed & positive --> meanTest
     variation --> gaussianProfile
@@ -509,7 +512,8 @@ flowchart TD
     brownian --> driftChange
     driftChange & driftBound --> driftTime
     driftTime --> driftCubic
-    driftCubic & airy & matrixBridge --> comparison
+    driftCubic --> quadraticCost --> normalizeLaw
+    normalizeLaw & airy & matrixBridge --> comparison
     increments & localizeAll --> coding
     localization --> endpoint
     endpoint & standard --> blocks

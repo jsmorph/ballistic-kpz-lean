@@ -55,6 +55,10 @@ The [Lean 4.36.0 compiler](https://github.com/leanprover/lean4/tree/611c117bfaf7
 | [lopatto/goe-statistics-levy-public](https://github.com/lopatto/goe-statistics-levy-public/tree/8454f71bcd86db232347aacdb1a52cc1b698906b) | GOE statistics for Lévy matrices |
 | [scottnarmstrong/KPZ-directed-landscape](https://github.com/scottnarmstrong/KPZ-directed-landscape/tree/9facc8a2301391f391fdee6c0897e3b1c270164c) | Directed landscape, GUE edge, and Brownian motion |
 | [slink/LeanLevy](https://github.com/slink/LeanLevy/tree/7e73fd9b23ad52956ec2756a815889a783131ce4) | Poisson processes and independent increments |
+| [Yin, edge universality of Wigner matrices](https://github.com/JYin80/Lean-WEdgeNS_arXiv-1206.2251/blob/e17aa26215b7a1eef8cf97e6bbfaef2029d1d77b/README.md) | The largest-eigenvalue comparison uses the finite GOE law.  The Tracy–Widom limit remains a separate problem. |
+| [Yin, anisotropic local laws](https://github.com/JYin80/Lean-Anisotropic_arXiv-1410.3516/blob/e053d8fdff5a63dfbd476687509e1dc06be98712/README.md) | The Gaussian edge convergence in Corollary 3.19 enters as a hypothesis. |
+| [Smooth shifts of the directed landscape](https://github.com/zianyan233/directed-landscape-smooth-shift-singularity/blob/607d9d6bf77a4eed88071f76d85bc489d2c1b619/README.md) | Singularity for the field with an added smooth potential. |
+| [Das, He, and Tao, half-space KPZ](https://github.com/sayan-pq/hskpz_bulk/blob/6d381fc4ce64cb8b6afee6690399498ccf7abdd1/README.md) | The Airy sheet and convergence of the half-space KPZ sheet.  The model for §34 uses exponential vertex weights. |
 
 ## Background on the result
 
