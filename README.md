@@ -18,9 +18,9 @@ James Stephens directed the work.  [Theorem 1.1](https://github.com/jameshstephe
 - [x] Construct [stationary mean-zero slopes with current $v$](KPZ/Equilibrium/Theorem.lean) (Theorem 6.1).
 - [x] Prove [shape separation and polynomial variance growth](KPZ/ShapeSeparation.lean) (Theorems 8.1 and 16.1).  The proof uses the [penalty approximation](KPZ/MeshComparison.lean), [improvement at a sharp change](KPZ/Separation/Factors.lean), and [comparison at two periods](KPZ/Recovery/Sequence.lean).
 - [x] Prove the [pressure limit](KPZ/Pressure.lean) and bound its [inverse scale](KPZ/Quadratic.lean) by $v\sqrt{s}$ (§17).
-- [ ] Complete Theorem 18.1.  Lean proves [lower growth of β](KPZ/Fields/Scales.lean), [both angular bounds](KPZ/Superlinear/Angular.lean), [centered tails](KPZ/Centered/Theorem.lean), [joint exponential moments](KPZ/HeightMoments/Joint.lean), and [both variance bounds](KPZ/HeightMoments/Theorem.lean).  The [upper growth bound](KPZ/Gain/Saving.lean) and hence the [lower mean deficits](KPZ/HeightMoments/Mean.lean) still require resampling estimates.
+- [ ] Complete Theorem 18.1.  Lean proves [lower growth of β](KPZ/Fields/Scales.lean), [both angular bounds](KPZ/Superlinear/Angular.lean), [centered tails](KPZ/Centered/Theorem.lean), [joint exponential moments](KPZ/HeightMoments/Joint.lean), and [both variance bounds](KPZ/HeightMoments/Theorem.lean).  The [upper growth bound](KPZ/Gain/Saving.lean) and hence the [lower mean deficits](KPZ/HeightMoments/Mean.lean) still require the integrated resampling estimates.  Lean proves the [path range bound](KPZ/MarkedRows/Selection.lean) and the [effect of retaining a block label](KPZ/Gain/Active.lean).
 - [ ] Complete the stationary profile limit and mixing estimates (§§19–21).  Lean proves [Theorem 19.4 at the interpolated scales](KPZ/Intrinsic/FieldLimit.lean), including [slab independence, geodesics, and convergence of the flat height with all moments](KPZ/Geodesics/Laws/Theorem.lean), and [Proposition 20.1](KPZ/Intrinsic/Stationary.lean).
-- [ ] Prove the meeting and exchange estimates (§§22–30).  Lean proves [association](KPZ/Response/PoissonHarris.lean), [the diameter bound](KPZ/Response/Diameter.lean), [integrated truncation](KPZ/Response/IntegratedError.lean), [disjoint occurrence for count arrays](KPZ/Response/ManyRings.lean), and [a local change of measure](KPZ/Response/LoopChange.lean).  The [paired trial reduction](KPZ/Response/LocalTrials.lean) requires [five local estimates](KPZ/Response/LocalExchange.lean).
+- [ ] Prove the meeting and exchange estimates (§§22–30).  Lean proves [association](KPZ/Response/PoissonHarris.lean), [the diameter bound](KPZ/Response/Diameter.lean), [integrated truncation](KPZ/Response/IntegratedError.lean), [disjoint occurrence for separated paths](KPZ/Response/ColorPaths.lean), and [a local change of measure](KPZ/Response/LoopChange.lean).  The [paired trial reduction](KPZ/Response/LocalTrials.lean) requires [five local estimates](KPZ/Response/LocalExchange.lean).
 - [ ] Identify the stationary spatial law as Brownian (§§31–32).
 - [ ] Derive the GOE limit with moments in standard deviation units (§§33–36).
 - [x] Derive the [pressure error and regular variation](KPZ/Calibration/Reduction.lean) (§37) from the [local passage estimate](KPZ/Calibration/LocalKernel.lean), the standardized law and scale ratios, and the GOE upper tail.
@@ -168,6 +168,14 @@ flowchart TD
     clockCost["Proved · §18<br/>Minimum of the maximal cost<br/>over all real time cuts"]:::proved
     scoreUpper["Proved · §18<br/>Joint exponential moment and<br/>upper moment bounds"]:::proved
     hitBound["Proved · §18<br/>Changes of translated averages<br/>from hit probabilities"]:::proved
+    greedyMarks["Proved · §18<br/>Rare events along all<br/>sequences of visited cells"]:::proved
+    rangeBound["Proved · §18<br/>Confinement from the<br/>cost of a path"]:::proved
+    rangeMean["Proved · §18<br/>Measurable optimizer and<br/>sum of expected radii"]:::proved
+    spatialBlocks["Proved · §18<br/>Blocks, spatial shifts,<br/>and boundary counts"]:::proved
+    finiteLetter["Proved · §18<br/>Finite labels for confined<br/>passage scores"]:::proved
+    decode["Proved · §18<br/>Conditional sampling and<br/>reconstruction of the clocks"]:::proved
+    affected["Proved · §18<br/>Cost increases confined to<br/>blocks within the path radius"]:::proved
+    priced["Proved · §18<br/>Variance estimate from<br/>row and block probabilities"]:::proved
     scales["Open · §§17–18<br/>Resampling bounds for<br/>translated passage costs"]:::pending
     geodesics["Proved · §19<br/>Planarity, composition,<br/>and continuous geodesics"]:::proved
     coercive["Proved · §19<br/>Superlinear decay as the<br/>terminal position diverges"]:::proved
@@ -206,6 +214,7 @@ flowchart TD
     slabsLaw["Proved · §19<br/>Independence of disjoint<br/>time slabs in the limit"]:::proved
     fields["Open · §§19–21<br/>Stationary profile limits<br/>and mixing"]:::pending
     disjointClock["Proved · §27<br/>Disjoint occurrence for<br/>Poisson count arrays"]:::proved
+    disjointPaths["Proved · §27<br/>Product bound for<br/>separated paths"]:::proved
     forceLoop["Proved · §30<br/>Local loop gain and<br/>density bound"]:::proved
     harris["Proved · §22<br/>Poisson association and<br/>comparison after path exposure"]:::proved
     insertion["Proved · §26<br/>Poisson insertion and<br/>integrated generator identity"]:::proved
@@ -324,11 +333,16 @@ flowchart TD
     scores & width --> meanCost
     deletion --> resample
     resample & lowerTail & centralTail --> slabTail --> centerInd --> scales
-    poincare --> selectionCost --> influenceBound --> growthStep
+    poincare --> selectionCost --> influenceBound --> priced --> growthStep
     scoreLower & endpointMotion --> shiftedScore --> growthStep --> deficitMean --> scales
     barrierMoments & contact --> barrierExp --> clockCost --> scoreUpper --> scales
     freeTail --> scoreUpper
-    labelLoss --> hitBound --> growthStep
+    labelLoss --> hitBound --> priced
+    localizeAll --> rangeBound --> rangeMean
+    scoreUpper & greedyMarks --> rangeMean
+    endpointMotion --> finiteLetter
+    bins & finiteLetter --> decode
+    rangeMean & spatialBlocks & decode --> affected --> scales
     labelLoss --> influenceBound
     verticalGain --> scoreLower --> scales
     contact & barrierMoments --> centralTail --> scales
@@ -366,7 +380,7 @@ flowchart TD
     bins & localWeights --> paired --> opportunity --> localTrials --> exchange
     orderCouple & bins --> conditionClocks
     conditionClocks & local --> forceLoop --> localTrials
-    bins --> disjointClock --> localTrials
+    bins --> disjointClock --> disjointPaths --> localTrials
     clipping --> localTrials
     fields & localWeights & selection & early --> exchange --> brownian
 

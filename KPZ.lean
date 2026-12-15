@@ -17,8 +17,10 @@ public import KPZ.Separation.Factors
 public import KPZ.Superlinear.Angular
 public import KPZ.Intrinsic.Stationary
 public import KPZ.Gain.Saving
-public import KPZ.Gain.Hits
 public import KPZ.Intrinsic.FieldLimit
 public import KPZ.HeightMoments.Theorem
 public import KPZ.Response.LoopChange
-public import KPZ.Response.ManyRings
+public import KPZ.Gain.Priced
+public import KPZ.Range.CellPartition
+public import KPZ.Response.ColorPaths
+public import KPZ.Gain.Track

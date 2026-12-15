@@ -395,6 +395,7 @@ For any fixed D ≥ 1, the [simultaneous lower bound](KPZ/Centered/Lower.lean) a
 
 - [x] Prove the modified Poincaré bound for the auxiliary finite product.
 - [x] Bound the variance by selecting which block variables to average out.
+- [x] Construct finite labels, recover the joint clock law, and bound changes outside the selected path radius.
 - [ ] Approximate the averaged passage cost in mean square by the block labels.
 - [ ] Deduce a strict improvement over square-root growth at a fixed scale ratio.
 
@@ -409,6 +410,12 @@ For fixed $M$, [the mean of $M$ translated costs](KPZ/Gain/Lower.lean) has varia
 The [upper growth reduction](KPZ/Gain/Saving.lean) needs loss at most $an+L\sum w_b$ and sum of squared first moments at most $dn$.  The minimum positive atom mass and $L$ can depend on $a$, while the number of translates can also depend on $d$.  Choosing $k$ before $d$ gives variance at most $6an$.  The lower bound then gives $β(ns)\le\sqrt n β(s)/2$ for one fixed $n$ and all large $s$.  [Iteration](KPZ/Gain/Contraction.lean) and the decreasing ratio $β(t)/t$ give a power strictly below one half.
 
 The [square of the expected increase](KPZ/Gain/Hits.lean) on replacing one block is bounded by the product of the probability of an increase and the second moment of its positive part.  Both factors average over the translation before multiplication.  This follows by integrating a quadratic inequality with one scalar parameter for the entire average.
+
+Each [finite label](KPZ/Range/Letters.lean) records which pairs of endpoint bins admit a confined passage above each of finitely many score thresholds.  The modulus of the unrestricted scores controls the error when the old optimum lies inside the block.  Merging rare labels gives a lower bound on every positive atom.  Disintegrating the joint law of the label and the Poisson counts gives a [conditional sample](KPZ/Gain/Decoder.lean) from a label and one independent uniform variable.  The [reconstruction](KPZ/Gain/Assembly.lean) uses the counts of each site from its assigned block.  Reading all sites together retains the chronological order of rings across block boundaries.
+
+The [confinement estimate](KPZ/Range/Theorem.lean) bounds every visited site in terms of the cost of the path and a random error.  The [sparse estimate](KPZ/MarkedRows/Theorem.lean) sums powers of exponentially tailed errors along a sequence of cells, allowing an arbitrarily small multiple of the total variation of the cell indices.  For a [measurably chosen optimizer](KPZ/MarkedRows/Selection.lean) the sum of the radii controls that variation.  Absorbing its contribution gives an expected sum of radii at most a constant times the number of rows.
+
+[Replacing a single label](KPZ/Gain/Active.lean) can increase the cost only inside this radius.  Replacing every auxiliary variable in a row and a subset of the labels costs at most the quantization error if the starting block retains its label, contains the entire radius, and both samples belong to the good set.  The [variance bound](KPZ/Gain/Priced.lean) discards rows with too many expected block hits, then tests the largest second moment in each remaining row.
 
 ## Centered estimates and variance
 
@@ -461,6 +468,8 @@ The [local exchange reduction](KPZ/Response/LocalTrials.lean) counts successful 
 For an increasing event of positive probability on selected tiles, [a conditional sample](KPZ/Response/Addition.lean) leaves the other tiles fixed.  The density is bounded by the reciprocal event probability.  Almost surely, every original list of rings is a sublist of the new list, simultaneously for all real intervals and finite spatial boxes.
 
 For [disjoint occurrence](KPZ/Response/ManyRings.lean), the witnesses are regular count arrays whose sum is at most the input.  [The Poisson tail inequality](KPZ/Response/PoissonNBU.lean) allows the [finite sum bound](vendor/lpp/README.md) at every common dyadic refinement.  Compact approximation and outer measure give the inequality for countably many observations.  Induction gives the product bound for a finite family of increasing events.
+
+[Disjoint subwords](KPZ/Response/HistoryBK.lean) lift to regular arrays by refining the time mesh.  Assigning distinct colors to nonmeeting paths gives [a product bound on the whole line](KPZ/Response/ColorPaths.lean) for any condition on the start, end, and score that is increasing in the score.
 
 The [local change on one box](KPZ/Response/LoopChange.lean) forces a loop with gain $Hβ(4t)$ above $vt$ at density cost at most $\exp(LH^q)$.  The [loop estimate](KPZ/Response/LoopGain.lean) gives some positive $q$ from angular contraction and $q=2$ under the upper growth bound on β.
 
