@@ -491,3 +491,17 @@ import KPZ
 #print axioms KPZ.Access.missed_bound
 #print axioms KPZ.Panels.excess_bound
 #print axioms KPZ.PressureBlocks.Dyad.Setup.return_saving
+#print axioms KPZ.Panels.length_cuts
+#print axioms KPZ.Panels.excess_exact
+#print axioms KPZ.Panels.omitted
+#print axioms KPZ.Panels.long_price_cuts
+#print axioms KPZ.PressureBlocks.Dyad.envelope_sublinear
+#print axioms KPZ.PressureBlocks.Dyad.saving_at_contact
+#print axioms KPZ.Response.Experiment.Exterior.weights
+#print axioms KPZ.Response.Experiment.exterior_measurable
+#print axioms KPZ.Trace.Later.small_tail
+#print axioms KPZ.Trace.Later.origin
+#print axioms KPZ.SlowIntervals.expected
+#print axioms KPZ.SlowIntervals.Parameters.probability
+#print axioms KPZ.SlowIntervals.no_slow
+#print axioms KPZ.SlowIntervals.later_trace
