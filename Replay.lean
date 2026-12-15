@@ -13,7 +13,8 @@ private def targets : Array Name :=
     `KPZ.ClockPath.flat_poisson, `KPZ.Profiles.stationary_limit, `KPZ.point_source,
     `KPZ.PointSource.kernel_ae, `KPZ.PointSource.fixed, `KPZ.Corner.position_passage,
     `KPZ.Corner.profile_cdf, `KPZ.AiryTwo.isAdmissible, `KPZ.AiryTwo.law_cdf,
-    `KPZ.PointSource.airy_two, `KPZ.PointSource.airy_two_fixed, `KPZ.AiryTwo.extended_eq]
+    `KPZ.PointSource.airy_two, `KPZ.PointSource.airy_two_fixed, `KPZ.AiryTwo.extended_eq,
+    `KPZ.ReferenceCompact.directed_landscape, `KPZ.ReferenceCompact.exists_directed_landscape]
 
 private def dependencies (env : Kernel.Environment) : IO (Std.HashMap Name ConstantInfo) := do
   let mut todo := targets

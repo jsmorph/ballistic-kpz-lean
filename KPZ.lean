@@ -4,6 +4,7 @@ public import KPZ.AiryTwo.Branch
 public import KPZ.ClockPath.Adapted
 public import KPZ.ClockPath.General
 public import KPZ.ClockPath.Theorem
+public import KPZ.Corner.Landscape
 public import KPZ.InteriorDifferentiability
 public import KPZ.Intrinsic.FieldLimit
 public import KPZ.Local.Common

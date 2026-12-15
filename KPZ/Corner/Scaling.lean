@@ -18,7 +18,7 @@ def mesh (n : ℕ) : Positive := ⟨1 / (max (n:ℝ) 1)^2, by
 
 def duration (ε t : Positive) : ℝ := 2*t.val/(ε.val * Real.sqrt ε.val)
 
-private theorem mesh_eq {n : ℕ} (hn : 0 < n) :
+theorem mesh_eq {n : ℕ} (hn : 0 < n) :
     (mesh n).val = 1/(n:ℝ)^2 ∧ Real.sqrt (mesh n).val = 1/(n:ℝ) := by
   have h : 1 ≤ (n:ℝ) := by exact_mod_cast hn
   simp [mesh,max_eq_left h,Real.sqrt_sq (Nat.cast_nonneg n)]

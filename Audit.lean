@@ -1351,3 +1351,12 @@ end
 #print axioms KPZ.AiryTwo.full_integral
 #print axioms KPZ.AiryTwo.extended_eq
 #print axioms KPZ.AiryTwo.full_integrable
+#print axioms KPZ.Corner.arrivals_solves
+#print axioms KPZ.Corner.moving_between
+#print axioms KPZ.Corner.Peaks.configuration
+#print axioms KPZ.Corner.Peaks.packed_between
+#print axioms KPZ.Corner.Peaks.moving_value
+#print axioms KPZ.Corner.Peaks.evolve_event
+#print axioms KPZ.Corner.Peaks.cdf
+#print axioms KPZ.ReferenceCompact.directed_landscape
+#print axioms KPZ.ReferenceCompact.exists_directed_landscape

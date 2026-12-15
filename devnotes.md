@@ -781,6 +781,9 @@ The [fixed-unit limit](KPZ/PointSource/Units.lean) follows from [continuity of d
 - [x] Prove convergence for a single starting site and all endpoints at one time.
 - [x] Identify finite events for packed TASEP with simultaneous completion of rectangular targets.
 - [x] Use the one-wedge distribution formula to identify the point-source limit.
+- [x] Prove the finite-wedge characterization for every subsequential limit of the exponential field.
+- [ ] Compare the distributions at several output positions for Brownian input.
+- [ ] Transfer the finite-wedge characterization to the deposition field.
 - [ ] Identify the flat Airy process and the joint law over starting points and times.
 
 ### Exponential last-passage times and TASEP
@@ -798,6 +801,12 @@ For $t>0$, mesh $n^{-2}$, and a threshold $b$ at $x$, the [packed event](KPZ/Cor
 Rounding both coordinates to adjacent even integers and using monotonicity gives [convergence at these endpoints](KPZ/Corner/Moving.lean) in the coupling of the reference field with its limit.  The endpoints depend on the thresholds.  Comparing the events at $b\pm\delta$ and using continuity of the Fredholm series gives [the one-wedge CDF](KPZ/Corner/Limit.lean) without a hypothesis about atoms.
 
 At unit time the [site-dependent translation](KPZ/AiryTwo/Kernel.lean) adds $x^2$ to the height.  The conjugating factors cancel in each [Fredholm minor](KPZ/AiryTwo/Fredholm.lean).  Plancherel’s theorem applied to the vertical contour integral for the Airy function identifies the ordered Gaussian term with the whole-line integral, giving the [two-branch kernel](KPZ/AiryTwo/Branch.lean).  The [ordered finite distributions](KPZ/Profiles/Cdf.lean) determine the unique law on continuous functions.  [Both scalings of the point-source profile](KPZ/PointSource/Airy.lean) converge to that law.
+
+### Several starting peaks
+
+Each peak at lattice position $p$ and height $a$ contributes a starting cell $((c-a+p)/2,(c-a-p)/2)$, where $c$ is the lattice height at zero.  [Reconstruction from occupation counts](KPZ/Corner/Peaks.lean) shows that a cell is a required jump precisely when it lies above one of the starting cells in the product order.  Taking the maximum over the sources commutes with taking the larger predecessor time.  The [last-cell equations](KPZ/Corner/Multiple.lean) therefore hold for their maximum in the same exponential environment.
+
+The [scaled start and end coordinates](KPZ/Corner/Peaks/Space.lean) converge with both layers moving.  The [two rounding errors](KPZ/Corner/Peaks/Time.lean) change the threshold by at most $4/n$.  [Convergence for moving pairs](KPZ/Corner/Translate.lean) and continuity of finite maxima give [the joint CDF for one finite-wedge input](KPZ/Corner/Peaks/Cdf.lean).  The [reference field theorem](KPZ/Corner/Landscape.lean) combines those laws with independent increments and metric composition.  Uniqueness of a law with those properties remains open in this development.
 
 ## Fixed units for the flat marginal
 
@@ -852,6 +861,8 @@ The corrected point-source version passed 23,694 build jobs and 1,266 explicit a
 The finite TASEP comparison passed 23,738 build jobs.  The audit checked 34,706 declarations in 2,413 KPZ modules and produced 1,275 axiom reports.
 
 The Airy₂ version passed 24,626 build jobs.  The audit checked 34,858 declarations in 2,425 KPZ modules and 4,614 in 489 Armstrong library modules including the local import list.  All 1,295 reports used only the permitted axioms.
+
+The GitHub checkout reproduced all 1,295 reports byte for byte.  The kernel replay checked 113,969 declarations for 30 targets in 4 minutes 6 seconds.  The finite-wedge build then passed 24,660 jobs with 35,060 project declarations and 1,304 reports.
 
 ## Gaussian matrix edge
 
