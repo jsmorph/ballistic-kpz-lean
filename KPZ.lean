@@ -27,6 +27,7 @@ public import KPZ.Landscape.Reach
 public import KPZ.Local.Common
 public import KPZ.Lower.Exact
 public import KPZ.Matching.Theorem
+public import KPZ.ObservedPaths.Outside
 public import KPZ.OnePoint.Distribution
 public import KPZ.Panels.CutPrice
 public import KPZ.RealMotion.Fixed

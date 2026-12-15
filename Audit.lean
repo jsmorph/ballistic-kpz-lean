@@ -1568,3 +1568,8 @@ end
 #print axioms KPZ.SelectedPaths.subsequence
 #print axioms KPZ.SelectedPaths.Abrupt.estimates
 #print axioms KPZ.SelectedPaths.Estimates.clip
+#print axioms KPZ.ObservedPaths.Transit.wins
+#print axioms KPZ.ObservedPaths.restriction_exists
+#print axioms KPZ.ObservedPaths.lemma_22_1
+#print axioms KPZ.ObservedPaths.Outside.observation
+#print axioms KPZ.ObservedPaths.Outside.lemma_22_1

@@ -42,7 +42,8 @@ private def targets : Array Name :=
     `KPZ.EnvelopeBoxes.lemma_18_3, `KPZ.TimeDelay.lemma_18_4, `KPZ.RealMotion.fixed, `KPZ.RealMotion.slabs, `KPZ.RealMotion.scaled_motion,
     `KPZ.EnvelopeMarks.strong_tail, `KPZ.SharpMean.sharp_mean,
     `KPZ.Sharp.clip_frequent, `KPZ.EnvelopeMotion.proposition_19_2, `KPZ.EnvelopeMotion.lemmas_19_3_19_5,
-    `KPZ.EnvelopeMarks.lemma_18_9, `KPZ.SelectedPaths.Abrupt.estimates, `KPZ.SelectedPaths.Estimates.clip]
+    `KPZ.EnvelopeMarks.lemma_18_9, `KPZ.SelectedPaths.Abrupt.estimates, `KPZ.SelectedPaths.Estimates.clip,
+    `KPZ.ObservedPaths.Outside.observation, `KPZ.ObservedPaths.Outside.lemma_22_1]
 
 private def dependencies (env : Kernel.Environment) : IO (Std.HashMap Name ConstantInfo) := do
   let mut todo := targets

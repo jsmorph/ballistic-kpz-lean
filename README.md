@@ -22,7 +22,7 @@ The checklist tracks the proof of Theorem 1.1 and related results.  Some interme
 - [x] [Pressure limit](KPZ/Pressure.lean), [inverse scale bound](KPZ/Quadratic.lean), [exponential moments](KPZ/EndpointMoments/Theorem.lean), [speed bound on subpaths](KPZ/Avoidance/Theorem.lean), [centered moments](KPZ/Baseline/Theorem.lean), [signed barriers](KPZ/Barrier/Continuous/Theorem.lean), [box estimates](KPZ/BoxBounds/Maximum.lean), [continuity in probability](KPZ/BoxBounds/Continuity.lean), and [slab fluctuations](KPZ/SlabGraph/Theorem.lean) (§17).
 - [x] [Power bounds on height and width, mean deficits, and variances](KPZ/Gain/Theorem.lean), [strip moments](KPZ/StripMoments/Theorem.lean), [box estimates](KPZ/EnvelopeBoxes/Theorem.lean), [time comparison](KPZ/TimeDelay/Theorem.lean), [confined return paths](KPZ/ScaleContact/Theorem.lean), and [centered moments in a bin](KPZ/EnvelopeMarks/Theorem.lean) (§18).
 - [x] [Mean error](KPZ/SharpMean/Theorem.lean), [shape bounds and motion at all real cuts in the interpolated units](KPZ/EnvelopeMotion/Theorem.lean), [passage field limit](KPZ/Intrinsic/FieldLimit.lean), [favorable and unfavorable intervals](KPZ/Response/Unfavorable/Envelope.lean), [stationarity](KPZ/Profiles/Theorem.lean), and [spatial mixing](KPZ/Mixing/Theorem.lean) (§§19–21).
-- [x] [Multiscale meeting](KPZ/Response/NestTheorem.lean) and [local exchange](KPZ/Encounter/Local.lean) (§§22–30).
+- [x] [Conditional comparison after observing a path](KPZ/ObservedPaths/Outside.lean), [multiscale meeting](KPZ/Response/NestTheorem.lean), and [local exchange](KPZ/Encounter/Local.lean) (§§22–30).
 - [x] [Finite-time and stationary variance increments](KPZ/Delay/Uniform/Theorem.lean) (Theorem 25.1), [positive variance rate](KPZ/Brownian/FromLocal.lean), [equivalence of the lattice tests](KPZ/StationaryTests/Theorem.lean) (Propositions 20.3 and 31.1), and [Brownian limit with mixed moments](KPZ/StationaryLimit/Theorem.lean) (Theorem 32.1).
 - [x] [Regular variation and the GOE scale](KPZ/RegularLoss/Standard.lean) $a^3=V_*^2/(16\chi)$ (Theorem 33.1), [reverse transition, current derivatives, and operator equality](KPZ/Unpinned/Comparison.lean), [jump identity](KPZ/ThreeJump/Formal.lean), [gap movement](KPZ/GapMove/Theorem.lean), [flat exponential limit](KPZ/Triangle/Limit.lean), and [identification of the flat maximum](KPZ/Flat/Comparison.lean) (§§33–36).
 - [x] [Pressure error and regular variation](KPZ/Slabs/Pressure.lean) (§37).
@@ -767,6 +767,7 @@ flowchart TD
     interpolated["Proved · §18<br/>Envelope comparison<br/>at real durations"]:::proved
     localForcing["Proved · Lemma 19.7<br/>Favorable and unfavorable<br/>intervals at every center"]:::proved
     currentDerivatives["Proved · §34<br/>Derivatives of current moments<br/>and cutoff errors in both directions"]:::proved
+    observedPaths["Proved · Lemma 22.1<br/>Conditional comparison given the<br/>optimizer and its encountered rings"]:::proved
     testTransfer["Proved · Proposition 20.3<br/>Separation test and<br/>Brownian subsequential limits"]:::proved
     testCriterion["Proved · Proposition 31.1<br/>Equivalent mean, separation,<br/>and spatial martingale tests"]:::proved
     threeCycle["Proved · §35<br/>Three jumps and the<br/>exponential change of law"]:::proved
@@ -817,6 +818,7 @@ flowchart TD
     referenceBounds --> gapMovement
     referenceBounds & generalInput --> operatorEquality
     jointDL --> currentDerivatives
+    realShape --> observedPaths
     testTransfer --> testCriterion
     threeCycle & jointDL --> realJump --> formalJump
     units & delayUniform --> stationaryLimit --> regularLoss
