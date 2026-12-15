@@ -2,7 +2,7 @@
 
 This repository formalizes [Theorem 1.1](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/kpz.tex#L80-L98) of the [research draft](https://github.com/jameshstephens/ballistic-kpz) directed by James Stephens.  For a flat initial surface on the infinite line, the scaled height $(h_0(t)-vt)/t^{1/3}$ converges in distribution and in every fixed moment to $a\xi_1$, where $v,a>0$ and $\xi_1$ has the GOE Tracy–Widom distribution.
 
-The [source register](SOURCES.md) credits the arguments and Lean code used here.  It identifies imported and adapted files, source revisions, and licenses.
+The [source register](SOURCES.md) credits proof ideas and Lean code, with file inventories, revisions, and licenses.  The proof uses [PaperLib’s GOE edge limit](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Probability/RandomMatrixUniversality/GOEEdgeLimit.lean#L922-L930), [Le Chen’s right-tail asymptotic](https://github.com/chenle02/rmt-foundations-lean/blob/11ad927a9ff0bc7eee8648333dd8e81769603cd0/RMTFoundations/TracyWidom/TW1SharpRightTail.lean#L74-L81), and [Scott Armstrong’s library for random fields](https://github.com/scottnarmstrong/KPZ-directed-landscape/tree/9facc8a2301391f391fdee6c0897e3b1c270164c/lean/KPZDirectedLandscape/FieldProbability).  It adapts the [point-to-line argument of Bisi and Zygouras](https://arxiv.org/abs/1711.05120v2).
 
 The [annotated paper (PDF)](ballistic-kpz-lean.pdf) links statements in the draft to Lean declarations at the earlier commit [4585fdc](https://github.com/jsmorph/ballistic-kpz-lean/tree/4585fdc3afbc2dea30367ba32f85220b0119723f).  Pages 3–4 index differences in scope and proof.
 
