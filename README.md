@@ -2,11 +2,13 @@
 
 James Stephens directed the research draft.  [Theorem 1.1](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/kpz.tex#L80-L98) predicts $(h_0(t)-vt)/t^{1/3} \Rightarrow a\xi_1$ with $a>0$, GOE Tracy–Widom law, and convergence of all fixed moments.
 
+[Sources and adaptations](SOURCES.md) · [Development journal](devnotes.md) · [Build](#build)
+
 ## Status
 
 Lean 4.36.0 and Mathlib v4.36.0 checked [Theorem 1.1](KPZ/Theorem.lean) and the [right-continuous model](KPZ/ClockPath/General.lean) in a [clean checkout](https://github.com/jsmorph/ballistic-kpz-lean/tree/4585fdc3afbc2dea30367ba32f85220b0119723f).  [Kernel replay](devnotes.md#clean-checkout-of-theorem-11) checked all 107,191 declarations needed for `KPZ.theorem_1_1`.  Its only axioms are `propext`, `Classical.choice`, and `Quot.sound`.
 
-[The theorem](KPZ/OnePoint.lean) has no hypotheses.  It uses the infinite-line height and the Gaussian matrix definition of the GOE law.  [`KPZ.flat_asymptotics`](KPZ/Theorem.lean#L17) gives the mean expansion, variance asymptotic, and absolute moments for every real order $p\ge 0$.  [`KPZ.ClockPath.flat_poisson`](KPZ/ClockPath/General.lean) applies to any solution driven by independent rate-one Poisson clocks.  The [source register](SOURCES.md) lists outside materials and adaptations.
+[The theorem](KPZ/OnePoint.lean) has no hypotheses.  It uses the infinite-line height and the Gaussian matrix definition of the GOE law.  [`KPZ.flat_asymptotics`](KPZ/Theorem.lean#L17) gives the mean expansion, variance asymptotic, and absolute moments for every real order $p\ge 0$.  [`KPZ.ClockPath.flat_poisson`](KPZ/ClockPath/General.lean) applies to any solution driven by independent rate-one Poisson clocks.
 
 The checklist covers Theorem 1.1 and related results.  Some intermediate lemmas have only special cases in Lean.  The [paper-lemmas branch](https://github.com/jsmorph/ballistic-kpz-lean/tree/paper-lemmas) adds results from §§5, 14, 23, and 26.
 

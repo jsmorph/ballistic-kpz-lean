@@ -1,4 +1,4 @@
-# Sources for Theorem 1.1
+# Sources and adaptations
 
 The [research draft](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/kpz.tex) and [problem statement](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/problem.md) specify the model, estimates, and target.  [James Stephens](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/README.md#authorship-and-review) directed the work and attributes the draft to 6.3 Astra.  The source revision is `664382426b3d587ce6ba779cafcf1d474cdbab50`.  Section and result numbers refer to that revision.
 
