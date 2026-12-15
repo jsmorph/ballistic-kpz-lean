@@ -19,12 +19,12 @@ The checklist tracks the proof of Theorem 1.1 and related results.  Some interme
 - [x] [Interior differentiability](KPZ/InteriorDifferentiability.lean) of $g$ and $v(p)>v(0)$ for $p\ne0$ (§5).
 - [x] [Stationary mean-zero slopes with current $v$](KPZ/Equilibrium/Theorem.lean) (§6).
 - [x] [Shape separation and polynomial variance growth](KPZ/ShapeSeparation.lean) (§§7–16).
-- [x] [Pressure limit](KPZ/Pressure.lean), [inverse scale bound](KPZ/Quadratic.lean), [exponential moments](KPZ/EndpointMoments/Theorem.lean), [speed bound on subpaths](KPZ/Avoidance/Theorem.lean), and [signed barriers](KPZ/Barrier/Continuous/Theorem.lean) (§17).
+- [x] [Pressure limit](KPZ/Pressure.lean), [inverse scale bound](KPZ/Quadratic.lean), [exponential moments](KPZ/EndpointMoments/Theorem.lean), [speed bound on subpaths](KPZ/Avoidance/Theorem.lean), [centered moments](KPZ/Baseline/Theorem.lean), [signed barriers](KPZ/Barrier/Continuous/Theorem.lean), [box estimates](KPZ/BoxBounds/Maximum.lean), and [continuity in probability](KPZ/BoxBounds/Continuity.lean) (§17).
 - [x] [Power bounds on height and width, mean deficits, and variances](KPZ/Gain/Theorem.lean) (§18).
 - [x] [Passage field limit](KPZ/Intrinsic/FieldLimit.lean), [stationarity](KPZ/Profiles/Theorem.lean), and [spatial mixing](KPZ/Mixing/Theorem.lean) (§§19–21).
 - [x] [Multiscale meeting](KPZ/Response/NestTheorem.lean) and [local exchange](KPZ/Encounter/Local.lean) (§§22–30).
-- [x] [Variance lower bound](KPZ/Delay/Theorem.lean), [positive variance rate](KPZ/Brownian/FromLocal.lean), [equivalence of the lattice tests](KPZ/StationaryTests/Theorem.lean) (Propositions 20.3 and 31.1), and [Brownian limit with mixed moments](KPZ/StationaryLimit/Theorem.lean) (Theorem 32.1).
-- [x] [Regular variation and the GOE scale](KPZ/RegularLoss/Standard.lean) $a^3=V_*^2/(16\chi)$ (Theorem 33.1), [jump identity](KPZ/ThreeJump/Formal.lean) (Lemma 35.1), [flat exponential limit](KPZ/Triangle/Limit.lean), and [identification of the flat maximum](KPZ/Flat/Comparison.lean) (§§33–36).
+- [x] [Finite-time and stationary variance increments](KPZ/Delay/Uniform/Theorem.lean) (Theorem 25.1), [positive variance rate](KPZ/Brownian/FromLocal.lean), [equivalence of the lattice tests](KPZ/StationaryTests/Theorem.lean) (Propositions 20.3 and 31.1), and [Brownian limit with mixed moments](KPZ/StationaryLimit/Theorem.lean) (Theorem 32.1).
+- [x] [Regular variation and the GOE scale](KPZ/RegularLoss/Standard.lean) $a^3=V_*^2/(16\chi)$ (Theorem 33.1), [reverse transition and adjoint](KPZ/Unpinned/Theorem.lean), [jump identity](KPZ/ThreeJump/Formal.lean) (Lemma 35.1), [flat exponential limit](KPZ/Triangle/Limit.lean), and [identification of the flat maximum](KPZ/Flat/Comparison.lean) (§§33–36).
 - [x] [Pressure error and regular variation](KPZ/Slabs/Pressure.lean) (§37).
 - [x] [Second derivative under a tilt](KPZ/ResponseTilt/Limit.lean), [Gaussian response asymptotic](KPZ/Response/Asymptotic.lean), and [doubling estimate](KPZ/Response/Doubling.lean) (§§38–39).
 - [x] [Scale limits](KPZ/OnePoint/Coefficient.lean), [fixed coefficient](KPZ/ResponseTilt/Theorem.lean) $a^3=\kappa V_*^2/8$, [integer thresholds](KPZ/OnePoint/Distribution.lean), [standard deviation units](KPZ/OnePoint/Deviation.lean), [fixed units for the flat marginal](KPZ/OnePoint/Units.lean), and [Theorem 1.1 for independent Poisson clocks](KPZ/ClockPath/General.lean).
@@ -739,6 +739,12 @@ flowchart TD
     fieldDL["Proved · Joint directed-landscape limit<br/>at integer scales"]:::proved
     coneTail["Proved · §17<br/>Gaussian bound for<br/>interior passage scores"]:::proved
     speedControl["Proved · Lemma 17.2<br/>Exclusion of high speeds<br/>on polynomial scales"]:::proved
+    baseline["Proved · Lemma 17.3<br/>Centered passage moments<br/>bounded by Cp√t"]:::proved
+    boxBounds["Proved · Lemma 17.5<br/>Simultaneous box estimates"]:::proved
+    boxContinuity["Proved · Proposition 17.6<br/>Oscillation on compact sets"]:::proved
+    delayUniform["Proved · Theorem 25.1<br/>Variance increments<br/>for all T ≥ Kn and at equilibrium"]:::proved
+    unpinned["Proved · §34<br/>Unpinned Brownian measure<br/>and the L² adjoint"]:::proved
+    reverseJump["Proved · §35<br/>Signed current identity<br/>for the reverse transition"]:::proved
     gridBarrier["Proved · §17<br/>Exponential barrier tail<br/>for all k ≥ 1 on the grid"]:::proved
     realBarrier["Proved · Lemma 17.4<br/>Real durations, all time cuts,<br/>and attainment of the minimum"]:::proved
     endpointPressure["Proved · Proposition 17.1<br/>Joint exponential moment<br/>for varying endpoints"]:::proved
@@ -770,13 +776,16 @@ flowchart TD
     branch & generalInput --> insert
     insert & endpoints & reconstruct --> uniqueDL
     profilesJoint & uniqueDL --> fieldDL --> realDL
-    coneTail --> speedControl
+    coneTail --> speedControl --> baseline
+    realBarrier & endpointPressure --> boxBounds --> boxContinuity
+    jointDL --> unpinned
+    realJump & unpinned --> reverseJump
     coneTail --> gridBarrier
     gridBarrier --> realBarrier
     gridBarrier --> endpointPressure
     testTransfer --> testCriterion
     threeCycle & jointDL --> realJump --> formalJump
-    units --> stationaryLimit --> regularLoss
+    units & delayUniform --> stationaryLimit --> regularLoss
     units --> regularLoss
     units --> reachCompact
     units & realDL & airyOne & airyTwo --> jointDL

@@ -351,6 +351,10 @@ For $n=\lceil t\rceil$, the [finite-volume change of clock law](KPZ/Barrier/Cont
 
 For [Lemma 17.2](KPZ/Avoidance/Theorem.lean), a tangent to the loss on one cone gives a [strict excess](KPZ/Avoidance/Gap.lean) at every speed beyond the larger threshold when the derivatives differ.  If a subpath of length $l$ is too fast, comparison with the enclosing optimal path of duration $D$ gives $cl\le 4D^{2/3}$.  [Iteration](KPZ/Avoidance/Iterate.lean) uses the exponents $(3/4)^j$ and a finite list of intervening speeds.  The proof bounds all positions at deterministic cuts and takes [closures of visit times](KPZ/Avoidance/Visits.lean) to include both sides of jumps.
 
+For [Lemma 17.3](KPZ/Baseline/Theorem.lean), choose the first level whose mean hitting time at $x$ is at least $t$.  Concentration localizes the hitting time within $u\sqrt t$ of $t$ in the small-deviation range.  [Shortening the last segment](KPZ/Baseline/Shorten.lean) uses Lemma 17.2 to keep its new speed inside the cone.  [Shape estimates](KPZ/Baseline/Middle.lean) and [exponential tails](KPZ/Baseline/Large.lean) cover larger $u$.  Integration and centering give $Cp\sqrt t$ for every real $p\ge 1$.
+
+The [box bounds](KPZ/BoxBounds/Maximum.lean) in Lemma 17.5 compare all pairs of endpoints with a finite set of outer pairs.  The [oscillation estimate](KPZ/BoxBounds/Continuity.lean) in Proposition 17.6 bounds the probability on a compact interval by $(2R+3)^2/n$ at a suitable mesh size for each $n$.
+
 ## Pressure
 
 The stopping searches in `PressureBlocks.attach` apply to countable sets of sites and integer times.  If each prescribed starting and finishing connection has probability at least 1/2, their addition reduces the probability of a passage by at most a factor of four, with the thresholds added.
@@ -517,7 +521,7 @@ For §27, [disjoint segment witnesses](KPZ/Response/FreeDisjoint.lean) in any tw
 
 In §25, [the comparison of finite histories](KPZ/Delay/RingCost.lean) costs at most $e(L+2)^2$ when the relevant part of the history contains at most $L$ letters.  The Poisson weight supplies the factorial ratio.  The first merger determines the site, and the first empty shell determines the radius.  These choices make the output events disjoint.
 
-The [sum over half-integer prices](KPZ/Delay/Midpoint.lean) integrates the response exactly on each unit price interval because the scores are integers.  The [finite comparison](KPZ/Delay/Finite.lean) at duration $n^2$ with shell count of order $\log n$, the common endpoint bound, and transfer to the stationary law give [the lower bound $E H_m^2 ≥ c m/(\log m)^2$](KPZ/Delay/Theorem.lean) for all sufficiently large $m$.  This proves the growth needed for §32.  The uniform finite-time version for all $T≥Kn$ remains open.
+The [sum over half-integer prices](KPZ/Delay/Midpoint.lean) integrates the response exactly on each unit price interval because the scores are integers.  The [finite comparison](KPZ/Delay/Finite.lean) at duration $n^2$ with shell count of order $\log n$, the common endpoint bound, and transfer to the stationary law give [the lower bound $E H_m^2 ≥ c m/(\log m)^2$](KPZ/Delay/Theorem.lean) for all sufficiently large $m$.  This proves the growth needed for §32.  The [uniform comparison](KPZ/Delay/Uniform/Comparison.lean) controls the additional time after contact.  [Theorem 25.1](KPZ/Delay/Uniform/Theorem.lean) gives monotonicity for all durations, the increment bound $c/\log^2(2+T)$ for $T\ge Kn$ and $1\le d\le W_n$, and the resulting stationary and scale bounds.
 
 ## Poisson insertion
 
@@ -883,6 +887,8 @@ On a compact set of ordered time pairs, the time gaps have a positive minimum.  
 The [transfer to subsequential limits](KPZ/StationaryTests/Transfer.lean) identifies the lattice normalizer through the first absolute moment of the limiting profile.  At a fixed intrinsic limit, the separation test factors the joint characteristic function of increments on disjoint intervals.  Refining at their endpoints handles overlapping earlier intervals in the mean test.  The [spatial martingale condition](KPZ/StationaryTests/Martingale.lean) uses the filtration of increments from the left endpoint of each bounded interval.  [Both tests and the martingale condition](KPZ/StationaryTests/Theorem.lean) are equivalent for any stationary slope law.
 
 In [§§33–35 of the draft](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/kpz.tex#L12559-L12587), the change of scale $\ell=(D/2)^{1/3}$ sets the variance rate to two.  The two forward transitions use the deposition field and the exponential reference field.  The joint limit identifies their laws.  The [three-jump calculation](KPZ/ThreeJump/Cycle.lean) gives a product of one for the three exponential moments around a cycle of drift values.  The logarithm is therefore a difference of potentials.  Jensen’s inequality in the two directions and continuity of the mean give derivative $hp^2/8$ at slope $p$.  The [real exponential moment](KPZ/ThreeJump/Limit.lean) equals $\exp(h(p^3-q^3)/24)$.  A [uniform remainder bound](KPZ/ThreeJump/Expansion.lean) gives the [formal identity in Lemma 35.1](KPZ/ThreeJump/Formal.lean).
+
+Integrating the vertical offset against Lebesgue measure gives a [stationary measure](KPZ/Unpinned/Lift.lean) on unpinned profiles.  The [reverse minimum and adjoint](KPZ/Unpinned/Theorem.lean) describe time reversal on this measure.  The [reverse jump identity](KPZ/Unpinned/Current.lean) uses the signed reverse gain.
 
 ## Spatial limits in Theorems 32.1 and 33.1
 

@@ -30,7 +30,10 @@ private def targets : Array Name :=
     `KPZ.Landscape.reach_joint, `KPZ.StationaryLimit.theorem_32_1, `KPZ.theorem_33_1, `KPZ.remark_36_2,
     `KPZ.Barrier.RealTime.signed_exponential, `KPZ.Barrier.RealTime.minimum_maximal_cost, `KPZ.EndpointMoments.pressure,
     `KPZ.Avoidance.visits, `KPZ.Avoidance.lemma_17_2,
-    `KPZ.StationaryTests.proposition_20_3, `KPZ.StationaryTests.proposition_31_1, `KPZ.StationaryTests.mean_iff_martingale, `KPZ.ThreeJump.lemma_35_1, `KPZ.ThreeJump.formal_35_1]
+    `KPZ.StationaryTests.proposition_20_3, `KPZ.StationaryTests.proposition_31_1, `KPZ.StationaryTests.mean_iff_martingale, `KPZ.ThreeJump.lemma_35_1, `KPZ.ThreeJump.formal_35_1,
+    `KPZ.Delay.theorem_25_1, `KPZ.Delay.increment_law, `KPZ.Unpinned.reference, `KPZ.Unpinned.formal_reverse,
+    `KPZ.Baseline.linear, `KPZ.Baseline.lemma_17_3, `KPZ.BoxBounds.saving, `KPZ.BoxBounds.rapid, `KPZ.BoxBounds.exponential, `KPZ.BoxBounds.clear,
+    `KPZ.BoxBounds.continuity]
 
 private def dependencies (env : Kernel.Environment) : IO (Std.HashMap Name ConstantInfo) := do
   let mut todo := targets
