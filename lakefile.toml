@@ -5,6 +5,12 @@ defaultTargets = ["KPZ"]
 [[lean_lib]]
 name = "KPZ"
 
+[[lean_lib]]
+name = "RMTFoundations"
+srcDir = "vendor/rmt-foundations"
+weakLeanArgs = ["-j2"]
+leanOptions = { maxHeartbeats = 1000000 }
+
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4.git"

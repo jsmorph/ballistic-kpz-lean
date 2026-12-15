@@ -1,0 +1,52 @@
+# Sources for Theorem 1.1
+
+The [research draft](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/kpz.tex) and [problem statement](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/problem.md) specify the model, estimates, and target.  [James Stephens](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/README.md#authorship-and-review) directed the work and attributes the draft to 6.3 Astra.  The source revision is `664382426b3d587ce6ba779cafcf1d474cdbab50`.  Section and result numbers refer to that revision.
+
+## Adapted Lean code
+
+[Le Chen, *rmt-foundations*, version 0.2.0](https://doi.org/10.5281/zenodo.23539485), [revision 11ad927a](https://github.com/chenle02/rmt-foundations-lean/blob/11ad927a9ff0bc7eee8648333dd8e81769603cd0/CITATION.cff), Apache-2.0.  The [file register](vendor/rmt-foundations/README.md) identifies all 22 modules and the changes for Lean 4.36.  The [logarithmic right-tail proof](KPZ/GOE/Tail.lean) uses [the sharp order-one tail](https://github.com/chenle02/rmt-foundations-lean/blob/11ad927a9ff0bc7eee8648333dd8e81769603cd0/RMTFoundations/TracyWidom/TW1SharpRightTail.lean) for the Fredholm determinant.  Identifying this distribution with the [Gaussian matrix edge limit](KPZ/GOE.lean) remains open.
+
+Chen’s [attribution notice](vendor/rmt-foundations/NOTICE) credits Adam Benenson’s `compact-spectral` at `72cd62dbdd4c397d26fc0c5777d60fea2211e938` for spectral results in `Airy/Spectral.lean` and `TracyWidom/LeftTail.lean`, and Moritz Doll and Mathlib contributors for regularized hypergeometric functions in `Airy/Core.lean`.  All three files retain their source notices.  The Tau Ceti attribution concerns a GUE Hermite module outside this selection.
+
+## Mathematical arguments
+
+| Source | Use in this project |
+| --- | --- |
+| Jnaneshwar Baslingker, Daniel Spivak, and Bálint Virág, [*Sharp integral condition for linear growth of greedy lattice animals*](https://arxiv.org/abs/2611.24341v1), Theorem 2 | Comparison in §§9 and 13.  The [Lean proof for bounded independent weights](KPZ/Comparison/Independent.lean) uses sums over lattice routes. |
+| The same authors, [*The shape function of last passage percolation up to constants*](https://arxiv.org/abs/2611.24319v1) | Lower bound for increasing chains in the comparison.  The [proof notes](devnotes.md#comparison-with-increasing-chains) describe the insertion argument and changes of scale. |
+
+## Compiler and libraries
+
+The [Lean 4.36.0 compiler](https://github.com/leanprover/lean4/tree/611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9) checks the proofs.  The [Lake manifest](lake-manifest.json) pins Mathlib v4.36.0 and its dependencies.  Each link points to the license at the pinned revision.
+
+| Package | Revision | License |
+| --- | --- | --- |
+| mathlib | `fc4f59e577fe` | [Apache-2.0](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/LICENSE) |
+| plausible | `054b228ce0ac` | [Apache-2.0](https://github.com/leanprover-community/plausible/blob/054b228ce0ac61d767c6e71ba73a24728f191b72/LICENSE) |
+| LeanSearchClient | `4fb58e749ef3` | [Apache-2.0](https://github.com/leanprover-community/LeanSearchClient/blob/4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9/LICENSE) |
+| importGraph | `8370c640afcd` | [Apache-2.0](https://github.com/leanprover-community/import-graph/blob/8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0/LICENSE) |
+| proofwidgets | `2f0f3520daea` | [Apache-2.0](https://github.com/leanprover-community/ProofWidgets4/blob/2f0f3520daeac2d9310ff25b7a877a0e5cdaa203/LICENSE) |
+| aesop | `66ff77cf0c4c` | [Apache-2.0](https://github.com/leanprover-community/aesop/blob/66ff77cf0c4c898799e4b94d14db55f7a02d0c5a/LICENSE) |
+| Qq | `ff055a2fcc83` | [Apache-2.0](https://github.com/leanprover-community/quote4/blob/ff055a2fcc835935e0ae607339b455a5f5896b4b/LICENSE) |
+| batteries | `b4b25a3886a1` | [Apache-2.0](https://github.com/leanprover-community/batteries/blob/b4b25a3886a16daacaf6615c2eea7170a6e8f458/LICENSE) |
+| Cli | `50810f72af76` | [MIT](https://github.com/leanprover/lean4-cli/blob/50810f72af7618bee62fe9800dc26e806c188703/LICENSE) |
+
+## Formalizations consulted
+
+| Repository | Scope of review |
+| --- | --- |
+| [Armstrong and Bou-Rabee, FPP-variance](https://github.com/nitromannitol/FPP-variance/blob/95ee324efc21343ba0149ef092418dffaf728ace/IsotropicVariance/Infra/TimeConstant/Fekete.lean) | Compared the real-time subadditive argument with the [superadditive speed proof](KPZ/Speed.lean). |
+| [FPP-fluctuations](https://github.com/scottnarmstrong/FPP-fluctuations/tree/b2064d14d9cbde80b6406c311108ebe90cc466c4) | Fluctuation and curvature bounds for first-passage percolation |
+| [Janjigian, LPP](https://github.com/cjanjigi/LPP/tree/aed266c9cd28dde9f8b1744603dd37621472c0f7) | Martin’s tail integral for shape estimates, the BK inequality, and path geometry |
+| [cjanjigi/KPZ](https://github.com/cjanjigi/KPZ/tree/a53033792dac607210b2eeed332135701c603dbc) | Directed polymers, Brownian motion, and the landscape |
+| [AbelCz/kpz-fixed-point-uniqueness](https://github.com/AbelCz/kpz-fixed-point-uniqueness/tree/6e8b0f1b0608af2047f21e365bf9ef4602ec0edc) | KPZ fixed-point uniqueness and its hypotheses |
+| [chenle02/airy1-gumbel-lean](https://github.com/chenle02/airy1-gumbel-lean/tree/3ede111e78e8b55f663a308de0329c5fede96eae) | The Airy₁ process and its one-point law |
+| [cmbant/airy-edge-companion](https://github.com/cmbant/airy-edge-companion/tree/1512aebcedd81d6e2c02aa3f0d0bf015a6ada8db) | Airy edge asymptotics in Fourier analysis |
+| [YCL95/six-vertex-airy-lean](https://github.com/YCL95/six-vertex-airy-lean/tree/19a6f99b72aba77183325faea0dc28b352db9f13) | Airy limits for the six-vertex model |
+| [lopatto/goe-statistics-levy-public](https://github.com/lopatto/goe-statistics-levy-public/tree/8454f71bcd86db232347aacdb1a52cc1b698906b) | GOE statistics for Lévy matrices |
+| [scottnarmstrong/KPZ-directed-landscape](https://github.com/scottnarmstrong/KPZ-directed-landscape/tree/9facc8a2301391f391fdee6c0897e3b1c270164c) | Directed landscape, GUE edge, and Brownian motion |
+| [slink/LeanLevy](https://github.com/slink/LeanLevy/tree/7e73fd9b23ad52956ec2756a815889a783131ce4) | Poisson processes and independent increments |
+
+## Background on the result
+
+Jeremy Quastel’s [*The KPZ Fixed Point*](https://epubs.siam.org/doi/10.1137/25M1805643) gives the universality conjecture.  Mathew D. Penrose’s [*Growth and roughness of the interface for ballistic deposition*](https://arxiv.org/abs/math/0608540) and Timothy Sudijono’s [*A Linear Variance Bound for Ballistic Deposition*](https://arxiv.org/abs/2609.24056) give context for the variance assertion.

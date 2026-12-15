@@ -541,3 +541,8 @@ import KPZ
 #print axioms KPZ.Response.Harris.positive
 #print axioms KPZ.Response.Exposure.expose
 #print axioms KPZ.Narrow.collect
+#print axioms KPZ.Narrow.Grid.site_gap
+#print axioms KPZ.Narrow.Grid.prepare
+#print axioms RMTFoundations.TracyWidom.TW1_rightTail_ratio_tendsto_one
+#print axioms KPZ.GOE.fredholm_log_tail
+#print axioms KPZ.GOE.right_tail

@@ -4,13 +4,13 @@ James Stephens directed the work.  [Theorem 1.1](https://github.com/jameshstephe
 
 ## Status
 
-[Theorem 1.1](KPZ/OnePoint.lean) remains open.  The [conditional proof](KPZ/Response/FromTrials.lean) lists the missing inputs.  Checkmarks identify results verified in Lean.
+[Theorem 1.1](KPZ/OnePoint.lean) remains open.  The [conditional proof](KPZ/Response/FromTrials.lean) lists the missing inputs.  Checkmarks identify results verified in Lean.  The [source register](SOURCES.md) records outside work and adaptations.
 
 - [x] Construct the [Poisson clock law](KPZ/Clocks.lean) for each interval and prove [independence across disjoint site sets](KPZ/Independence.lean).
 - [x] Prove the [path formula](KPZ/Deposition.lean) and [stabilization and duality in law](KPZ/Height.lean) (§2).
 - [x] Bound [path depth](KPZ/Depth.lean), prove finiteness of all moments, and prove $h_0(t)/t\to v$ [in probability and in $L^1$](KPZ/LawOfLargeNumbers.lean), with $v\le 3e$.
 - [x] Define the [Gaussian matrix edge law](KPZ/GOE.lean) and prove uniqueness of its limit.
-- [ ] Prove existence and nondegeneracy of the GOE limit.
+- [ ] Prove existence and nondegeneracy of the GOE limit.  Lean derives the [logarithmic right tail](KPZ/GOE/Tail.lean) from [Le Chen’s Fredholm estimate](vendor/rmt-foundations/README.md).  The matrix identification remains open.
 - [x] Prove [Theorem 2.1](KPZ/MeanPassageTimes.lean) on passage times and [Corollary 2.2](KPZ/Scores.lean) on interior scores, free tails, and the mean deficit.
 - [x] Prove [$v\ge 1.951157$](KPZ/SpeedBound.lean) using 2,273 states (§3).  The stronger 511,958-state bound remains open.
 - [x] Prove [Proposition 4.1](KPZ/EdgeGap.lean), including $g(a)+|a|\le v(1)<2.94<v+1$.
@@ -108,6 +108,7 @@ flowchart TD
     trace["Proved · Proposition 13.1<br/>Trace tail of the later path<br/>and zero price at velocity zero"]:::proved
     lists["Open · Lemma 13.2<br/>Uniform tail bound<br/>on arbitrary lists"]:::pending
     adjusted["Proved · §13<br/>Payment for slow connections<br/>and individual savings"]:::proved
+    rareGrid["Proved · §13<br/>Sparse failed rectangles<br/>from zero cost at zero speed"]:::proved
     rigid["Proved · §§14–15<br/>Nearly straight paths from<br/>failure of improvement"]:::proved
     walls["Proved · §§14–15<br/>Wall geometry and<br/>mean of truncated link costs"]:::proved
     alarms["Proved · §§14–15<br/>Uniform phase bound under<br/>a positive mean cost"]:::proved
@@ -227,7 +228,8 @@ flowchart TD
     length & lower --> omitted & longPrice
     longPrice --> trace
     connect & deletion --> adjusted
-    trace & realize & greedy & collisions & adjusted --> lists
+    trace & realize & deletion & permutation --> rareGrid
+    rareGrid & greedy & collisions & adjusted --> lists
     floor & panels & mesh --> rigid
     rigid & omitted & compression & marks --> walls
     walls & deletion --> alarms
@@ -269,8 +271,9 @@ flowchart TD
     fields & localWeights & selection & early --> exchange --> brownian
 
     matrix["Proved<br/>GOE matrix model and<br/>uniqueness of any edge limit"]:::proved
-    edge["Open · External<br/>Nondegenerate GOE edge limit"]:::pending
-    tail["Open · External<br/>GOE upper tail"]:::pending
+    edge["Open · External<br/>GOE matrix convergence<br/>to the Fredholm distribution"]:::pending
+    fredholm["Proved · Le Chen<br/>Order-one Fredholm<br/>right-tail asymptotic"]:::proved
+    tail["Proved · §37<br/>Log tail coefficient −2/3<br/>for the Fredholm formula"]:::proved
     airy["Open · External<br/>Directed landscape and<br/>Airy maximum identity"]:::pending
     comparison["Open · §§33–36<br/>Flat GOE law in standard<br/>deviation units, with moments"]:::pending
     laplace["Conditional proof · §37<br/>log E exp(qξ₁) ∼ q³/3"]:::conditional
@@ -310,8 +313,8 @@ flowchart TD
     blocks & stationaryH --> prices
     gumbel --> replace --> prices
     airy & edge --> comparison
-    edge --> tail
-    tail --> laplace
+    fredholm --> tail
+    edge & tail --> laplace
     pressure & comparison & tail & local & far --> finite
     comparison & laplace & finite --> calibration
     prices & equilibrium & scales --> preserve

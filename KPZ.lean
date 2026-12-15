@@ -21,4 +21,5 @@ public import KPZ.Response.EarlyMass
 public import KPZ.Turns.Theorem
 public import KPZ.Sharp.AlarmTours
 public import KPZ.Response.Exposure
-public import KPZ.Narrow.Grid
+public import KPZ.Narrow.Rare
+public import KPZ.GOE.Tail

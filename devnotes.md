@@ -274,6 +274,8 @@ For [Lemma 13.2](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b
 
 For a nonnegative field f, let V(x) be the maximum sum over sequences from the origin to x with strictly increasing times and unit speed bound, excluding x.  Then `Narrow.cumulative` is 2V(x) + f(x).  Its increase from x to y bounds f(x) + f(y) whenever x precedes y.  Subtracting a multiple of this potential for the large local charges from the residual price makes each slow connector cost at most a fixed multiple of its duration.  A positive saving between two such connections reduces that upper bound by its value.
 
+The independent samples in `Narrow.Grid.site` come from a sublattice of spacing ρ greater than twice the dependence radius.  A square of side mr maps injectively into a rectangle of height a = ρr and length b = 32m²a.  Distinct ordered sites more than mr apart map into strictly later rectangles.  Failure means that either the initial vertical traversal of duration b − 4a costs more than a or some saving within distance b exceeds A.  For fixed m the dependence radius in rectangle coordinates is independent of r.  With zero cost at zero speed, choosing r large and then A large gives an expected number of failures at most (L + 1)a/b on the best list of length L.
+
 - [ ] Group ordered sites in squares and charge repeated large sites in one square to the collision estimate.
 - [ ] Use the zero-velocity realization for most of each corresponding rectangular block.
 - [ ] Transfer the bound to arbitrary lists using the independent comparison.
@@ -380,6 +382,8 @@ For `Calibration.StandardLaw.flat_law_of_trials`, the geometric estimate of §30
 
 ## GOE exponential moments
 
+[Le Chen’s exact ratio](vendor/rmt-foundations/RMTFoundations/TracyWidom/TW1SharpRightTail.lean) has denominator exp(−2x^{3/2}/3)/(4√π x^{3/4}).  Taking logarithms and dividing by x√x removes both the prefactor and the relative error.  The proof `GOE.fredholm_log_tail` uses the order-one determinant directly.  The proof `GOE.right_tail` transfers it to any probability measure with that distribution function.
+
 For a probability measure with `log P(X > x) ∼ −(2/3) x√x`, the event `X > q²` gives a lower bound for `log E exp(qX)` with leading term `q³/3`.  For `0 < a < 1`, the upper tail makes `exp((2a/3)(X−1)₊^{3/2})` integrable.  Young’s inequality gives a matching upper bound as `a` increases to one.  This proves the implication used in [§37](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/kpz.tex#L13175-L13294).  The GOE tail estimate remains open in Lean.
 
 If β grows at least as a positive power, the pressure bounds control second moments of the tilted exponentials.  Clipping at a fixed height transfers expectations through weak convergence.  Assuming the upper bound in Proposition 37.1, taking the slab duration to infinity then identifies every subsequential coefficient as ∛3 and gives `n ψ(z/β(n)) → z³`.  Inversion gives `β(un)/β(n) → ∛u`.  The lower inequality in Proposition 37.1 follows from the supremum formula for pressure.
@@ -429,6 +433,8 @@ The shorter reduction `Calibration.StandardLaw.flat_law` uses the GOE law with m
 In `Calibration.StandardLaw.flat_law_of_local`, the remaining passage estimate concerns starts in a single cell and absolute velocities up to 0.99.  Translation and a union bound add the spatial logarithm from §20.  Beyond that range, the exponential estimate of §4 gives a linear deficit.  These estimates bound the contribution of distant cells.  At times when β increases by a factor of at least two over a factor of 64 in time, the pressure bound forces the standard deviation to exceed a positive multiple of β.  At the other times the ratio of the standard deviation to β increases by the assumed scale ratios.  Together these facts give lower power growth and the logarithmic pressure estimate.
 
 ## Sources
+
+The [source register](SOURCES.md) records the uses of each reference, the imported files, and the pinned dependencies.
 
 The [Armstrong and Bou-Rabee argument for real times](https://github.com/nitromannitol/FPP-variance/blob/95ee324efc21343ba0149ef092418dffaf728ace/IsotropicVariance/Infra/TimeConstant/Fekete.lean) uses integer subadditivity, rounding, and a limit along multiples.  The flat mean is superadditive.  The proof here takes arbitrary real block lengths.
 
