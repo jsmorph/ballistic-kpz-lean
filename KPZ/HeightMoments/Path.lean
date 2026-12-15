@@ -1,6 +1,6 @@
 module
 
-public import KPZ.HeightMoments.Append
+public import KPZ.Barrier.Cost
 
 @[expose] public section
 

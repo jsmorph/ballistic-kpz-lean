@@ -862,6 +862,17 @@ Conjugating the extended kernel by $e^{iu}$, where $i$ is the site index and $u$
 
 For any real scale, [clock monotonicity](KPZ/FlatProfile/Rounding.lean) bounds the two physical profiles by the profiles at the adjacent integer times.  In a [joint subsequential limit](KPZ/FlatProfile/Sandwich.lean) both bounds are the same functions of the same field.  The [real-time limit](KPZ/FlatProfile/RealTime.lean) holds for the physical point source and the interpolated row.  [Theorem 40.1](KPZ/JointLimit.lean) specifies the two marginal laws and their coupling through the field.  Its fixed-unit corollary uses the constants in [Theorem 39.1](KPZ/OnePoint/Coefficient.lean).
 
+On a compact set of ordered time pairs, the time gaps have a positive minimum.  A [joint reachability bound](KPZ/Landscape/Reach.lean) controls all interpolation corners of the field and all lattice points of the point-source profile over a compact interval.  It applies to every spatial scale $W(t)=o(t)$.
+
+## Spatial limits in Theorems 32.1 and 33.1
+
+- [x] Prove the stationary process limit, the two lattice tests, and convergence of mixed moments.
+- [x] Identify $V_*$ and $\chi$ from the two limits in §33 and recover the coefficient in Remark 36.2.
+
+The [stationary limit](KPZ/StationaryLimit/Theorem.lean) uses the variance rate in the fixed-unit theorem.  Its proof gives a common two-sided Brownian law for all stationary slope laws.  [Mixed moments](KPZ/StationaryLimit/Moments.lean) converge for both the interpolated profile and the values at rounded lattice points.  The Gaussian absolute moment gives $c_m/\sqrt m\to\sqrt{2V_*/\pi}$.
+
+The [loss coefficient](KPZ/RegularLoss/Coefficient.lean) follows from convergence at the intrinsic angular width, regular variation, and the fixed spatial scale.  The two-sided limit is $\chi=\lim_{z\to 0}d(z)/z^2=1/(2\kappa)$.  [Theorem 33.1](KPZ/RegularLoss/Standard.lean) then gives $a^3=V_*^2/(16\chi)$.  These proofs use later scale identifications.  The proof of Theorem 1.1 uses the earlier Brownian characterization.
+
 ## Fixed units for the flat marginal
 
 [Uniqueness of the height coefficient](KPZ/OnePoint/Units.lean) follows from convergence of the standard deviation divided by $t^{1/3}$ and the positive variance of the GOE law.  For two stationary slope laws, Theorem 39.1 gives the same limit $P_*$ of $\beta(t)^3/t$.  Comparing the limits of the spatial width divided by $t^{2/3}$ then gives the same positive variance rate $V_*$, hence the same response rate $\kappa$.

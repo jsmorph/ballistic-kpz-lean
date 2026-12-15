@@ -26,7 +26,8 @@ private def targets : Array Name :=
     `KPZ.Exchange.interior, `KPZ.Landscape.equal, `KPZ.Landscape.unique,
     `KPZ.Landscape.convergence, `KPZ.AiryOne.isAdmissible, `KPZ.AiryOne.law_cdf,
     `KPZ.AiryOne.flat_law, `KPZ.FlatProfile.joint_real_intrinsic,
-    `KPZ.FlatProfile.joint_real_fixed, `KPZ.theorem_40_1, `KPZ.joint_fixed_units]
+    `KPZ.FlatProfile.joint_real_fixed, `KPZ.theorem_40_1, `KPZ.joint_fixed_units,
+    `KPZ.Landscape.reach_joint, `KPZ.StationaryLimit.theorem_32_1, `KPZ.theorem_33_1, `KPZ.remark_36_2]
 
 private def dependencies (env : Kernel.Environment) : IO (Std.HashMap Name ConstantInfo) := do
   let mut todo := targets

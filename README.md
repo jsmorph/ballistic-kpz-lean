@@ -6,6 +6,8 @@ James Stephens directed the research draft.  [Theorem 1.1](https://github.com/ja
 
 Lean 4.36.0 and Mathlib v4.36.0 check [`KPZ.theorem_1_1`](KPZ/Theorem.lean) without hypotheses.  Its [statement](KPZ/OnePoint.lean) uses the infinite-line height and the Gaussian matrix definition of the limit law.  [`KPZ.flat_asymptotics`](KPZ/Theorem.lean#L17) includes the mean expansion, variance asymptotic, and absolute moments of all real orders $p\ge 0$.  [`KPZ.ClockPath.flat_poisson`](KPZ/ClockPath/General.lean) applies on any probability space with the stated clocks and evolution.  The [axiom audit](Audit.lean) and [kernel replay](Replay.lean) found only `propext`, `Classical.choice`, and `Quot.sound`.  The [source register](SOURCES.md) lists outside materials and adaptations.
 
+The checklist tracks the proof of Theorem 1.1 and related results.  Some intermediate lemmas in the draft have only special cases in Lean.
+
 - [x] [Independent rate-one Poisson processes](KPZ/ClockPath/Counts.lean), [their joint law](KPZ/ClockPath/Poisson.lean), and an [adapted solution](KPZ/ClockPath/Adapted.lean).
 - [x] [Path formula](KPZ/Deposition.lean), [duality](KPZ/Height.lean), [updates at every ring](KPZ/ClockPath/Dynamics.lean), and [pathwise uniqueness](KPZ/ClockPath/Uniqueness.lean) (§2).
 - [x] [Path depth](KPZ/Depth.lean), finite moments, and convergence to the speed [in probability and in $L^1$](KPZ/LawOfLargeNumbers.lean) and [almost surely at all sites](KPZ/ClockPath/StrongLaw.lean).
@@ -21,13 +23,13 @@ Lean 4.36.0 and Mathlib v4.36.0 check [`KPZ.theorem_1_1`](KPZ/Theorem.lean) with
 - [x] [Power bounds on height and width, mean deficits, and variances](KPZ/Gain/Theorem.lean) (§18).
 - [x] [Passage field limit](KPZ/Intrinsic/FieldLimit.lean), [stationarity](KPZ/Profiles/Theorem.lean), and [spatial mixing](KPZ/Mixing/Theorem.lean) (§§19–21).
 - [x] [Multiscale meeting](KPZ/Response/NestTheorem.lean) and [local exchange](KPZ/Encounter/Local.lean) (§§22–30).
-- [x] [Variance lower bound](KPZ/Delay/Theorem.lean), [positive variance rate](KPZ/Brownian/FromLocal.lean), and [Brownian profile limit](KPZ/Profiles/Canonical.lean) (§§31–32).
-- [x] [Flat exponential limit](KPZ/Triangle/Limit.lean) and [identification of the flat maximum](KPZ/Flat/Comparison.lean) (§§33–36).  [Finite starting sites](KPZ/Flat/Sources.lean) give equality in law of a full column.
+- [x] [Variance lower bound](KPZ/Delay/Theorem.lean), [positive variance rate](KPZ/Brownian/FromLocal.lean), and [Brownian limit, mixed moments, and lattice tests](KPZ/StationaryLimit/Theorem.lean) (Theorem 32.1).
+- [x] [Regular variation and the GOE scale](KPZ/RegularLoss/Standard.lean) $a^3=V_*^2/(16\chi)$ (Theorem 33.1), [flat exponential limit](KPZ/Triangle/Limit.lean), and [identification of the flat maximum](KPZ/Flat/Comparison.lean) (§§33–36).
 - [x] [Pressure error and regular variation](KPZ/Slabs/Pressure.lean) (§37).
 - [x] [Second derivative under a tilt](KPZ/ResponseTilt/Limit.lean), [Gaussian response asymptotic](KPZ/Response/Asymptotic.lean), and [doubling estimate](KPZ/Response/Doubling.lean) (§§38–39).
 - [x] [Scale limits](KPZ/OnePoint/Coefficient.lean), [fixed coefficient](KPZ/ResponseTilt/Theorem.lean) $a^3=\kappa V_*^2/8$, [integer thresholds](KPZ/OnePoint/Distribution.lean), [standard deviation units](KPZ/OnePoint/Deviation.lean), [fixed units for the flat marginal](KPZ/OnePoint/Units.lean), and [Theorem 1.1 for independent Poisson clocks](KPZ/ClockPath/General.lean).
 
-[Theorem 40.1 and its fixed-unit corollary](KPZ/JointLimit.lean) give joint convergence of the deposition field, the flat profile, and the point-source profile at real scales.  Their limits use one field satisfying [the directed-landscape conditions](vendor/kpz-directed-landscape/KPZDirectedLandscape/Frozen/Defs/IsDLLaw.lean).  The profile laws are $2^{1/3}\mathcal A_1(2^{-2/3}y)$ for [flat input](KPZ/AiryOne/Law.lean) and $\mathcal A_2(y)$ for the [point source after parabolic correction](KPZ/PointSource/Airy.lean).
+[Theorem 40.1 and the fixed-unit corollary](KPZ/JointLimit.lean) give joint convergence of the deposition field, the flat profile, and the point-source profile at real scales.  Their limits use one field satisfying [the directed-landscape conditions](vendor/kpz-directed-landscape/KPZDirectedLandscape/Frozen/Defs/IsDLLaw.lean).  The profile laws are $2^{1/3}\mathcal A_1(2^{-2/3}y)$ for [flat input](KPZ/AiryOne/Law.lean) and $\mathcal A_2(y)$ for the [point source after parabolic correction](KPZ/PointSource/Airy.lean).  On each compact set, the probability that [any interpolation corner is unreachable](KPZ/Landscape/Reach.lean) tends to zero.
 
 ## Proof dependencies
 
@@ -698,7 +700,7 @@ flowchart TD
     classDef goal fill:#183858,stroke:#183858,color:#ffffff,stroke-width:2px
 ```
 
-## The joint limit in §40
+## Spatial limits and the joint limit in §40
 
 [Finite TASEP events](KPZ/Corner/Peaks/Event.lean) and [Armstrong’s finite-wedge formula](vendor/kpz-directed-landscape/KPZDirectedLandscape/KPZFixedPoint/Representation/FiniteWedgeCdf.lean) identify the output laws of the reference field.  The [comparison for Brownian input](KPZ/Transition/Endpoints.lean) transfers these laws to deposition for [each finite wedge](KPZ/Transition/Wedges.lean) and [flat input](KPZ/Transition/Flat.lean).  For [any continuous input with localized maxima](KPZ/Transition/Output.lean), approximation by finite wedges gives equality of the two output laws.  A [separation estimate](KPZ/JointLaw/Theorem.lean) permits the [exchange of short time intervals](KPZ/Exchange/Theorem.lean) for several tilted inputs on the same field.  Their joint output laws [determine the field law](KPZ/Reconstruction/Theorem.lean), so [every deposition limit agrees with the exponential reference](KPZ/Landscape/Unique.lean).
 
@@ -735,6 +737,10 @@ flowchart TD
     reconstruct["Proved · Recovery of the field<br/>from coupled tilted inputs"]:::proved
     uniqueDL["Proved · Uniqueness of the joint law<br/>among subsequential limits"]:::proved
     fieldDL["Proved · Joint directed-landscape limit<br/>at integer scales"]:::proved
+    units["Proved · §§39–40<br/>Fixed height and spatial scales"]:::proved
+    stationaryLimit["Proved · Theorem 32.1<br/>Brownian limit with mixed moments<br/>π cₘ² / (2m) → V∗"]:::proved
+    regularLoss["Proved · Theorem 33.1<br/>d(z) / z² → χ<br/>a³ = V∗² / (16χ)"]:::proved
+    reachCompact["Proved · Compact sets<br/>Simultaneous reachability<br/>with probability tending to one"]:::proved
     realDL["Proved · Real scales<br/>Monotonicity and interpolation"]:::proved
     jointDL["Proved · Theorem 40.1 and corollary<br/>Joint limit and both Airy laws<br/>in intrinsic and fixed units"]:::goal
     lastCell & particleRate --> positionPassage
@@ -754,7 +760,10 @@ flowchart TD
     branch & generalInput --> insert
     insert & endpoints & reconstruct --> uniqueDL
     profilesJoint & uniqueDL --> fieldDL --> realDL
-    realDL & airyOne & airyTwo --> jointDL
+    units --> stationaryLimit --> regularLoss
+    units --> regularLoss
+    units --> reachCompact
+    units & realDL & airyOne & airyTwo --> jointDL
     classDef proved fill:#e0f2eb,stroke:#21705a,color:#123c31,stroke-width:2px
     classDef goal fill:#183858,stroke:#183858,color:#ffffff,stroke-width:2px
 ```
