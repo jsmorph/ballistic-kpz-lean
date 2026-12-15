@@ -523,7 +523,9 @@ For [late encounters](KPZ/Response/LateTheorem.lean), the [two meeting tests](KP
 
 The [shell tests](KPZ/Response/ShellZones.lean) intersect the control event with its inverse images under the relevant swaps.  A test at level $j$ encounters at most $1+|j-ℓ|$ swaps through level $ℓ$.  Increasing the tail parameter in proportion to this bound gives simultaneous control of both inputs.  Given the geometric hypotheses of §§28–29, [comparing the scores of the incoming paths](KPZ/Matching/Seed.lean) and the two options $0→1$ and $1→0$ at the central cut gives the offsets for [the four prescribed rows](KPZ/Matching/Rows.lean).  [Comparing close options](KPZ/Matching/AllRows.lean) forces a visit to each prescribed row.  The [incoming](KPZ/Matching/Incoming.lean) and [outgoing](KPZ/Matching/Outgoing.lean) score bounds then locate the visits.  After a [change of four rows](KPZ/Matching/Confined.lean), the close paths for both labels remain in the required intervals.  The [four assignments](KPZ/Matching/Four.lean) and both experiments use the same change.  For almost every pair of histories passing the local, original, and row tests, the [probability of matching](KPZ/Matching/Chance.lean) is at least the probability of winning the short-row trial.  Each winning change works for almost every independent filling that preserves the tests.  The [dyadic form of Proposition 30.3](KPZ/Matching/Theorem.lean) chooses the constants uniformly over a grid.
 
-The [local bounds in §28](KPZ/Response/ShellLocal.lean) use a common modulus for all seven estimates and the short-time displacement bound.  Padding to integer times and comparison with a return to the source give the [initial range estimate](KPZ/Response/HorizonPad.lean) for descent over longer intervals.
+The [local bounds in §28](KPZ/Response/ShellLocal.lean) use a common modulus for all seven estimates and the short-time displacement bound.  Padding to integer times and comparison with a return to the source give the [initial range estimate](KPZ/Response/HorizonPad.lean) for descent over longer intervals.  Iterating on nested intervals gives [the full trajectory estimates](KPZ/Response/HorizonTheorem.lean) for each field under the swap.
+
+To [encode a finite list of starting rewards](KPZ/Encounter/Prefix.lean), a preliminary history reaches each listed site.  Repetition at each site raises its score to the required integer value after a common translation.  Taking sites in order of increasing reward bounds the excess by one step to a neighboring site.  The slope bound then gives the [diameter estimate at a prescribed interior cut](KPZ/Encounter/Diameter.lean).
 
 At the readout time, the two strict inequalities for the offers force the [two optimal prefixes to be disjoint](KPZ/Response/AnnulusSeam.lean).  Along paths that satisfy the motion estimates, each retained scale gives [a pair of witnesses](KPZ/Response/AnnulusDetection.lean) for the preceding count.  The readout time can be added to the countable cut set without changing the events used for the count.  The [second moment of the count](KPZ/Response/AnnulusEvents.lean) grows at most as the square of the number of scales times the fourth power of the largest test radius.
 
@@ -612,13 +614,18 @@ At the [first large displacement with a high score](KPZ/ReferenceSpatial/Stoppin
 
 For a characteristic rate $ρ$ and $0<s≤1/4096$, the [logarithmic transform](KPZ/ReferenceShape/RateChange.lean) separates the characteristic height from the height at rate $ρ±16s$.  The [first-crossing estimate](KPZ/ReferenceShape/FirstCrossing.lean) changes the walk law on the initial segment up to the crossing.  Disjoint crossing times give a uniform bound on each half-line.  Comparing two independent walks on the side opposite the shift [locates the maximizing start](KPZ/ReferenceShape/Optimizer.lean) except on a set of probability at most $5e^{-ms^3}$.
 
+For the [two-sided point estimate](KPZ/ReferenceShape/Point.lean), a second pair of rates $ρ±256s$ bounds the score lost by moving the start.  The reversed maximum chooses a terminal point.  Its position relative to the target determines which of the two starts to use in the crossing inequality.  On the central cone, the probability of a deviation larger than $3000010ms^2$ is at most $24e^{-ms^3}$.  The [two-endpoint increment estimates](KPZ/ReferenceCompact/Movement.lean) give [tightness](KPZ/ReferenceCompact/Tight.lean) by a fifteenth moment bound in four dimensions.
+
+For [quadratic shape](KPZ/ReferenceShape/Theorem.lean), the stationary comparisons at two ends control every output in a lattice interval.  Passing to the limit at rational outputs and using continuity bounds a full row.  Two rows and the first column bound a rectangle by the crossing inequality.  A sum over pairs of grid cells costs a logarithm of each coordinate.  The inequality $\log^2(1+d)≤4(1+d)$ leaves a term linear in the separation $d$, absorbed by an arbitrarily small multiple of $d^2$ plus a constant.
+
 - [x] Pass the pinned identity to the limit under the approximation and field hypotheses.
 - [x] Derive uniform quadratic decay and transfer any flat lattice limit under the approximation and field hypotheses.
 - [ ] Prove the lattice approximation and field estimates.
 - [x] Construct independent copies on separated windows assuming diagonal confinement and local convergence.
 - [x] Deduce diagonal confinement from the approximation and quadratic shape bound.
 - [x] Prove that a shift of the rate forces the maximizing start to the corresponding side with high probability.
-- [ ] Bound both tails of a point score at the cube-root scale.
+- [x] Bound both tails of a point score at the cube-root scale.
+- [x] Prove tightness and derive quadratic shape under the approximation, symmetries, and crossing inequality.
 - [ ] Identify the normalized flat maximum in the reference process.
 
 ## From a stationary comparison to flat input
