@@ -12,21 +12,23 @@ noncomputable section
 
 namespace Response
 
+variable {κ : RightList}
+
 open Marks Intervals
 
 namespace Experiment
 
-def Coincident (e : Experiment) (p : Slices) := ∃ x, e.A.Last x p ∧ e.B.Last x p
+def Coincident (e : Experiment κ) (p : Slices) := ∃ x, e.A.Last x p ∧ e.B.Last x p
 
-def coincide (e : Experiment) : Slices → ℝ := {p | e.Coincident p}.indicator (fun _ => 1)
+def coincide (e : Experiment κ) : Slices → ℝ := {p | e.Coincident p}.indicator (fun _ => 1)
 
-variable {e : Experiment} {x : ℤ} {ω : Slice} {p : Slices}
+variable {e : Experiment κ} {x : ℤ} {ω : Slice} {p : Slices}
 
-theorem coincident_measurable (e : Experiment) : MeasurableSet {p | e.Coincident p} := by
+theorem coincident_measurable (e : Experiment κ) : MeasurableSet {p | e.Coincident p} := by
   simp only [Coincident,Set.ofPred_exists,Set.ofPred_and]
   exact MeasurableSet.iUnion fun _ => (e.A.last_measurable _).inter (e.B.last_measurable _)
 
-theorem coincide_controlled (e : Experiment) : ∃ c, Controlled e.coincide c := by
+theorem coincide_controlled (e : Experiment κ) : ∃ c, Controlled e.coincide c := by
   obtain ⟨c,hc,hA,hB⟩ := ((eventually_ge_atTop 1).and
     (e.A.fits_eventually.and e.B.fits_eventually)).exists
   refine ⟨c,measurable_const.indicator e.coincident_measurable,hc,?_,?_⟩
@@ -53,12 +55,8 @@ theorem coincide_initial (he : e.Separated) (hc : Consistent ω) (hd : ∀ i, Fi
 
 theorem coincident_final (hc : Consistent ω) (hd : ∀ i, FiniteDepth ω i) :
     e.Coincident (ω,empty) ↔ e.Merged ω := by
-  have hA (x : ℤ) : e.A.Wins x (ω,empty) ↔ e.LeftEnd x ω := Prizes.wins_final hc hd
-  have hB (x : ℤ) : e.B.Wins x (ω,empty) ↔ FreeEnd e.right x ω := by
-    rw [Prizes.wins_final hc hd,free_B]
-    simp [B]
-  simp only [Coincident,Prizes.Last,hA,hB,Merged,LastEnd]
-  exact exists_congr fun _ => by tauto
+  simp only [Coincident,Prizes.Last,Prizes.wins_final hc hd,Merged,
+    Prizes.lastTerminal,Prizes.terminal]
 
 theorem merger_eq (he : e.Separated) (t : ℝ≥0) :
     Integrable (totalJump e.coincide) (law 0 t) ∧

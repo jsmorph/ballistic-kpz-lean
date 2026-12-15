@@ -12,6 +12,8 @@ noncomputable section
 
 namespace Response
 
+variable {κ : RightList}
+
 open Marks
 
 namespace Experiment
@@ -20,7 +22,7 @@ open Intervals
 
 /-- Translation of the integration variable preserves the price relative
 to the free gap, so both priced classes have the same offset d. -/
-structure PricedData (e f : Experiment) (p q : Slices) (z t : ℤ)
+structure PricedData (e f : Experiment κ) (p q : Slices) (z t : ℤ)
     (L b b' θ d : ℝ) : Prop where
   data : e.OptionData f p q z t L
   source : Marked p
@@ -30,7 +32,7 @@ structure PricedData (e f : Experiment) (p q : Slices) (z t : ℤ)
   left : f.A.free (join q) = e.A.free (join p) + d
   right : f.B.free (join q) + b' = e.B.free (join p) + b + d
 
-variable {e f : Experiment} {p q : Slices} {z t j x w : ℤ} {L b b' θ d : ℝ}
+variable {e f : Experiment κ} {p q : Slices} {z t j x w : ℤ} {L b b' θ d : ℝ}
 
 theorem OptionData.priced (h : e.OptionData f p q z t L) (hp : Marked p) (hq : Marked q)
     (hL : 0 ≤ L) (b : ℝ) :

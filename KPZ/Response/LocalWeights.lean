@@ -13,26 +13,28 @@ noncomputable section
 
 namespace Response
 
+variable {κ : RightList}
+
 open Marks
 
 namespace Experiment
 
-def Confined (e : Experiment) (F : CutFrame) (z : ℤ) (r R : ℕ) (L : ℝ) :=
+def Confined (e : Experiment κ) (F : CutFrame) (z : ℤ) (r R : ℕ) (L : ℝ) :=
   e.A.Confined F z r R L ∧ e.B.Confined F z r R L
 
 /-- The two prefix arrays and the common suffix array agree modulo
 one additive constant for each array. -/
-def Exterior (e f : Experiment) (F G : CutFrame) (z t : ℤ) (r : ℕ) :=
+def Exterior (e f : Experiment κ) (F G : CutFrame) (z t : ℤ) (r : ℕ) :=
   (∃ a, e.A.Prefix f.A F G z t r a) ∧ (∃ b, e.B.Prefix f.B F G z t r b) ∧
     ∃ c, F.Suffix G z t r c
 
-variable {e f g : Experiment} {F G H : CutFrame} {z t u : ℤ} {r R : ℕ} {L : ℝ}
+variable {e f g : Experiment κ} {F G H : CutFrame} {z t u : ℤ} {r R : ℕ} {L : ℝ}
 
-theorem confined_measurable (e : Experiment) (z : ℤ) (r R : ℕ) (L : ℝ) :
+theorem confined_measurable (e : Experiment κ) (z : ℤ) (r R : ℕ) (L : ℝ) :
     MeasurableSet {F | e.Confined F z r R L} :=
   (e.A.confined_measurable z r R L).inter (e.B.confined_measurable z r R L)
 
-theorem Exterior.refl (e : Experiment) (F : CutFrame) (z : ℤ) (r : ℕ) :
+theorem Exterior.refl (e : Experiment κ) (F : CutFrame) (z : ℤ) (r : ℕ) :
     e.Exterior e F F z 0 r :=
   ⟨⟨0,by simp [Prizes.Prefix]⟩,⟨0,by simp [Prizes.Prefix]⟩,0,by simp [CutFrame.Suffix]⟩
 

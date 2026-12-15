@@ -16,22 +16,7 @@ namespace Response
 
 open Marks Intervals
 
-structure Prizes where
-  indices : Finset ℤ
-  nonempty : indices.Nonempty
-  site : ℤ → ℤ
-  reward : ℤ → ℝ
-
-def Experiment.A (e : Experiment) : Prizes := ⟨e.indices,e.nonempty,e.site,e.reward⟩
-
-def Experiment.B (e : Experiment) : Prizes :=
-  ⟨{e.right},Finset.singleton_nonempty _,id,fun _ => 0⟩
-
-def Experiment.Separated (e : Experiment) := ∀ i ∈ e.indices, e.site i < e.right
-
 namespace Prizes
-
-def free (J : Prizes) := pricedMax (flatLevel ∘ J.site) J.indices J.nonempty J.reward
 
 def arrive (J : Prizes) (y : ℤ) (ω : Slice) : WithBot ℝ :=
   J.indices.sup fun i => extended (J.site i) y ω + ↑(J.reward i)
@@ -51,9 +36,6 @@ theorem fits_eventually (J : Prizes) : ∀ᶠ c : ℕ in atTop, J.Fits c := by
   apply (eventually_all_finite J.indices.finite_toSet).mpr
   intro i _
   exact (eventually_ge_atTop _).and (tendsto_natCast_atTop_atTop.eventually (eventually_ge_atTop _))
-
-@[fun_prop] theorem measurable_free (J : Prizes) : Measurable J.free :=
-  pricedMax_measurable (fun _ => measurable_flatLevel _) J.nonempty _
 
 @[fun_prop] theorem measurable_arrive (J : Prizes) (y : ℤ) : Measurable (J.arrive y) := by
   have he : J.arrive y =
@@ -140,20 +122,21 @@ end Prizes
 
 namespace Experiment
 
-theorem Separated.ordered {e : Experiment} (h : e.Separated) : e.A.Ordered e.B := by
-  intro i hi j hj
-  have : j = e.right := Finset.mem_singleton.mp hj
-  exact this.symm ▸ h i hi
+variable {κ : RightList}
 
-@[simp] theorem free_A (e : Experiment) : e.A.free = e.left := rfl
+def Separated (e : Experiment κ) := e.A.Ordered e.B
 
-@[simp] theorem free_B (e : Experiment) : e.B.free = flatLevel e.right := by
-  funext ω
-  simp [B,Prizes.free,pricedMax]
+theorem Separated.ordered {e : Experiment κ} (h : e.Separated) : e.A.Ordered e.B := h
+
+theorem separated_iff (e : Experiment) :
+    e.Separated ↔ ∀ i ∈ e.indices, e.site i < e.right := by
+  simp [Separated,Prizes.Ordered,A,B,singletonRight]
+
+@[simp] theorem free_A (e : Experiment κ) : e.A.free = e.left := rfl
 
 @[simp] theorem arrive_B (e : Experiment) (y : ℤ) : e.B.arrive y = extended e.right y := by
   funext ω
-  simp [B,Prizes.arrive]
+  simp [B,Prizes.arrive,singletonRight]
 
 end Experiment
 

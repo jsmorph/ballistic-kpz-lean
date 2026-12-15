@@ -12,6 +12,8 @@ noncomputable section
 
 namespace Response
 
+variable {κ : RightList}
+
 open Marks Intervals
 
 namespace Prizes
@@ -60,18 +62,18 @@ end Prizes
 
 namespace Experiment
 
-def benchmark (e : Experiment) (b : ℝ) (p : Slices) :=
+def benchmark (e : Experiment κ) (b : ℝ) (p : Slices) :=
   max (e.A.free (join p)) (e.B.free (join p) + b)
 
-def freeGap (e : Experiment) (p : Slices) := e.A.free (join p) - e.B.free (join p)
+def freeGap (e : Experiment κ) (p : Slices) := e.A.free (join p) - e.B.free (join p)
 
 /-- Only the decrease in the continuation under a one-site shift at
 a reachable position is used from the bound R in (plc-near). -/
-def Gradient (e : Experiment) (p : Slices) (R : ℝ) : Prop :=
+def Gradient (e : Experiment κ) (p : Slices) (R : ℝ) : Prop :=
   0 ≤ R ∧ ∀ x, e.A.arrive x p.1 ≠ ⊥ ∨ e.B.arrive x p.1 ≠ ⊥ →
     flatLevel x p.2 - flatLevel (x-1) p.2 ≤ R
 
-variable {e : Experiment} {z x j : ℤ} {b R : ℝ} {p : Slices}
+variable {e : Experiment κ} {z x j : ℤ} {b R : ℝ} {p : Slices}
 
 theorem Gradient.offer_lower (hg : e.Gradient p R) (h : Marked p) (j : ℤ)
     {a : ℝ} (ha : (↑a : WithBot ℝ) ≤ (e.offer b x p.1).value) :
@@ -103,18 +105,18 @@ theorem Gradient.lower (hg : e.Gradient p R) (h : Marked p) (j : ℤ) (b : ℝ) 
   exact max_le (by rw [← hx.eq]; exact hg.offer_lower h j ha)
     (by linarith only [hy.eq,hg.offer_lower h j hb])
 
-theorem freeGap_measurable (e : Experiment) : Measurable e.freeGap :=
+theorem freeGap_measurable (e : Experiment κ) : Measurable e.freeGap :=
   (e.A.measurable_free.comp measurable_join).sub (e.B.measurable_free.comp measurable_join)
 
-theorem benchmark_measurable (e : Experiment) :
+theorem benchmark_measurable (e : Experiment κ) :
     Measurable (fun r : ℝ × Slices => e.benchmark r.1 r.2) :=
   (e.A.measurable_free.comp (measurable_join.comp measurable_snd)).sup
     ((e.B.measurable_free.comp (measurable_join.comp measurable_snd)).add measurable_fst)
 
-theorem benchmark_left (e : Experiment) (p : Slices) (b : ℝ) :
+theorem benchmark_left (e : Experiment κ) (p : Slices) (b : ℝ) :
     e.A.free (join p) ≤ e.benchmark b p := le_max_left _ _
 
-theorem benchmark_right (e : Experiment) (p : Slices) (b : ℝ) :
+theorem benchmark_right (e : Experiment κ) (p : Slices) (b : ℝ) :
     e.B.free (join p) + b ≤ e.benchmark b p := le_max_right _ _
 
 end Experiment

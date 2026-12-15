@@ -13,6 +13,8 @@ noncomputable section
 
 namespace Response
 
+variable {κ : RightList}
+
 open Marks Intervals
 
 namespace Experiment
@@ -20,32 +22,35 @@ namespace Experiment
 open PriceArea
 open scoped ENNReal
 
-def priceChange (e : Experiment) (N : ℝ≥0) (b : ℝ) :=
-  meanExcess (clocks N) (e.shifted - flatLevel e.right) b -
-  meanExcess (clocks N) (e.left - flatLevel e.right) b
+def priceChange (e : Experiment κ) (N : ℝ≥0) (b : ℝ) :=
+  meanExcess (clocks N) (e.shifted - e.B.free) b -
+  meanExcess (clocks N) (e.left - e.B.free) b
 
-variable {e : Experiment} {b : ℝ}
+variable {e : Experiment κ} {b : ℝ}
 
-theorem shifted_two (e : Experiment) (N : ℝ≥0) : MemLp e.shifted 2 (clocks N) :=
+theorem shifted_two (e : Experiment κ) (N : ℝ≥0) : MemLp e.shifted 2 (clocks N) :=
   memLp_pricedMax (fun i => flatLevel_two N (e.site i - 1)) e.nonempty e.reward
 
-theorem left_two (e : Experiment) (N : ℝ≥0) : MemLp e.left 2 (clocks N) :=
+theorem left_two (e : Experiment κ) (N : ℝ≥0) : MemLp e.left 2 (clocks N) :=
   memLp_pricedMax (fun i => flatLevel_two N (e.site i)) e.nonempty e.reward
 
-theorem shifted_mean (e : Experiment) (N : ℝ≥0) :
+theorem right_two (e : Experiment κ) (N : ℝ≥0) : MemLp e.B.free 2 (clocks N) :=
+  memLp_pricedMax (fun i => flatLevel_two N (e.B.site i)) e.B.nonempty e.B.reward
+
+theorem shifted_mean (e : Experiment κ) (N : ℝ≥0) :
     (∫ ω, e.shifted ω ∂clocks N) = ∫ ω, e.left ω ∂clocks N := by
   rw [← integral_preserving (relabel_clocks (Equiv.addRight 1) N) e.measurable_shifted]
   simp [shifted,left,pricedMax,flatLevel,seed_shift]
 
-theorem priceChange_integral (e : Experiment) (N : ℝ≥0) :
+theorem priceChange_integral (e : Experiment κ) (N : ℝ≥0) :
     Integrable (e.priceChange N) volume ∧
       (∫ b, e.priceChange N b) = e.response N := by
-  have h₁ := mean_area (e.measurable_shifted.sub (measurable_flatLevel e.right))
-    ((e.shifted_two N).sub (flatLevel_two N _))
-  have h₂ := mean_area (e.measurable_left.sub (measurable_flatLevel e.right))
-    ((e.left_two N).sub (flatLevel_two N _))
+  have h₁ := mean_area (e.measurable_shifted.sub e.B.measurable_free)
+    ((e.shifted_two N).sub (right_two e N))
+  have h₂ := mean_area (e.measurable_left.sub e.B.measurable_free)
+    ((e.left_two N).sub (right_two e N))
   refine ⟨h₁.1.sub h₂.1,?_⟩
-  rw [response,flatSecond,flatSecond]
+  rw [response]
   unfold priceChange
   rw [integral_sub h₁.1 h₂.1,h₁.2,h₂.2]
   simp only [Pi.sub_apply,sub_div]
@@ -55,10 +60,10 @@ theorem priceChange_eq (he : e.Separated) (N : ℝ≥0) (b : ℝ) :
   obtain ⟨c,hc⟩ := e.G_controlled b
   have h₁ := (e.shifted_two N).integrable (by norm_num)
   have h₂ := (e.left_two N).integrable (by norm_num)
-  have h₃ := (flatLevel_two N e.right).integrable (by norm_num)
-  have hg₁ := excess_integrable (e.measurable_shifted.sub (measurable_flatLevel e.right))
+  have h₃ := (e.right_two N).integrable (by norm_num)
+  have hg₁ := excess_integrable (e.measurable_shifted.sub e.B.measurable_free)
     (h₁.sub h₃) b
-  have hg₂ := excess_integrable (e.measurable_left.sub (measurable_flatLevel e.right))
+  have hg₂ := excess_integrable (e.measurable_left.sub e.B.measurable_free)
     (h₂.sub h₃) b
   unfold priceChange meanExcess
   rw [← integral_sub hg₁ hg₂,(hc.generator N).2,← integral_neg]

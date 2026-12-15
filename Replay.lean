@@ -43,7 +43,13 @@ private def targets : Array Name :=
     `KPZ.EnvelopeMarks.strong_tail, `KPZ.SharpMean.sharp_mean,
     `KPZ.Sharp.clip_frequent, `KPZ.EnvelopeMotion.proposition_19_2, `KPZ.EnvelopeMotion.lemmas_19_3_19_5,
     `KPZ.EnvelopeMarks.lemma_18_9, `KPZ.SelectedPaths.Abrupt.estimates, `KPZ.SelectedPaths.Estimates.clip,
-    `KPZ.ObservedPaths.Outside.observation, `KPZ.ObservedPaths.Outside.lemma_22_1]
+    `KPZ.ObservedPaths.Outside.observation, `KPZ.ObservedPaths.Outside.lemma_22_1,
+    `KPZ.FreeWindow.lemma_5_2, `KPZ.FreeWindow.length_ratio, `KPZ.FreeWindow.exists_records,
+    `KPZ.FreeWindow.lemma_5_3, `KPZ.FreeWindow.measurable_bad, `KPZ.SelectedPaths.Arms.indexed,
+    `KPZ.SelectedPaths.Arms.independent_columns, `KPZ.Response.Experiment.merger_sum,
+    `KPZ.Response.Truncation.integrated,
+    `KPZ.Offers.one_cut, `KPZ.Offers.theorem_23_1,
+    `KPZ.Response.Experiment.response_sum, `KPZ.Response.Truncation.integrated_supported]
 
 private def dependencies (env : Kernel.Environment) : IO (Std.HashMap Name ConstantInfo) := do
   let mut todo := targets

@@ -12,6 +12,8 @@ noncomputable section
 
 namespace Response
 
+variable {κ : RightList}
+
 open Marks
 
 namespace Experiment
@@ -19,12 +21,12 @@ namespace Experiment
 open Intervals
 
 /-- A feasible seam and the two deficits in (plc-near). -/
-def Near (e : Experiment) (z : ℤ) (p : Slices) (r : ℝ) : Prop :=
+def Near (e : Experiment κ) (z : ℤ) (p : Slices) (r : ℝ) : Prop :=
   (∃ b, e.Seam z b p.1) ∧
     e.A.free (join p) - e.A.prefixScore z p - flatLevel z p.2 ≤ r ∧
     e.B.free (join p) - e.B.prefixScore (z+1) p - flatLevel (z+1) p.2 ≤ r
 
-variable {e : Experiment} {z j x y : ℤ} {b R : ℝ} {p : Slices}
+variable {e : Experiment κ} {z j x y : ℤ} {b R : ℝ} {p : Slices}
 
 theorem P_pair (p : Slices) (z : ℤ) (hx : z-2 ≤ x ∧ x ≤ z+2)
     (hy : z-2 ≤ y ∧ y ≤ z+2) :
@@ -32,7 +34,7 @@ theorem P_pair (p : Slices) (z : ℤ) (hx : z-2 ≤ x ∧ x ≤ z+2)
   linarith only [P_le p z hx,P_le p z hy,le_abs_self (flatLevel x p.2 - flatLevel z p.2),
     neg_le_abs (flatLevel y p.2 - flatLevel z p.2)]
 
-theorem extra_upper (e : Experiment) (p : Slices) (z : ℤ) (b : ℝ)
+theorem extra_upper (e : Experiment κ) (p : Slices) (z : ℤ) (b : ℝ)
     (hy : y = z ∨ y = z+1) :
     e.extra z y b p ≤ e.A.prefixScore z p + flatLevel z p.2 + 2*P z p ∧
       e.extra z y b p ≤ e.B.prefixScore (z+1) p + b + flatLevel (z+1) p.2 + 2*P z p := by

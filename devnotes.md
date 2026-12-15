@@ -120,7 +120,9 @@ For any tests on independent time intervals that persist under extension, split 
 
 For strips with prescribed start and end times, the proof uses at most `s` translated trials of length `n ≤ C s³` on a grid of independent intervals of duration between one half and one.  The initial paths to those strips cost at most `η j s` at trial `j`, except on a set of probability at most `6/s⁶`.  For any bound `D` on the time at which the last trial ends, let `f` be the nonnegative difference between the limiting tilted rate times the duration and the tilted mean.  A record maximum of `f(H) + δ H/(D+1)` occurs at some `H ≥ D`.  Then `f(H−k) ≤ f(H)+δ` for every `k ≤ D`.  On each first-success event, independent continuation to this common horizon bounds the expected gain.  A success probability bounded away from zero contradicts that bound as `s` increases.
 
-The first rare length lies below `s³` by time compression and above every fixed multiple of `s` for large scales.  At a record scale, each finer mesh interval has enough disjoint crossing trials to give a summable bound on the probability of missing any connection.  The extension argument uses at most 16 connections per level.  Summing their costs bounds the change in defect when moving both ends of a path to the coarser mesh.  The grid estimates in [§5](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/kpz.tex#L625-L966) suffice for Theorem 5.1.  The draft states the two strip lemmas for real times.
+The first rare length lies below `s³` by time compression and above every fixed multiple of `s` for large scales.  At a record scale, each finer mesh interval has enough disjoint crossing trials to give a summable bound on the probability of missing any connection.  The extension argument uses at most 16 connections per level.  Summing their costs bounds the change in defect when moving both ends of a path to the coarser mesh.  The grid estimates in [§5](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/kpz.tex#L625-L966) suffice for Theorem 5.1.
+
+For [Lemma 5.2](KPZ/FreeWindow/Translated.lean), rounding the terminal time up costs at most one unit of time.  Enlarging the strip by three sites covers the partial time cell and the translation to an integer center.  This gives the bound for all real durations $0<t\le Cs^3$.  For [Lemma 5.3](KPZ/FreeWindow/Theorem.lean), the record lengths refer to the [continuous path event](KPZ/FreeWindow/Trajectory.lean).  Its probability is at most the grid probability at twice the width.  Shifting the dyadic index up by one gives the [bounds on finer scales](KPZ/FreeWindow/Records.lean) for the mesh proof.  The [lower bound on the lengths](KPZ/FreeWindow/Length.lean) uses a fixed number of pieces of length $\lfloor s/2\rfloor$ and a final wait.  To check [measurability for arbitrary endpoints](KPZ/FreeWindow/Cuts.lean), include the upper time limit and the countable set of times when either strip boundary hits an integer.  At every other possible terminal time, right continuity and the strict defect inequality permit extension to a rational time.
 
 For the witness count, divide each unit interval into `d` equal parts.  In a fixed box `B` up to integer time `n`, the probability of two or more rings in any one part is at most `n |B|²/d` after summing over all the parts.  On the complement, the cuts in the proof separate the witnesses.  Filling unused parts with empty histories rounds each test to a block of whole units.  The proof sends `d` to infinity before enlarging the box.
 
@@ -320,7 +322,9 @@ For a positive mean truncated cost, the variance estimate along each row makes a
 
 For a sequence from failure of improvement, `Sharp.Rigid.clip` bounds the truncated mean by any positive ζ when the ratio of the lower to upper cutoff magnitudes is sufficiently large.  The proof `Sharp.Rigid.menu` selects the cutoffs so that all primary paths have small upper-tail charges.  The proof `Sharp.Output.Route.mean_le` cancels the boundary corrections for a road assembled from groups of variable length.  `Sharp.Choice.improves` combines these estimates under the path assumptions in `Sharp.Choice.Available`.
 
-The [selected-path estimates](KPZ/SelectedPaths/Rules.lean) use the attainable speed bound and a nonnegative integrable upper bound on the defect.  Under the [penalty assumptions of §14](KPZ/SelectedPaths/Assumptions.lean), one subsequence works for every fixed radius and tolerance.  At a [finite set of dyadic cutoffs](KPZ/SelectedPaths/Levels.lean), the upper and lower truncations of `Sharp.mean` have the same magnitude.  The proof applies to compatible frames with bounded ratio of the cost scales.  The draft also uses independent wall phases and signed corrections to row centers.
+The [selected-path estimates](KPZ/SelectedPaths/Rules.lean) use the attainable speed bound and a nonnegative integrable upper bound on the defect.  Under the [penalty assumptions of §14](KPZ/SelectedPaths/Assumptions.lean), one subsequence works for every fixed radius and tolerance.  At a [finite set of dyadic cutoffs](KPZ/SelectedPaths/Levels.lean), the upper and lower truncations of `Sharp.mean` have the same magnitude.  The proof applies to compatible frames with bounded ratio of the cost scales.
+
+The [signed costs](KPZ/SelectedPaths/Arms/Costs.lean) include corrections from both row centers.  With a uniform phase in each column, the [crossings](KPZ/SelectedPaths/Arms/Distribution.lean) have a common law.  [Columns separated by at least 2,000](KPZ/SelectedPaths/Arms/Columns.lean) are independent as arrays of rows.  [Lemma 14.2](KPZ/SelectedPaths/Arms/Indexed.lean) supplies a single deterministic cutoff for all indices and for any finite family of auxiliary variables with a given bound on the sum of first absolute moments.
 
 The independent completions in `Sharp.Packing` keep the original bits on two disjoint strips.  The auxiliary rules have the same mean as the original road.  `Sharp.Transit.gap_step` bounds the change of endpoint corrections across one slot independently of the mesh.  [The replacement construction](KPZ/Sharp/Transit/Available.lean) uses these bounds to supply both paths.  The pricing argument gives the factor 1/4 on one mesh for all sufficiently large penalties.
 
@@ -527,6 +531,8 @@ For [Lemma 22.1](KPZ/ObservedPaths/Outside.lean), the exterior data specify a ta
 
 For §23 the exposure estimate applies successively to a chosen itinerary.  With upper and lower growth of β and the local passage estimate, `Response.Exposure.Fresh.avoidance` gives the bound exp(E − c|S|) on avoidance through a set S of panels at total error E.  Under lower growth and the local estimate, `Response.Usable.usable_panels` supplies at least half the panels with bounded saving and displacement on near-optimal paths, except on an event of probability at most exp(−n).  For a family S of local tests of overlap at most D, `Response.Ramp.estimate` bounds the chance of frequent opportunities by 4√(|S|D)/(pn), where p bounds the success probabilities from below.
 
+[Theorem 23.1](KPZ/Offers/Theorem.lean) bounds the probability of a small interval for the maximum over a list of offers.  The list can have polynomial size.  The [diameter bound](KPZ/Offers/Times.lean) compares contenders at every time, including comparisons from before to after a ring.  Combining two separated lists after translating the rewards of one list yields the [bound for the difference of the maxima](KPZ/Offers/Separate.lean).
+
 In `Response.Ramp.separated_paths`, the two near maximizers stay in disjoint spatial intervals throughout a block.  Deleting one interval gives a test for increasing the optimal score.  [Local forcing](KPZ/Response/LocalForcing.lean) gives the positive chance of a gain in §19 for a fixed number of cells.  The proof of `Response.Force.separation` now requires angular contraction, growth of β, and the local passage bound at speed 0.99.  The bound on the chance of a loss in §19 remains open.
 
 [The diameter estimate](KPZ/Response/Diameter.lean) concerns the eligible sites at one cut in the middle third of an interval of length N.  Under the two scale estimates, the centered tail, and superlinear loss, a pair of near maximizers has separation at most C N^(−σ) W(N) at the cut except on an event of probability C N^(−σ).  The admissible cost error is β(N^(1−κ)) with 0 < κ < 1/2.
@@ -553,7 +559,7 @@ The [sum over half-integer prices](KPZ/Delay/Midpoint.lean) integrates the respo
 
 ## Poisson insertion
 
-For the [clock calculation in §26](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/kpz.tex#L8995-L9110), a marked ring separates a history into two parts.  The sum over all such marks gives a measure of mass t on pairs of histories.  The finite-word probabilities and integration in the splitting time identify this measure with the integral of the two independent clock laws.  A pathwise sum of changes at successive rings telescopes.  A uniform linear bound on path depth with a random intercept of all finite moments justifies summation over the lattice in `Response.Marks.Controlled.generator`.  For a priced list on the left and a singleton on the right, planarity orders the rightmost optimal sites.  Coincidence first occurs when a ring merges optimizers at adjacent sites.  The integral of the two possible merger indicators over time, ring location, and the independent histories equals the final coincidence probability in `Response.Experiment.merger_sum`.  For the second observable, integrating over the price gives half the change in the second moment of the difference of heights when the list moves one site to the left.  The identity `Response.Experiment.response_sum` represents this quantity as the integral of a nonnegative local term X.  The bound X ≤ 16P² uses P equal to two plus the largest absolute difference of the future flat heights from the height at the marked site within distance two.  Comparing the integrals for the two observables remains open.
+For the [clock calculation in §26](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/kpz.tex#L8995-L9110), a marked ring separates a history into two parts.  The sum over all such marks gives a measure of mass t on pairs of histories.  The finite-word probabilities and integration in the splitting time identify this measure with the integral of the two independent clock laws.  A pathwise sum of changes at successive rings telescopes.  A uniform linear bound on path depth with a random intercept of all finite moments justifies summation over the lattice in `Response.Marks.Controlled.generator`.  For [two ordered lists with arbitrary rewards](KPZ/Response/Experiment.lean), planarity orders the rightmost optimal sites.  Coincidence first occurs when a ring merges optimizers at adjacent sites.  The integral of the two possible merger indicators over time, ring location, and the independent histories equals the final coincidence probability in `Response.Experiment.merger_sum`.  For the second observable, integrating over the price gives half the change in the second moment of the difference of heights when the left list moves one site to the left.  The identity `Response.Experiment.response_sum` represents this quantity as the integral of a nonnegative local term X.  The bound X ≤ 16P² uses P equal to two plus the largest absolute difference of the future flat heights from the height at the marked site within distance two.  The [integrated truncation estimate](KPZ/Response/IntegratedError.lean) allows arbitrary lists supported in $[-n^2,n^2]$ through time $n^2$.  The later exchange argument uses the singleton case on the right.
 
 For positive combined weight, one-sided control R of the gradient at reachable sites gives the two near-optimality bounds with error R+2P.  The prefixes of maximizers stay strictly ordered at every intermediate cut.  Truncating X at level L leaves X unchanged when R+2P ≤ L.  The sum of the truncated weight and the merger indicator is at most 6L² for L ≥ 1.
 
@@ -983,9 +989,9 @@ After the focused build, `lake build` completed 25,476 jobs.  The [audit](Audit.
 
 `lake env leanchecker --fresh KPZ.ClockPath.General` replayed the clock model and its imports in 24 minutes 33 seconds on one core.  The default kernel also accepted a LeanExport file with proofs of clock existence and the flat law stated in Mathlib terms, six project theorems including Theorem 1.1, and their dependencies.  I checked that the file contained all eight proof terms and exactly the three permitted axioms.
 
-### Independent checks of the exported proofs
+### Exports at `4585fdc`
 
-I split the 116 [replay targets](Replay.lean#L6-L46) at `4585fdc` into two groups to compare the first 114 proofs with the preceding revision.  The first file matched the export from [1bd8772](https://github.com/jsmorph/ballistic-kpz-lean/commit/1bd877236f2acd0fdd62c8635266cd92a97201ca) byte for byte.  The second contains the two [observation results in §22](KPZ/ObservedPaths/Outside.lean).  The two files share dependencies, so their declaration counts overlap.
+I split the 116 [replay targets](https://github.com/jsmorph/ballistic-kpz-lean/blob/4585fdc3afbc2dea30367ba32f85220b0119723f/Replay.lean#L6-L46) at `4585fdc` into two groups to compare the first 114 proofs with the preceding revision.  The first file matched the export from [1bd8772](https://github.com/jsmorph/ballistic-kpz-lean/commit/1bd877236f2acd0fdd62c8635266cd92a97201ca) byte for byte.  The second contains the two [observation results in §22](KPZ/ObservedPaths/Outside.lean).  The two files share dependencies, so their declaration counts overlap.
 
 | Targets | SHA-256 of the LeanExport file |
 | --- | --- |
@@ -994,39 +1000,48 @@ I split the 116 [replay targets](Replay.lean#L6-L46) at `4585fdc` into two group
 
 I checked that each exported theorem has a proof term.  Lean’s default kernel accepted both files.  Nanoda 0.4.17 checked 46,113 declarations in the §22 file without errors and printed the three permitted axioms.
 
-These Bash commands reproduce the two exports after `lake build` at `4585fdc`.
+## Verification of the combined proof
+
+I checked the [proofs of §§5, 14, 23, and 26](https://github.com/jsmorph/ballistic-kpz-lean/tree/de6f8ef584908ad0b9645ba54c7619dfa32c3293) with the [separate statement and proof](https://github.com/jsmorph/ballistic-kpz-lean/tree/94fa24f5fce1753965addbfe7dbf992e064d71a4/verification).  The incremental build in a separate checkout passed 25,624 jobs.  The [axiom audit](Audit.lean) checked 40,089 declarations in 2,922 KPZ modules and produced 1,539 explicit reports.  [Kernel replay](Replay.lean) checked 119,287 declarations for 129 results in 4 minutes 23 seconds, including Theorems 1.1 and 40.1 and Corollary 40.2.
+
+The proof of Theorem 1.1 uses the [two-list comparison](KPZ/Response/Prizes.lean#L127-L133) with a single site on the right.  Following constants in types and values from `KPZ.theorem_1_1` gives 107,201 declarations in 4,771 modules.  Of these, 26,732 declarations come from 2,270 KPZ modules.  The [counts for imported libraries](SOURCES.md#adapted-and-imported-lean-code) agree with the earlier proof.
+
+`leanchecker --fresh` replayed `KPZ`, `ProveStatement`, and their imports in an empty environment.  The check took 26 minutes 8 seconds.
+
+### Independent checks of the exported proofs
+
+The [129 replay targets](Replay.lean#L6-L52) and [two verification theorems](verification/ProveStatement.lean) share a single LeanExport file.  I checked that all 131 proofs occur in the file and that its only axioms are `propext`, `Classical.choice`, and `Quot.sound`.  Lean’s default kernel accepted the export in 11 minutes 5 seconds.  [Nanoda 0.4.17](SOURCES.md#compiler-and-libraries) checked 120,754 declarations in 1 hour 25 minutes 34 seconds on nine cores, printed the same three axioms, and reported no errors.
+
+The 1,598,576,386-byte export has SHA-256 digest `2d5398b0c3d5c037f53d6cd59f05828beac1e8bf7805d6164d1c77c63e3d9e25`.  I stopped the unfinished Nanoda runs on earlier revisions after locating all their targets in the combined export.  I moved the combined check from two cores to nine.  I compared the SHA-256 digests of the export and of the Nanoda executable across the two hosts.  Both matched.
+
+These Bash commands use the [full build and separate verification](README.md#build).
 
 ```bash
 set -e
 lake env lean --run Replay.lean > .lake/replay.log
 sed -n 's/^Replayed //p' .lake/replay.log > .lake/targets
 mapfile -t results < .lake/targets
-test "${#results[@]}" -eq 116
-lake env leanexport KPZ -- "${results[@]:0:114}" > .lake/first.ndjson
-lake env leanexport KPZ -- "${results[@]:114}" > .lake/last.ndjson
-sha256sum .lake/first.ndjson .lake/last.ndjson
-```
+test "${#results[@]}" -eq 129
+export LEAN_PATH="$PWD/.lake"
+printf 'import KPZ\nimport ProveStatement\n' > .lake/BranchCheck.lean
+lake env lean --root=.lake -o .lake/BranchCheck.olean .lake/BranchCheck.lean
+lake env leanchecker --fresh -v BranchCheck
+lake env leanexport BranchCheck -- "${results[@]}" \
+  StatementCheck.clocks_exist StatementCheck.flat_deposition > .lake/branch.ndjson
+sha256sum .lake/branch.ndjson
+lake env leanchecker --from-export .lake/branch.ndjson
 
-The [Nanoda settings](SOURCES.md#compiler-and-libraries) reject any additional axiom.  I used three threads for the first file and two for the second.
-
-```bash
-set -e
-for group in first last; do
-  threads=3
-  if [ "$group" = last ]; then threads=2; fi
-  cat > ".lake/$group.json" <<EOF
+cat > .lake/check.json <<'EOF'
 {
-  "export_file_path": ".lake/$group.ndjson",
+  "export_file_path": ".lake/branch.ndjson",
   "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
   "unpermitted_axiom_hard_error": true,
   "nat_extension": true, "string_extension": true,
   "print_success_message": true, "print_axioms": true, "pp_to_stdout": true,
-  "num_threads": $threads
+  "num_threads": 9
 }
 EOF
-  lake env leanchecker --from-export ".lake/$group.ndjson"
-  lake env nanoda_bin ".lake/$group.json"
-done
+lake env nanoda_bin .lake/check.json
 ```
 
 ## Kernel replay

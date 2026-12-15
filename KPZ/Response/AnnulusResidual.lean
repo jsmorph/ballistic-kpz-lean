@@ -33,13 +33,13 @@ theorem visible (hn : 8 ≤ (n:ℝ)) (he : e.Admissible ⌊(n:ℝ)^2⌋₊ gap) 
   have h₀ : p.1 ∉ longStart n x := fun h' => h (.inl h')
   have hi : x ∈ sites n := by
     by_contra hi
-    obtain ⟨hx',hy⟩ := absent hn he hi h₀
+    obtain ⟨hx',hy⟩ := absent hn he.supported hi h₀
     simp [Experiment.combined,hx',hy] at hx
   have hs : p.2 ∉ badSlope n D := fun h' => h (.inr ⟨hi,h'⟩)
-  obtain ⟨hg,hh⟩ := good_gradient hn he hi hD h₀ hs
+  obtain ⟨hg,hh⟩ := good_gradient hn he.supported hi hD h₀ hs
   obtain ⟨ht,hl,hr⟩ := Experiment.near hg hp hx
   refine ⟨hi,⟨ht,hl.trans (by linarith),hr.trans (by linarith)⟩,?_⟩
-  have hu := Experiment.discarded_zero hn he hp hD hL h
+  have hu := Experiment.discarded_zero hn he.supported hp hD hL h
   have heq : e.combined x p = e.clipped n L x p := by
     unfold Experiment.combined Experiment.clipped
     unfold Experiment.discarded at hu
@@ -163,7 +163,7 @@ theorem leftover_mass (hb : 1 < b) (hm : 0 < m) (hg : Scales g r m A L)
     apply ENNReal.toReal_mono (measure_ne_top _ _) (measure_mono_ae _)
     filter_upwards [hl.quasiMeasurePreserving.ae (marked_at N a)] with y hp h
     by_contra h'
-    have hh := Experiment.discarded_zero hn he hp hD hL (z := x) h'
+    have hh := Experiment.discarded_zero hn he.supported hp hD hL (z := x) h'
     have heq : e.combined x (split N a y) = e.clipped n L x (split N a y) := by
       unfold Experiment.combined Experiment.clipped
       unfold Experiment.discarded at hh

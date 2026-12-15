@@ -12,17 +12,19 @@ noncomputable section
 
 namespace Response
 
+variable {κ : RightList}
+
 open Marks
 
 namespace Experiment
 
-variable {e : Experiment} {z j y : ℤ} {b : ℝ} {p : Slices}
+variable {e : Experiment κ} {z j y : ℤ} {b : ℝ} {p : Slices}
 
 def P (z : ℤ) (p : Slices) :=
   2 + (window z 2).sup' (show (window z 2).Nonempty from ⟨z,by simp⟩)
     (fun w => |flatLevel w p.2 - flatLevel z p.2|)
 
-def X (e : Experiment) (z : ℤ) (p : Slices) := ∫ b, e.density z b p
+def X (e : Experiment κ) (z : ℤ) (p : Slices) := ∫ b, e.density z b p
 
 theorem P_le (p : Slices) (z : ℤ) {w : ℤ} (hw : z-2 ≤ w ∧ w ≤ z+2) :
     |flatLevel w p.2 - flatLevel z p.2| + 2 ≤ P z p := by
@@ -75,14 +77,14 @@ theorem Seam.extra_bound (hs : e.Seam z b p.1) (h : Marked p)
   rw [← max_sub_min_eq_abs]
   linarith [hs.neighbor_lower h hjy,le_abs_self (flatLevel w p.2 - flatLevel z p.2)]
 
-def band (e : Experiment) (z : ℤ) (p : Slices) : Set ℝ :=
+def band (e : Experiment κ) (z : ℤ) (p : Slices) : Set ℝ :=
   let d := e.u z p.1 - e.v z 0 p.1
   Set.Icc (d - 2*P z p) (d + 2*P z p)
 
-theorem band_measurable (e : Experiment) (z : ℤ) (p : Slices) :
+theorem band_measurable (e : Experiment κ) (z : ℤ) (p : Slices) :
     MeasurableSet (e.band z p) := measurableSet_Icc
 
-theorem xTerm_bound (e : Experiment) (h : Marked p) (b : ℝ)
+theorem xTerm_bound (e : Experiment κ) (h : Marked p) (b : ℝ)
     (hjy : j = z ∧ y = z+1 ∨ j = z+1 ∧ y = z) :
     e.xTerm z j y b p ≤ (e.band z p).indicator (fun _ => 2*P z p) b := by
   have hp := P_pos z p
@@ -103,7 +105,7 @@ theorem xTerm_bound (e : Experiment) (h : Marked p) (b : ℝ)
       constructor <;> linarith
   next => exact Set.indicator_nonneg (fun _ _ => by positivity) _
 
-theorem density_bound (e : Experiment) (h : Marked p) (z : ℤ) (b : ℝ) :
+theorem density_bound (e : Experiment κ) (h : Marked p) (z : ℤ) (b : ℝ) :
     e.density z b p ≤ (e.band z p).indicator (fun _ => 4*P z p) b := by
   apply (add_le_add (e.xTerm_bound h b (Or.inl ⟨rfl,rfl⟩)) (e.xTerm_bound h b
     (Or.inr ⟨rfl,rfl⟩))).trans
@@ -112,14 +114,14 @@ theorem density_bound (e : Experiment) (h : Marked p) (z : ℤ) (b : ℝ) :
     linarith
   · simp [hb]
 
-theorem X_measurable (e : Experiment) (z : ℤ) : Measurable (e.X z) :=
+theorem X_measurable (e : Experiment κ) (z : ℤ) : Measurable (e.X z) :=
   (StronglyMeasurable.integral_prod_left (μ := volume) (f := e.density z)
     (e.density_measurable z).stronglyMeasurable).measurable
 
-theorem X_nonneg (e : Experiment) (z : ℤ) (p : Slices) : 0 ≤ e.X z p :=
+theorem X_nonneg (e : Experiment κ) (z : ℤ) (p : Slices) : 0 ≤ e.X z p :=
   integral_nonneg (fun _ => e.density_nonneg _ _ _)
 
-theorem density_integrable (e : Experiment) (h : Marked p) (z : ℤ) :
+theorem density_integrable (e : Experiment κ) (h : Marked p) (z : ℤ) :
     Integrable (fun b => e.density z b p) volume := by
   have hi : Integrable ((e.band z p).indicator (fun _ => 4*P z p)) volume :=
     (integrable_indicator_iff (e.band_measurable z p)).mpr (integrableOn_const (isCompact_Icc.measure_lt_top.ne))
@@ -130,7 +132,7 @@ theorem density_integrable (e : Experiment) (h : Marked p) (z : ℤ) :
   rw [Real.norm_of_nonneg (e.density_nonneg z b p)]
   exact e.density_bound h _ _
 
-theorem X_bound (e : Experiment) (h : Marked p) (z : ℤ) : e.X z p ≤ 16 * (P z p)^2 := by
+theorem X_bound (e : Experiment κ) (h : Marked p) (z : ℤ) : e.X z p ≤ 16 * (P z p)^2 := by
   have hi : Integrable ((e.band z p).indicator (fun _ => 4*P z p)) volume :=
     (integrable_indicator_iff (e.band_measurable z p)).mpr (integrableOn_const (isCompact_Icc.measure_lt_top.ne))
   apply (integral_mono (e.density_integrable h z) hi (e.density_bound h z)).trans

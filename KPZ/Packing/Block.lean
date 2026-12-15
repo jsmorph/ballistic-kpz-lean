@@ -87,7 +87,7 @@ theorem connector_estimate (hb : |b| < 1) (hK : 0 ≤ K) (hp : p < 1)
       have hs : (1:ℝ) ≤ (↑(j^2*w:ℕ):ℝ) := by exact_mod_cast hw.trans ha
       have hu : (l:ℝ) ≤ 2*(↑(D*(j^2*w):ℕ):ℝ) := by unfold d at hm; exact_mod_cast hm
       linarith [mul_nonneg hK (Nat.cast_nonneg w)]
-    filter_upwards [hd.estimate l (h.mesh_cutoff hl) L j h.first.1 h.cubic hjk c] with B hB
+    filter_upwards [hd.estimate l (h.mesh_cutoff hl) L j h.positive h.cubic hjk c] with B hB
     apply le_trans _ (hB.trans (div_le_div_of_nonneg_right
       (show (101:ℝ)^2 ≤ errorFactor by norm_num [errorFactor]) (by positivity)))
     apply measureReal_mono _ (measure_ne_top _ _)
@@ -110,7 +110,7 @@ theorem connector_estimate (hb : |b| < 1) (hK : 0 ≤ K) (hp : p < 1)
       (by change m ≤ l; unfold m; omega)
     rw [he]
     exact long_estimate hb hK hw hj (h.width_scale hl) h.linear (had.trans (by omega))
-      h₃ hR h₄ hp hj' (hd.estimate d h₁ L j h.first.1 h.cubic hjk) c
+      h₃ hR h₄ hp hj' (hd.estimate d h₁ L j h.positive h.cubic hjk) c
 
 end
 end KPZ.Packing

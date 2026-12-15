@@ -50,25 +50,28 @@ theorem compressed_prob (hs : 0 ≤ s) {u : ℝ≥0} (hu : u ≤ 1)
   exact measureReal_mono (fun ω h =>
     compress_test hs (NNReal.coe_le_coe.mpr hu) ht hg (slices_length ω B) h)
 
-theorem chance_sq {s : ℕ} (hs : 1 ≤ s) (hn : s^3 ≤ n)
+theorem chance_sq {s a : ℕ} (hs : 1 ≤ s) (ha : 1 ≤ a) (hn : s^3 ≤ n)
     {u : ℝ≥0} (hu : 1/2 ≤ (u : ℝ)) (hu' : u ≤ 1)
-    (ht : (u : ℝ) = 1 - γ*s/n) (hg : K+16*|m|+1 ≤ γ*(profile b - m*b)) :
-    crossingChance b K s n ^ 2 ≤ exp (34*γ^2) *
-      stripProb u n 0 (b*u) ((8+|b| * γ)*s)
-        (fastSet 0 (b*u) ((8+|b| * γ)*s) (-m) ((profile b - m*b) * (n*u : ℝ) + 1*s) n) := by
+    (ht : (u : ℝ) = 1 - γ*a*s/n) (hg : K+16*|m|+1 ≤ γ*(profile b - m*b)) :
+    crossingChance b K (a*s) n ^ 2 ≤ exp (2*(17*a)*(γ*a)^2) *
+      stripProb u n 0 (b*u) ((8+|b| * γ)*(a*s))
+        (fastSet 0 (b*u) ((8+|b| * γ)*(a*s)) (-m)
+          ((profile b - m*b) * (n*u : ℝ) + 1*(a*s)) n) := by
   have hs' : 1 ≤ (s : ℝ) := by exact_mod_cast hs
+  have ha' : 1 ≤ (a : ℝ) := by exact_mod_cast ha
   have hn' : (s : ℝ)^3 ≤ n := by exact_mod_cast hn
   have hnpos : 0 < (n : ℝ) := lt_of_lt_of_le (by positivity) hn'
-  have htime : (n : ℝ)*(1-u) = γ*s := by rw [ht,sub_sub_cancel,mul_div_cancel₀ _ hnpos.ne']
+  have htime : (n : ℝ)*(1-u) = γ*(a*s) := by
+    rw [ht,sub_sub_cancel,mul_div_cancel₀ _ hnpos.ne',mul_assoc]
   refine le_trans ?_ (mul_le_mul_of_nonneg_left
-    (compressed_prob (Nat.cast_nonneg s) hu' htime hg) (exp_pos _).le)
-  let D : Fin n → Box := bands 0 b (8*s)
-  have hD : ∀ i, ((D i).card : ℝ) ≤ 17*s := by
+    (compressed_prob (by positivity) hu' htime hg) (exp_pos _).le)
+  let D : Fin n → Box := bands 0 b (8*(a*s))
+  have hD : ∀ i, ((D i).card : ℝ) ≤ 17*a*s := by
     intro i
-    exact (card_band _ (by positivity)).trans (by linarith)
-  rw [crossingChance,stripProb_eq,stripProb_eq,show (34 : ℝ) = 2*17 by norm_num]
-  exact cubic_comparison (by positivity) hn' (by norm_num) hD hu ht _
-
+    exact (card_band _ (by positivity)).trans
+      (by linarith [one_le_mul_of_one_le_of_one_le ha' hs'])
+  rw [crossingChance,Nat.cast_mul,stripProb_eq,stripProb_eq]
+  exact cubic_comparison (by positivity) hn' (by positivity) hD hu ht _
 
 theorem cubic_compression (γ : ℝ) (hγ : 0 ≤ γ) :
     ∀ᶠ s : ℕ in atTop, ∃ u : ℝ≥0, 1/2 ≤ (u : ℝ) ∧ u ≤ 1 ∧
@@ -86,20 +89,26 @@ theorem cubic_compression (γ : ℝ) (hγ : 0 ≤ γ) :
   have hu'' : u ≤ 1 := sub_le_self _ (by positivity)
   exact ⟨⟨u,by linarith⟩,hu',hu'',rfl⟩
 
-theorem cubic_rare (hb : |b| < 1) (hm : m ∈ Set.Icc (slopePlus b) (slopeMinus b))
+theorem cubic_rare {a : ℕ} (ha : 1 ≤ a) (hb : |b| < 1) (hm : m ∈ Set.Icc (slopePlus b) (slopeMinus b))
     (hf : FastStrip b m) (hK : 0 ≤ K) {p : ℝ} (hp : 0 < p) :
-    ∀ᶠ s : ℕ in atTop, crossingChance b K s (s^3) < p := by
+    ∀ᶠ s : ℕ in atTop, crossingChance b K (a*s) (s^3) < p := by
   have hrate := speed_pos.trans_le (support_rate hb hm)
   let γ := (K+16*|m|+1)/(profile b - m*b)
   have hγ : 0 < γ := by unfold γ; positivity
   have hg : K+16*|m|+1 ≤ γ*(profile b - m*b) :=
     (div_mul_cancel₀ _ hrate.ne').symm.le
-  have ht := hf (8+|b| * γ) 1 1 (p^2/exp (34*γ^2)) (by positivity)
+  have ht := hf (8+|b| * γ) 1 1 (p^2/exp (2*(17*a)*(γ*a)^2)) (by positivity)
     zero_lt_one zero_lt_one (by positivity)
-  filter_upwards [ht,cubic_compression γ hγ.le,eventually_ge_atTop 1] with s hs hc hl
+  have ht' : Tendsto (fun s : ℕ => a*s) atTop atTop :=
+    tendsto_atTop_mono (fun s => Nat.le_mul_of_pos_left s ha) tendsto_id
+  filter_upwards [ht'.eventually ht,cubic_compression (γ*a) (by positivity),
+    eventually_ge_atTop 1] with s hs hc hl
   obtain ⟨u,hu,hu',he⟩ := hc
-  have hp' := hs (s^3) (Nat.one_le_pow _ s hl) (by simp) u hu hu'
-  have h := (chance_sq hl le_rfl hu hu' he hg).trans_lt
+  have hx : s^3 ≤ (a*s)^3 := Nat.pow_le_pow_left (Nat.le_mul_of_pos_left _ ha) _
+  have hp' := hs (s^3) (Nat.one_le_pow _ s hl) (by
+    rw [one_mul]; exact_mod_cast hx) u hu hu'
+  simp only [Nat.cast_mul] at hp'
+  have h := (chance_sq hl ha le_rfl hu hu' he hg).trans_lt
     ((lt_div_iff₀' (exp_pos _)).mp hp')
   exact lt_of_not_ge fun hn => h.not_ge (pow_le_pow_left₀ hp.le hn _)
 

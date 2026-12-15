@@ -14,9 +14,9 @@ The [build instructions](#build) cover Theorem 1.1 with the Poisson clock model,
 
 A [separate statement of Theorem 1.1](verification/StatementCheck.lean) imports only Mathlib.  [Its proof](verification/ProveStatement.lean) establishes existence of the clocks and derives the limit laws for every family of independent rate-one Poisson clocks.
 
-Lean 4.36.0 with Mathlib v4.36.0 built the project in a [clean checkout of 4585fdc](https://github.com/jsmorph/ballistic-kpz-lean/tree/4585fdc3afbc2dea30367ba32f85220b0119723f).  `leanchecker --fresh` rechecked the [clock model](KPZ/ClockPath/General.lean) and its imports.  The [axiom audit](Audit.lean) found only `propext`, `Classical.choice`, and `Quot.sound`.  [Kernel replay](Replay.lean) checked 118,563 declarations for 116 results, including Theorems 1.1 and 40.1.  [Theorem 1.1 alone](devnotes.md#clean-checkout-of-theorem-11) required 107,191 declarations.
+Lean 4.36.0 and Mathlib v4.36.0 passed the [clean build](devnotes.md#clean-checkout-of-theorem-11) and the [build with the additional lemmas](devnotes.md#verification-of-the-combined-proof).  The [axiom audit](Audit.lean) found only `propext`, `Classical.choice`, and `Quot.sound`.  [Kernel replay](Replay.lean) checked 119,287 declarations for 129 results, including Theorems 1.1 and 40.1.  Theorem 1.1 alone uses 107,201 declarations.
 
-[Nanoda 0.4.17](https://github.com/ammkrn/nanoda_lib/tree/4c544ed4099c8227f07d5de77ad1e69fb0740a27) checked 108,836 declarations for 16 results, including Theorem 1.1, at [d9e7564](https://github.com/jsmorph/ballistic-kpz-lean/tree/d9e75640c8f8cf8f995889ce8e1edbfcfbb04b02).  It reported zero type errors and [one error printing the axioms](devnotes.md#kernel-replay).  The journal gives the [commands and export hashes for 4585fdc](devnotes.md#independent-checks-of-the-exported-proofs).
+`leanchecker --fresh` replayed `KPZ`, the two verification proofs, and their imports in an empty environment.  [Nanoda 0.4.17](https://github.com/ammkrn/nanoda_lib/tree/4c544ed4099c8227f07d5de77ad1e69fb0740a27) checked all 120,754 declarations in the [export of 131 proofs and their dependencies](devnotes.md#independent-checks-of-the-exported-proofs) without errors.
 
 ## Status
 
@@ -24,7 +24,7 @@ Lean 4.36.0 with Mathlib v4.36.0 built the project in a [clean checkout of 4585f
 
 [`KPZ.flat_asymptotics`](KPZ/Theorem.lean#L17) gives the mean expansion, variance asymptotic, and absolute moments for every real order $p\ge 0$.
 
-Some intermediate lemmas have only special cases in Lean.  The [paper-lemmas branch](https://github.com/jsmorph/ballistic-kpz-lean/tree/paper-lemmas) adds results from §§5, 14, 23, and 26.
+The proofs include [strip estimates for arbitrary endpoints on record scales](KPZ/FreeWindow/Theorem.lean#L71) in §5, [a common truncation level](KPZ/SelectedPaths/Arms/Indexed.lean#L30) in §14, [the diameter bound for near-optimal paths](KPZ/Offers/Theorem.lean#L71) in §23, and [the merger identity for two ordered lists](KPZ/Response/MergerWeight.lean#L140) in §26.  Some intermediate lemmas in the draft have only special cases in Lean.
 
 [Theorem 40.1 and Corollary 40.2](KPZ/JointLimit.lean) give joint convergence of the deposition field, the flat profile, and the point-source profile at real scales.  The [verification plan](devnotes.md#verification-plan-for-the-joint-limit) compares the [finite-wedge definition](vendor/kpz-directed-landscape/KPZDirectedLandscape/Frozen/Defs/IsDLLaw.lean) with the Airy-sheet definition.  The same field gives both profile laws, $2^{1/3}\mathcal A_1(2^{-2/3}y)$ for [flat input](KPZ/AiryOne/Law.lean) and $\mathcal A_2(y)$ for the [point source after parabolic correction](KPZ/PointSource/Airy.lean).  The probability of an [unreachable interpolation corner](KPZ/Landscape/Reach.lean) tends to zero on each compact set with $s<t$.
 
@@ -236,7 +236,7 @@ flowchart TD
     forceLoop["Proved · §30<br/>Local loop gain and<br/>density bound"]:::proved
     harris["Proved · §22<br/>Poisson association and<br/>comparison after path exposure"]:::proved
     insertion["Proved · §26<br/>Poisson insertion and<br/>integrated generator identity"]:::proved
-    merger["Proved · §26<br/>First merger for a priced list<br/>and a singleton"]:::proved
+    merger["Proved · §26<br/>First merger for two ordered lists<br/>with arbitrary rewards"]:::proved
     priceChange["Proved · §26<br/>Second-moment response<br/>integrated over prices"]:::proved
     near["Proved · §26<br/>Ordering of maximizing prefixes<br/>and truncation of weights"]:::proved
     localWeights["Proved · §26<br/>Local determination of truncated<br/>weights under confinement"]:::proved
@@ -752,7 +752,10 @@ flowchart TD
     strongTail["Proved · §18.9<br/>Centered tails for every<br/>exponent between ¼ and ½"]:::proved
     envelopeMarks["Proved · Lemma 18.9<br/>All real moment orders p ≥ 2<br/>and one mark per starting bin"]:::proved
     sharpMean["Proved · Lemma 19.1<br/>Mean error in any interior cone<br/>at every real duration t ≥ 1"]:::proved
+    realCuts["Proved · §5<br/>Paths at real cuts and<br/>measurability by finite words"]:::proved
+    freeWindow["Proved · Lemmas 5.2 and 5.3<br/>Translated strips and<br/>two free times on record scales"]:::proved
     selectedPaths["Proved · §14<br/>Selected paths with<br/>an integrable defect bound"]:::proved
+    signedArms["Proved · Lemma 14.2<br/>One cutoff for all rows<br/>averaged over wall phases"]:::proved
     symmetricMenu["Proved · §14<br/>Finite dyadic levels for the<br/>symmetric cutoff of Sharp.mean"]:::proved
     envelopeMotion["Proved · Proposition 19.2 and Lemmas 19.3, 19.5<br/>Interpolated units and both<br/>excess-cost thresholds"]:::proved
     realShape["Proved · Proposition 19.2<br/>Fixed intervals and all pairs<br/>in a slab, in pressure units"]:::proved
@@ -764,6 +767,7 @@ flowchart TD
     interpolated["Proved · §18<br/>Envelope comparison<br/>at real durations"]:::proved
     localForcing["Proved · Lemma 19.7<br/>Favorable and unfavorable<br/>intervals at every center"]:::proved
     currentDerivatives["Proved · §34<br/>Derivatives of current moments<br/>and cutoff errors in both directions"]:::proved
+    offerLists["Proved · Theorem 23.1<br/>Small intervals and path diameter<br/>on both sides of every ring"]:::proved
     observedPaths["Proved · Lemma 22.1<br/>Conditional comparison given the<br/>optimizer and its encountered rings"]:::proved
     testTransfer["Proved · Proposition 20.3<br/>Separation test and<br/>Brownian subsequential limits"]:::proved
     testCriterion["Proved · Proposition 31.1<br/>Equivalent mean, separation,<br/>and spatial martingale tests"]:::proved
@@ -804,7 +808,8 @@ flowchart TD
     realBarrier --> stripMoments
     boxBounds & interpolated --> envelopeBoxes
     regularLoss & confinedReturn & fieldDL --> timeDelay
-    selectedPaths --> symmetricMenu
+    realCuts --> freeWindow
+    selectedPaths --> symmetricMenu --> signedArms
     units & realShape & realMotion & interpolated --> envelopeMotion
     baseline --> realShape --> realMotion
     units & baseline --> strongTail
@@ -816,6 +821,7 @@ flowchart TD
     referenceBounds & generalInput --> operatorEquality
     jointDL --> currentDerivatives
     realShape --> observedPaths
+    coneTail --> offerLists
     testTransfer --> testCriterion
     threeCycle & jointDL --> realJump --> formalJump
     units & delayUniform --> stationaryLimit --> regularLoss

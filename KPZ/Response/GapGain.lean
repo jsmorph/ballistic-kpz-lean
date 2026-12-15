@@ -12,11 +12,13 @@ noncomputable section
 
 namespace Response
 
+variable {κ : RightList}
+
 open Marks
 
 namespace Experiment
 
-variable {e : Experiment} {z j y : ℤ} {b : ℝ} {p : Slices}
+variable {e : Experiment κ} {z j y : ℤ} {b : ℝ} {p : Slices}
 
 theorem max_discard (he : e.Separated) (h : Marked p) (ho : e.Ordinary b)
     (z j y : ℤ) :
@@ -31,7 +33,7 @@ theorem max_discard (he : e.Separated) (h : Marked p) (ho : e.Ordinary b)
 theorem xTerm_zero (h : ¬e.Seam z b p.1) (j y : ℤ) : e.xTerm z j y b p = 0 := by
   simp [xTerm,h]
 
-theorem at_most_one (e : Experiment) (j : ℤ) (b : ℝ) (p : Slices) :
+theorem at_most_one (e : Experiment κ) (j : ℤ) (b : ℝ) (p : Slices) :
     e.xTerm j j (j+1) b p = 0 ∨ e.xTerm (j-1) j (j-1) b p = 0 := by
   by_cases hs : e.Seam j b p.1
   · apply Or.inr
@@ -74,18 +76,18 @@ theorem gain_eq (he : e.Separated) (h : Marked p) (ho : e.Ordinary b)
     ((gap_comparison he h hj).trans (gain_comparison he h ho j))
   rw [hh,add_sub_cancel_left]
 
-theorem xTerm_summable (e : Experiment) (h : Marked p) (b : ℝ) (f g : ℤ → ℤ) :
+theorem xTerm_summable (e : Experiment κ) (h : Marked p) (b : ℝ) (f g : ℤ → ℤ) :
     Summable fun z => e.xTerm z (f z) (g z) b p := by
   apply summable_of_hasFiniteSupport
   apply (e.A.arrive_finite h.legal.left).subset
   intro z hz hn
   exact hz (xTerm_zero (fun hs => hs.left hn) _ _)
 
-theorem density_summable (e : Experiment) (h : Marked p) (b : ℝ) :
+theorem density_summable (e : Experiment κ) (h : Marked p) (b : ℝ) :
     Summable fun z => e.density z b p :=
   (e.xTerm_summable h b id (·+1)).add (e.xTerm_summable h b (·+1) id)
 
-theorem sum_terms (e : Experiment) (h : Marked p) (b : ℝ) :
+theorem sum_terms (e : Experiment κ) (h : Marked p) (b : ℝ) :
     (∑' j, (e.xTerm j j (j+1) b p + e.xTerm (j-1) j (j-1) b p)) =
       ∑' z, e.density z b p := by
   have hl : Summable (fun z => e.xTerm z z (z+1) b p) := e.xTerm_summable h b id _

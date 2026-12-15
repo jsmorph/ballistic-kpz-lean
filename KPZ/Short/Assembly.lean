@@ -83,11 +83,11 @@ theorem assembly_bound (hb : |b| < 1) (hs : 1 ≤ s) (hε : 0 ≤ ε) (hδ : 0 �
       rw [show c + b*m + b*i = c + b*((m+i : ℕ) : ℝ) by push_cast; ring]
       exact hB _ (by omega)
 
-
-theorem rare_lower {K C p : ℝ} (hb : |b| < 1) (hK : 100 ≤ K) (hC : 0 < C) (hp : p < 1) :
-    ∀ᶠ s : ℕ in atTop, ∀ n : ℕ, (n : ℝ) ≤ C*s → ∀ B : Box,
-      (∀ i : ℕ, i < n → band (b*i) (8*s) ⊆ B) →
-      p < (grid 1 n).real {ω | RareTest b K s (slices ω B)} := by
+theorem subdivision {K C p : ℝ} (hb : |b| < 1) (hK : 100 ≤ K) (hC : 0 < C) (hp : p < 1) :
+    ∀ᶠ s : ℕ in atTop, ∀ n : ℕ, (n : ℝ) ≤ C*s →
+      ∃ (j m : ℕ) (δ : ℝ), 1 ≤ (s:ℝ) ∧ 2*(m:ℝ) ≤ s ∧ 0 < m ∧ n ≤ j*m ∧
+        0 ≤ δ ∧ j*δ < 1-p ∧ C⁻¹*n + 9*m < K*s ∧
+        ∀ c : ℝ, (historyLaw (window ⌊c⌋ (10*m)) m).real {r | ¬part b C⁻¹ c m r} ≤ δ := by
   obtain ⟨j,hj⟩ := exists_nat_gt (3*C)
   let δ := (1-p)/((j : ℝ)+1)
   have hδ : 0 < δ := div_pos (sub_pos.mpr hp) (by positivity)
@@ -97,7 +97,7 @@ theorem rare_lower {K C p : ℝ} (hb : |b| < 1) (hK : 100 ≤ K) (hC : 0 < C) (h
   have ht := (Nat.tendsto_div_const_atTop (show 2 ≠ 0 by decide)).eventually
     (part_bound hb (inv_pos.mpr hC) hδ)
   filter_upwards [ht,eventually_ge_atTop 3] with s hpart hs
-  intro n hn B hB
+  intro n hn
   let m := s / 2
   have hs' : 1 ≤ (s : ℝ) := by exact_mod_cast (show 1 ≤ s by omega)
   have hm : 2*(m : ℝ) ≤ s := by exact_mod_cast (show 2*m ≤ s by unfold m; omega)
@@ -109,10 +109,18 @@ theorem rare_lower {K C p : ℝ} (hb : |b| < 1) (hK : 100 ≤ K) (hC : 0 < C) (h
       _ ≤ C*(3*m) := hn.trans (mul_le_mul_of_nonneg_left hm' hC.le)
       _ = 3*C*m := by ring
       _ ≤ _ := mul_le_mul_of_nonneg_right hj.le (Nat.cast_nonneg _)
-  have h := assembly_bound (B := B) (c := 0) hb hs' (inv_pos.mpr hC).le hδ.le hm
-    (by unfold m; omega) hpart hl (by simpa using hB)
   have hk : C⁻¹*n + 9*m < K*s := by
     linarith [(inv_mul_le_iff₀ hC).mpr hn, mul_le_mul_of_nonneg_right hK (Nat.cast_nonneg s)]
+  exact ⟨j,m,δ,hs',hm,by unfold m; omega,hl,hδ.le,hd,hk,hpart⟩
+
+theorem rare_lower {K C p : ℝ} (hb : |b| < 1) (hK : 100 ≤ K) (hC : 0 < C) (hp : p < 1) :
+    ∀ᶠ s : ℕ in atTop, ∀ n : ℕ, (n : ℝ) ≤ C*s → ∀ B : Box,
+      (∀ i : ℕ, i < n → band (b*i) (8*s) ⊆ B) →
+      p < (grid 1 n).real {ω | RareTest b K s (slices ω B)} := by
+  filter_upwards [subdivision hb hK hC hp] with s hs n hn B hB
+  obtain ⟨j,m,δ,hs',hm,hm',hl,hδ,hd,hk,hpart⟩ := hs n hn
+  have h := assembly_bound (B := B) (c := 0) hb hs' (inv_pos.mpr hC).le hδ hm
+    hm' hpart hl (by simpa using hB)
   let A := {rs | RareTest b K s rs}
   have hf : (ticks (historyLaw B 1) n).real Aᶜ < 1-p := by
     refine lt_of_le_of_lt ?_ (h.trans_lt hd)
