@@ -40,6 +40,17 @@ srcDir = "vendor/lpp"
 weakLeanArgs = ["-j2"]
 leanOptions = { autoImplicit = false, relaxedAutoImplicit = false }
 
+[[lean_lib]]
+name = "PaperLib"
+srcDir = "vendor/formal-papers"
+weakLeanArgs = ["-j2"]
+leanOptions = { autoImplicit = false, relaxedAutoImplicit = false, maxSynthPendingDepth = 3 }
+
+[[lean_lib]]
+name = "TauCeti"
+srcDir = "vendor/tau-ceti"
+weakLeanArgs = ["-j2"]
+
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4.git"

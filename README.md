@@ -4,13 +4,13 @@ James Stephens directed the work.  [Theorem 1.1](https://github.com/jameshstephe
 
 ## Status
 
-[Theorem 1.1](KPZ/OnePoint.lean) remains open.  [The conditional proof](KPZ/Reference/Law.lean) uses three open inputs, the [GOE matrix limit](KPZ/GOE/Identification.lean), [local exchange](KPZ/Response/LocalExchange.lean), and the [flat exponential limit](KPZ/Reference/FlatScale.lean).  Checkmarks identify results verified in Lean.  The [source register](SOURCES.md) records outside work and adaptations.
+[Theorem 1.1](KPZ/OnePoint.lean) remains open.  [The Lean proof](KPZ/Triangle/Reduction.lean) reduces it to two estimates, [multiscale meeting](KPZ/Response/MeetingInput.lean) and the [Airy limit of a triangular integral](KPZ/Triangle/Reduction.lean).  Checkmarks identify verified results.  The [source register](SOURCES.md) records outside work and adaptations.
 
 - [x] Construct the [Poisson clock law](KPZ/Clocks.lean) for each interval and prove [independence across disjoint site sets](KPZ/Independence.lean).
 - [x] Prove the [path formula](KPZ/Deposition.lean) and [stabilization and duality in law](KPZ/Height.lean) (§2).
 - [x] Bound [path depth](KPZ/Depth.lean), prove finiteness of all moments, and prove $h_0(t)/t\to v$ [in probability and in $L^1$](KPZ/LawOfLargeNumbers.lean), with $v\le 3e$.
 - [x] Define the [Gaussian matrix edge law](KPZ/GOE.lean) and prove uniqueness of its limit.
-- [ ] Prove [pointwise convergence of matrix edge probabilities](KPZ/GOE/Identification.lean) to the Fredholm formula.  This implies weak convergence, [positive variance and all moments](KPZ/GOE/Moments.lean), and the [logarithmic right tail](KPZ/GOE/Tail.lean) via [Le Chen’s estimates](vendor/rmt-foundations/README.md).
+- [x] Prove the [GOE matrix limit](KPZ/GOE/Limit.lean), positive variance, all finite moments, and the logarithmic right tail via [PaperLib](vendor/formal-papers/README.md) and [Le Chen’s estimates](vendor/rmt-foundations/README.md).
 - [x] Prove [Theorem 2.1](KPZ/MeanPassageTimes.lean) on passage times and [Corollary 2.2](KPZ/Scores.lean) on interior scores, free tails, and the mean deficit.
 - [x] Prove [$v\ge 1.951157$](KPZ/SpeedBound.lean) using 2,273 states (§3).  The stronger 511,958-state bound remains open.
 - [x] Prove [Proposition 4.1](KPZ/EdgeGap.lean), including $g(a)+|a|\le v(1)<2.94<v+1$.
@@ -20,11 +20,11 @@ James Stephens directed the work.  [Theorem 1.1](https://github.com/jameshstephe
 - [x] Prove the [pressure limit](KPZ/Pressure.lean) and bound its [inverse scale](KPZ/Quadratic.lean) by $v\sqrt{s}$ (§17).
 - [x] Prove [Theorem 18.1](KPZ/Gain/Theorem.lean), including both power bounds for β and angular width, both mean deficits and variances, and a joint exponential moment.  The [resampling bound](KPZ/Gain/Resampling.lean) uses [finite labels](KPZ/Range/Letters.lean) and [row replacement](KPZ/Gain/RowsHidden.lean).
 - [x] Prove the [passage field limit](KPZ/Intrinsic/FieldLimit.lean) (Theorem 19.4), [equilibrium bounds](KPZ/Intrinsic/Stationary.lean) (Proposition 20.1), [stationarity of the limiting profile](KPZ/Profiles/Theorem.lean) (Proposition 20.2), and [spatial mixing](KPZ/Mixing/Theorem.lean) (Theorem 21.1).
-- [ ] Prove the meeting and exchange estimates (§§22–30).  Lean proves [association](KPZ/Response/PoissonHarris.lean), [meeting for one start](KPZ/Intrinsic/Meeting.lean), [the cost of inserting extra rings](KPZ/Delay/RingCost.lean), [integrated truncation](KPZ/Response/IntegratedError.lean), [disjoint occurrence](KPZ/Response/ColorPaths.lean), and a [second-moment bound for $T_N$](KPZ/Response/AnnulusTheorem.lean).  Lean bounds [late encounters](KPZ/Response/LateTheorem.lean) and [mergers](KPZ/Response/LateMerger.lean) and proves [shell estimates under swaps](KPZ/Response/HorizonTheorem.lean), [weighted encounter bounds across interior cuts](KPZ/Encounter/Theorem.lean), [meeting in a fixed cylinder](KPZ/Response/CylinderMeeting.lean), and [dyadic matching under the row tests](KPZ/Matching/Theorem.lean).  The [paired trial argument](KPZ/Response/LocalTrials.lean) requires [five local estimates](KPZ/Response/LocalExchange.lean).
+- [ ] Prove the meeting and exchange estimates (§§22–30).  Lean proves [association](KPZ/Response/PoissonHarris.lean), [meeting for one start](KPZ/Intrinsic/Meeting.lean), [the cost of inserting extra rings](KPZ/Delay/RingCost.lean), [integrated truncation](KPZ/Response/IntegratedError.lean), [disjoint occurrence](KPZ/Response/ColorPaths.lean), and a [second-moment bound for $T_N$](KPZ/Response/AnnulusTheorem.lean).  Lean bounds [late encounters](KPZ/Response/LateTheorem.lean) and [mergers](KPZ/Response/LateMerger.lean) and proves [shell estimates under swaps](KPZ/Response/HorizonTheorem.lean), [weighted encounter bounds across interior cuts](KPZ/Encounter/Theorem.lean), [meeting in a fixed cylinder](KPZ/Response/CylinderMeeting.lean), and [dyadic matching under the row tests](KPZ/Matching/Theorem.lean).  [Local exchange](KPZ/Encounter/Local.lean) follows from [multiscale meeting](KPZ/Response/MeetingInput.lean).
 - [ ] Identify the stationary spatial law as Brownian (§§31–32).  Lean proves the [variance lower bound](KPZ/Delay/Theorem.lean).  Local exchange implies a [positive variance rate and Brownian limits](KPZ/Brownian/FromLocal.lean).
-- [ ] Identify the flat maximum of each limiting field (§§33–36).  For a Brownian profile limit, Lean proves [invariance under linear drift](KPZ/TiltLaw/Invariant.lean), [quadratic current and cost](KPZ/TiltLaw/Current.lean), [normalization to variance two](KPZ/Drift/ZoomPair.lean), and [coupling on separated intervals](KPZ/Spatial/Theorem.lean).  Lean proves [tightness](KPZ/ReferenceCompact/Tight.lean), [subsequential approximation](KPZ/ReferenceCompact/Approximation.lean), [the limiting field laws and quadratic shape](KPZ/ReferenceCompact/Theorem.lean), and [spatial coupling](KPZ/ReferenceSpatial/Theorem.lean) for exponential fields.  The [reference law](KPZ/Reference/Law.lean) follows from the [flat lattice limit](KPZ/Reference/FlatScale.lean).  Lean proves the [gap comparison](KPZ/Jump/Gap/Theorem.lean), a [moving-gap estimate](KPZ/Jump/Control/Theorem.lean), and the [averaged comparison](KPZ/Jump/Theorem.lean) for one output height and finitely many input heights.
+- [ ] Identify the flat maximum of each limiting field (§§33–36).  For a Brownian profile limit, Lean proves [invariance under linear drift](KPZ/TiltLaw/Invariant.lean), [quadratic current and cost](KPZ/TiltLaw/Current.lean), [normalization to variance two](KPZ/Drift/ZoomPair.lean), and [coupling on separated intervals](KPZ/Spatial/Theorem.lean).  Lean proves [tightness](KPZ/ReferenceCompact/Tight.lean), [subsequential approximation](KPZ/ReferenceCompact/Approximation.lean), [the limiting field laws and quadratic shape](KPZ/ReferenceCompact/Theorem.lean), and [spatial coupling](KPZ/ReferenceSpatial/Theorem.lean) for exponential fields.  The [reference law](KPZ/Reference/Law.lean) follows from convergence of the [flat lattice integral](KPZ/Triangle/Integral.lean).  Lean proves the [gap comparison](KPZ/Jump/Gap/Theorem.lean), a [moving-gap estimate](KPZ/Jump/Control/Theorem.lean), and the [averaged comparison](KPZ/Jump/Theorem.lean) for one output height and finitely many input heights.
 - [x] Prove [Proposition 37.1 on the pressure error](KPZ/Slabs/Pressure.lean) and deduce [regular variation of β](KPZ/Slabs/Pressure.lean) and the [coefficient](KPZ/Slabs/Rate.lean) from the field comparison and GOE tail.
-- [ ] Prove the Gaussian response asymptotic and doubling estimate (§§38–39).  Lean derives [joint convergence](KPZ/GaussianLimits/Theorem.lean), [doubling](KPZ/Response/Doubling.lean), and [the asymptotic](KPZ/Response/Asymptotic.lean) from the three open inputs.
+- [ ] Prove the Gaussian response asymptotic and doubling estimate (§§38–39).  Lean derives [joint convergence](KPZ/GaussianLimits/Theorem.lean), [doubling](KPZ/Response/Doubling.lean), and [the asymptotic](KPZ/Response/Asymptotic.lean) from the two open estimates.
 - [x] Deduce the [fixed coefficient](KPZ/FixedCoefficient.lean) $a^3=\kappa V_*^2/8$ and transfer all moments from the intrinsic limit, regular variation, monotonicity, and the response estimates.
 
 ## Proof dependencies
@@ -264,14 +264,15 @@ flowchart TD
     stripPaths["Proved · §29<br/>Disjoint paths and near<br/>maxima in separated strips"]:::proved
     cylinder["Proved · §29<br/>Meeting in a fixed cylinder<br/>with endpoint prices"]:::proved
     oneSystem["Proved · §29<br/>Confinement after changing<br/>one path segment"]:::proved
-    localGeometry["Open · §29<br/>Geometric estimates for<br/>the original and changed rows"]:::pending
+    nested["Open · §29<br/>Meeting in one system<br/>on many nested scales"]:::pending
+    localGeometry["Conditional proof · §29<br/>Geometric estimates for<br/>the original and changed rows"]:::conditional
     lateMeeting["Proved · §27<br/>Polynomial decay of expected<br/>late encounter mass"]:::proved
     rowChoice["Proved · §30<br/>One randomized change<br/>for four rows on two inputs"]:::proved
     shortRows["Conditional proof · §30<br/>A common choice of boxes<br/>for short rows"]:::conditional
     annuli["Proved · §27<br/>Frequency of good scales<br/>at a fixed center"]:::proved
     delayGain["Proved · §25<br/>Gain and cost of inserting<br/>two extra rings"]:::proved
     positive["Proved · §25<br/>Stationary variance<br/>at least c m / log² m"]:::proved
-    exchange["Open · §§22–30<br/>Meeting and exchange estimates"]:::pending
+    exchange["Conditional proof · §§22–30<br/>Local exchange from<br/>multiscale meeting"]:::conditional
     meanTest["Conditional proof · §32<br/>Conditional mean from mixed<br/>price correlations"]:::conditional
     variation["Conditional proof · §31<br/>Covariance and quadratic variation<br/>from the conditional mean"]:::conditional
     gaussianProfile["Conditional proof · §31<br/>Gaussian law of each<br/>stationary profile limit"]:::conditional
@@ -286,10 +287,12 @@ flowchart TD
 
 
     matrix["Proved<br/>GOE matrix model and<br/>uniqueness of any edge limit"]:::proved
-    edge["Open · External<br/>GOE matrix convergence<br/>to the Fredholm distribution"]:::pending
+    sampling["Proved<br/>Gaussian entries and<br/>largest eigenvalue scaling"]:::proved
+    airySeries["Proved<br/>Airy ODE and equality of<br/>the determinant series"]:::proved
+    edge["Proved · PaperLib<br/>GOE matrix convergence<br/>to the Fredholm distribution"]:::proved
     fredholm["Proved · Le Chen<br/>Order-one Fredholm<br/>right-tail asymptotic"]:::proved
     tail["Proved · §37<br/>Log tail coefficient −2/3<br/>for the Fredholm formula"]:::proved
-    matrixBridge["Conditional proof<br/>Weak GOE limit, moments,<br/>and positive variance"]:::conditional
+    matrixBridge["Proved<br/>Weak GOE limit, moments,<br/>and positive variance"]:::proved
     localCopies["Proved · §33<br/>Coupling of outputs on<br/>separated intervals"]:::proved
     jumpCycle["Proved · §35<br/>Three clipped jump averages<br/>and their product bound"]:::proved
     cellLaw["Proved · §34<br/>Exponential layer law<br/>with reverse weights"]:::proved
@@ -323,7 +326,8 @@ flowchart TD
     refWindows["Proved · §34<br/>Independent copies on<br/>separated windows"]:::proved
     refLimit["Conditional proof · §34<br/>Reference law from the<br/>flat exponential limit"]:::conditional
     modulus["Proved · §34<br/>Endpoint modulus from<br/>quadratic shape bounds"]:::proved
-    airy["Open · External<br/>Flat reference limit and<br/>GOE determinant identity"]:::pending
+    triangle["Proved · §34<br/>Flat exponential CDF as<br/>a triangular integral"]:::proved
+    airy["Open · §34<br/>Convergence of the integral<br/>to the Airy determinant"]:::pending
     jumpTransform["Proved · §35<br/>Cubic term in the clipped<br/>jump and gap transforms"]:::proved
     compositionLaw["Proved · §36<br/>Composition of independent<br/>layers in law"]:::proved
     gapMoments["Proved · §35<br/>Clipped gap moments against<br/>bounded output tests"]:::proved
@@ -342,7 +346,7 @@ flowchart TD
     comparison["Conditional proof · §§33–36<br/>Law of the flat maximum<br/>of a limiting kernel"]:::conditional
     realTime["Proved · §36<br/>Real-time height convergence<br/>from field convergence"]:::proved
     standard["Conditional proof · §§36–37<br/>Standardized GOE law and<br/>convergence of all moments"]:::conditional
-    laplace["Conditional proof · §37<br/>log E exp(qξ₁) ∼ q³/3"]:::conditional
+    laplace["Proved · §37<br/>log E exp(qξ₁) ∼ q³/3"]:::proved
     finite["Proved · Proposition 37.1<br/>Logarithmic pressure error"]:::proved
     calibration["Conditional proof · §37<br/>GOE law at the intrinsic scale<br/>and regular variation of index 1/3"]:::conditional
     gumbel["Proved · §38<br/>Gumbel perturbation identity<br/>and cubic Taylor error"]:::proved
@@ -559,7 +563,8 @@ flowchart TD
     panelAvoid & cappedBK & bandTail --> stripPaths
     stripPaths --> cylinder
     bulkOptions & shellGlobal --> oneSystem
-    oneSystem & cylinder --> localGeometry
+    cylinder --> nested
+    oneSystem & nested --> localGeometry
     bandTail --> shellControl --> shellBounds --> shellRange --> shellLocal
     coarseGain --> shortRows
     shortRows & forceLoop --> rowChoice
@@ -582,7 +587,8 @@ flowchart TD
     variation --> gaussianProfile
     gaussianProfile --> brownian
     flatTransfer & steps --> varianceRate
-    matrix --> edge
+    matrix --> sampling
+    sampling & airySeries --> edge
     cutGap --> flatMotion
     flatMotion & coding --> flatTransfer
     intervals --> harris
@@ -624,6 +630,7 @@ flowchart TD
     refDiagonal & refApprox --> refWindows
     refWindows & refCurrent --> refLimit
     normalizeLaw --> localCopies --> jumpCycle
+    triangle --> airy
     refJoint & airy --> refFlat --> refLimit
     normalizeLaw --> modulus
     jumpCycle --> jumpTransform

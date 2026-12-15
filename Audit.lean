@@ -1,4 +1,26 @@
 import KPZ
+import Lean
+
+open Lean in
+run_cmd do
+  let env ← getEnv
+  let allowed := [``propext, ``Classical.choice, ``Quot.sound]
+  for root in [`KPZ, `PaperLib, `TauCeti, `RMTFoundations, `KPZDirectedLandscape,
+      `CurvatureVariance, `MathlibExt, `ProbabilityBasics, `Martin2004] do
+    let mut count : Nat := 0
+    let mut mods : Nat := 0
+    for mod in env.allImportedModuleNames do
+      unless root.isPrefixOf mod do continue
+      let some idx := env.getModuleIdx? mod | throwError "Missing module {mod}"
+      mods := mods + 1
+      for name in env.header.moduleData[idx.toNat]!.constNames do
+        let other := (← collectAxioms name).filter (!allowed.contains ·)
+        unless other.isEmpty do throwError "{name} uses {other}"
+        count := count + 1
+    if count == 0 then throwError "No declarations for {root}"
+    logInfo m!"{root} has {count} declarations in {mods} modules"
+
+#print axioms ProbabilityTheory.goe_tracy_widom_edge_law_zfc
 
 #print axioms KPZ.word_bound
 #print axioms KPZ.height_stabilizes
@@ -1150,3 +1172,23 @@ end
 #print axioms KPZ.Response.Coordinates.Cylinder.diameter
 #print axioms KPZ.Response.Coordinates.Cylinder.meeting
 #print axioms KPZ.Encounter.within
+#print axioms KPZ.GOE.airy_function
+#print axioms KPZ.GOE.fromArray_law
+#print axioms KPZ.GOE.largest_eq
+#print axioms KPZ.GOE.matrix_fromArray
+#print axioms KPZ.GOE.edge_probability
+#print axioms KPZ.GOE.determinant
+#print axioms KPZ.GOE.fredholm_eq
+#print axioms KPZ.GOE.matrix_limit
+#print axioms KPZ.GOE.tracyWidom_edge
+#print axioms KPZ.GOE.tracyWidom_moments
+#print axioms KPZ.GOE.tracyWidom_variance
+#print axioms KPZ.GOE.tracyWidom_tail
+#print axioms KPZ.Encounter.local_exchange
+#print axioms KPZ.Triangle.value_weights
+#print axioms KPZ.Triangle.flat_integral
+#print axioms KPZ.Triangle.region_iff
+#print axioms KPZ.Triangle.fluctuation_cdf
+#print axioms KPZ.Triangle.flat_limit
+#print axioms KPZ.Triangle.one_point
+#print axioms KPZ.GOE.tracyWidom_laplace

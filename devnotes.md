@@ -21,7 +21,8 @@ The [research draft](https://github.com/jameshstephens/ballistic-kpz/blob/664382
 - [x] Derive tightness, compact supremum moments, and the single-site meeting estimate from scale and tail estimates.
 - [x] Prove centered tails and both variance lower bounds.
 - [x] Establish Proposition 20.1 and the geometry of subsequential limits.
-- [ ] Prove the GOE identification, the scale ratios, and the response estimates.
+- [x] Prove the GOE matrix identification.
+- [ ] Use multiscale meeting and the flat reference limit to close the scale and response estimates.
 
 Section 3 cites two verification programs.  Neither file appears in the source revision.  The text specifies the state update and the integer recursion.
 
@@ -527,7 +528,7 @@ The [local bounds in §28](KPZ/Response/ShellLocal.lean) use a common modulus fo
 
 The [price of a path](KPZ/Response/CylinderPrice.lean) can depend on its two endpoints.  Subtracting the highest starting reward from each [finite offer](KPZ/Encounter/Eligible.lean) bounds all prices by zero.  A straight path from a site of highest reward attains at least zero.  After conditioning on the exterior histories, the price is the supremum over exterior extensions.  This gives the [diameter estimate at a prescribed interior cut](KPZ/Encounter/Diameter.lean) without the preliminary history.  A [common measurable exceptional set](KPZ/Encounter/AllCuts.lean) works almost surely for each bulk cut.  [Weighting by encounter mass](KPZ/Encounter/Theorem.lean) gives polynomial control of exceptional choices and two witnesses on the good event.
 
-In the [disjoint occurrence bound](KPZ/Response/CappedBK.lean), adjoining the increasing complement of a score cap on both sides and subtracting its probability keeps the cap on the first independent field.  [Conditioning on the score level](KPZ/Response/CylinderAvoid.lean) bounds the probability of disjoint near maximizers under a diameter bound.  The [separated strip estimate](KPZ/Response/CylinderStrip.lean) uses the cost of a subinterval at its own time scale.  Combining the [cut diameter bound](KPZ/Response/CylinderDiameter.lean) with avoidance proves [meeting on a fixed cylinder](KPZ/Response/CylinderMeeting.lean).  Moving each endpoint of an eligible option to the corresponding site of the witness gives a competing ordinary path.  The motion bound for those paths proves [one-system confinement](KPZ/Encounter/Within.lean).
+In the [disjoint occurrence bound](KPZ/Response/CappedBK.lean), adjoining the increasing complement of a score cap on both sides and subtracting its probability keeps the cap on the first independent field.  [Conditioning on the score level](KPZ/Response/CylinderAvoid.lean) bounds the probability of disjoint near maximizers under a diameter bound.  The [separated strip estimate](KPZ/Response/CylinderStrip.lean) uses the cost of a subinterval at its own time scale.  Combining the [cut diameter bound](KPZ/Response/CylinderDiameter.lean) with avoidance proves [meeting on a fixed cylinder](KPZ/Response/CylinderMeeting.lean).  Moving the endpoint of a witness half to the option endpoint and adjoining the opposite option half gives a competing ordinary path.  The motion bound for those paths proves [one-system confinement](KPZ/Encounter/Within.lean).
 
 At the readout time, the two strict inequalities for the offers force the [two optimal prefixes to be disjoint](KPZ/Response/AnnulusSeam.lean).  Along paths that satisfy the motion estimates, each retained scale gives [a pair of witnesses](KPZ/Response/AnnulusDetection.lean) for the preceding count.  The readout time can be added to the countable cut set without changing the events used for the count.  The [second moment of the count](KPZ/Response/AnnulusEvents.lean) grows at most as the square of the number of scales times the fourth power of the largest test radius.
 
@@ -712,7 +713,15 @@ The shorter reduction `Calibration.StandardLaw.flat_law` uses the GOE law with m
 
 In `Calibration.StandardLaw.flat_law_of_local`, the remaining passage estimate concerns starts in a single cell and absolute velocities up to 0.99.  Translation and a union bound add the spatial logarithm from §20.  Beyond that range, the exponential estimate of §4 gives a linear deficit.  These estimates bound the contribution of distant cells.  At times when β increases by a factor of at least two over a factor of 64 in time, the pressure bound forces the standard deviation to exceed a positive multiple of β.  At the other times the ratio of the standard deviation to β increases by the assumed scale ratios.  Together these facts give lower power growth and the logarithmic pressure estimate.
 
-The [conditional proof of Theorem 1.1](KPZ/GOE/Reduction.lean), `KPZ.GOE.flat_one_point`, assumes pointwise convergence of the Gaussian matrix edge probabilities to the order-one Fredholm formula, local exchange for some $0<ζ<1/2$, and identification of the normalized flat maximum.  The proof builds the stationary profile, identifies its Brownian limits, and derives the joint Gaussian limit used in §§38–39 from these inputs.  The [reduction through §36](KPZ/Flat/Comparison.lean), `KPZ.Flat.one_point`, replaces the last input by existence of the reference law using the proved averaged comparison.
+The [reduction of Theorem 1.1](KPZ/Triangle/Reduction.lean), `KPZ.Triangle.one_point`, assumes only `Shell.MeetingInput` and `Triangle.AiryLimit`.  [Multiscale meeting](KPZ/Response/MeetingInput.lean) gives [local exchange](KPZ/Encounter/Local.lean) for some $0<ζ<1/2$.  The [finite triangular integral](KPZ/Triangle/Integral.lean) at $4m+s(4m)^{1/3}$ gives the flat exponential CDF.  Its convergence to the Airy determinant implies the flat reference limit, which identifies the normalized flat maximum through the [averaged comparison](KPZ/Flat/Comparison.lean).
+
+## Gaussian matrix edge
+
+The [PaperLib proof](vendor/formal-papers/README.md) uses $N^{{2}/{3}}(λ_{\max}-2)$ for a normalized Hermitian matrix of size $N=m+1$.  The [upper triangular coordinates](KPZ/GOE/Sample.lean) of a full array of independent standard normals have the product Gaussian law.  Multiplying each diagonal entry by $\sqrt 2$ gives the matrix in the draft.  [Complexification and scaling](KPZ/GOE/Spectrum.lean) identify its spectral maximum with $\sqrt N$ times the largest eigenvalue in PaperLib.
+
+The two real Airy functions solve $y''=xy$ with the same value at zero.  The recurrence for $Γ(4/3)$ identifies the two first derivatives there.  The [Wronskian identity](KPZ/GOE/Airy.lean) gives equality everywhere.  Each [Fredholm coefficient](KPZ/GOE/Fredholm.lean) then agrees after taking the real part of the complex series at $-1$.  The [matrix limit](KPZ/GOE/Limit.lean) therefore has the required tail, positive variance, and all moments.
+
+The [audit](Audit.lean) checks the transitive axiom dependencies of declarations in all imported project and third-party modules against `propext`, `Classical.choice`, and `Quot.sound`.  Each unexpected dependency causes a Lean error.
 
 ## Sources
 
@@ -720,6 +729,6 @@ The [source register](SOURCES.md) records the uses of each reference, the import
 
 The [Armstrong and Bou-Rabee argument for real times](https://github.com/nitromannitol/FPP-variance/blob/95ee324efc21343ba0149ef092418dffaf728ace/IsotropicVariance/Infra/TimeConstant/Fekete.lean) uses integer subadditivity, rounding, and a limit along multiples.  The flat mean is superadditive.  The proof here takes arbitrary real block lengths.
 
-[Le Chen’s sharp tail estimate](https://github.com/chenle02/rmt-foundations-lean/blob/11ad927a9ff0bc7eee8648333dd8e81769603cd0/RMTFoundations/TracyWidom/TW1SharpRightTail.lean#L63-L81) uses the Airy Fredholm determinant definition of F₁ and gives the exponential coefficient 2/3 in §37.  The link to the matrix edge definition in Theorem 1.1 remains open.
+[Le Chen’s sharp tail estimate](https://github.com/chenle02/rmt-foundations-lean/blob/11ad927a9ff0bc7eee8648333dd8e81769603cd0/RMTFoundations/TracyWidom/TW1SharpRightTail.lean#L63-L81) uses the Airy Fredholm determinant definition of F₁ and gives the exponential coefficient 2/3 in §37.  The [order-one CDF identity](KPZ/GOE/Limit.lean) transfers the estimate to the matrix law.
 
 [Armstrong’s landscape code](https://github.com/scottnarmstrong/KPZ-directed-landscape) targets GUE.  Theorem 1.1 uses the GOE edge law with diagonal variance two and off-diagonal variance one.
