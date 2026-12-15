@@ -1508,3 +1508,17 @@ end
 #print axioms KPZ.BoxBounds.oscillation_bound
 #print axioms KPZ.BoxBounds.measurable_oscillation
 #print axioms KPZ.BoxBounds.continuity
+#print axioms KPZ.Response.favorable_iff
+#print axioms KPZ.Response.unfavorable_iff
+#print axioms KPZ.Response.favorable_up
+#print axioms KPZ.Response.favorable_local
+#print axioms KPZ.Response.unfavorable_down
+#print axioms KPZ.Response.measurable_favorable
+#print axioms KPZ.Response.measurable_unfavorable
+#print axioms KPZ.Response.lemma_19_7
+#print axioms KPZ.Response.forcing_envelope
+#print axioms KPZ.Response.lemma_19_7_envelope
+#print axioms KPZ.CurrentDerivatives.smooth
+#print axioms KPZ.CurrentDerivatives.forward
+#print axioms KPZ.CurrentDerivatives.backward
+#print axioms KPZ.CurrentDerivatives.derivatives

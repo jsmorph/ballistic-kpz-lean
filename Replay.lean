@@ -33,7 +33,9 @@ private def targets : Array Name :=
     `KPZ.StationaryTests.proposition_20_3, `KPZ.StationaryTests.proposition_31_1, `KPZ.StationaryTests.mean_iff_martingale, `KPZ.ThreeJump.lemma_35_1, `KPZ.ThreeJump.formal_35_1,
     `KPZ.Delay.theorem_25_1, `KPZ.Delay.increment_law, `KPZ.Unpinned.reference, `KPZ.Unpinned.formal_reverse,
     `KPZ.Baseline.linear, `KPZ.Baseline.lemma_17_3, `KPZ.BoxBounds.saving, `KPZ.BoxBounds.rapid, `KPZ.BoxBounds.exponential, `KPZ.BoxBounds.clear,
-    `KPZ.BoxBounds.continuity]
+    `KPZ.BoxBounds.continuity,
+    `KPZ.Response.lemma_19_7, `KPZ.Response.lemma_19_7_envelope,
+    `KPZ.CurrentDerivatives.derivatives]
 
 private def dependencies (env : Kernel.Environment) : IO (Std.HashMap Name ConstantInfo) := do
   let mut todo := targets

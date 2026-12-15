@@ -463,6 +463,8 @@ The real-time cost $Z$ is [the attained minimum of the largest portion cost](KPZ
 
 ## Passage fields
 
+[Lemma 19.7](KPZ/Response/Unfavorable/Envelope.lean) holds at every real center for all sufficiently large real durations.  The [free-end event](KPZ/Response/Unfavorable/Events.lean) requires strict loss for every path from the prescribed interval.  Subdividing time and applying Harris’s inequality to the [cell deficits](KPZ/Response/Unfavorable/Cell.lean) gives a positive lower probability.  [Interpolation](KPZ/Response/Unfavorable/Interpolated.lean) compares the dyadic envelope with the pressure scale.
+
 The [motion estimate](KPZ/Comparison/Motion/Theorem.lean) controls the intermediate displacements simultaneously over countable time sets.  The [perturbation bound](KPZ/Comparison/Perturb/Theorem.lean) allows both endpoints to move inside a compact window.  The [endpoint hypotheses](KPZ/Intrinsic/Limits.lean) follow from centered tails, lower growth of β, angular contraction, and superlinear loss.
 
 The [interpolated field](KPZ/Intrinsic/Field.lean) uses [Scott Armstrong’s domain](vendor/kpz-directed-landscape/README.md), with coordinates (x,s,y,t) and s < t.  Its value at each grid point of positive duration is the negative truncated cost divided by the amplitude.  Each time coordinate has mesh 1/n and each spatial coordinate has mesh 1/W.  Grid points of nonpositive duration receive value zero.
@@ -889,6 +891,8 @@ The [transfer to subsequential limits](KPZ/StationaryTests/Transfer.lean) identi
 In [§§33–35 of the draft](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/kpz.tex#L12559-L12587), the change of scale $\ell=(D/2)^{1/3}$ sets the variance rate to two.  The two forward transitions use the deposition field and the exponential reference field.  The joint limit identifies their laws.  The [three-jump calculation](KPZ/ThreeJump/Cycle.lean) gives a product of one for the three exponential moments around a cycle of drift values.  The logarithm is therefore a difference of potentials.  Jensen’s inequality in the two directions and continuity of the mean give derivative $hp^2/8$ at slope $p$.  The [real exponential moment](KPZ/ThreeJump/Limit.lean) equals $\exp(h(p^3-q^3)/24)$.  A [uniform remainder bound](KPZ/ThreeJump/Expansion.lean) gives the [formal identity in Lemma 35.1](KPZ/ThreeJump/Formal.lean).
 
 Integrating the vertical offset against Lebesgue measure gives a [stationary measure](KPZ/Unpinned/Lift.lean) on unpinned profiles.  The [reverse minimum and adjoint](KPZ/Unpinned/Theorem.lean) describe time reversal on this measure.  The [reverse jump identity](KPZ/Unpinned/Current.lean) uses the signed reverse gain.
+
+For the two drift parameters on either side of the origin, [the derivative estimates](KPZ/CurrentDerivatives/Theorem.lean) cover every current moment in both time directions.  At time $h$ the order-$k$ derivative of the $m$th moment is bounded by $C h^{(m+k)/3}$ for bounded drifts and times.  Restricting the optimization to radius $R h^{2/3}$ incurs an error bounded by the same expression times $\exp(-cR^c)$.  [Convergence of the derivatives](KPZ/CurrentDerivatives/Convergence.lean) follows by summing the differences between successive windows.
 
 ## Spatial limits in Theorems 32.1 and 33.1
 

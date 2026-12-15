@@ -21,10 +21,10 @@ The checklist tracks the proof of Theorem 1.1 and related results.  Some interme
 - [x] [Shape separation and polynomial variance growth](KPZ/ShapeSeparation.lean) (§§7–16).
 - [x] [Pressure limit](KPZ/Pressure.lean), [inverse scale bound](KPZ/Quadratic.lean), [exponential moments](KPZ/EndpointMoments/Theorem.lean), [speed bound on subpaths](KPZ/Avoidance/Theorem.lean), [centered moments](KPZ/Baseline/Theorem.lean), [signed barriers](KPZ/Barrier/Continuous/Theorem.lean), [box estimates](KPZ/BoxBounds/Maximum.lean), and [continuity in probability](KPZ/BoxBounds/Continuity.lean) (§17).
 - [x] [Power bounds on height and width, mean deficits, and variances](KPZ/Gain/Theorem.lean) (§18).
-- [x] [Passage field limit](KPZ/Intrinsic/FieldLimit.lean), [stationarity](KPZ/Profiles/Theorem.lean), and [spatial mixing](KPZ/Mixing/Theorem.lean) (§§19–21).
+- [x] [Passage field limit](KPZ/Intrinsic/FieldLimit.lean), [favorable and unfavorable intervals](KPZ/Response/Unfavorable/Envelope.lean), [stationarity](KPZ/Profiles/Theorem.lean), and [spatial mixing](KPZ/Mixing/Theorem.lean) (§§19–21).
 - [x] [Multiscale meeting](KPZ/Response/NestTheorem.lean) and [local exchange](KPZ/Encounter/Local.lean) (§§22–30).
 - [x] [Finite-time and stationary variance increments](KPZ/Delay/Uniform/Theorem.lean) (Theorem 25.1), [positive variance rate](KPZ/Brownian/FromLocal.lean), [equivalence of the lattice tests](KPZ/StationaryTests/Theorem.lean) (Propositions 20.3 and 31.1), and [Brownian limit with mixed moments](KPZ/StationaryLimit/Theorem.lean) (Theorem 32.1).
-- [x] [Regular variation and the GOE scale](KPZ/RegularLoss/Standard.lean) $a^3=V_*^2/(16\chi)$ (Theorem 33.1), [reverse transition and adjoint](KPZ/Unpinned/Theorem.lean), [jump identity](KPZ/ThreeJump/Formal.lean) (Lemma 35.1), [flat exponential limit](KPZ/Triangle/Limit.lean), and [identification of the flat maximum](KPZ/Flat/Comparison.lean) (§§33–36).
+- [x] [Regular variation and the GOE scale](KPZ/RegularLoss/Standard.lean) $a^3=V_*^2/(16\chi)$ (Theorem 33.1), [reverse transition and adjoint](KPZ/Unpinned/Theorem.lean), [current derivatives](KPZ/CurrentDerivatives/Theorem.lean), [jump identity](KPZ/ThreeJump/Formal.lean) (Lemma 35.1), [flat exponential limit](KPZ/Triangle/Limit.lean), and [identification of the flat maximum](KPZ/Flat/Comparison.lean) (§§33–36).
 - [x] [Pressure error and regular variation](KPZ/Slabs/Pressure.lean) (§37).
 - [x] [Second derivative under a tilt](KPZ/ResponseTilt/Limit.lean), [Gaussian response asymptotic](KPZ/Response/Asymptotic.lean), and [doubling estimate](KPZ/Response/Doubling.lean) (§§38–39).
 - [x] [Scale limits](KPZ/OnePoint/Coefficient.lean), [fixed coefficient](KPZ/ResponseTilt/Theorem.lean) $a^3=\kappa V_*^2/8$, [integer thresholds](KPZ/OnePoint/Distribution.lean), [standard deviation units](KPZ/OnePoint/Deviation.lean), [fixed units for the flat marginal](KPZ/OnePoint/Units.lean), and [Theorem 1.1 for independent Poisson clocks](KPZ/ClockPath/General.lean).
@@ -748,6 +748,9 @@ flowchart TD
     gridBarrier["Proved · §17<br/>Exponential barrier tail<br/>for all k ≥ 1 on the grid"]:::proved
     realBarrier["Proved · Lemma 17.4<br/>Real durations, all time cuts,<br/>and attainment of the minimum"]:::proved
     endpointPressure["Proved · Proposition 17.1<br/>Joint exponential moment<br/>for varying endpoints"]:::proved
+    interpolated["Proved · §18<br/>Envelope comparison<br/>at real durations"]:::proved
+    localForcing["Proved · Lemma 19.7<br/>Favorable and unfavorable<br/>intervals at every center"]:::proved
+    currentDerivatives["Proved · §34<br/>Derivatives of current moments<br/>and cutoff errors in both directions"]:::proved
     testTransfer["Proved · Proposition 20.3<br/>Separation test and<br/>Brownian subsequential limits"]:::proved
     testCriterion["Proved · Proposition 31.1<br/>Equivalent mean, separation,<br/>and spatial martingale tests"]:::proved
     threeCycle["Proved · §35<br/>Three jumps and the<br/>exponential change of law"]:::proved
@@ -783,6 +786,8 @@ flowchart TD
     coneTail --> gridBarrier
     gridBarrier --> realBarrier
     gridBarrier --> endpointPressure
+    interpolated --> localForcing
+    jointDL --> currentDerivatives
     testTransfer --> testCriterion
     threeCycle & jointDL --> realJump --> formalJump
     units & delayUniform --> stationaryLimit --> regularLoss

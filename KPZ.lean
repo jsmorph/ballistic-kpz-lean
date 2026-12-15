@@ -11,6 +11,7 @@ public import KPZ.Bracket.Theorem
 public import KPZ.ClockPath.Adapted
 public import KPZ.ClockPath.General
 public import KPZ.ClockPath.Theorem
+public import KPZ.CurrentDerivatives.Theorem
 public import KPZ.Delay.Uniform.Theorem
 public import KPZ.EndpointMoments.Theorem
 public import KPZ.Horizon.Monotone
@@ -27,6 +28,7 @@ public import KPZ.Panels.CutPrice
 public import KPZ.RegularLoss.Standard
 public import KPZ.Response.LateMerger
 public import KPZ.Response.MarkedChange
+public import KPZ.Response.Unfavorable.Envelope
 public import KPZ.Separation.Factors
 public import KPZ.StationaryLimit.Theorem
 public import KPZ.StationaryTests.Theorem
