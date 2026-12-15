@@ -1382,3 +1382,9 @@ end
 #print axioms KPZ.FlatProfile.layers
 #print axioms KPZ.FlatProfile.fixed
 #print axioms KPZ.FlatProfile.joint_fixed
+#print axioms KPZ.Bracket.sandwich
+#print axioms KPZ.Bracket.coupled
+#print axioms KPZ.Transition.Agreement.output
+#print axioms KPZ.Horizon.monotone
+#print axioms KPZ.Horizon.stationary
+#print axioms KPZ.Horizon.marginal

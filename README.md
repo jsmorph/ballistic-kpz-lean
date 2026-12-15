@@ -700,7 +700,7 @@ flowchart TD
 
 ## The joint limit in §40
 
-[Finite TASEP events](KPZ/Corner/Peaks/Event.lean) and [Armstrong’s finite-wedge formula](vendor/kpz-directed-landscape/KPZDirectedLandscape/KPZFixedPoint/Representation/FiniteWedgeCdf.lean) identify the output laws of the reference field.  The [comparison for Brownian input](KPZ/Transition/Endpoints.lean) transfers these laws to deposition for [each finite wedge](KPZ/Transition/Wedges.lean) and [flat input](KPZ/Transition/Flat.lean).  The joint law for several inputs on the same field still requires a uniqueness proof.
+[Finite TASEP events](KPZ/Corner/Peaks/Event.lean) and [Armstrong’s finite-wedge formula](vendor/kpz-directed-landscape/KPZDirectedLandscape/KPZFixedPoint/Representation/FiniteWedgeCdf.lean) identify the output laws of the reference field.  The [comparison for Brownian input](KPZ/Transition/Endpoints.lean) transfers these laws to deposition for [each finite wedge](KPZ/Transition/Wedges.lean) and [flat input](KPZ/Transition/Flat.lean).  For [any continuous input with localized maxima](KPZ/Transition/Output.lean), approximation by finite wedges gives equality of the two output laws.  The joint law for several inputs on the same field still requires a uniqueness proof.
 
 ```mermaid
 flowchart TD
@@ -720,11 +720,15 @@ flowchart TD
     profilesJoint["Proved · Joint subsequential limits<br/>Field, flat profile, and point source"]:::proved
     slopeUnique["Proved · Stationary profile<br/>at one slope is Brownian with drift"]:::proved
     queue["Proved · Invariant pair on the lattice<br/>and convergence of the maxima"]:::proved
-    horizon["Open · Joint stationarity<br/>at two slopes"]:::pending
+    horizon["Proved · Joint stationarity<br/>at two slopes"]:::proved
     triple["Proved · Survival bound<br/>for three Brownian paths"]:::proved
-    bracket["Open · Bounds on increments<br/>by tilted stationary profiles"]:::pending
+    bracket["Proved · Bounds on increments<br/>by tilted stationary profiles"]:::proved
     branch["Open · Separation estimate<br/>for two starting profiles"]:::pending
     airyOne["Open · Flat Airy₁ law"]:::pending
+    generalInput["Proved · Transition laws<br/>for continuous inputs with localized maxima"]:::proved
+    insert["Open · Exchange of short intervals<br/>for several tilted inputs"]:::pending
+    endpoints["Open · Limits at both ends<br/>of the exchange interval"]:::pending
+    reconstruct["Open · Recovery of the field<br/>from coupled tilted inputs"]:::pending
     uniqueDL["Open · Uniqueness of the joint law"]:::pending
     fieldDL["Open · Joint directed-landscape limit<br/>for ballistic deposition"]:::pending
     lastCell & particleRate --> positionPassage
@@ -737,7 +741,10 @@ flowchart TD
     flatProfile & depositionRow & allWedges --> profilesJoint
     slopeUnique & queue --> horizon
     horizon & triple & bracket --> branch
-    branch & allWedges --> uniqueDL
+    allWedges --> generalInput
+    branch & generalInput --> insert
+    insert --> endpoints
+    endpoints & reconstruct --> uniqueDL
     profilesJoint & uniqueDL --> fieldDL
     classDef pending fill:#ffffff,stroke:#53606d,color:#253241,stroke-dasharray:4 3
     classDef proved fill:#e0f2eb,stroke:#21705a,color:#123c31,stroke-width:2px

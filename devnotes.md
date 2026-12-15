@@ -789,7 +789,11 @@ The [fixed-unit limit](KPZ/PointSource/Units.lean) follows from [continuity of d
 - [ ] Identify the flat Airy₁ process.
 - [x] Prove uniqueness of the stationary marginal at a fixed slope.
 - [x] Bound the probability that three Brownian paths stay ordered up to a tolerance.
-- [ ] Prove invariance of a pair of coupled Brownian profiles with different drifts.
+- [x] Prove invariance of a pair of coupled Brownian profiles with different drifts.
+- [x] Bound increments between those of profiles with large positive and negative drifts.
+- [x] Extend the finite-wedge comparison to continuous inputs with localized maxima.
+- [ ] Exchange a short interval when several tilted inputs use the same field.
+- [ ] Pass to the endpoints of the exchange interval.
 - [ ] Prove uniqueness of the joint field law over starting points and times.
 
 ### Exponential last-passage times and TASEP
@@ -829,6 +833,10 @@ The [grid identity](KPZ/FlatProfile/Capture.lean) relates the interpolated maxim
 For a stationary input of slope $p$, the [shape estimate](KPZ/Stationary/Parabola.lean) confines every maximizing start near $pt/2$ at long times.  [Comparing ordered starts](KPZ/Stationary/Order.lean) bounds the increments by those from Brownian inputs of slopes $p-δ$ and $p+δ$.  The [finite-dimensional comparison](KPZ/Stationary/Bounds.lean) reverses the sign at negative positions to preserve the order.  Sending $δ$ to zero proves [uniqueness at one slope](KPZ/Stationary/Uniqueness.lean).
 
 For two slopes, the [queue identity](KPZ/Horizon/Lattice.lean) yields an [invariant pair of lattice profiles](KPZ/Horizon/Chain.lean).  A [moving supremum](KPZ/Horizon/Supremum.lean) controls the [upper profile in the scaling limit](KPZ/Horizon/Output.lean).  For the [three-path survival estimate](KPZ/JointLaw/Brownian/Survival.lean), a Vandermonde martingale bounds the contribution from separated terminal positions.  A Gaussian small-gap estimate handles the other terminal positions by iteration over dyadic time intervals.
+
+The [stationary pair](KPZ/Horizon/Stationary.lean) evolves through one reference field.  [Stationary uniqueness](KPZ/Horizon/Theorem.lean) identifies the upper marginal after subtracting its slope.  For any normalized field, comparing the gains at several slopes bounds the location of maximizing starts at the ends of a spatial interval.  Monge inequalities extend the [increment bounds](KPZ/Bracket/Theorem.lean) to the whole interval with failure probability at most $C e^{-r}$ for radius $r$.
+
+For [continuous data with localized maxima](KPZ/Transition/Output.lean), restricting to successive finite subsets of a dense sequence produces a decreasing sequence of joint lower-orthant events.  Their intersection gives the distribution function for the full input.
 
 ## Fixed units for the flat marginal
 
