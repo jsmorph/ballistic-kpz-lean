@@ -22,28 +22,7 @@ Lean 4.36.0 with Mathlib v4.36.0 built the project in a [clean checkout of 4585f
 
 [`KPZ.flat_asymptotics`](KPZ/Theorem.lean#L17) gives the mean expansion, variance asymptotic, and absolute moments for every real order $p\ge 0$.
 
-The checklist covers Theorem 1.1 and related results.  Some intermediate lemmas have only special cases in Lean.  The [paper-lemmas branch](https://github.com/jsmorph/ballistic-kpz-lean/tree/paper-lemmas) adds results from §§5, 14, 23, and 26.
-
-- [x] [Independent rate-one Poisson processes](KPZ/ClockPath/Counts.lean), [their joint law](KPZ/ClockPath/Poisson.lean), and an [adapted solution](KPZ/ClockPath/Adapted.lean).
-- [x] [Path formula](KPZ/Deposition.lean), [duality](KPZ/Height.lean), [updates at every ring](KPZ/ClockPath/Dynamics.lean), and [pathwise uniqueness](KPZ/ClockPath/Uniqueness.lean) (§2).
-- [x] [Path depth](KPZ/Depth.lean), finite moments, and convergence to the speed [in probability and in $L^1$](KPZ/LawOfLargeNumbers.lean) and [almost surely at all sites](KPZ/ClockPath/StrongLaw.lean).
-- [x] [Gaussian matrix normalization and uniqueness of the edge law](KPZ/GOE.lean).
-- [x] [GOE matrix limit](KPZ/GOE/Limit.lean), positive variance, finite moments, and the logarithmic right tail.
-- [x] [Passage times](KPZ/MeanPassageTimes.lean) and [scores](KPZ/Scores.lean) (§2).
-- [x] [$v\ge 1.951157$](KPZ/SpeedBound.lean) from 2,273 states and [$v\ge 2.004877$](KPZ/Folded/Fourteen.lean) from 511,958 states (Proposition 3.1).
-- [x] [Edge gap](KPZ/EdgeGap.lean) $g(a)+|a|\le v(1)<2.94<v+1$ (§4).
-- [x] [Interior differentiability](KPZ/InteriorDifferentiability.lean) of $g$ and $v(p)>v(0)$ for $p\ne0$ (§5).
-- [x] [Stationary mean-zero slopes with current $v$](KPZ/Equilibrium/Theorem.lean) (§6).
-- [x] [Shape separation and polynomial variance growth](KPZ/ShapeSeparation.lean), [selected paths](KPZ/SelectedPaths/Rules.lean), and [symmetric truncation of the road cost](KPZ/SelectedPaths/Levels.lean) (§§7–16).
-- [x] [Pressure limit](KPZ/Pressure.lean), [inverse scale bound](KPZ/Quadratic.lean), [exponential moments](KPZ/EndpointMoments/Theorem.lean), [speed bound on subpaths](KPZ/Avoidance/Theorem.lean), [centered moments](KPZ/Baseline/Theorem.lean), [signed barriers](KPZ/Barrier/Continuous/Theorem.lean), [box estimates](KPZ/BoxBounds/Maximum.lean), [continuity in probability](KPZ/BoxBounds/Continuity.lean), and [slab fluctuations](KPZ/SlabGraph/Theorem.lean) (§17).
-- [x] [Power bounds on height and width, mean deficits, and variances](KPZ/Gain/Theorem.lean), [strip moments](KPZ/StripMoments/Theorem.lean), [box estimates](KPZ/EnvelopeBoxes/Theorem.lean), [time comparison](KPZ/TimeDelay/Theorem.lean), [confined return paths](KPZ/ScaleContact/Theorem.lean), and [centered moments in a bin](KPZ/EnvelopeMarks/Theorem.lean) (§18).
-- [x] [Mean error](KPZ/SharpMean/Theorem.lean), [shape bounds and motion at all real cuts in the interpolated units](KPZ/EnvelopeMotion/Theorem.lean), [passage field limit](KPZ/Intrinsic/FieldLimit.lean), [favorable and unfavorable intervals](KPZ/Response/Unfavorable/Envelope.lean), [stationarity](KPZ/Profiles/Theorem.lean), and [spatial mixing](KPZ/Mixing/Theorem.lean) (§§19–21).
-- [x] [Conditional comparison after observing a path](KPZ/ObservedPaths/Outside.lean), [multiscale meeting](KPZ/Response/NestTheorem.lean), and [local exchange](KPZ/Encounter/Local.lean) (§§22–30).
-- [x] [Finite-time and stationary variance increments](KPZ/Delay/Uniform/Theorem.lean) (Theorem 25.1), [positive variance rate](KPZ/Brownian/FromLocal.lean), [equivalence of the lattice tests](KPZ/StationaryTests/Theorem.lean) (Propositions 20.3 and 31.1), and [Brownian limit with mixed moments](KPZ/StationaryLimit/Theorem.lean) (Theorem 32.1).
-- [x] [Regular variation and the GOE scale](KPZ/RegularLoss/Standard.lean) $a^3=V_*^2/(16\chi)$ (Theorem 33.1), [reverse transition, current derivatives, and operator equality](KPZ/Unpinned/Comparison.lean), [jump identity](KPZ/ThreeJump/Formal.lean), [gap movement](KPZ/GapMove/Theorem.lean), [flat exponential limit](KPZ/Triangle/Limit.lean), and [identification of the flat maximum](KPZ/Flat/Comparison.lean) (§§33–36).
-- [x] [Pressure error and regular variation](KPZ/Slabs/Pressure.lean) (§37).
-- [x] [Second derivative under a tilt](KPZ/ResponseTilt/Limit.lean), [Gaussian response asymptotic](KPZ/Response/Asymptotic.lean), and [doubling estimate](KPZ/Response/Doubling.lean) (§§38–39).
-- [x] [Scale limits](KPZ/OnePoint/Coefficient.lean), [fixed coefficient](KPZ/ResponseTilt/Theorem.lean) $a^3=\kappa V_*^2/8$, [integer thresholds](KPZ/OnePoint/Distribution.lean), [standard deviation units](KPZ/OnePoint/Deviation.lean), [fixed units for the flat marginal](KPZ/OnePoint/Units.lean), and [Theorem 1.1 for independent Poisson clocks](KPZ/ClockPath/General.lean).
+Some intermediate lemmas have only special cases in Lean.  The [paper-lemmas branch](https://github.com/jsmorph/ballistic-kpz-lean/tree/paper-lemmas) adds results from §§5, 14, 23, and 26.
 
 [Theorem 40.1 and Corollary 40.2](KPZ/JointLimit.lean) give joint convergence of the deposition field, the flat profile, and the point-source profile at real scales.  The [verification plan](devnotes.md#verification-plan-for-the-joint-limit) compares the [finite-wedge definition](vendor/kpz-directed-landscape/KPZDirectedLandscape/Frozen/Defs/IsDLLaw.lean) with the Airy-sheet definition.  The same field gives both profile laws, $2^{1/3}\mathcal A_1(2^{-2/3}y)$ for [flat input](KPZ/AiryOne/Law.lean) and $\mathcal A_2(y)$ for the [point source after parabolic correction](KPZ/PointSource/Airy.lean).  The probability of an [unreachable interpolation corner](KPZ/Landscape/Reach.lean) tends to zero on each compact set with $s<t$.
 
