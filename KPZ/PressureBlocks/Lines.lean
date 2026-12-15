@@ -19,8 +19,8 @@ variable {n k : ℕ} {D : Box} {w i j x y d : ℤ} {z a b C : ℝ} {S U : Set �
 def LocalBound (n : ℕ) (w : ℤ) (z : ℝ) (C : ℝ := 1) :=
   ∀ (D : Box) (i j : ℤ), meanFree D n z (cell w i) (cell w j) ≤ factor C
 
-def LineBound (n : ℕ) (l : ℤ) (z : ℝ) :=
-  ∀ (D : Box) (x y : ℤ), x+l = y ∨ y+l = x → meanFree D n z {x} {y} ≤ factor (-4)
+def LineBound (n : ℕ) (l : ℤ) (z : ℝ) (b : ℝ := 4) :=
+  ∀ (D : Box) (x y : ℤ), x+l = y ∨ y+l = x → meanFree D n z {x} {y} ≤ factor (-b)
 
 theorem meanFree_mono {S' U' : Set ℤ} (hS : S ⊆ S') (hU : U ⊆ U') :
     meanFree D n z S U ≤ meanFree D n z S' U' := by
@@ -39,9 +39,9 @@ theorem LocalBound.to_line (h : LocalBound n w z C) (hw : 0 < w) (D : Box)
   (meanFree_mono Set.Subset.rfl (Set.singleton_subset_iff.mpr (cell_index hw x))).trans (h D i _)
 
 theorem LocalBound.chain (h : LocalBound n w z C) (hw : 0 < w) (hz : 0 ≤ z)
-    (hz' : z*speed ≤ 1) {l : ℤ} (hl : 0 < l) (ha : LineBound n l z)
+    (hz' : z*speed ≤ 1) {l : ℤ} (hl : 0 < l) (ha : LineBound n l z b)
     (hs : (∀ y ∈ cell w j, x+k*l ≤ y) ∨ (∀ y ∈ cell w j, y+k*l ≤ x)) :
-    meanFree D n z {x} (cell w j) ≤ factor (C-3*k) := by
+    meanFree D n z {x} (cell w j) ≤ factor (C-(b-1)*k) := by
   induction k generalizing x with
   | zero => simpa using h.from_line hw D x j
   | succ k ih =>
@@ -71,9 +71,9 @@ theorem LocalBound.chain (h : LocalBound n w z C) (hw : 0 < w) (hz : 0 ≤ z)
     exact factor_mono (by linarith)
 
 theorem LocalBound.separated (h : LocalBound n w z C) (hw : 0 < w) (hz : 0 ≤ z)
-    (hz' : z*speed ≤ 1) (hd : 0 < d) (ha : LineBound n (d*w) z)
+    (hz' : z*speed ≤ 1) (hd : 0 < d) (ha : LineBound n (d*w) z b)
     (hs : i+1+k*d ≤ j ∨ j+1+k*d ≤ i) :
-    meanFree D n z (cell w i) (cell w j) ≤ factor (1+2*C-3*k) := by
+    meanFree D n z (cell w i) (cell w j) ≤ factor (1+2*C-(b-1)*k) := by
   obtain ⟨x,h₁,h₂⟩ : ∃ x, (∀ u ∈ cell w i, ∀ v ∈ cell w j, Intervenes u x v) ∧
       ((∀ y ∈ cell w j, x+k*(d*w) ≤ y) ∨ (∀ y ∈ cell w j, y+k*(d*w) ≤ x)) := by
     rcases hs with hs|hs

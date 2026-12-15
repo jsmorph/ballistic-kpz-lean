@@ -505,3 +505,14 @@ import KPZ
 #print axioms KPZ.SlowIntervals.Parameters.probability
 #print axioms KPZ.SlowIntervals.no_slow
 #print axioms KPZ.SlowIntervals.later_trace
+#print axioms KPZ.Turns.edge
+#print axioms KPZ.Sharp.rigid_exists
+#print axioms KPZ.Panels.optimizer_price
+#print axioms KPZ.Response.Truncation.integrated
+#print axioms KPZ.Response.Experiment.clipped_loss
+#print axioms KPZ.Response.Experiment.cut_mass
+#print axioms KPZ.Turns.Flat.weight_small
+#print axioms KPZ.Later.confined
+#print axioms KPZ.Later.arc_budget
+#print axioms KPZ.Later.path_budget
+#print axioms KPZ.Later.partial_budget

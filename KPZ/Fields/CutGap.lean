@@ -78,14 +78,14 @@ theorem radius_nonneg (t : ℝ≥0) (y : ℤ) : 0 ≤ radius t y := by
     (mul_nonneg t.coe_nonneg (width_mem
       (div_nonneg (beta_pos _).le t.coe_nonneg)).1))
 
-theorem Slab.radius_pair (h : Slab t c α E ω) (hm : Slab (M*t) c α F η)
+theorem Slab.radius_pair_slack {r : ℝ} (h : Slab t c α E ω) (hm : Slab (M*t) c α F η)
     (hb : Slab ((M+1)*t) c α G ξ) (ht : 0 < t)
     (hM : maxSpeed ≤ M) (hc : 0 < c) (hα : α ≤ 1/2) (hE : 0 ≤ E)
     (hgap : GapEstimate M A α (lowerFactor c))
     (hw : 4*A*maxSpeed*angularWidth ((M+1)*t) ≤ angularWidth t)
     (hy : passageScore 0 y ω ≠ ⊥)
-    (hQ : Q0 ((M+1)*t) 0 z ξ = Q0 t 0 y ω + Q0 (M*t) y z η)
-    {D : ℝ} (hD : 0 ≤ D) (hsum : E + F + G ≤ D * beta t) :
+    (hQ : Q0 t 0 y ω + Q0 (M*t) y z η ≤ Q0 ((M+1)*t) 0 z ξ + r)
+    {D : ℝ} (hD : 0 ≤ D) (hsum : E + F + G + r ≤ D * beta t) :
     radius t y ≤ radius ((M+1)*t) z / 2 + (1 + 2*D/lowerFactor c) := by
   have hd := lowerFactor_pos hc
   rcases le_or_gt (direction t y) (2*A*(|(z : ℝ)|/↑((M+1)*t))) with hz|hz
@@ -99,6 +99,18 @@ theorem Slab.radius_pair (h : Slab t c α E ω) (hm : Slab (M*t) c α F η)
     linarith only [h₁,h₂,hg,hl,hQ,hsum]
   exact (radial_linear ht hv).trans (le_add_of_nonneg_of_le
     (div_nonneg (radius_nonneg _ _) zero_le_two) (add_le_add le_rfl h₃))
+
+theorem Slab.radius_pair (h : Slab t c α E ω) (hm : Slab (M*t) c α F η)
+    (hb : Slab ((M+1)*t) c α G ξ) (ht : 0 < t)
+    (hM : maxSpeed ≤ M) (hc : 0 < c) (hα : α ≤ 1/2) (hE : 0 ≤ E)
+    (hgap : GapEstimate M A α (lowerFactor c))
+    (hw : 4*A*maxSpeed*angularWidth ((M+1)*t) ≤ angularWidth t)
+    (hy : passageScore 0 y ω ≠ ⊥)
+    (hQ : Q0 ((M+1)*t) 0 z ξ = Q0 t 0 y ω + Q0 (M*t) y z η)
+    {D : ℝ} (hD : 0 ≤ D) (hsum : E + F + G ≤ D * beta t) :
+    radius t y ≤ radius ((M+1)*t) z / 2 + (1 + 2*D/lowerFactor c) := by
+  exact h.radius_pair_slack hm hb ht hM hc hα hE hgap hw hy (r := 0)
+    (by rw [hQ,add_zero]) hD (by simpa using hsum)
 
 theorem large_cut (ha : AngularContraction) (hg : SuperlinearLoss) (hc : 0 < c) :
     ∃ M : ℝ≥0, maxSpeed ≤ M ∧ ∃ A α : ℝ, 0 < α ∧ α ≤ 1/2 ∧
