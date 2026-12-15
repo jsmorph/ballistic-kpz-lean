@@ -1107,7 +1107,6 @@ end
 #print axioms KPZ.Matching.matching
 #print axioms KPZ.Response.Coordinates.Shell.constants
 #print axioms KPZ.Response.Coordinates.Shell.geometry
-#print axioms KPZ.Encounter.encode
 #print axioms KPZ.Encounter.diameter
 #print axioms KPZ.ReferenceShape.Tilt.point
 #print axioms KPZ.ReferenceShape.Band.interval
@@ -1131,3 +1130,14 @@ end
 #print axioms KPZ.ReferenceCompact.Joint.approximation
 #print axioms KPZ.ReferenceCompact.Joint.monge
 #print axioms KPZ.ReferenceCompact.Joint.super
+#print axioms KPZ.Response.Ramp.priced_paths
+#print axioms KPZ.Response.Ramp.priced_grid_paths
+#print axioms KPZ.Response.Coordinates.Band.precise_bound
+#print axioms KPZ.Response.Coordinates.Cylinder.strip_probability
+#print axioms KPZ.Response.Coordinates.Cylinder.avoidance
+#print axioms KPZ.Encounter.bulk
+#print axioms KPZ.Reference.interval_estimate
+#print axioms KPZ.ReferenceCompact.Joint.invariants
+#print axioms KPZ.ReferenceCompact.Joint.shape
+#print axioms KPZ.ReferenceCompact.corridor
+#print axioms KPZ.ReferenceCompact.Approaches.chain

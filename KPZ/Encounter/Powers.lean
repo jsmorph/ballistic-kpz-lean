@@ -91,7 +91,6 @@ theorem second_width (hD : 1 ≤ D) (hp : 1 ≤ p) (hθ : 0 < θ) (hθ' : θ ≤
   rw [mul_assoc]
   exact mul_le_mul_of_nonneg_left h₅ hτ.le
 
-
 theorem mesh_error (hC : 0 < C) (hθ : 0 < θ) (hθ' : θ ≤ 1/4)
     (hζ : ζ < θ) (hσ : 4*θ ≤ σ) :
     ∀ᶠ n : ℝ≥0 in atTop, ∀ N : ℝ≥0, n ≤ N → (N:ℝ) = (n:ℝ)^(1+ζ) →
@@ -142,21 +141,21 @@ theorem mesh_times (hθ' : θ ≤ 1/4) (hδ : 3*θ ≤ δ)
 theorem mesh_slack (hθ : θ ≤ 1/4) (hζ : 0 < ζ) (hb : 0 < b) :
     ∀ᶠ n : ℝ≥0 in atTop,
       let A := 8*(log (n:ℝ))^b
-      2*A+1 ≤ beta ((n^(1+ζ))^(1-(1/4:ℝ))) ∧ A ≤ beta (n^(1-θ)) := by
+      A ≤ beta ((n^(1+ζ))^(1-(1/4:ℝ))) ∧ A ≤ beta (n^(1-θ)) := by
   have ht := NNReal.tendsto_coe_atTop.mpr tendsto_id
   filter_upwards [polylog_slack (by norm_num : (0:ℝ) < 1/2) (b+1),
-    ht.eventually_ge_atTop 1,(tendsto_log_atTop.comp ht).eventually_ge_atTop 17]
+    ht.eventually_ge_atTop 1,(tendsto_log_atTop.comp ht).eventually_ge_atTop 8]
     with n h hn hl
   change 1 ≤ (n:ℝ) at hn
-  change 17 ≤ log (n:ℝ) at hl
+  change 8 ≤ log (n:ℝ) at hl
   have h₀ : 1 ≤ log (n:ℝ) := by linarith
   have h₁ := one_le_rpow h₀ hb.le
-  have h₂ : 2*(8*(log (n:ℝ))^b)+1 ≤ (log (n:ℝ))^(b+1) := by
-    rw [rpow_add (zero_lt_one.trans_le h₀),rpow_one]
-    linarith only [h₁,mul_le_mul_of_nonneg_left hl (zero_le_one.trans h₁)]
+  have h₂ : 8*(log (n:ℝ))^b ≤ (log (n:ℝ))^(b+1) := by
+    rw [rpow_add (zero_lt_one.trans_le h₀),rpow_one,mul_comm]
+    exact mul_le_mul_of_nonneg_left hl (zero_le_one.trans h₁)
   have h₃ (t : ℝ≥0) (he : (n:ℝ)^(1/2:ℝ) ≤ t) :=
     h t (NNReal.coe_le_coe.mp ((one_le_rpow hn (by norm_num)).trans he)) he
-  refine ⟨h₂.trans (h₃ _ ?_),(le_trans (by linarith only [h₁]) h₂).trans (h₃ _ ?_)⟩
+  refine ⟨h₂.trans (h₃ _ ?_),h₂.trans (h₃ _ ?_)⟩
   all_goals
     simp only [NNReal.coe_rpow,← rpow_mul n.coe_nonneg]
     exact rpow_le_rpow_of_exponent_le hn (by linarith)

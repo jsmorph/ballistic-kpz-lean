@@ -21,7 +21,7 @@ variable {S : Set ℝ} {J : Prizes} {a b N M : ℝ≥0} {A D W : ℝ} {x : ℤ}
 theorem Eligible.near (he : Eligible J a N A x (timeline y)) (h : Sampled S y)
     (h₀ : 0 ∈ S) (ha : (a:ℝ) ∈ S) (hN : (N:ℝ) ∈ S) (ht : a ≤ N) :
     ∃ i w, (objective J N).Near y A i w ∧ Stop y a (J.site i) w x := by
-  obtain ⟨_,i,hi,k,hk,hs⟩ := he
+  obtain ⟨i,hi,k,hk,hs⟩ := he
   obtain ⟨u,hu,hu',hsu⟩ := Segment.attained (h.reg.consistent 0 a) (h.depth _ h₀ _ ha _) hk
   obtain ⟨z,hz⟩ := freeEnd_exists (h.depth _ ha _ hN x)
   obtain ⟨v,hv,_,hsv⟩ := Segment.attained (h.reg.consistent _ _) (h.depth _ ha _ hN _) hz
@@ -46,7 +46,7 @@ theorem move_site (h : Sampled S y) (h₀ : 0 ∈ S) (ha : (a:ℝ) ∈ S)
   obtain ⟨B,hB⟩ := hp.exists
   obtain ⟨l,hl,hl'⟩ := score_above ((Reversal.score_threshold (h.depth _ h₀ _ hb (J.site i))).mpr
     ⟨B,p,hB,rfl,le_rfl⟩)
-  refine ⟨he.1,i,hw.1.1,l,hl,?_⟩
+  refine ⟨i,hw.1.1,l,hl,?_⟩
   obtain ⟨C,hC⟩ := hq.exists
   have hs' : (score q:ℝ) ≤ flatLevel (endpoint (J.site i) p) (read y b N) :=
     Nat.cast_le.mpr (hC.le_best.trans ((h.depth _ hb _ hN _).le_seed C))

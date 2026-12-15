@@ -42,13 +42,15 @@ theorem fixed_bound (hq : QuadraticShape Q) (τ : Time) (K : ℝ) :
       (y-x)^2/τ.val/2) (by linarith only [ha])
   gcongr
 
-theorem interval_bound (hQ : Laws.Limit Q) (hq : QuadraticShape Q) (K : ℝ) (hK : 0 ≤ K) :
+theorem interval_estimate (hQ : Laws.Invariants Q) (h₂ : CompactSecond Q)
+    (hs : ∀ᵐ F ∂(Q : Measure Passage), Superadditive F)
+    (hq : QuadraticShape Q) (K : ℝ) (hK : 0 ≤ K) :
     ∀ᵐ F ∂(Q : Measure Passage), ∃ c : ℝ, 0 < c ∧ ∃ M : ℝ,
       ∀ s t : ℝ, -K ≤ s → ∀ h : s < t, t ≤ K → ∀ x y : ℝ, |x| ≤ K →
         fieldAt F s t h x y ≤ M - c*(y-x)^2 := by
   let τ : Time := ⟨2*(K+1),by change 0 < _; positivity⟩
   have hp : 0 < τ.val := τ.property
-  filter_upwards [pad hQ K,(hQ.translations 0 (-(K+1))).quasiMeasurePreserving.ae
+  filter_upwards [pad hQ h₂ hs K,(hQ.translations 0 (-(K+1))).quasiMeasurePreserving.ae
     (fixed_bound hq τ K)] with F hu hv
   obtain ⟨B,hB,hb⟩ := hu
   obtain ⟨A,ha⟩ := hv
@@ -67,6 +69,14 @@ theorem interval_bound (hQ : Laws.Limit Q) (hq : QuadraticShape Q) (K : ℝ) (hK
   unfold fieldAt at *
   linarith only [h₁,h₂,he,mul_le_mul_of_nonneg_left hx hB,
     mul_le_mul_of_nonneg_left hb' hB]
+
+theorem interval_bound (hQ : Laws.Limit Q) (hq : QuadraticShape Q) (K : ℝ) (hK : 0 ≤ K) :
+    ∀ᵐ F ∂(Q : Measure Passage), ∃ c : ℝ, 0 < c ∧ ∃ M : ℝ,
+      ∀ s t : ℝ, -K ≤ s → ∀ h : s < t, t ≤ K → ∀ x y : ℝ, |x| ≤ K →
+        fieldAt F s t h x y ≤ M - c*(y-x)^2 :=
+  interval_estimate hQ.toInvariants (fun L hL => hQ.moments L hL 2 (by norm_num))
+    (hQ.geometry.mono fun _ h s u t hs ht x z y =>
+      (h.composition s u t hs ht x y).2 (mem_range_self z)) hq K hK
 
 theorem coercivity (hQ : Laws.Limit Q) (hq : QuadraticShape Q) : Coercivity Q := by
   refine ⟨1,one_pos,ae_all_iff.mpr fun K => ?_⟩

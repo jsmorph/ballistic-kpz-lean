@@ -17,7 +17,7 @@ open Response.Diameter
 variable {J : Prizes} {a t S N : ℝ≥0} {X D p γ C A : ℝ} {n L m : ℕ}
 
 theorem single_cut (ht : 1 ≤ t) (htS : t ≤ S) (hn : 0 < n)
-    (ha : S ≤ a) (hN : a+S ≤ N) (hA : 2*A+1 ≤ beta t/2)
+    (ha : S ≤ a) (hN : a+S ≤ N) (hA : A ≤ beta t/2)
     (hX : 4 ≤ X) (hX' : X ≤ N) (hr : (N:ℝ)/S = X) (hγ : γ ≤ 1)
     (hD : 10*((L:ℝ)+1) ≤ D) (hd : D ≤ X) (hm : (N:ℝ)^6 ≤ (n:ℝ)^m)
     (hj : X^8 ≤ (n:ℝ)^γ) (hp : 0 < p) (hC : 0 < C)
@@ -35,12 +35,12 @@ theorem single_cut (ht : 1 ≤ t) (htS : t ≤ S) (hn : 0 < n)
   have hX₀ := zero_lt_one.trans_le hX₁
   have hS₀ := ht'.trans_le htS
   have hSN := (le_add_of_nonneg_left a.coe_nonneg).trans hN
-  have hA₁ : A ≤ beta t/2 := by linarith only [hA,beta_pos t]
-  have hA' := hA₁.trans ((half_lt_self (beta_pos _)).le.trans (beta_mono ht' (htS.trans ha)))
+  have hA' := hA.trans ((half_lt_self (beta_pos _)).le.trans (beta_mono ht' (htS.trans ha)))
   obtain ⟨he,hh⟩ := size_bound ht htS hD' hX hd hj hγ hn hs.1 hs.2
   have h₁ := local_error (ht.trans htS) hSN hD' (hd.trans hX') hX₀ hX' hn hm hp hh L
   have h₂ : 0 < localConstant p m L := by unfold localConstant; positivity
-  apply le_trans _ (error_bound ((ht.trans htS).trans hSN) hD' (hd.trans hX') hX₁ hX' hr h₂ (show 0 < 2*C by positivity))
+  apply le_trans _ (error_bound ((ht.trans htS).trans hSN) hD' (hd.trans hX') hX₁ hX' hr h₂
+    (show 0 < 2*C by positivity))
   rw [mul_assoc 2 C, mul_div_assoc 2]
   exact spread_bound (hS₀.trans_le ha) hS₀ hN (zero_lt_one.trans_le hD') hA' he hJ hc hu
     fun z => (hf _ (tests_fit ht htS hD) z).trans h₁
@@ -50,7 +50,7 @@ theorem cut_estimate (ha : AngularContraction) (hg : BetaGrowth)
     ∃ H q δ γ K : ℝ, 1 ≤ H ∧ 1 ≤ q ∧ 0 < δ ∧ 0 < γ ∧ 0 < K ∧
       ∀ m : ℕ, ∃ C : ℝ, 0 < C ∧ ∀ᶠ t : ℝ≥0 in atTop,
       ∀ {n : ℕ} {S N a : ℝ≥0} {A u X : ℝ}, 0 < n → S = n*t → S ≤ a → a+S ≤ N →
-      2*A+1 ≤ beta t/2 → 4 ≤ X → (N:ℝ)/S = X → X^8 ≤ (n:ℝ)^γ →
+      A ≤ beta t/2 → 4 ≤ X → (N:ℝ)/S = X → X^8 ≤ (n:ℝ)^γ →
       1 ≤ u → u ≤ (S:ℝ)^δ → K ≤ H*u^q → H*u^q ≤ X → (N:ℝ)^6 ≤ u^m →
       ∀ J : Prizes, Supported J (u*spatialWidth N) →
       process.real (spread J a N A (7*span (H*u^q) S)) ≤ C/X := by

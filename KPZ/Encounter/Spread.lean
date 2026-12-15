@@ -50,7 +50,7 @@ theorem point (ha : 0 < a) (hN : a ≤ N) (hD : 0 < D) (hA : A ≤ beta a)
     (hs : Supported J (D/2*spatialWidth N)) (he : Eligible J a N A x ξ)
     (h : ∀ z ∈ window 0 (span D N), Guard a S N D z ξ) :
     |(x:ℝ)| ≤ D*spatialWidth N ∧ Tube a S N x D ξ := by
-  obtain ⟨_,i,hi,k,hk,he⟩ := he
+  obtain ⟨i,hi,k,hk,he⟩ := he
   have hs' := hs i hi
   have hw := (spatialWidth_pos (ha.trans_le hN)).le
   have hm : ∀ z : ℤ, |(z:ℝ)| ≤ D*spatialWidth N → z ∈ window 0 (span D N) := by

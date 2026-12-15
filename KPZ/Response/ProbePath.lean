@@ -94,28 +94,24 @@ theorem replace_sum (k : Fin n → ℕ) (i : Fin n) (a : ℕ) :
   rw [Finset.sum_update_of_mem (Finset.mem_univ i),h]
   omega
 
-namespace Exterior
+namespace Prices
 
-def Through (e : Exterior) (r : Sequence n) (A : ℝ) (z : ℤ) (w : List Move) :=
-  Path (joined r) z w ∧ ∃ a b, Path e.first e.start a ∧ endpoint e.start a = z ∧
-    Path e.last (endpoint z w) b ∧ e.full r ≤ (score (a ++ w ++ b) : ℝ) + A/2
+def Through (e : Prices) (r : Sequence n) (A : ℝ) (z : ℤ) (w : List Move) :=
+  Path (joined r) z w ∧ ∃ p, e.pay z (endpoint z w) p ∧ e.full r ≤ p + score w + A/2
 
-variable {e : Exterior} {z : ℤ} {A : ℝ} {w : List Move}
+variable {e : Prices} {z : ℤ} {A : ℝ} {w : List Move}
 
 theorem Through.avoids (h : e.Through r A z w) {D : Box} (hd : inside D z w) :
     e.full r ≤ e.deleted D r + A/2 := by
-  obtain ⟨hw,a,b,ha,rfl,hb,hl⟩ := h
-  exact hl.trans (add_le_add_left (Nat.cast_le.mpr
-    ((ha.append (hd.restrict hw)).append (by rw [endpoint_append]; exact hb)).le_best) _)
+  obtain ⟨hw,p,hp,hl⟩ := h
+  exact hl.trans (add_le_add_left (offer hp (hd.restrict hw)) _)
 
 theorem Through.improves (h : e.Through r A z w) {s : Sequence n} {v : List Move}
     (hA : 0 ≤ A) (hv : Path (joined s) z v) (he : endpoint z v = endpoint z w)
     (hi : score w + 2*A ≤ score v) : e.full r + A ≤ e.full s := by
-  obtain ⟨_,a,b,ha,rfl,hb,hl⟩ := h
-  have hp := (ha.append hv).append (q := b) (s := e.last) (by rwa [endpoint_append,he])
-  apply le_trans _ (Nat.cast_le.mpr hp.le_best)
-  simp only [score_append,Nat.cast_add] at hl ⊢
-  linarith only [hi,hl,hA]
+  obtain ⟨_,p,hp,hl⟩ := h
+  rw [← he] at hp
+  exact le_trans (by linarith only [hl,hi,hA]) (offer hp hv)
 
 theorem Through.substitute {u : Itinerary n} (h : e.Through r A z (joined u)) (hf : Follows z u r)
     {i : Fin n} {s : History} {v : List Move}
@@ -133,7 +129,7 @@ theorem Through.substitute {u : Itinerary n} (h : e.Through r A z (joined u)) (h
   push_cast at ht ⊢
   linarith only [hi,ht]
 
-end Exterior
+end Prices
 
 end Ramp
 

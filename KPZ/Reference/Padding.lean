@@ -19,11 +19,11 @@ variable {σ : LineLaw} {Q : FieldLaw} {τ : Time} {p : ℝ}
 def side (K : ℝ) (q : Icc (-K) K × Icc (0:ℝ) 1) : R4up :=
   ⟨(q.2.val,q.1.val,q.2.val,K+1),q.1.property.2.trans_lt (lt_add_one _)⟩
 
-theorem side_bound (hQ : Laws.Limit Q) (K : ℝ) :
+theorem side_bound (hQ : Laws.Invariants Q) (h₂ : CompactSecond Q) (K : ℝ) :
     ∀ᵐ F ∂(Q : Measure Passage), ∃ B : ℝ, 0 ≤ B ∧ ∀ t ∈ Icc (-K) K, ∀ y : ℝ,
       ∀ ht : t < K+1, |fieldAt F t (K+1) ht y y| ≤ B*(2+|y|) := by
   have hc : Continuous (side K) := by unfold side; fun_prop
-  filter_upwards [translated hQ (isCompact_range hc)] with F hF
+  filter_upwards [translated hQ h₂ (isCompact_range hc)] with F hF
   obtain ⟨B,hB,h⟩ := hF
   refine ⟨B,hB,fun t ht y hty => ?_⟩
   let j := ⌊y⌋
@@ -37,14 +37,15 @@ theorem side_bound (hQ : Laws.Limit Q) (K : ℝ) :
   rw [abs_sub_comm,abs_of_nonneg hu.1] at hj'
   linarith only [hu.2,hj']
 
-theorem pad (hQ : Laws.Limit Q) (K : ℝ) :
+theorem pad (hQ : Laws.Invariants Q) (h₂ : CompactSecond Q)
+    (hs : ∀ᵐ F ∂(Q : Measure Passage), Superadditive F) (K : ℝ) :
     ∀ᵐ F ∂(Q : Measure Passage), ∃ B : ℝ, 0 ≤ B ∧
       ∀ s t : ℝ, -K ≤ s → ∀ h : s < t, t ≤ K → ∀ x y : ℝ,
       ∀ ht : -(K+1) < K+1,
         fieldAt F s t h x y ≤
           fieldAt F (-(K+1)) (K+1) ht x y + B*(4+|x|+|y|) := by
-  filter_upwards [side_bound hQ K,hQ.reversal.quasiMeasurePreserving.ae (side_bound hQ K),
-    hQ.geometry] with F hu hl hg
+  filter_upwards [side_bound hQ h₂ K,hQ.reversal.quasiMeasurePreserving.ae (side_bound hQ h₂ K),
+    hs] with F hu hl hg
   obtain ⟨B,hB,hb⟩ := hu
   obtain ⟨A,hA,ha⟩ := hl
   refine ⟨A+B,by positivity,fun s t hs h ht x y hst => ?_⟩
@@ -54,8 +55,8 @@ theorem pad (hQ : Laws.Limit Q) (K : ℝ) :
   have hl := (abs_le.mp (ha (-s) ⟨by linarith,by linarith⟩ x (by linarith))).1
   simp only [Laws.reverseField,Laws.invert,fieldAt,ContinuousMap.comp_apply,
     ContinuousMap.coe_mk,neg_neg] at hl
-  have hh := (hg.composition _ _ _ h₁ h x y).2 (mem_range_self x)
-  have hh' := (hg.composition _ _ _ (h₁.trans h) h₂ x y).2 (mem_range_self y)
+  have hh := hg _ _ _ h₁ h x x y
+  have hh' := hg _ _ _ (h₁.trans h) h₂ x y y
   unfold fieldAt at *
   nlinarith only [hu,hl,hh,hh',hA,hB,
     mul_nonneg hA (abs_nonneg y),mul_nonneg hB (abs_nonneg x)]

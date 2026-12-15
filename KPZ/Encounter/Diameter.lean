@@ -45,7 +45,7 @@ theorem diameter (ha : AngularContraction) (hg : BetaGrowth)
     (hc : Fields.CenteredTail) (hs : SuperlinearLoss) (hκ : 0 < κ) (hκ' : κ < 1/2) :
     ∃ C δ σ ε : ℝ, 0 < C ∧ 0 < δ ∧ δ ≤ 1/2 ∧ 0 < σ ∧ 0 < ε ∧
       ∀ᶠ N : ℝ≥0 in atTop, ∀ a : ℝ≥0, N^(1-δ) ≤ a → a+N^(1-δ) ≤ N →
-      ∀ A : ℝ, 2*A+1 ≤ beta (N^(1-κ)) →
+      ∀ A : ℝ, A ≤ beta (N^(1-κ)) →
       ∀ J : Prizes, Supported J ((N:ℝ)^ε*spatialWidth N) →
       process.real {ξ | ¬Narrow J a N A (C*(N:ℝ)^(-σ)*spatialWidth N) ξ} ≤
         C*(N:ℝ)^(-σ) := by

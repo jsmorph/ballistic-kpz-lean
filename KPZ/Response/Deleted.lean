@@ -1,6 +1,6 @@
 module
 
-public import KPZ.Response.RampMass
+public import KPZ.Response.CylinderPrice
 public import KPZ.Witness.Refine
 
 @[expose] public section
@@ -43,75 +43,63 @@ theorem Probe.hit_event (p : Probe n) : hit p.event = hit p.success ∘ restrict
   · simp [hit,hs,show s ∈ p.event from hs]
   · simp [hit,hs,show s ∉ p.event from hs]
 
-structure Exterior where
-  start : ℤ
-  first : History
-  last : History
+namespace Prices
 
-namespace Exterior
+def full (e : Prices) (r : Sequence n) :=
+  e.maximum (joined r)
 
-def full (e : Exterior) (r : Sequence n) :=
-  (best (e.first ++ joined r ++ e.last) e.start : ℝ)
+def deleted (e : Prices) (D : Box) (r : Sequence n) :=
+  e.maximum (restrict D (joined r))
 
-def deleted (e : Exterior) (D : Box) (r : Sequence n) :=
-  (best (e.first ++ restrict D (joined r) ++ e.last) e.start : ℝ)
+theorem lower (e : Prices) (D : Box) (r : Sequence n) : e.deleted D r ≤ e.full r :=
+  e.mono (restrict_sublist D (joined r))
 
-theorem lower (e : Exterior) (D : Box) (r : Sequence n) : e.deleted D r ≤ e.full r :=
-  Nat.cast_le.mpr (best_mono (((restrict_sublist D (joined r)).append_left e.first).append_right
-    e.last) e.start)
-
-theorem full_increasing (e : Exterior) (r : Sequence n) (i : Fin n) :
+theorem full_increasing (e : Prices) (r : Sequence n) (i : Fin n) :
     Increasing (fun s => e.full (Function.update r i s)) := by
   obtain ⟨a,b,he⟩ := joined_update r i
   intro p q hpq
   simp only [full,he]
-  exact Nat.cast_le.mpr (best_mono ((((hpq.append_left a).append_right b).append_left
-    e.first).append_right e.last) e.start)
+  exact e.mono ((hpq.append_left a).append_right b)
 
-theorem deleted_increasing (e : Exterior) (D : Box) (r : Sequence n) (i : Fin n) :
+theorem deleted_increasing (e : Prices) (D : Box) (r : Sequence n) (i : Fin n) :
     Increasing (fun s => e.deleted D (Function.update r i s)) := by
   obtain ⟨a,b,he⟩ := joined_update r i
   intro p q hpq
   simp only [deleted,he]
-  exact Nat.cast_le.mpr (best_mono (((((hpq.append_left a).append_right b).filter
-    (· ∈ D)).append_left e.first).append_right e.last) e.start)
+  exact e.mono (((hpq.append_left a).append_right b).filter (· ∈ D))
 
-theorem deleted_integrable (e : Exterior) (B D : Box) (t : ℝ≥0) (r : Sequence n) (i : Fin n) :
+theorem deleted_integrable (e : Prices) (B D : Box) (t : ℝ≥0) (r : Sequence n) (i : Fin n) :
     Integrable (fun s => e.deleted D (Function.update r i s)) (historyLaw B t) := by
   obtain ⟨a,b,he⟩ := joined_update r i
   have hi : Integrable (fun s : History => (s.length : ℝ)) (historyLaw B t) :=
     (Witness.length_law B t).integrable_comp_of_integrable (poisson_first_moment _).1
-  let c := e.first.length + a.length + b.length + e.last.length
-  apply (hi.add (integrable_const (c:ℝ))).mono' Measurable.of_discrete.aestronglyMeasurable
+  obtain ⟨K,hK,h⟩ := e.bounded
+  apply (hi.add (integrable_const (K+a.length+b.length))).mono' Measurable.of_discrete.aestronglyMeasurable
   filter_upwards with s
-  rw [Real.norm_of_nonneg (by unfold deleted; positivity)]
+  rw [Real.norm_of_nonneg (show 0 ≤ e.deleted D (Function.update r i s) from e.nonneg _)]
   apply (e.lower _ _).trans
   simp only [full,he,Pi.add_apply]
-  obtain ⟨w,hw,hh⟩ := best_attained (e.first ++ (a ++ s ++ b) ++ e.last) e.start
-  rw [hh]
-  have hs := hw.length_le
-  simp only [List.length_append] at hs
-  have hd := decision_bound e.start w
-  have hl : score w ≤ s.length + c := by unfold c; omega
-  exact_mod_cast hl
+  apply (bound hK h _).trans
+  simp only [List.length_append,Nat.cast_add]
+  linarith
 
-theorem deleted_independent (e : Exterior) {B D : Box} (t : ℝ≥0) (r : Sequence n)
+theorem deleted_independent (e : Prices) {B D : Box} (t : ℝ≥0) (r : Sequence n)
     (p : Probe n) (hp : p.region ⊆ B) (hD : D ⊆ B) (hd : Disjoint p.region D) :
     IndepFun (hit p.event) (fun s => e.deleted D (Function.update r p.panel s)) (historyLaw B t) := by
   obtain ⟨a,b,he⟩ := joined_update r p.panel
   let g (s : History) :=
-    (best (e.first ++ (restrict D a ++ s ++ restrict D b) ++ e.last) e.start : ℝ)
+    e.maximum (restrict D a ++ s ++ restrict D b)
   have h₂ : (fun s => e.deleted D (Function.update r p.panel s)) = g ∘ restrict D := by
     ext1 s
     simp only [deleted,he,restrict_append,g,Function.comp_apply]
   rw [p.hit_event,h₂]
   exact (Harris.separated hp hD hd t).comp Measurable.of_discrete Measurable.of_discrete
 
-def opportunity (e : Exterior) (D : Box) (A : ℝ) (p : Probe n) :=
+def opportunity (e : Prices) (D : Box) (A : ℝ) (p : Probe n) :=
   {r : Sequence n | e.full r ≤ e.deleted D r + A/2 ∧
     ∀ s ∈ p.event, e.deleted D r + A ≤ e.full (Function.update r p.panel s)}
 
-theorem panel (e : Exterior) {B D : Box} {t : ℝ≥0} {A : ℝ} {p : Probe n}
+theorem panel (e : Prices) {B D : Box} {t : ℝ≥0} {A : ℝ} {p : Probe n}
     (hp : p.region ⊆ B) (hD : D ⊆ B) (hd : Disjoint p.region D) (hA : 0 < A)
     (ht : 0 < (historyLaw p.region t).real p.success) (hi : Increasing (hit p.success)) :
     Panel B t A e.full (e.deleted D) p.panel p.event (e.opportunity D A p) := by
@@ -121,7 +109,7 @@ theorem panel (e : Exterior) {B D : Box} {t : ℝ≥0} {A : ℝ} {p : Probe n}
     by_contra he
     rw [Set.not_nonempty_iff_eq_empty.mp he,measureReal_empty] at ht
     exact (lt_irrefl _ ht)
-  · refine ⟨hA,fun _ => Nat.cast_nonneg _,fun _ => e.lower D _,e.full_increasing _ _,
+  · refine ⟨hA,fun _ => e.nonneg _,fun _ => e.lower D _,e.full_increasing _ _,
       e.deleted_increasing _ _ _,?_,fun _ hr => hr.1,?_⟩
     · intro x y hxy
       rw [p.hit_event]
@@ -129,7 +117,7 @@ theorem panel (e : Exterior) {B D : Box} {t : ℝ≥0} {A : ℝ} {p : Probe n}
     · intro x hx y hy
       simpa only [Function.update_idem] using hx.2 y hy
 
-theorem bound (e : Exterior) {ι : Type*} {S : Finset ι} {P : ι → Probe n}
+theorem probe_bound (e : Prices) {ι : Type*} {S : Finset ι} {P : ι → Probe n}
     {B D : Box} {t : ℝ≥0} {K A p : ℝ} (h : Overlap S P K)
     (hs : ∀ i ∈ S, (P i).region ⊆ B) (hD : D ⊆ B)
     (hd : ∀ i ∈ S, Disjoint (P i).region D)
@@ -141,7 +129,7 @@ theorem bound (e : Exterior) {ι : Type*} {S : Finset ι} {P : ι → Probe n}
   estimate h hs hA hp hn ht fun i hS =>
     e.panel (hs i hS) hD (hd i hS) hA (hp.trans_le (ht i hS)) (hi i hS)
 
-end Exterior
+end Prices
 
 end Ramp
 
