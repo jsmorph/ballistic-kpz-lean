@@ -47,7 +47,7 @@ For §34, the same project supplies [the Burke identity for one cell](https://gi
 
 ## Compiler and libraries
 
-The [Lean 4.36.0 compiler](https://github.com/leanprover/lean4/tree/611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9) checks the proofs.  The [Lake manifest](lake-manifest.json) pins Mathlib v4.36.0 and its dependencies.  Each link points to the license at the pinned revision.
+The [Lean 4.36.0 compiler](https://github.com/leanprover/lean4/tree/611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9) checks the proofs.  [LeanChecker](https://github.com/leanprover/lean4/blob/611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9/src/lean/LeanChecker.lean) with `--fresh` uses [kernel replay](https://github.com/leanprover/lean4/blob/611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9/src/lean/Lean/Replay.lean) in an empty environment.  The [Lake manifest](lake-manifest.json) pins Mathlib v4.36.0 and its dependencies.  Each link points to the license at the pinned revision.
 
 | Package | Revision | License |
 | --- | --- | --- |

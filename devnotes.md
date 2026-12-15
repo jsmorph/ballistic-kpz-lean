@@ -22,7 +22,7 @@ The [research draft](https://github.com/jameshstephens/ballistic-kpz/blob/664382
 - [x] Prove centered tails and both variance lower bounds.
 - [x] Establish Proposition 20.1 and the geometry of subsequential limits.
 - [x] Prove the GOE matrix identification.
-- [ ] Prove multiscale meeting and apply the reduction to Theorem 1.1.
+- [x] Prove multiscale meeting and apply the reduction to Theorem 1.1.
 
 Section 3 cites two verification programs.  Neither file appears in the source revision.  The text specifies the state update and the integer recursion.
 
@@ -541,7 +541,7 @@ For [the paired comparison](KPZ/Response/BulkPair.lean), write $X_i$ for the res
 - [x] Deduce the mean test from a bound on mixed price correlations.
 - [x] Prove convergence of quadratic variation under the mean test.
 - [x] Identify the Gaussian law under the mean test.
-- [ ] Prove the correlation bound for the Poisson model and strict positivity of its variance rate.
+- [x] Prove the correlation bound for the Poisson model and strict positivity of its variance rate.
 
 [SmallMixed](KPZ/Brownian/Mean.lean) requires a uniform $o(β(n)^2)$ bound in each window of radius $L W(n)$ for fixed $L$.  The last offer, at the left endpoint of the tested increment, can have any value $s$.  The [right derivative](KPZ/Brownian/Derivative.lean) of the maximum at zero counts equality at every threshold.  Its absolute value is at most one, so the absolute increment dominates the weighted difference quotients.  The two [weighted measures](KPZ/Brownian/Boxes.lean) obtained from the positive and negative parts of the increment agree on lower orthants, hence on the product Borel σ-algebra.  This gives the mean test for any bounded measurable function of the earlier increments.
 
@@ -563,7 +563,7 @@ The exchange comparison uses singleton references with right endpoints at distan
 
 A cut before one third of the horizon and the prefix displacement bound reduce the common rightmost endpoint estimate to the singleton meeting estimate of [§23](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/kpz.tex#L8292-L8307).  The proof uses planarity to pass from the two extremes of the initial window to the intervening sites.  The [meeting and endpoint estimates](KPZ/Intrinsic/Meeting.lean) now follow from Theorem 18.1 and the local passage estimates.  The scalar exchange estimate still requires the paired trials and a bound on $β(t)^2/W_t$.
 
-For `Calibration.StandardLaw.flat_law_of_trials`, the geometric estimate of §30 on logarithmically many blocks gives a relative error in the exchange comparison.  The singleton references and the meeting estimate bound the individual responses and give the absolute error.  [The single-site meeting proof](KPZ/Response/SingletonMeeting.lean) combines the diameter bound with conditional avoidance in disjoint time panels.  For 0 < κ < 1/2 it applies to any deterministic cut in the first third of the interval.  In [the reduction from paired trials](KPZ/Response/ExchangeReduction.lean) the width ratios from the joint limits imply the required upper bound on β and superlinear loss.  Constructing the paired trials in `Response.ExchangeTrials` remains open.
+For `Calibration.StandardLaw.flat_law_of_trials`, the geometric estimate of §30 on logarithmically many blocks gives a relative error in the exchange comparison.  The singleton references and the meeting estimate bound the individual responses and give the absolute error.  [The single-site meeting proof](KPZ/Response/SingletonMeeting.lean) combines the diameter bound with conditional avoidance in disjoint time panels.  For 0 < κ < 1/2 it applies to any deterministic cut in the first third of the interval.  In [the reduction from paired trials](KPZ/Response/ExchangeReduction.lean) the width ratios from the joint limits imply the required upper bound on β and superlinear loss.  [Local exchange gives the paired trials](KPZ/Response/LocalTrials.lean).
 
 The factor $1+β(t)^2/W(t)$ in [the response estimate](KPZ/Response/ReferenceBounds.lean) gives a [variance rate from local exchange](KPZ/Brownian/Exchange.lean) before the width asymptotics are available.  The §25 lower bound rules out rate zero because the error in the variance rate decays as a power.  Comparing the variance at the integer part of the width to $β^2$ gives $W≤Cβ^2$.  This makes the mixed correlations small enough for [the Brownian law](KPZ/Brownian/Positive.lean).  Along each convergent subsequence with Brownian variance $D$ and lattice rate $V$, convergence of the second moment at one gives [the limit $W/β^2→D/V$](KPZ/Brownian/Width.lean).
 
@@ -732,6 +732,18 @@ For §29, [packing](KPZ/NestGrid/Theorem.lean) bounds the number of overlapping 
 For a fixed center the [simultaneous bounds](KPZ/Response/NestRegular.lean) control both the old clocks and the conditional probability of bad replacement clocks.  Under these bounds [the two objectives](KPZ/Response/NestPair.lean) each admit connections near the changed sites.  At the [first and last visits](KPZ/NestReplace/Boundary.lean) to the changed sites, the cut includes the incoming and outgoing moves.  If the corresponding outside word is empty, the [cut](KPZ/NestReplace/Trim.lean) leaves a time interval of length zero for it.  This prevents a new clock ring from invalidating that word.
 
 Reconnecting an end costs at most $3K$.  The [upper bound](KPZ/NestReplace/Upper.lean) on the new maximum and this cost allow a [prescribed segment](KPZ/NestReplace/Theorem.lean) outside the replacement interval to survive with slack $L+20K$.  The [finite mesh](KPZ/NestTests/Theorem.lean) detects an old meeting or diameter failure [away from the central time](KPZ/NestTransport/Theorem.lean).  When $20K$ fits in the slack of the larger scale, the [failure persists](KPZ/NestTransport/Retained.lean) after resampling the smaller rectangle.
+
+A [sequence of selected scales](KPZ/Response/NestSequence.lean) converts frequent failures on regular scales to a nested chain.  [The probability bound](KPZ/Response/NestTheorem.lean) excludes such chains outside a set of polynomially small mass.  Regularity and the chain count each cost at most $1/160$ of the scales.  Combining the two types of failure leaves the $1/40$ tolerance in `Shell.MeetingInput`.
+
+## Theorem 1.1
+
+[The proof](KPZ/Theorem.lean) applies the reduction to `Shell.meeting`.  It uses the one-time laws of the infinite-line height at all nonnegative real times.  The [law of large numbers](KPZ/LawOfLargeNumbers.lean) identifies the speed in probability and in $L^1$.  The [matrix model](KPZ/GOE.lean) uses dimension $m+1$ as $m$ runs from zero, with variances two on the diagonal and one off the diagonal.
+
+The [explicit consequences](KPZ/OnePoint/Asymptotics.lean) include the little-o expansion for the mean and the asymptotic equivalence for the variance.  For any real $p≥0$, the square of the absolute $p$-th power is bounded by one plus an even integer power.  The corresponding moment bound and convergence in distribution imply convergence of the absolute moment.
+
+[Theorem 39.1](KPZ/OnePoint/Coefficient.lean) starts with any stationary slope law satisfying `StationarySlopes`, whose [existence](KPZ/Equilibrium/Theorem.lean) was proved in §6.  The variance rate from the Brownian argument supplies the block-variance bound directly.  The Gaussian response limit, the two scale limits, and the limiting height law share the same $V_*$, $κ$, and $a$.  In particular $a^3=κV_*^2/8$.
+
+The 23,612-job build passed on Lean 4.36.0.  The [audit](Audit.lean) checked 34,062 declarations in 2,360 KPZ modules plus the imported code.  All 1,181 explicit axiom reports, including `KPZ.theorem_1_1`, `KPZ.flat_asymptotics`, and `KPZ.theorem_39_1`, listed only `propext`, `Classical.choice`, and `Quot.sound`.
 
 ## Gaussian matrix edge
 

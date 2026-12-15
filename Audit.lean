@@ -1224,3 +1224,16 @@ end
 #print axioms KPZ.Response.Coordinates.Nest.EndsNear.replacement
 #print axioms KPZ.Response.Coordinates.Nest.discover
 #print axioms KPZ.Response.Coordinates.Nest.Discovered.retained
+#print axioms KPZ.Response.Coordinates.Nest.Paired.resample
+#print axioms KPZ.Response.Coordinates.Nest.Selected.nested
+#print axioms KPZ.Response.Coordinates.Nest.few
+#print axioms KPZ.Response.Coordinates.Nest.rarely
+#print axioms KPZ.Response.Coordinates.Shell.meeting
+#print axioms KPZ.FlatLimit.mean_littleO
+#print axioms KPZ.FlatLimit.variance_equivalent
+#print axioms KPZ.fluctuation_absolute_integrable
+#print axioms KPZ.FlatLimit.absolute_finite
+#print axioms KPZ.FlatLimit.absolute_moments
+#print axioms KPZ.theorem_39_1
+#print axioms KPZ.theorem_1_1
+#print axioms KPZ.flat_asymptotics
