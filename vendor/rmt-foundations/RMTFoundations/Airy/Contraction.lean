@@ -184,14 +184,3 @@ theorem airy_contraction_joint_probe
     norm_airyHankelShift_le_one s, norm_airyKernelShift_le_one s⟩
 
 end RMTFoundations.AiryBounds
-
-#print axioms RMTFoundations.AiryBounds.airyDampedShiftMultiplier
-#print axioms RMTFoundations.AiryBounds.airyDampedShiftMultiplier_integrable
-#print axioms RMTFoundations.AiryBounds.airyDampedShiftMultiplier_bound
-#print axioms RMTFoundations.AiryBounds.airyDampedShiftMultiplier_inverse
-#print axioms RMTFoundations.AiryBounds.airyDampedShift_response
-#print axioms RMTFoundations.AiryBounds.airyHankelShift_norm_apply_le_damping
-#print axioms RMTFoundations.AiryBounds.airyHankelShift_norm_apply_le
-#print axioms RMTFoundations.AiryBounds.norm_airyHankelShift_le_one
-#print axioms RMTFoundations.AiryBounds.norm_airyKernelShift_le_one
-#print axioms RMTFoundations.AiryBounds.airy_contraction_joint_probe

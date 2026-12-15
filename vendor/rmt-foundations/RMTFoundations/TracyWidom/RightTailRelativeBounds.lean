@@ -36,6 +36,3 @@ theorem rightTail_relative_bounds_joint_probe :
     rightTail_relative_bounds_of_isEquivalent g g IsEquivalent.refl hp (1/2) (by norm_num)⟩
 
 end RMTFoundations.TracyWidom
-
-#print axioms RMTFoundations.TracyWidom.rightTail_relative_bounds_of_isEquivalent
-#print axioms RMTFoundations.TracyWidom.rightTail_relative_bounds_joint_probe

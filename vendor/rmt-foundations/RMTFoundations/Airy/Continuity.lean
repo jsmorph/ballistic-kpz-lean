@@ -243,7 +243,7 @@ theorem trace_continuity_joint_probe (s : ℝ /- [definition] -/) :
 theorem hsENorm_smul (c : ℝ /- [definition] -/) (T : AiryOp /- [definition] -/) :
     hsENorm (c • T) = ‖c‖ₑ * hsENorm T := by
   unfold hsENorm sumSq
-  simp only [smul_apply, enorm_smul, mul_pow, ENNReal.tsum_mul_left]
+  simp only [smul_apply, eNorm_smul, mul_pow, ENNReal.tsum_mul_left]
   rw [ENNReal.mul_rpow_of_nonneg _ _ (by norm_num : (0 : ℝ) ≤ 1 / 2), rpow_half_sq']
 
 theorem hsProductSum_smul (c : ℝ /- [definition] -/)
@@ -254,7 +254,7 @@ theorem hsProductSum_smul (c : ℝ /- [definition] -/)
       change (0 : AiryOp) = c • (0 : AiryOp)
       apply ContinuousLinearMap.ext
       intro f
-      simp only [ContinuousLinearMap.smul_apply, ContinuousLinearMap.zero_apply, smul_zero]
+      simp only [smul_apply, zero_apply, smul_zero]
   | cons p l ih =>
       simp only [List.map_cons, hsProductSum, List.sum_cons] at ih ⊢
       rw [ih, ContinuousLinearMap.smul_comp, smul_add]
@@ -287,12 +287,12 @@ theorem traceENorm_smul (c : ℝ /- [definition] -/) (T : AiryOp /- [definition]
   · have hz : (0 : ℝ) • T = (0 : AiryOp) := by
       apply ContinuousLinearMap.ext
       intro f
-      simp only [ContinuousLinearMap.smul_apply, ContinuousLinearMap.zero_apply, zero_smul]
-    rw [hc, hz, traceENorm_zero, enorm_zero, zero_mul]
+      simp only [smul_apply, zero_apply, zero_smul]
+    rw [hc, hz, traceENorm_zero, eNorm_zero, zero_mul]
   apply le_antisymm (traceENorm_smul_le c T hc)
   have h := traceENorm_smul_le c⁻¹ (c • T) (inv_ne_zero hc)
-  rw [inv_smul_smul₀ hc, enorm_inv hc] at h
-  have he : ‖c‖ₑ ≠ 0 := by simpa only [ne_eq, enorm_eq_zero] using hc
+  rw [inv_smul_smul₀ hc, eNorm_inv hc] at h
+  have he : ‖c‖ₑ ≠ 0 := by simpa only [ne_eq, eNorm_eq_zero] using hc
   have hm := mul_le_mul_of_nonneg_left h (show (0 : ℝ≥0∞) ≤ ‖c‖ₑ from zero_le)
   rw [← mul_assoc, ENNReal.mul_inv_cancel he eNorm_ne_top, one_mul] at hm
   exact hm
@@ -301,9 +301,9 @@ theorem traceENorm_neg (T : AiryOp /- [definition] -/) : traceENorm (-T) = trace
   have hneg : (-1 : ℝ) • T = -T := by
     apply ContinuousLinearMap.ext
     intro f
-    rw [ContinuousLinearMap.smul_apply, ContinuousLinearMap.neg_apply]
+    rw [smul_apply, neg_apply]
     exact neg_one_smul ℝ (T f)
-  simpa only [hneg, enorm_neg, enorm_one, one_mul] using traceENorm_smul (-1) T
+  simpa only [hneg, eNorm_neg, eNorm_one, one_mul] using traceENorm_smul (-1) T
 
 /-- The ordinary operator topology also follows from the stronger trace estimate. -/
 theorem continuous_airyKernelShift : Continuous airyKernelShift := by
@@ -318,40 +318,3 @@ theorem continuous_airyKernelShift : Continuous airyKernelShift := by
   simpa only [Function.comp_def, ENNReal.toReal_zero, toReal_eNorm] using hr
 
 end RMTFoundations.AiryContinuity
-
-#print axioms RMTFoundations.AiryContinuity.airyAiReal_eq_Ai
-#print axioms RMTFoundations.AiryContinuity.closure_airyAiReal_eq_Ai
-#print axioms RMTFoundations.AiryContinuity.airyAiReal_superexponential_bound
-#print axioms RMTFoundations.AiryContinuity.airyHankelShiftKernel_eq_Ai_kernel
-#print axioms RMTFoundations.AiryContinuity.airyKernelLp
-#print axioms RMTFoundations.AiryContinuity.airyKernelLp_continuous
-#print axioms RMTFoundations.AiryContinuity.kernelOperator_sub
-#print axioms RMTFoundations.AiryContinuity.hsENorm_airyHankelShift_sub_le
-#print axioms RMTFoundations.AiryContinuity.tendsto_hsENorm_airyHankelShift_sub
-#print axioms RMTFoundations.AiryContinuity.tendsto_hsNorm_airyHankelShift_sub
-#print axioms RMTFoundations.AiryContinuity.continuity_joint_probe
-#print axioms RMTFoundations.AiryContinuity.AiryOp
-#print axioms RMTFoundations.AiryContinuity.hsProductSum
-#print axioms RMTFoundations.AiryContinuity.hsProductCost
-#print axioms RMTFoundations.AiryContinuity.traceENorm
-#print axioms RMTFoundations.AiryContinuity.traceNorm
-#print axioms RMTFoundations.AiryContinuity.traceENorm_le_presentation
-#print axioms RMTFoundations.AiryContinuity.traceENorm_zero
-#print axioms RMTFoundations.AiryContinuity.traceENorm_comp_le
-#print axioms RMTFoundations.AiryContinuity.traceENorm_add_le
-#print axioms RMTFoundations.AiryContinuity.enorm_le_traceENorm
-#print axioms RMTFoundations.AiryContinuity.traceENorm_eq_zero_iff
-#print axioms RMTFoundations.AiryContinuity.traceENorm_airyKernelShift_ne_top
-#print axioms RMTFoundations.AiryContinuity.airyKernelShift_sub_factorization
-#print axioms RMTFoundations.AiryContinuity.traceENorm_airyKernelShift_sub_le
-#print axioms RMTFoundations.AiryContinuity.traceENorm_airyKernelShift_sub_ne_top
-#print axioms RMTFoundations.AiryContinuity.tendsto_traceENorm_airyKernelShift_sub
-#print axioms RMTFoundations.AiryContinuity.tendsto_traceNorm_airyKernelShift_sub
-#print axioms RMTFoundations.AiryContinuity.trace_continuity_joint_probe
-#print axioms RMTFoundations.AiryContinuity.hsENorm_smul
-#print axioms RMTFoundations.AiryContinuity.hsProductSum_smul
-#print axioms RMTFoundations.AiryContinuity.hsProductCost_smul
-#print axioms RMTFoundations.AiryContinuity.traceENorm_smul_le
-#print axioms RMTFoundations.AiryContinuity.traceENorm_smul
-#print axioms RMTFoundations.AiryContinuity.traceENorm_neg
-#print axioms RMTFoundations.AiryContinuity.continuous_airyKernelShift

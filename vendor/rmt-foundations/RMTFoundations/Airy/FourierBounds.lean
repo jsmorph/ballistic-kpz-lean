@@ -77,7 +77,6 @@ theorem fourier_L1_L2_norm
       (fourier_L1_L2_ae f hf h2).symm
   rw [he, Lp.norm_fourier_eq]
 
-
 theorem inverse_fourier_integrable_schwartz_pairing
     (f : ℝ → ℂ /- [definition] -/)
     (hf : Integrable f /- [standing] -/)
@@ -89,7 +88,7 @@ theorem inverse_fourier_integrable_schwartz_pairing
     (f := f) (g := (φ : ℝ → ℂ))
     Real.continuous_fourierChar (by fun_prop)
     hf φ.integrable
-  have hn : (-innerₗ ℝ).flip = -innerₗ ℝ := by ext x y; simp [real_inner_comm]
+  have hn : (-innerₗ ℝ).flip = -innerₗ ℝ := by ext; simp
   rw [hn] at h
   simp only [smul_eq_mul] at h
   have hs (x : ℝ) : (𝓕⁻ φ) x = (𝓕⁻ (φ : ℝ → ℂ)) x :=
@@ -171,7 +170,7 @@ theorem fourier_neg_eq_positivePhase
   simp only [fourierPositivePhase, Real.inner_apply, smul_eq_mul]
   congr 2
   congr 1
-  ring
+  ring_nf
 
 theorem inverse_fourier_kernel_apply
     (m f : ℝ → ℂ /- [definition] -/)
@@ -248,7 +247,7 @@ theorem multiplier_fourier_memLp
   have hg := fourier_neg_L1_L2_memLp f hf h2
   apply hg.of_le_mul (hm.mul hg.aestronglyMeasurable)
   filter_upwards [hbound] with ξ hξ
-  simp only [Pi.mul_apply, Function.comp_apply, norm_mul]
+  simp only [Pi.mul_apply, norm_mul]
   exact mul_le_mul_of_nonneg_right hξ (norm_nonneg _)
 
 set_option maxHeartbeats 800000 in
@@ -381,32 +380,3 @@ theorem restrict_L2_norm_le
   exact ENNReal.toReal_mono hf.eLpNorm_ne_top (eLpNorm_restrict_le f 2 volume (Ioi 0))
 
 end RMTFoundations.AiryBounds
-
-#print axioms RMTFoundations.AiryBounds.fourier_integrable_schwartz_pairing
-#print axioms RMTFoundations.AiryBounds.fourier_L1_L2_ae
-#print axioms RMTFoundations.AiryBounds.fourier_L1_L2_memLp
-#print axioms RMTFoundations.AiryBounds.fourier_L1_L2_norm
-#print axioms RMTFoundations.AiryBounds.inverse_fourier_integrable_schwartz_pairing
-#print axioms RMTFoundations.AiryBounds.inverse_fourier_L1_L2_ae
-#print axioms RMTFoundations.AiryBounds.inverse_fourier_L1_L2_memLp
-#print axioms RMTFoundations.AiryBounds.inverse_fourier_L1_L2_norm
-#print axioms RMTFoundations.AiryBounds.fourierPositivePhase
-#print axioms RMTFoundations.AiryBounds.fourierPositivePhase_norm
-#print axioms RMTFoundations.AiryBounds.fourierPositivePhase_add
-#print axioms RMTFoundations.AiryBounds.inverse_fourier_eq_positivePhase
-#print axioms RMTFoundations.AiryBounds.fourier_neg_eq_positivePhase
-#print axioms RMTFoundations.AiryBounds.inverse_fourier_kernel_apply
-#print axioms RMTFoundations.AiryBounds.fourier_neg_L1_L2_memLp
-#print axioms RMTFoundations.AiryBounds.fourier_neg_L1_L2_norm
-#print axioms RMTFoundations.AiryBounds.multiplier_fourier_integrable
-#print axioms RMTFoundations.AiryBounds.multiplier_fourier_memLp
-#print axioms RMTFoundations.AiryBounds.multiplier_fourier_norm_le
-#print axioms RMTFoundations.AiryBounds.inverse_fourier_kernel_L2_bound
-#print axioms RMTFoundations.AiryBounds.dampedHalfLineFunction
-#print axioms RMTFoundations.AiryBounds.halfLine_damping_weight_memLp
-#print axioms RMTFoundations.AiryBounds.halfLine_damped_memLp
-#print axioms RMTFoundations.AiryBounds.dampedHalfLine_memLp
-#print axioms RMTFoundations.AiryBounds.dampedHalfLine_integrable
-#print axioms RMTFoundations.AiryBounds.dampedHalfLine_norm_le
-#print axioms RMTFoundations.AiryBounds.inverse_fourier_phase_shift
-#print axioms RMTFoundations.AiryBounds.restrict_L2_norm_le

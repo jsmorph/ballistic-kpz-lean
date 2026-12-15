@@ -392,7 +392,7 @@ theorem TW1_eq_airyOperatorTW1
     (s : ℝ /- [definition] -/ )
     : TW1 s = (airyOperatorTW1 s : ℂ) := by
   let b := canonicalBasis ℝ (Lp ℝ 2 halfLineMeasure)
-  letI := airyL2_basis_countable b
+  let := airyL2_basis_countable b
   exact TW1_eq_realOperatorDet b s
 
 theorem TW1R_eq_airyOperatorTW1
@@ -407,8 +407,8 @@ theorem airyHankel_realOperatorDet_basis_independent
     (c : HilbertBasis κ ℝ (Lp ℝ 2 halfLineMeasure)  /- [definition] -/ )
     (s z : ℝ /- [definition] -/ )
     : realOperatorDet b (airyHankelShift s) z = realOperatorDet c (airyHankelShift s) z := by
-  letI := airyL2_basis_countable b
-  letI := airyL2_basis_countable c
+  let := airyL2_basis_countable b
+  let := airyL2_basis_countable c
   apply Complex.ofReal_injective
   exact (airyHankelFredholm_eq_realOperatorDet b s z).symm.trans
     (airyHankelFredholm_eq_realOperatorDet c s z)
@@ -430,7 +430,7 @@ theorem airyHankel_realOperatorDet_continuous_coupling
     (b : HilbertBasis ι ℝ (Lp ℝ 2 halfLineMeasure)  /- [definition] -/ )
     (z : ℝ /- [definition] -/ )
     : Continuous (fun s => realOperatorDet b (airyHankelShift s) z) := by
-  letI := airyL2_basis_countable b
+  let := airyL2_basis_countable b
   have he : (fun s => kernelFredholm halfLineMeasure (B_fredholmKernel s) (z : ℂ)) =
       (fun s => (realOperatorDet b (airyHankelShift s) z : ℂ)) := by
     funext s
@@ -448,7 +448,7 @@ theorem TW1R_finite_compressions_tendsto
     : Tendsto (fun t : Finset ι => Matrix.det ((1 : Matrix t t ℝ) -
         Matrix.of (fun i j : t => inner ℝ (b i) (airyHankelShift s (b j)))))
       atTop (𝓝 (TW1R s)) := by
-  letI := airyL2_basis_countable b
+  let := airyL2_basis_countable b
   rw [TW1R_eq_realOperatorDet b s]
   simpa only [neg_one_smul,sub_eq_add_neg] using
     realOperatorDet_matrix_det_tendsto b _
@@ -474,39 +474,4 @@ theorem airy_hankel_factorization_joint_probe
   · simp only [airyVolterraFactorKernel, ite_eq_left (by norm_num : 0 ≤ (0 : ℝ) ∧ (0 : ℝ) < 1)]
     exact (Real.exp_pos _).ne'
 
-
 end RMTFoundations.Fredholm
-
-#print axioms RMTFoundations.Fredholm.airy_deriv_exp_bound
-#print axioms RMTFoundations.Fredholm.airy_deriv_halfline_exp_bound
-#print axioms RMTFoundations.Fredholm.integrable_airy_deriv_shift_Ioi
-#print axioms RMTFoundations.Fredholm.airy_integral_neg_deriv_tail
-#print axioms RMTFoundations.Fredholm.memLp_halfline_exp_rate
-#print axioms RMTFoundations.Fredholm.memLp_halfline_exp_pair_rate
-#print axioms RMTFoundations.Fredholm.airyDerivativeFactorKernel
-#print axioms RMTFoundations.Fredholm.airyVolterraFactorKernel
-#print axioms RMTFoundations.Fredholm.measurable_airyDerivativeFactorKernel
-#print axioms RMTFoundations.Fredholm.measurable_airyVolterraFactorKernel
-#print axioms RMTFoundations.Fredholm.airyDerivativeFactorKernel_bound
-#print axioms RMTFoundations.Fredholm.airyVolterraFactorKernel_bound
-#print axioms RMTFoundations.Fredholm.memLp_airyDerivativeFactorKernel
-#print axioms RMTFoundations.Fredholm.memLp_airyVolterraFactorKernel
-#print axioms RMTFoundations.Fredholm.memLp_airyDerivativeFactorRow
-#print axioms RMTFoundations.Fredholm.memLp_airyVolterraFactorRow
-#print axioms RMTFoundations.Fredholm.airyDerivative_volterra_convolution
-#print axioms RMTFoundations.Fredholm.airyDerivativeFactor
-#print axioms RMTFoundations.Fredholm.airyVolterraFactor
-#print axioms RMTFoundations.Fredholm.airyVolterraFactor_derivative_row
-#print axioms RMTFoundations.Fredholm.airyHankelShift_eq_derivative_volterra
-#print axioms RMTFoundations.Fredholm.isTraceClass_airyHankelShift
-#print axioms RMTFoundations.Fredholm.airyHankelFredholm_eq_realOperatorDet
-#print axioms RMTFoundations.Fredholm.TW1_eq_realOperatorDet
-#print axioms RMTFoundations.Fredholm.TW1R_eq_realOperatorDet
-#print axioms RMTFoundations.Fredholm.airyOperatorTW1
-#print axioms RMTFoundations.Fredholm.TW1_eq_airyOperatorTW1
-#print axioms RMTFoundations.Fredholm.TW1R_eq_airyOperatorTW1
-#print axioms RMTFoundations.Fredholm.airyHankel_realOperatorDet_basis_independent
-#print axioms RMTFoundations.Fredholm.airyHankel_realOperatorDet_entire
-#print axioms RMTFoundations.Fredholm.airyHankel_realOperatorDet_continuous_coupling
-#print axioms RMTFoundations.Fredholm.TW1R_finite_compressions_tendsto
-#print axioms RMTFoundations.Fredholm.airy_hankel_factorization_joint_probe

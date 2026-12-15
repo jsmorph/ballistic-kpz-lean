@@ -51,7 +51,7 @@ theorem tailModel_tendsto_zero (c p a : ℝ /- [definition] -/)
     exact (tendsto_const_mul_atBot_of_neg (by linarith : -a < 0)).2
       (tendsto_rpow_atTop (by norm_num : (0:ℝ)<3/2))
   change Tendsto (fun x : ℝ => c*x^p*Real.exp (-a*x^(3/2:ℝ))) atTop (𝓝 0)
-  convert (hpow.const_mul c).mul he using 1 <;> try rfl
+  convert (hpow.const_mul c).mul he using 1
   congr 1
   ring
 theorem tailCorrection_tendsto (p a : ℝ /- [definition] -/) :
@@ -60,7 +60,7 @@ theorem tailCorrection_tendsto (p a : ℝ /- [definition] -/) :
   have ht := (tendsto_const_nhds (x := (1:ℝ))).sub h
   have heq : (1:ℝ) - p/(3/2*a)*0 = 1 := by ring
   rw [heq] at ht
-  convert ht using 1 <;> try rfl
+  convert ht using 1
   funext x
   unfold tailCorrection
   rw [show (-3/2:ℝ)=-(3/2) by norm_num]
@@ -118,7 +118,7 @@ theorem tail_integral_hasDerivAt (f : ℝ → ℝ /- [definition] -/)
     linarith
   rw [heq]
   convert (hasDerivAt_const x (∫ u in Ioi x, f u)).sub
-      (hf.integral_hasStrictDerivAt x x).hasDerivAt using 1 <;> try rfl
+      (hf.integral_hasStrictDerivAt x x).hasDerivAt using 1
   ring
 open RMTFoundations.Airy RMTFoundations.TWLeftTail
 theorem airyTraceIntegral_hasDerivAt (x : ℝ /- [definition] -/) :
@@ -149,9 +149,9 @@ theorem airy_sq_isEquivalent_force :
       (Real.exp (-(2/3)*x^(3/2:ℝ))*Real.exp (-(2/3)*x^(3/2:ℝ))) by ring, hr,he]
   have hc : (1/(2*Real.sqrt Real.pi))^2 = (2:ℝ)*(1/(8*Real.pi)) := by
     rw [div_pow,mul_pow,Real.sq_sqrt Real.pi_pos.le]
-    norm_num <;> ring_nf <;> simp
+    norm_num; ring_nf
   rw [hc]
-  norm_num <;> ring_nf <;> simp
+  norm_num
 theorem airyEnergy_isEquivalent :
     airyEnergy ~[atTop] tailModel (1/(8*Real.pi)) (-1) (4/3) := by
   exact primitive_isEquivalent_tailModel airyEnergy (fun x => airyAiReal x^2)
@@ -257,7 +257,7 @@ theorem primitive_model_all_binder_probe :
   let f : ℝ → ℝ := fun x => tailForce 1 (-1) 1 x * tailCorrection (-1) 1 x
   have hd : ∀ᶠ x in atTop, HasDerivAt F (-f x) x := by
     filter_upwards [eventually_gt_atTop 0] with x hx
-    convert tailModel_hasDerivAt 1 (-1) 1 x (by norm_num) hx using 1 <;> try rfl
+    convert tailModel_hasDerivAt 1 (-1) 1 x (by norm_num) hx using 1
     dsimp [f]
     ring
   have hf : f ~[atTop] tailForce 1 (-1) 1 := by
@@ -265,11 +265,9 @@ theorem primitive_model_all_binder_probe :
       (isEquivalent_const_iff_tendsto (by norm_num : (1:ℝ) ≠ 0)).mpr
         (tailCorrection_tendsto (-1) 1)
     have h := (IsEquivalent.refl (u := tailForce 1 (-1) 1)).mul hcor
-    convert h using 1 <;> try rfl
-    all_goals
-      funext x
-      dsimp [f]
-      ring
+    convert h using 1
+    funext x
+    exact (mul_one _).symm
   have hz : Tendsto F atTop (𝓝 0) :=
     tailModel_tendsto_zero 1 (-1) 1 (by norm_num) (by norm_num)
   refine ⟨1,-1,1,F,f,1,by norm_num,by norm_num,by norm_num,by norm_num,
@@ -279,23 +277,3 @@ theorem primitive_model_all_binder_probe :
   · exact primitive_isEquivalent_tailModel F f 1 (-1) 1
       (by norm_num) (by norm_num) (by norm_num) hd hz hf
 end RMTFoundations.TracyWidom
-
-#print axioms RMTFoundations.TracyWidom.tailModel
-#print axioms RMTFoundations.TracyWidom.tailForce
-#print axioms RMTFoundations.TracyWidom.tailCorrection
-#print axioms RMTFoundations.TracyWidom.tailModel_hasDerivAt
-#print axioms RMTFoundations.TracyWidom.tailModel_tendsto_zero
-#print axioms RMTFoundations.TracyWidom.tailCorrection_tendsto
-#print axioms RMTFoundations.TracyWidom.primitive_isEquivalent_tailModel
-#print axioms RMTFoundations.TracyWidom.tail_integral_hasDerivAt
-#print axioms RMTFoundations.TracyWidom.airyTraceIntegral_hasDerivAt
-#print axioms RMTFoundations.TracyWidom.airyTraceIntegral_tendsto_atTop_zero
-#print axioms RMTFoundations.TracyWidom.airy_sq_isEquivalent_force
-#print axioms RMTFoundations.TracyWidom.airyEnergy_isEquivalent
-#print axioms RMTFoundations.TracyWidom.airyTraceIntegral_isEquivalent
-#print axioms RMTFoundations.TracyWidom.airy_integral_isEquivalent
-#print axioms RMTFoundations.TracyWidom.tailModel_div
-#print axioms RMTFoundations.TracyWidom.hankelSignedTrace_isEquivalent
-#print axioms RMTFoundations.TracyWidom.trace_div_signedTrace_tendsto_zero
-#print axioms RMTFoundations.TracyWidom.sharp_airy_tail_all_binder_probe
-#print axioms RMTFoundations.TracyWidom.primitive_model_all_binder_probe

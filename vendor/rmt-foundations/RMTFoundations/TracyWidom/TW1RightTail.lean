@@ -20,7 +20,7 @@ theorem signed_log_quadratic_remainder
     |Real.log (1 - x) + x| ≤ 2 * x ^ 2 := by
   have hlt : |x| < 1 := by linarith
   have h := Real.abs_log_sub_add_sum_range_le hlt 1
-  simp only [Finset.sum_range_one, zero_add, Nat.cast_zero, Nat.cast_one, pow_one, div_one] at h
+  simp only [Finset.sum_range_one, zero_add, Nat.cast_zero, pow_one, div_one] at h
   have hd : 0 < 1 - |x| := by linarith
   have hb : |x| ^ 2 / (1 - |x|) ≤ 2 * x ^ 2 := by
     apply (div_le_iff₀ hd).mpr
@@ -59,7 +59,7 @@ theorem TW1R_log_remainder_of_norm_le_half
       2 * trace (airyKernelShift s) := by
   obtain ⟨ι, hc, b, a, he, hk, ha, ha2, ht, ht2, hp, hq⟩ :=
     airy_simultaneous_eigenbasis s
-  letI := hc
+  let := hc
   have hprod : HasProd (fun i => 1 - a i) (TW1R s) := by
     simpa [TW1R, TW1, sub_eq_add_neg] using hp (-1)
   rw [← hprod.tprod_eq, ← ht.tsum_eq, ← ht2.tsum_eq]
@@ -180,7 +180,7 @@ theorem signed_trace_tail_ratio
     Tendsto (fun s => f s / t s) atTop (𝓝 1) := by
   have hl : Tendsto (fun s => 1 / (1 + t s)) atTop (𝓝 1) := by
     have hc : Tendsto (fun _ : ℝ => (1 : ℝ)) atTop (𝓝 1) := tendsto_const_nhds
-    convert! hc.div (hc.add ht) (by norm_num : (1 : ℝ) + 0 ≠ 0) using 1 <;> simp
+    convert! hc.div (hc.add ht) (by norm_num : (1 : ℝ) + 0 ≠ 0) using 1; simp
   have hu : Tendsto (fun s => 1 + 2 * (q s / t s)) atTop (𝓝 1) := by
     simpa using tendsto_const_nhds.add (hq.const_mul 2)
   apply tendsto_of_tendsto_of_tendsto_of_le_of_le' hl hu
@@ -229,23 +229,8 @@ theorem signed_trace_tail_ratio_all_binder_joint_probe :
     · simp
   have ht : Tendsto t atTop (𝓝 0) := Real.tendsto_exp_neg_atTop_nhds_zero
   have hq : Tendsto (fun s => (0 : ℝ) / t s) atTop (𝓝 0) := by
-    simpa using (tendsto_const_nhds : Tendsto (fun _ : ℝ => (0 : ℝ)) atTop (𝓝 0))
+    simp
   exact ⟨t, t, fun _ => 0, hp, hb, ht, hq, by norm_num [t],
     signed_trace_tail_ratio t t (fun _ => 0) hp hb ht hq⟩
 
 end RMTFoundations.TracyWidom
-
-#print axioms RMTFoundations.TracyWidom.signed_log_quadratic_remainder
-#print axioms RMTFoundations.TracyWidom.signed_product_log_quadratic_remainder
-#print axioms RMTFoundations.TracyWidom.TW1R_log_remainder_of_norm_le_half
-#print axioms RMTFoundations.TracyWidom.TW1R_log_remainder_eventually
-#print axioms RMTFoundations.TracyWidom.TW1R_exponential_sandwich_of_norm_le_half
-#print axioms RMTFoundations.TracyWidom.TW1R_tail_trace_upper_of_norm_le_half
-#print axioms RMTFoundations.TracyWidom.exp_neg_tail_rational_lower
-#print axioms RMTFoundations.TracyWidom.TW1R_tail_trace_lower
-#print axioms RMTFoundations.TracyWidom.TW1R_tail_trace_sandwich_eventually
-#print axioms RMTFoundations.TracyWidom.signed_spectrum_all_binder_joint_probe
-#print axioms RMTFoundations.TracyWidom.TW1R_right_tail_all_binder_joint_probe
-#print axioms RMTFoundations.TracyWidom.signed_trace_tail_ratio
-#print axioms RMTFoundations.TracyWidom.TW1R_tail_ratio_of_square_trace_ratio
-#print axioms RMTFoundations.TracyWidom.signed_trace_tail_ratio_all_binder_joint_probe

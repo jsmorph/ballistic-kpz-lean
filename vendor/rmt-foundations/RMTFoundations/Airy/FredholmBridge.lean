@@ -18,7 +18,7 @@ theorem airyL2_basis_countable
     {ι : Type* /- [definition] -/ }
     (b : HilbertBasis ι ℝ (Lp ℝ 2 halfLineMeasure)  /- [definition] -/ )
     : Countable ι := by
-  letI : Fact ((2 : ℝ≥0∞) ≠ ⊤) := ⟨by norm_num⟩
+  let : Fact ((2 : ℝ≥0∞) ≠ ⊤) := ⟨by norm_num⟩
   have hd : Pairwise (fun i j => Disjoint (Metric.ball (b i) (1 / 2 : ℝ))
       (Metric.ball (b j) (1 / 2 : ℝ))) := by
     intro i j hij
@@ -163,7 +163,7 @@ theorem TW2R_finite_compressions_tendsto
     : Tendsto (fun t : Finset ι => Matrix.det ((1 : Matrix t t ℝ) -
         Matrix.of (fun i j : t => inner ℝ (b i) (airyKernelShift s (b j)))))
       atTop (𝓝 (TW2R s)) := by
-  letI := airyL2_basis_countable b
+  let := airyL2_basis_countable b
   rw [TW2R_eq_realOperatorDet b s]
   simpa only [neg_one_smul, sub_eq_add_neg] using
     realOperatorDet_matrix_det_tendsto b (airyKernelShift s)
@@ -176,7 +176,7 @@ theorem airyKernel_realOperatorDet_continuous_coupling
     (b : HilbertBasis ι ℝ (Lp ℝ 2 halfLineMeasure)  /- [definition] -/ )
     (z : ℝ /- [definition] -/ )
     : Continuous (fun s => realOperatorDet b (airyKernelShift s) z) := by
-  letI := airyL2_basis_countable b
+  let := airyL2_basis_countable b
   have he : (fun s => kernelFredholm halfLineMeasure (K_fredholmKernel s) (z : ℂ)) =
       (fun s => (realOperatorDet b (airyKernelShift s) z : ℂ)) := by
     funext s
@@ -197,7 +197,7 @@ theorem TW2_eq_airyOperatorTW2
     (s : ℝ /- [definition] -/ )
     : TW2 s = (airyOperatorTW2 s : ℂ) := by
   let b := canonicalBasis ℝ (Lp ℝ 2 halfLineMeasure)
-  letI := airyL2_basis_countable b
+  let := airyL2_basis_countable b
   exact TW2_eq_realOperatorDet b s
 
 /-- Unconditional real-valued canonical-basis identification. -/
@@ -223,28 +223,11 @@ theorem airy_operator_joint_probe
       TW2 0 = (realOperatorDet b (airyKernelShift 0) (-1) : ℂ) := by
   let b := canonicalBasis ℝ (Lp ℝ 2 halfLineMeasure)
   have hb := airyL2_basis_countable b
-  letI := hb
+  let := hb
   have hr := airyHankelShift_rows b 0
   refine ⟨b, hb, ?_, shiftedUnitVector_norm 0, airyHankelShift_hs_summable b 0,
     isSelfAdjoint_airyHankelShift 0, hr.1, ?_, hr.2.2, TW2_eq_realOperatorDet b 0⟩
   · exact (airyAiReal_zero_pos).ne'
   · simpa only [add_zero] using hr.2.1
 
-
 end RMTFoundations.Fredholm
-
-#print axioms RMTFoundations.Fredholm.airyL2_basis_countable
-#print axioms RMTFoundations.Fredholm.airyHankelShift_hs_summable
-#print axioms RMTFoundations.Fredholm.airyHankelShift_rows
-#print axioms RMTFoundations.Fredholm.airyKernelFredholm_eq_realOperatorDet
-#print axioms RMTFoundations.Fredholm.TW2_eq_realOperatorDet
-#print axioms RMTFoundations.Fredholm.TW2R_eq_realOperatorDet
-#print axioms RMTFoundations.Fredholm.airyKernel_realOperatorDet_basis_independent
-#print axioms RMTFoundations.Fredholm.airyKernel_realOperatorDet_continuous
-#print axioms RMTFoundations.Fredholm.airyKernel_realOperatorDet_entire
-#print axioms RMTFoundations.Fredholm.TW2R_finite_compressions_tendsto
-#print axioms RMTFoundations.Fredholm.airyKernel_realOperatorDet_continuous_coupling
-#print axioms RMTFoundations.Fredholm.airyOperatorTW2
-#print axioms RMTFoundations.Fredholm.TW2_eq_airyOperatorTW2
-#print axioms RMTFoundations.Fredholm.TW2R_eq_airyOperatorTW2
-#print axioms RMTFoundations.Fredholm.airy_operator_joint_probe

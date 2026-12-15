@@ -59,8 +59,7 @@ theorem real_matrix_det_principal_minors
       ∑ s ∈ Finset.univ.powerset,
         Polynomial.C (Matrix.det (M.submatrix (Subtype.val : s → ι)
           (Subtype.val : s → ι))) * Polynomial.X ^ s.card := by
-    apply Polynomial.ext
-    intro k
+    ext k
     rw [Matrix.coeff_det_one_add_X_smul_eq_sum_minors]
     simp only [Polynomial.finsetSum_coeff, Polynomial.coeff_C_mul_X_pow,
       Finset.powersetCard_eq_filter, Finset.sum_filter, eq_comm]
@@ -73,12 +72,11 @@ theorem real_matrix_det_principal_minors
       Polynomial.X * Polynomial.C (M i j)) =
       (if i = j then 1 else 0) + z * M i j
     by_cases hij : i = j <;>
-      simp only [hij, if_true, if_false, Polynomial.eval_add, Polynomial.eval_mul,
+      simp only [hij, ite_true, ite_false, Polynomial.eval_add, Polynomial.eval_mul,
         Polynomial.eval_one, Polynomial.eval_zero, Polynomial.eval_X, Polynomial.eval_C]
   rw [hmap] at he
   simpa only [map_sum, map_mul, map_pow, Polynomial.coe_evalRingHom,
     Polynomial.eval_C, Polynomial.eval_X] using he
-
 
 /-- Positive principal minors give the determinant lower bound for I+C. -/
 theorem one_le_det_one_add_of_posSemidef
@@ -111,7 +109,7 @@ theorem det_mono_of_posSemidef
     : Matrix.det A ≤ Matrix.det B := by
   have hB : B.PosSemidef := by
     have h := hA.add hBA
-    convert h using 1 <;> abel
+    convert h using 1; abel
   by_cases hzero : Matrix.det A = 0
   · rw [hzero]
     exact hB.det_nonneg
@@ -170,7 +168,7 @@ theorem det_one_sub_mem_Icc
     : Matrix.det (1 - A) ∈ Set.Icc (0 : ℝ) 1 := by
   refine ⟨hI.det_nonneg, ?_⟩
   have hdiff : ((1 : Matrix ι ι ℝ) - (1 - A)).PosSemidef := by
-    convert hA using 1 <;> abel
+    convert hA using 1; abel
   simpa using det_mono_of_posSemidef (1 - A) 1 hI hdiff
 
 /-- Loewner comparison reverses the finite determinant for positive contractions. -/
@@ -183,7 +181,7 @@ theorem det_one_sub_antitone
     (hAB : (A - B).PosSemidef /- [standing] -/ )
     : Matrix.det (1 - A) ≤ Matrix.det (1 - B) := by
   have hdiff : ((1 - B) - (1 - A)).PosSemidef := by
-    convert hAB using 1 <;> abel
+    convert hAB using 1; abel
   exact det_mono_of_posSemidef (1 - A) (1 - B) hI hdiff
 
 /-- Bounds survive any genuine convergence of finite compressions. -/
@@ -234,13 +232,13 @@ theorem determinant_order_joint_probe
   have hI : (1 - A).PosSemidef := by
     have he : (1 - A) = Matrix.diagonal (fun _ : Fin 2 => (1 / 2 : ℝ)) := by
       ext i j
-      by_cases hij : i = j <;> simp [A, Matrix.diagonal, Matrix.one_apply, hij] <;> norm_num
+      by_cases hij : i = j <;> simp [A, Matrix.diagonal, hij]; norm_num
     rw [he]
     exact hA
   have hAB : (A - B).PosSemidef := by
     have he : (A - B) = B := by
       ext i j
-      by_cases hij : i = j <;> simp [A, B, Matrix.diagonal, hij] <;> norm_num
+      by_cases hij : i = j <;> simp [A, B, Matrix.diagonal, hij]; norm_num
     rw [he]
     exact hB
   refine ⟨A, B, hA, hI, hB, hAB, ?_, ?_,
@@ -325,7 +323,7 @@ theorem orthonormal_sum_norm_sq
   rw [← real_inner_self_eq_norm_sq]
   simp only [sum_inner, inner_sum, inner_smul_left, inner_smul_right,
     orthonormal_iff_ite.mp hb]
-  simp [Finset.mul_sum, pow_two]
+  simp [pow_two]
 
 theorem compressionMatrix_one_sub_posSemidef
     {E ι : Type* /- [definition] -/ }
@@ -471,7 +469,6 @@ theorem operator_compression_limit_antitone
   exact Filter.Eventually.of_forall fun s => compression_det_antitone (fun i : s => b i)
     (b.orthonormal.comp Subtype.val Subtype.val_injective) T S hT hnorm hTS
 
-
 open RMTFoundations.AiryDistribution RMTFoundations.AiryKernel RMTFoundations.Fredholm
 
 /-- The contraction bound transfers to the actual physical Airy integral kernel. -/
@@ -494,7 +491,7 @@ theorem TW2R_compressions_tendsto_of_bridge
       (1 - compressionMatrix (fun i : t => b i) (airyKernelShift s)))
         atTop (𝓝 (TW2R s)) := by
   classical
-  letI := airyL2_basis_countable b
+  let := airyL2_basis_countable b
   have he : TW2R s = realOperatorDet b (airyKernelShift s) (-1) := by
     unfold TW2R TW2
     have hh := congrArg Complex.re (hbridge s (-1))
@@ -541,12 +538,12 @@ theorem TW2R_mem_Icc
     (s : ℝ /- [definition] -/ )
     : TW2R s ∈ Set.Icc (0 : ℝ) 1 := by
   let b := canonicalBasis ℝ (Lp ℝ 2 halfLineMeasure)
-  letI := airyL2_basis_countable b
+  let := airyL2_basis_countable b
   exact TW2R_mem_Icc_of_bridge b (airyKernelFredholm_eq_realOperatorDet b) s
 
 theorem TW2R_monotone : Monotone TW2R := by
   let b := canonicalBasis ℝ (Lp ℝ 2 halfLineMeasure)
-  letI := airyL2_basis_countable b
+  let := airyL2_basis_countable b
   exact TW2R_monotone_of_bridge b (airyKernelFredholm_eq_realOperatorDet b)
 
 /-- The sole conditional bridge, contraction, positivity, and Loewner binders hold
@@ -563,7 +560,7 @@ theorem airy_TW2_order_joint_probe
       (airyKernelShift s - airyKernelShift (s + 1)).IsPositive ∧
       TW2R s ∈ Set.Icc (0 : ℝ) 1 ∧ TW2R s ≤ TW2R (s + 1) := by
   let b := canonicalBasis ℝ (Lp ℝ 2 halfLineMeasure)
-  letI := airyL2_basis_countable b
+  let := airyL2_basis_countable b
   have hst : s ≤ s + 1 := by linarith
   exact ⟨b, airyKernelFredholm_eq_realOperatorDet b, airyAiReal_zero_pos.ne',
     shiftedUnitVector_norm 0, isPositive_airyKernelShift s, RMTFoundations.AiryBounds.norm_airyKernelShift_le_one s,
@@ -571,31 +568,3 @@ theorem airy_TW2_order_joint_probe
     TW2R_mem_Icc s, TW2R_monotone hst⟩
 
 end RMTFoundations.AiryBounds
-
-#print axioms RMTFoundations.AiryBounds.real_matrix_det_principal_minors
-#print axioms RMTFoundations.AiryBounds.one_le_det_one_add_of_posSemidef
-#print axioms RMTFoundations.AiryBounds.det_mono_of_posSemidef
-#print axioms RMTFoundations.AiryBounds.det_one_sub_mem_Icc
-#print axioms RMTFoundations.AiryBounds.det_one_sub_antitone
-#print axioms RMTFoundations.AiryBounds.finite_compression_limit_mem_Icc
-#print axioms RMTFoundations.AiryBounds.finite_compression_limit_antitone
-#print axioms RMTFoundations.AiryBounds.determinant_order_joint_probe
-#print axioms RMTFoundations.AiryBounds.compressionMatrix
-#print axioms RMTFoundations.AiryBounds.compressionMatrix_quadratic
-#print axioms RMTFoundations.AiryBounds.compressionMatrix_hermitian
-#print axioms RMTFoundations.AiryBounds.compressionMatrix_posSemidef
-#print axioms RMTFoundations.AiryBounds.orthonormal_sum_norm_sq
-#print axioms RMTFoundations.AiryBounds.compressionMatrix_one_sub_posSemidef
-#print axioms RMTFoundations.AiryBounds.compressionMatrix_loewner
-#print axioms RMTFoundations.AiryBounds.compression_joint_probe
-#print axioms RMTFoundations.AiryBounds.compression_det_mem_Icc
-#print axioms RMTFoundations.AiryBounds.compression_det_antitone
-#print axioms RMTFoundations.AiryBounds.operator_compression_limit_mem_Icc
-#print axioms RMTFoundations.AiryBounds.operator_compression_limit_antitone
-#print axioms RMTFoundations.AiryBounds.norm_K_operator_le_one
-#print axioms RMTFoundations.AiryBounds.TW2R_compressions_tendsto_of_bridge
-#print axioms RMTFoundations.AiryBounds.TW2R_mem_Icc_of_bridge
-#print axioms RMTFoundations.AiryBounds.TW2R_monotone_of_bridge
-#print axioms RMTFoundations.AiryBounds.TW2R_mem_Icc
-#print axioms RMTFoundations.AiryBounds.TW2R_monotone
-#print axioms RMTFoundations.AiryBounds.airy_TW2_order_joint_probe

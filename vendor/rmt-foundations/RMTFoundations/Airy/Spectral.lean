@@ -51,7 +51,7 @@ theorem exists_real_hilbert_eigenbasis
         simp [t, LinearMap.mem_ker, sub_eq_zero]
       simpa [this] using
         (ContinuousLinearMap.isClosed_ker (f := (T - μ • ContinuousLinearMap.id ℝ E)))
-    haveI : CompleteSpace ((t.eigenspace μ : Submodule ℝ E) : Set E) := hClosed.completeSpace_coe
+    have : CompleteSpace ((t.eigenspace μ : Submodule ℝ E) : Set E) := hClosed.completeSpace_coe
     simpa using (inferInstance : CompleteSpace (t.eigenspace μ))
   -- Choose a Hilbert basis for each eigenspace, indexed by a set of vectors.
   classical
@@ -186,7 +186,6 @@ theorem exists_real_hilbert_eigenbasis
   rw [hb']
   exact Module.End.mem_eigenspace_iff.mp hmem
 
-
 /-- Real diagonal-product formula, valid at every coupling and allowing zero factors. -/
 theorem realOperatorDet_diagonal
     {E ι : Type* /- [definition] -/ }
@@ -214,9 +213,9 @@ theorem realOperatorDet_diagonal
       rw [hdiag, inner_smul_right]
       by_cases hij : i = j
       · subst j
-        simp [Matrix.diagonal_apply, b.orthonormal.norm_eq_one]
+        simp [b.orthonormal.norm_eq_one]
       · have hval : (i : ι) ≠ (j : ι) := fun h => hij (Subtype.ext h)
-        simp [Matrix.diagonal_apply, hij, b.orthonormal.2 hval]
+        simp [hij, b.orthonormal.2 hval]
     rw [hmatrix, Matrix.det_diagonal]
     exact Finset.prod_coe_sort s a
   rw [hm, Finset.prod_mul_distrib, Finset.prod_const]
@@ -319,7 +318,7 @@ theorem airy_simultaneous_eigenbasis
       (∀ z, HasProd (fun i => 1 + z * (a i)^2) ((kernelFredholm halfLineMeasure (fun x y => airyKernelIntegral (x+s) (y+s)) (z : ℂ)).re)) := by
   obtain ⟨ι, a, b, he⟩ := exists_real_hilbert_eigenbasis (airyHankelShift s)
     (isSelfAdjoint_airyHankelShift s) (isHilbertSchmidt_airyHankelShift s).isCompactOperator
-  letI : Countable ι := airyL2_basis_countable b
+  let : Countable ι := airyL2_basis_countable b
   have hk (i : ι) : airyKernelShift s (b i) = (a i)^2 • b i := by
     simp only [airyKernelShift, ContinuousLinearMap.comp_apply, he,
       map_smul, smul_smul, pow_two]
@@ -424,7 +423,7 @@ theorem trace_airyKernelShift_eq_diagonal
     : trace (airyKernelShift s) =
       ∫ x, airyKernelIntegral (x + s) (x + s) ∂halfLineMeasure := by
   let b := canonicalBasis ℝ (Lp ℝ 2 halfLineMeasure)
-  letI := airyL2_basis_countable b
+  let := airyL2_basis_countable b
   have hself : (airyHankelShift s).adjoint = airyHankelShift s :=
     isSelfAdjoint_airyHankelShift s
   have h := real_trace_comp_eq_integral_rows halfLineMeasure b
@@ -446,7 +445,7 @@ theorem trace_airyKernelShift_eq_diagonal
     apply integral_congr_ae
     filter_upwards [sliceLp_apply_ae (memLp_airyHankelShiftSlice s x)] with t ht
     simp only [Real.inner_apply, ht, star_trivial, airyHankelShiftKernel,
-      airyKernelIntegral, halfLineMeasure, add_assoc, add_left_comm, add_comm]
+      halfLineMeasure, add_left_comm, add_comm]
 
 /-- The trace of the Hankel operator equals the actual Airy Hankel diagonal integral. -/
 theorem trace_airyHankelShift_eq_diagonal
@@ -454,7 +453,7 @@ theorem trace_airyHankelShift_eq_diagonal
     : trace (airyHankelShift s) =
       ∫ x, airyAiReal (x + x + s) ∂halfLineMeasure := by
   let b := canonicalBasis ℝ (Lp ℝ 2 halfLineMeasure)
-  letI := airyL2_basis_countable b
+  let := airyL2_basis_countable b
   rw [airyHankelShift_eq_derivative_volterra]
   have h := real_trace_comp_eq_integral_rows halfLineMeasure b
     (airyDerivativeFactor s) airyVolterraFactor.adjoint
@@ -477,7 +476,7 @@ theorem trace_airyHankelShift_eq_diagonal
     apply integral_congr_ae
     filter_upwards [sliceLp_apply_ae (memLp_airyDerivativeFactorRow s x),
       sliceLp_apply_ae (memLp_airyVolterraFactorRow x)] with t hd hv
-    simp only [Real.inner_apply, hd, hv, star_trivial, mul_comm]
+    simp only [Real.inner_apply, hd, hv, star_trivial]
   rw [hi, airyDerivative_volterra_convolution s x x hx.le hx.le]
 
 /-- Physical-coordinate trace formula on (s,infinity). -/
@@ -500,7 +499,6 @@ theorem trace_airyHankelShift_eq_half_tail
     (MeasurableEquiv.addRight s).measurableEmbedding airyAiReal
   simpa only [halfLineMeasure, two_mul, mul_zero, smul_eq_mul, inv_eq_one_div,
     hshift] using hmul
-
 
 /-- Nonnegativity of the Airy-kernel quadratic form is unconditional. -/
 theorem airyKernelShift_quadratic_nonneg
@@ -569,7 +567,7 @@ theorem real_spectral_padding
       (∀ z, HasProd (fun n => 1 + z * e n) (dB z)) ∧
       (∀ z, HasProd (fun n => 1 + z * (e n)^2) (dK z)) := by
   classical
-  letI := Encodable.ofCountable ι
+  let := Encodable.ofCountable ι
   let f : ι → ℕ := Encodable.encode
   have hf : Function.Injective f := Encodable.encode_injective
   let e : ℕ → ℝ := Function.extend f a 0
@@ -623,7 +621,7 @@ theorem airy_nat_spectral_data
       (∀ n, 0 ≤ (e n)^2) ∧
       (‖airyKernelShift s‖ ≤ 1 → ∀ n, -1 ≤ e n ∧ e n ≤ 1 ∧ (e n)^2 ≤ 1) := by
   obtain ⟨ι,hι,b,a,he,hk,ha,hak,htB,htK,hpB,hpK⟩ := airy_spectral_data s
-  letI : Countable ι := hι
+  let : Countable ι := hι
   obtain ⟨e,hval,htB,htK,hpB,hpK⟩ := real_spectral_padding a _ _ _ _ htB htK hpB hpK
   refine ⟨e,htB,htK,hpB,hpK,fun n => sq_nonneg _, ?_⟩
   intro hnorm n
@@ -765,29 +763,3 @@ theorem real_diagonal_spectral_joint_probe
     norm_num
 
 end RMTFoundations.Fredholm
-
-#print axioms RMTFoundations.Fredholm.exists_real_hilbert_eigenbasis
-#print axioms RMTFoundations.Fredholm.realOperatorDet_diagonal
-#print axioms RMTFoundations.Fredholm.real_eigenvalues_absolute
-#print axioms RMTFoundations.Fredholm.real_eigenvalues_hasSum_trace
-#print axioms RMTFoundations.Fredholm.realOperatorDet_diagonal_hasProd
-#print axioms RMTFoundations.Fredholm.real_eigenvalue_norm_le
-#print axioms RMTFoundations.Fredholm.real_eigenvalue_nonneg
-#print axioms RMTFoundations.Fredholm.airy_simultaneous_eigenbasis
-#print axioms RMTFoundations.Fredholm.real_trace_eq_integral_rows_of_entries
-#print axioms RMTFoundations.Fredholm.real_trace_comp_eq_integral_rows
-#print axioms RMTFoundations.Fredholm.trace_airyKernelShift_eq_diagonal
-#print axioms RMTFoundations.Fredholm.trace_airyHankelShift_eq_diagonal
-#print axioms RMTFoundations.Fredholm.trace_airyKernelShift_eq_tail
-#print axioms RMTFoundations.Fredholm.trace_airyHankelShift_eq_half_tail
-#print axioms RMTFoundations.Fredholm.airyKernelShift_quadratic_nonneg
-#print axioms RMTFoundations.Fredholm.airy_simultaneous_eigenvalue_intervals
-#print axioms RMTFoundations.Fredholm.airy_spectral_data
-#print axioms RMTFoundations.Fredholm.real_spectral_padding
-#print axioms RMTFoundations.Fredholm.airy_nat_spectral_data
-#print axioms RMTFoundations.Fredholm.TW2R_spectral_bridge_of_contraction
-#print axioms RMTFoundations.Fredholm.TW1R_spectral_bridge_of_contraction
-#print axioms RMTFoundations.Fredholm.TW2R_mem_Icc_of_contraction
-#print axioms RMTFoundations.Fredholm.airy_spectral_joint_probe
-#print axioms RMTFoundations.Fredholm.airy_contraction_spectral_joint_probe
-#print axioms RMTFoundations.Fredholm.real_diagonal_spectral_joint_probe

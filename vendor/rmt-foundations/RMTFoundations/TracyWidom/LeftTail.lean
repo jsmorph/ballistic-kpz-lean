@@ -146,7 +146,7 @@ The determinant estimate is proved here rather than hidden in the bridge. -/
 theorem product_le_exp_neg_sum
     (eigen : ℕ → ℝ /- [definition] -/)
     (d t : ℝ /- [definition] -/)
-    (hl : ∀ j, 0 ≤ eigen j /- [standing] -/)
+    (_hl : ∀ j, 0 ≤ eigen j /- [standing] -/)
     (hu : ∀ j, eigen j ≤ 1 /- [standing] -/)
     (hp : HasProd (fun j => 1 - eigen j) d /- [standing] -/)
     (ht : HasSum eigen t /- [standing] -/) :
@@ -245,7 +245,6 @@ theorem airy_data_joint_probe :
   exact ⟨originMass_pos, airyAiReal_zero_pos.ne', diagonal_integrable,
     diagonal_nonneg, airyTraceIntegral_linear_lower⟩
 
-
 lemma one_sub_le_exp_quadratic
     (x : ℝ /- [definition] -/)
     (hl : -1 ≤ x /- [standing] -/)
@@ -337,7 +336,7 @@ lemma primitiveBarrier_upper (s : ℝ /- [definition] -/)
     have hf : ((airyAiReal s)^2 - (deriv airyAiReal s)^2/s)*s^2 =
         (airyAiReal s)^2*s^2 - (deriv airyAiReal s)^2*s := by
       field_simp [hsne]
-      <;> ring
+
     rw [hf]
     nlinarith [mul_nonneg (sq_nonneg (deriv airyAiReal s)) (show 0 ≤ -s-1 by linarith),
       mul_nonneg hn (sq_nonneg s)]
@@ -455,35 +454,35 @@ theorem signed_product_all_binder_probe :
     intro j
     by_cases h0 : j=0
     · subst j; norm_num [eigen]
-    · by_cases h1 : j=1 <;> simp [eigen,h0,h1] <;> norm_num
+    · by_cases h1 : j=1 <;> simp [eigen,h0,h1]; norm_num
   have hu : ∀ j, eigen j ≤ 1 := by
     intro j
     by_cases h0 : j=0
     · subst j; norm_num [eigen]
-    · by_cases h1 : j=1 <;> simp [eigen,h0,h1] <;> norm_num
+    · by_cases h1 : j=1 <;> simp [eigen,h0,h1]; norm_num
   have he : (fun j => 1-eigen j) =
       (fun j : ℕ => (if j=0 then (1/2:ℝ) else 1)*(if j=1 then (5/4:ℝ) else 1)) := by
     funext j
     by_cases h0 : j=0
     · subst j; norm_num [eigen]
-    · by_cases h1 : j=1 <;> simp [eigen,h0,h1] <;> norm_num
+    · by_cases h1 : j=1 <;> simp [eigen,h0,h1]; norm_num
   have hp : HasProd (fun j => 1-eigen j) (5/8) := by
     rw [he]
     convert (hasProd_ite_eq (0:ℕ) (1/2:ℝ)).mul
-      (hasProd_ite_eq (1:ℕ) (5/4:ℝ)) using 1 <;> norm_num
+      (hasProd_ite_eq (1:ℕ) (5/4:ℝ)) using 1; norm_num
   have ht : HasSum eigen (1/4) := by
     convert (hasSum_ite_eq (0:ℕ) (1/2:ℝ)).add
-      (hasSum_ite_eq (1:ℕ) (-1/4:ℝ)) using 1 <;> norm_num
+      (hasSum_ite_eq (1:ℕ) (-1/4:ℝ)) using 1; norm_num
   have heq : (fun j => (eigen j)^2) =
       (fun j : ℕ => (if j=0 then (1/4:ℝ) else 0)+(if j=1 then (1/16:ℝ) else 0)) := by
     funext j
     by_cases h0 : j=0
     · subst j; norm_num [eigen]
-    · by_cases h1 : j=1 <;> simp [eigen,h0,h1] <;> norm_num
+    · by_cases h1 : j=1 <;> simp [eigen,h0,h1]; norm_num
   have hq : HasSum (fun j => (eigen j)^2) (5/16) := by
     rw [heq]
     convert (hasSum_ite_eq (0:ℕ) (1/4:ℝ)).add
-      (hasSum_ite_eq (1:ℕ) (1/16:ℝ)) using 1 <;> norm_num
+      (hasSum_ite_eq (1:ℕ) (1/16:ℝ)) using 1; norm_num
   exact ⟨eigen,5/8,1/4,5/16,by norm_num [eigen],by norm_num [eigen],rfl,rfl,rfl,
     hl,hu,hp,ht,hq,signed_product_le_exp_trace_square eigen _ _ _ hl hu hp ht hq⟩
 
@@ -535,7 +534,6 @@ theorem TW1R_tendsto_atBot_zero_of_diagonal_bridge
   rw [hankelSignedTrace_diagonal s] at ht
   rw [airyTraceIntegral_shift s] at hq
   exact ⟨eigen,hl,hu,hp,ht,hq⟩
-
 
 /-- Parseval and Tonelli identify the HS square sum with the L2 row mass. -/
 theorem l2_rows_norm_square_hasSum
@@ -621,7 +619,6 @@ theorem airy_hankel_square_trace_hasSum
     (sliceLp halfLineMeasure (airyHankelShiftKernel s)) (airyHankelShift_rows b s).2.2
   simpa only [airy_hankel_row_norm_square] using h
 
-
 /-- Every finite RMTFoundations.AiryConsequences.compression of a diagonal operator has its literal eigenvalue product. -/
 theorem diagonal_compression_det
     {E ι : Type* /- [definition] -/ }
@@ -680,8 +677,6 @@ theorem diagonal_apply_norm_square
     : ‖T (b j)‖ ^ 2 = (eigen j)^2 := by
   rw [hdiag j,norm_smul,b.orthonormal.norm_eq_one j,mul_one,Real.norm_eq_abs,sq_abs]
 
-
-
 /-- An actual Hankel eigenbasis has the canonical TW1 product. The landed
 bridge supplies the determinant convergence; no product premise remains. -/
 theorem TW1R_hasProd_of_eigenbasis
@@ -691,14 +686,11 @@ theorem TW1R_hasProd_of_eigenbasis
     (hdiag : ∀ j, airyHankelShift s (b j) = eigen j • b j /- [standing] -/ )
     : HasProd (fun j => 1-eigen j) (TW1R s) := by
   classical
-  letI : DecidableEq ℕ := Classical.typeDecidableEq ℕ
+  let : DecidableEq ℕ := Classical.typeDecidableEq ℕ
   have h := TW1R_finite_compressions_tendsto b s
   apply Filter.Tendsto.congr' ?_ h
   filter_upwards [] with t
   convert diagonal_compression_det b (airyHankelShift s) eigen hdiag t using 1
-  all_goals first
-    | exact Subsingleton.elim _ _
-    | congr 1
 
 /-- Squaring the actual Hankel eigenbasis gives the canonical TW2 product. -/
 theorem TW2R_hasProd_of_hankel_eigenbasis
@@ -708,7 +700,7 @@ theorem TW2R_hasProd_of_hankel_eigenbasis
     (hdiag : ∀ j, airyHankelShift s (b j) = eigen j • b j /- [standing] -/ )
     : HasProd (fun j => 1-(eigen j)^2) (TW2R s) := by
   classical
-  letI : DecidableEq ℕ := Classical.typeDecidableEq ℕ
+  let : DecidableEq ℕ := Classical.typeDecidableEq ℕ
   have hsq : ∀ j, airyKernelShift s (b j) = (eigen j)^2 • b j := by
     intro j
     simp only [airyKernelShift,ContinuousLinearMap.comp_apply,hdiag,
@@ -717,9 +709,6 @@ theorem TW2R_hasProd_of_hankel_eigenbasis
   apply Filter.Tendsto.congr' ?_ h
   filter_upwards [] with t
   convert diagonal_compression_det b (airyKernelShift s) (fun j => (eigen j)^2) hsq t using 1
-  all_goals first
-    | exact Subsingleton.elim _ _
-    | congr 1
 
 /-- The square-eigenvalue trace sum is discharged from actual Airy rows. -/
 theorem airy_eigenvalue_square_hasSum
@@ -818,7 +807,6 @@ theorem TW1R_tendsto_atBot_zero_of_operator_spectrum
     TW1R_hasProd_of_eigenbasis b s eigen hdiag,ht,
     airy_eigenvalue_square_hasSum b s eigen hdiag⟩
 
-
 /-- The finite-dimensional determinant bound needs only positivity of the
 matrix itself, and holds even when some eigenvalues exceed one or vanish. -/
 theorem posSemidef_det_le_exp_trace_sub_card
@@ -904,7 +892,6 @@ theorem TW2R_tendsto_atBot_zero_of_positive_compressions
   apply TW2R_tendsto_atBot_zero_of_trace_estimate
   exact fun s => TW2R_trace_bound_of_positive_compressions b s (hPositive s)
 
-
 /-- A nonzero rank-one operator inhabits all binders of the diagonal helpers
 simultaneously, including a strict contraction and a nonempty RMTFoundations.AiryConsequences.compression. -/
 theorem diagonal_operator_all_binder_probe :
@@ -952,7 +939,7 @@ theorem airy_square_trace_all_binder_probe :
       0 < airyTraceIntegral (-1) := by
   let b := canonicalBasis ℝ (Lp ℝ 2 halfLineMeasure)
   have hb := airyL2_basis_countable b
-  letI := hb
+  let := hb
   have hr := airyHankelShift_rows b (-1)
   have ht := airy_hankel_square_trace_hasSum b (-1)
   rw [airyTraceIntegral_shift] at ht
@@ -978,9 +965,6 @@ theorem matrix_det_bound_all_binder_probe :
     posSemidef_det_le_exp_trace_sub_card M hM⟩
   · norm_num [M,Matrix.det_fin_two]
   · norm_num [M,Matrix.trace,Matrix.diag,Fin.sum_univ_two]
-
-
-
 
 open MeasureTheory FourierTransform RMTFoundations.Airy
 open Set Filter Complex
@@ -1029,7 +1013,7 @@ theorem TW2R_trace_bound_unconditional
     (s : ℝ /- [definition] -/ )
     : 0 ≤ TW2R s ∧ TW2R s ≤ Real.exp (-airyTraceIntegral s) := by
   let b := canonicalBasis ℝ (Lp ℝ 2 halfLineMeasure)
-  letI := airyL2_basis_countable b
+  let := airyL2_basis_countable b
   exact TW2R_trace_bound_of_positive_compressions b s
     (airy_one_sub_compression_positive b s)
 
@@ -1061,7 +1045,7 @@ theorem airy_left_endpoint_joint_probe :
       Tendsto TW2R atBot (𝓝 0) := by
   let b := canonicalBasis ℝ (Lp ℝ 2 halfLineMeasure)
   have hb := airyL2_basis_countable b
-  letI := hb
+  let := hb
   have ht := airy_hankel_square_trace_hasSum b (-1)
   rw [airyTraceIntegral_shift] at ht
   refine ⟨b,hb,airyAiReal_zero_pos.ne',shiftedUnitVector_norm (-1),
@@ -1070,14 +1054,9 @@ theorem airy_left_endpoint_joint_probe :
     TW2R_trace_bound_unconditional (-1),TW2R_tendsto_atBot_zero_unconditional⟩
   · intro t
     convert airy_one_sub_compression_positive b (-1) t using 1
-    all_goals first
-      | exact Subsingleton.elim _ _
-      | (ext i j; by_cases hij : i = j <;> simp [Matrix.one, Matrix.diagonal, hij])
+    ext i j; by_cases hij : i = j <;> simp [hij]
   · have hlo := airyTraceIntegral_linear_lower (-1) (by norm_num)
     nlinarith [originMass_pos]
-
-
-
 
 open MeasureTheory Filter Topology InnerProductSpace
 open RMTFoundations.Airy RMTFoundations.AiryKernel
@@ -1137,76 +1116,4 @@ theorem airy_signed_left_endpoint_joint_probe :
   refine ⟨e,hl,hu,hp,?_,hs⟩
   simpa only [hankelSignedTrace,div_eq_mul_inv,mul_comm,one_div,one_mul] using ht
 
-
 end RMTFoundations.TWLeftTail
-
-#print axioms RMTFoundations.TWLeftTail.airyTraceIntegral
-#print axioms RMTFoundations.TWLeftTail.airyTraceIntegral_shift
-#print axioms RMTFoundations.TWLeftTail.originMass
-#print axioms RMTFoundations.TWLeftTail.originMass_pos
-#print axioms RMTFoundations.TWLeftTail.diagonal_eq_energy
-#print axioms RMTFoundations.TWLeftTail.diagonal_nonneg
-#print axioms RMTFoundations.TWLeftTail.energy_antitone
-#print axioms RMTFoundations.TWLeftTail.diagonal_ge_origin
-#print axioms RMTFoundations.TWLeftTail.diagonal_continuous
-#print axioms RMTFoundations.TWLeftTail.diagonal_integrable
-#print axioms RMTFoundations.TWLeftTail.airyTraceIntegral_nonneg
-#print axioms RMTFoundations.TWLeftTail.airyTraceIntegral_linear_lower
-#print axioms RMTFoundations.TWLeftTail.airyTraceIntegral_tendsto_atBot_atTop
-#print axioms RMTFoundations.TWLeftTail.TW2R_tendsto_atBot_zero_of_trace_estimate
-#print axioms RMTFoundations.TWLeftTail.product_le_exp_neg_sum
-#print axioms RMTFoundations.TWLeftTail.TW2R_tendsto_atBot_zero
-#print axioms RMTFoundations.TWLeftTail.TW2R_tendsto_atBot_zero_of_shifted_bridge
-#print axioms RMTFoundations.TWLeftTail.product_bound_all_binder_probe
-#print axioms RMTFoundations.TWLeftTail.trace_lower_all_binder_probe
-#print axioms RMTFoundations.TWLeftTail.product_bound_unit_eigenvalue_probe
-#print axioms RMTFoundations.TWLeftTail.airy_data_joint_probe
-#print axioms RMTFoundations.TWLeftTail.one_sub_le_exp_quadratic
-#print axioms RMTFoundations.TWLeftTail.signed_product_le_exp_trace_square
-#print axioms RMTFoundations.TWLeftTail.primitiveBarrier
-#print axioms RMTFoundations.TWLeftTail.airyEnergyFull_nonneg
-#print axioms RMTFoundations.TWLeftTail.hasDerivAt_primitiveBarrier
-#print axioms RMTFoundations.TWLeftTail.primitiveBarrier_upper
-#print axioms RMTFoundations.TWLeftTail.airy_negative_interval_lower
-#print axioms RMTFoundations.TWLeftTail.airy_integrable_Ioi
-#print axioms RMTFoundations.TWLeftTail.airy_Ioi_split
-#print axioms RMTFoundations.TWLeftTail.hankelSignedTrace
-#print axioms RMTFoundations.TWLeftTail.signedTraceFloor
-#print axioms RMTFoundations.TWLeftTail.hankelSignedTrace_lower
-#print axioms RMTFoundations.TWLeftTail.TW1R_tendsto_atBot_zero
-#print axioms RMTFoundations.TWLeftTail.signed_product_all_binder_probe
-#print axioms RMTFoundations.TWLeftTail.signed_trace_all_binder_probe
-#print axioms RMTFoundations.TWLeftTail.hankelSignedTrace_diagonal
-#print axioms RMTFoundations.TWLeftTail.TW1R_tendsto_atBot_zero_of_diagonal_bridge
-#print axioms RMTFoundations.TWLeftTail.l2_rows_norm_square_hasSum
-#print axioms RMTFoundations.TWLeftTail.airy_hankel_row_norm_square
-#print axioms RMTFoundations.TWLeftTail.airy_hankel_square_trace_hasSum
-#print axioms RMTFoundations.TWLeftTail.diagonal_compression_det
-#print axioms RMTFoundations.TWLeftTail.diagonal_eigenvalue_abs_le_one
-#print axioms RMTFoundations.TWLeftTail.diagonal_apply_norm_square
-#print axioms RMTFoundations.TWLeftTail.TW1R_hasProd_of_eigenbasis
-#print axioms RMTFoundations.TWLeftTail.TW2R_hasProd_of_hankel_eigenbasis
-#print axioms RMTFoundations.TWLeftTail.airy_eigenvalue_square_hasSum
-#print axioms RMTFoundations.TWLeftTail.airy_eigenvalue_signed_hasSum
-#print axioms RMTFoundations.TWLeftTail.TW2R_trace_bound_of_contraction_eigenbasis
-#print axioms RMTFoundations.TWLeftTail.TW1R_trace_square_bound_of_contraction_eigenbasis
-#print axioms RMTFoundations.TWLeftTail.TW2R_tendsto_atBot_zero_of_operator_spectrum
-#print axioms RMTFoundations.TWLeftTail.TW1R_tendsto_atBot_zero_of_operator_spectrum
-#print axioms RMTFoundations.TWLeftTail.posSemidef_det_le_exp_trace_sub_card
-#print axioms RMTFoundations.TWLeftTail.airy_square_inner_diagonal
-#print axioms RMTFoundations.TWLeftTail.airy_compression_trace
-#print axioms RMTFoundations.TWLeftTail.TW2R_trace_bound_of_positive_compressions
-#print axioms RMTFoundations.TWLeftTail.TW2R_tendsto_atBot_zero_of_positive_compressions
-#print axioms RMTFoundations.TWLeftTail.diagonal_operator_all_binder_probe
-#print axioms RMTFoundations.TWLeftTail.airy_square_trace_all_binder_probe
-#print axioms RMTFoundations.TWLeftTail.matrix_det_bound_all_binder_probe
-#print axioms RMTFoundations.TWLeftTail.airy_one_sub_compression_positive
-#print axioms RMTFoundations.TWLeftTail.TW2R_trace_bound_unconditional
-#print axioms RMTFoundations.TWLeftTail.TW2R_tendsto_atBot_zero_unconditional
-#print axioms RMTFoundations.TWLeftTail.airyOperatorTW2_tendsto_atBot_zero
-#print axioms RMTFoundations.TWLeftTail.airy_left_endpoint_joint_probe
-#print axioms RMTFoundations.TWLeftTail.TW1R_trace_square_bound_unconditional
-#print axioms RMTFoundations.TWLeftTail.TW1R_nonneg_unconditional
-#print axioms RMTFoundations.TWLeftTail.TW1R_tendsto_atBot_zero_unconditional
-#print axioms RMTFoundations.TWLeftTail.airyOperatorTW1_tendsto_atBot_zero
-#print axioms RMTFoundations.TWLeftTail.airy_signed_left_endpoint_joint_probe

@@ -14,7 +14,6 @@ open MeasureTheory Set Filter
 open scoped Topology ENNReal InnerProductSpace
 open RMTFoundations.Airy
 
-
 open Set
 
 /-- A nonzero Airy solution positive at the origin cannot stay nonnegative to its left. -/
@@ -91,8 +90,6 @@ theorem airy_solution_negative_witness
   dsimp [y] at hi hyn
   nlinarith
 
-
-
 open MeasureTheory Set
 
 theorem scaled_diagonal_integrable
@@ -133,9 +130,6 @@ theorem scaled_diagonal_integrable
       _ = _ := he t
   simpa [sq] using hi.mono' hm hbound
 
-
-
-
 open MeasureTheory Set
 
 /-- The all-binder Airy ODE instance used by the obstruction is nondegenerate. -/
@@ -174,7 +168,7 @@ theorem Ai_halfline_convolution_counterexample :
   obtain ⟨a, ha, hneg⟩ := Ai_negative_witness
   refine ⟨a / 2, by linarith, ?_⟩
   have hleft : RMTFoundations.Airy.airyAiReal (a / 2 + a / 2) < 0 := by
-    convert hneg using 1 <;> ring
+    rwa [add_halves]
   have hright : 0 ≤ (2 : ℝ) ^ (1 / 3 : ℝ) *
       ∫ t, RMTFoundations.Airy.airyAiReal ((2 : ℝ) ^ (1 / 3 : ℝ) * (a / 2 + t)) *
         RMTFoundations.Airy.airyAiReal ((2 : ℝ) ^ (1 / 3 : ℝ) * (a / 2 + t)) ∂ RMTFoundations.Airy.halfLineMeasure :=
@@ -190,7 +184,7 @@ theorem Ai_shifted_halfline_convolution_counterexample :
   obtain ⟨a, ha, hneg⟩ := Ai_negative_witness
   refine ⟨a - 2, by linarith, ?_⟩
   have hleft : RMTFoundations.Airy.airyAiReal (1 + 1 + (a - 2)) < 0 := by
-    convert hneg using 1 <;> ring
+    rwa [show 1+1+(a-2) = a by ring]
   have hright : 0 ≤ (2 : ℝ) ^ (1 / 3 : ℝ) *
       ∫ t, RMTFoundations.Airy.airyAiReal ((2 : ℝ) ^ (1 / 3 : ℝ) * (1 + t + (a - 2) / 2)) *
         RMTFoundations.Airy.airyAiReal ((2 : ℝ) ^ (1 / 3 : ℝ) * (1 + t + (a - 2) / 2)) ∂ RMTFoundations.Airy.halfLineMeasure :=
@@ -199,7 +193,6 @@ theorem Ai_shifted_halfline_convolution_counterexample :
 
 open scoped InnerProductSpace
 open InnerProductSpace
-
 
 /-- Hadamard inequality, specialized from the pinned Gram--Schmidt API. -/
 theorem coordinate_det_bound
@@ -386,8 +379,6 @@ theorem weighted_matrix_all_binder_probe
     by_cases h : i = j <;> simp [Matrix.one_apply, h]
   · simp
 
-
-
 open Filter Topology MeasureTheory
 
 noncomputable def kernelSeries
@@ -563,7 +554,7 @@ theorem kernelCoefficient_bound_of_minor_bound
     (k : α → α → ℝ /- [definition] -/ )
     (a : α → ℝ /- [definition] -/ )
     (C : ℝ /- [definition] -/ )
-    (hC : 0 ≤ C /- [standing] -/ )
+    (_hC : 0 ≤ C /- [standing] -/ )
     (ha2 : Integrable (fun x => a x ^ 2) μ /- [standing] -/ )
     (hdet : ∀ n x, |kernelMinor k n x| ≤
       (Real.sqrt n * C) ^ n * ∏ i, a (x i) ^ 2 /- [standing] -/ )
@@ -603,7 +594,6 @@ theorem kernelFredholm_entire_of_minor_bound
     : AnalyticOnNhd ℂ (kernelFredholm μ k) Set.univ := by
   exact kernelSeries_entire _ _ (mul_nonneg hC (integral_nonneg (fun x => sq_nonneg _)))
     (kernelCoefficient_bound_of_minor_bound μ k a C hC ha2 hdet)
-
 
 theorem kernelMinor_continuousAt
     {X α : Type* /- [definition] -/ }
@@ -707,11 +697,10 @@ theorem kernel_data_joint_inhabitation
   · intro x
     norm_num
   · exact integrable_const 1
-  · simpa using (integrable_const (1 : ℝ) : Integrable (fun _ : Bool => (1 : ℝ)) Measure.count)
+  · simp
   · exact measurable_const
   · intro x y
     norm_num
-
 
 theorem kernelCoefficient_congr_ae
     {α : Type* /- [definition] -/ }
@@ -743,7 +732,6 @@ theorem kernelCoefficient_congr_on_full_measure
   congr 1
   funext i j
   exact hkl (x i) (hx i) (x j) (hx j)
-
 
 theorem kernelMinor_integrable_of_minor_bound
     {α : Type* /- [definition] -/ }
@@ -799,7 +787,6 @@ theorem kernelFredholm_hasSum_of_minor_bound
     : HasSum (fun n => (kernelCoefficient μ k n : ℂ) * z ^ n) (kernelFredholm μ k z) := by
   exact (kernelFredholm_absolute_of_minor_bound μ k a C hC ha2 hdet z).of_norm.hasSum
 
-
 theorem hadamard_coefficients_joint_inhabitation
     : ∃ c : ℕ → ℂ, c 0 = 1 ∧ c 1 = 1 ∧
       (∀ n, ‖c n‖ ≤ hadamardMajorant 1 n) := by
@@ -809,10 +796,9 @@ theorem hadamard_coefficients_joint_inhabitation
   · simp [hadamardMajorant]
   rcases n with _ | n
   · simp [hadamardMajorant]
-  · simp only [show ¬n + 1 + 1 ≤ 1 by omega, if_false, norm_zero]
+  · simp only [show ¬n + 1 + 1 ≤ 1 by omega, ite_false, norm_zero]
     unfold hadamardMajorant
     positivity
-
 
 theorem kernelFredholm_congr_on_full_measure
     {α : Type* /- [definition] -/ }
@@ -831,7 +817,6 @@ theorem kernelFredholm_congr_on_full_measure
   change (kernelCoefficient μ k n : ℂ) * z ^ n = (kernelCoefficient μ l n : ℂ) * z ^ n
   rw [kernelCoefficient_congr_on_full_measure μ k l S hS hkl n]
 
-
 theorem kernelFredholm_real_coupling
     {α : Type* /- [definition] -/ }
     [MeasurableSpace α /- [definition] -/ ]
@@ -845,7 +830,6 @@ theorem kernelFredholm_real_coupling
   apply tsum_congr
   intro n
   simp only [Complex.ofReal_mul, Complex.ofReal_pow]
-
 
 theorem kernelMinor_tendsto
     {I α : Type* /- [definition] -/ }
@@ -928,7 +912,6 @@ theorem kernelFredholm_tendsto_of_minor_bound
           (kernelCoefficient_bound_of_minor_bound μ (k t) a C hC ha2 ht n) (by positivity)
       _ = _ := by unfold hadamardMajorant; simp only [mul_pow]; ring
 
-
 theorem kernelMinor_congr_on_full_measure
     {α : Type* /- [definition] -/ }
     [MeasurableSpace α /- [definition] -/ ]
@@ -947,9 +930,6 @@ theorem kernelMinor_congr_on_full_measure
   congr 1
   funext i j
   exact hkl (x i) (hx i) (x j) (hx j)
-
-
-
 
 /-- Uniform exponential domination on all positive quadrants with shift bounded below. -/
 theorem Ai_kernel_exp_bound_uniform (a : ℝ /- [definition] -/) :
@@ -1025,7 +1005,7 @@ lemma Ai_product_kernel_identity (s x y : ℝ /- [definition] -/) :
   unfold K_kernel RMTFoundations.Airy.airyKernelIntegral RMTFoundations.Airy.airyHankelShiftKernel
   congr 1
   funext t
-  congr 1 <;> ring
+  simp only [add_comm,add_left_comm]
 
 lemma integral_exp_square_le_one : (∫ t, (Real.exp (-t))^2 ∂ RMTFoundations.Airy.halfLineMeasure) ≤ 1 := by
   rw [← integral_exp_neg_Ioi_zero]
@@ -1174,7 +1154,7 @@ theorem H_square_eq_K_operator (s : ℝ /- [definition] -/) :
       rw [← integral_mul_const]
       congr 1
       funext t
-      congr 1 <;> ring
+      simp only [add_comm,add_left_comm]
 
 /-- Extension by zero makes the physical positive-quadrant domain explicit. -/
 noncomputable def positiveExtension (k : ℝ → ℝ → ℝ /- [definition] -/)
@@ -1189,7 +1169,7 @@ lemma positiveExtension_measurable (k : ℝ → ℝ → ℝ /- [definition] -/)
 lemma positiveExtension_ae (k : ℝ → ℝ → ℝ /- [definition] -/) :
     Function.uncurry (positiveExtension k) =ᵐ[RMTFoundations.Airy.quadrantMeasure] Function.uncurry k := by
   filter_upwards [RMTFoundations.AiryBounds.ae_positive_quadrant] with q hq
-  simp only [Function.uncurry, positiveExtension, hq.1.le, hq.2.le, and_self, if_true]
+  simp only [Function.uncurry, positiveExtension, hq.1.le, hq.2.le, and_self, ite_true]
 
 lemma positiveExtension_bound (k : ℝ → ℝ → ℝ /- [definition] -/)
     (C : ℝ /- [definition] -/) (hC : 0 ≤ C /- [standing] -/)
@@ -1223,7 +1203,7 @@ lemma K_fredholmKernel_measurable (s : ℝ /- [definition] -/) :
   positiveExtension_measurable _ (K_kernel_continuous s).measurable
 lemma B_fredholmKernel_shift_continuous (x y : ℝ /- [definition] -/) :
     Continuous (fun s => B_fredholmKernel s x y) :=
-  positiveExtension_shift_continuous _ (fun u v => RMTFoundations.AiryBounds.Ai_continuous.comp (continuous_const.add continuous_id)) x y
+  positiveExtension_shift_continuous _ (fun _u _v => RMTFoundations.AiryBounds.Ai_continuous.comp (continuous_const.add continuous_id)) x y
 lemma K_fredholmKernel_shift_continuous (x y : ℝ /- [definition] -/) :
     Continuous (fun s => K_fredholmKernel s x y) :=
   positiveExtension_shift_continuous _ (fun u v => K_kernel_shift_continuous (u,v)) x y
@@ -1250,7 +1230,6 @@ lemma airy_fredholm_weight_probe :
 theorem B_square_eq_K_operator (s : ℝ /- [definition] -/) :
     (RMTFoundations.Airy.airyHankelShift s).comp (RMTFoundations.Airy.airyHankelShift s) = K_operator s := H_square_eq_K_operator s
 
-
 lemma kernelFredholm_entire_of_kernel_bound
     {α : Type* /- [definition] -/ }
     [MeasurableSpace α /- [definition] -/ ]
@@ -1258,9 +1237,9 @@ lemma kernelFredholm_entire_of_kernel_bound
     (k : α → α → ℝ /- [definition] -/) (a : α → ℝ /- [definition] -/)
     (C : ℝ /- [definition] -/) (hC : 0 ≤ C /- [standing] -/)
     (ha : ∀ x, 0 ≤ a x /- [standing] -/)
-    (ha1 : Integrable a μ /- [standing] -/)
+    (_ha1 : Integrable a μ /- [standing] -/)
     (ha2 : Integrable (fun x => a x^2) μ /- [standing] -/)
-    (hk : Measurable (Function.uncurry k) /- [standing] -/ )
+    (_hk : Measurable (Function.uncurry k) /- [standing] -/ )
     (hb : ∀ x y, |k x y| ≤ C * a x * a y /- [standing] -/) :
     AnalyticOnNhd ℂ (kernelFredholm μ k) Set.univ := by
   apply kernelFredholm_entire_of_minor_bound μ k a C hC ha2
@@ -1409,7 +1388,6 @@ lemma K_physical_fredholm_absolute (s : ℝ /- [definition] -/) (z : ℂ /- [def
     kernelCoefficient_congr_on_full_measure RMTFoundations.Airy.halfLineMeasure _ _ (Set.Ioi 0)
       (ae_restrict_mem measurableSet_Ioi) (fun x hx y hy => ite_eq_left ⟨hx.le,hy.le⟩) n
   simpa only [hc] using hi
-
 
 /-- The empty minor contributes exactly one, including for the zero kernel. -/
 lemma kernelCoefficient_zero_order
@@ -1586,7 +1564,6 @@ lemma fredholm_limits_real_joint_probe :
       (∀ s : ℝ, (TW1R s : ℂ) = TW1 s ∧ (TW2R s : ℂ) = TW2 s) :=
   ⟨RMTFoundations.AiryBounds.Ai_kernel_inhabitation.1, TW1R_tendsto_atTop_one, TW2R_tendsto_atTop_one,
     fun s => ⟨TW1R_coe s,TW2R_coe s⟩⟩
-
 
 /-- Actual Lebesgue measure on the physical moving half-line. -/
 noncomputable abbrev fredholmHalfLineMeasure (s : ℝ /- [definition] -/) : Measure ℝ :=
@@ -1775,144 +1752,3 @@ lemma fredholm_shift_joint_probe :
   exact kernelCoefficient_halfLine_shift RMTFoundations.Airy.airyKernelIntegral s n
 
 end RMTFoundations.AiryKernel
-
-#print axioms RMTFoundations.AiryKernel.airy_solution_negative_witness
-#print axioms RMTFoundations.AiryKernel.scaled_diagonal_integrable
-#print axioms RMTFoundations.AiryKernel.Ai_ODE_joint_probe
-#print axioms RMTFoundations.AiryKernel.Ai_negative_witness
-#print axioms RMTFoundations.AiryKernel.Ai_scaled_diagonal_integrable
-#print axioms RMTFoundations.AiryKernel.Ai_halfline_convolution_counterexample
-#print axioms RMTFoundations.AiryKernel.Ai_shifted_halfline_convolution_counterexample
-#print axioms RMTFoundations.AiryKernel.coordinate_det_bound
-#print axioms RMTFoundations.AiryKernel.uniform_matrix_det_bound
-#print axioms RMTFoundations.AiryKernel.weighted_matrix_det_bound
-#print axioms RMTFoundations.AiryKernel.weighted_matrix_det_bound_sqrt
-#print axioms RMTFoundations.AiryKernel.weighted_kernel_minor_bound
-#print axioms RMTFoundations.AiryKernel.weighted_kernel_minor_bound_pow
-#print axioms RMTFoundations.AiryKernel.weighted_matrix_joint_probe
-#print axioms RMTFoundations.AiryKernel.weighted_matrix_all_binder_probe
-#print axioms RMTFoundations.AiryKernel.kernelSeries
-#print axioms RMTFoundations.AiryKernel.hadamardMajorant
-#print axioms RMTFoundations.AiryKernel.stirling_simple_lower
-#print axioms RMTFoundations.AiryKernel.hadamardMajorant_le_geometric
-#print axioms RMTFoundations.AiryKernel.hadamardMajorant_summable
-#print axioms RMTFoundations.AiryKernel.hadamard_weight_summable
-#print axioms RMTFoundations.AiryKernel.kernelSeries_absolute
-#print axioms RMTFoundations.AiryKernel.kernelSeries_entire
-#print axioms RMTFoundations.AiryKernel.kernelSeries_family_continuous
-#print axioms RMTFoundations.AiryKernel.kernelMinor
-#print axioms RMTFoundations.AiryKernel.kernelCoefficient
-#print axioms RMTFoundations.AiryKernel.kernelFredholm
-#print axioms RMTFoundations.AiryKernel.kernelMinor_measurable
-#print axioms RMTFoundations.AiryKernel.kernelCoefficient_bound_of_minor_bound
-#print axioms RMTFoundations.AiryKernel.kernelFredholm_entire_of_minor_bound
-#print axioms RMTFoundations.AiryKernel.kernelMinor_continuousAt
-#print axioms RMTFoundations.AiryKernel.kernelCoefficient_continuousAt_of_minor_bound
-#print axioms RMTFoundations.AiryKernel.kernelSeries_family_continuousAt
-#print axioms RMTFoundations.AiryKernel.kernelFredholm_continuousAt_of_minor_bound
-#print axioms RMTFoundations.AiryKernel.kernel_data_joint_inhabitation
-#print axioms RMTFoundations.AiryKernel.kernelCoefficient_congr_ae
-#print axioms RMTFoundations.AiryKernel.kernelCoefficient_congr_on_full_measure
-#print axioms RMTFoundations.AiryKernel.kernelMinor_integrable_of_minor_bound
-#print axioms RMTFoundations.AiryKernel.kernelFredholm_absolute_of_minor_bound
-#print axioms RMTFoundations.AiryKernel.kernelFredholm_hasSum_of_minor_bound
-#print axioms RMTFoundations.AiryKernel.hadamard_coefficients_joint_inhabitation
-#print axioms RMTFoundations.AiryKernel.kernelFredholm_congr_on_full_measure
-#print axioms RMTFoundations.AiryKernel.kernelFredholm_real_coupling
-#print axioms RMTFoundations.AiryKernel.kernelMinor_tendsto
-#print axioms RMTFoundations.AiryKernel.kernelCoefficient_tendsto_of_minor_bound
-#print axioms RMTFoundations.AiryKernel.kernelFredholm_tendsto_of_minor_bound
-#print axioms RMTFoundations.AiryKernel.kernelMinor_congr_on_full_measure
-#print axioms RMTFoundations.AiryKernel.Ai_kernel_exp_bound_uniform
-#print axioms RMTFoundations.AiryKernel.Ai_kernel_exp_bound
-#print axioms RMTFoundations.AiryKernel.K_kernel
-#print axioms RMTFoundations.AiryKernel.Ai_product_exp_bound
-#print axioms RMTFoundations.AiryKernel.Ai_product_integrable
-#print axioms RMTFoundations.AiryKernel.K_Ai_abs_le
-#print axioms RMTFoundations.AiryKernel.K_Ai_symm
-#print axioms RMTFoundations.AiryKernel.Ai_product_kernel_identity
-#print axioms RMTFoundations.AiryKernel.integral_exp_square_le_one
-#print axioms RMTFoundations.AiryKernel.K_Ai_continuous
-#print axioms RMTFoundations.AiryKernel.K_kernel_continuous
-#print axioms RMTFoundations.AiryKernel.K_kernel_shift_continuous
-#print axioms RMTFoundations.AiryKernel.K_kernel_exp_bound_uniform
-#print axioms RMTFoundations.AiryKernel.K_kernel_memLp
-#print axioms RMTFoundations.AiryKernel.K_operator
-#print axioms RMTFoundations.AiryKernel.K_operator_integral_apply_ae
-#print axioms RMTFoundations.AiryKernel.integrable_exp_mul_Lp
-#print axioms RMTFoundations.AiryKernel.Ai_composition_integrable
-#print axioms RMTFoundations.AiryKernel.H_square_eq_K_operator
-#print axioms RMTFoundations.AiryKernel.positiveExtension
-#print axioms RMTFoundations.AiryKernel.positiveExtension_measurable
-#print axioms RMTFoundations.AiryKernel.positiveExtension_ae
-#print axioms RMTFoundations.AiryKernel.positiveExtension_bound
-#print axioms RMTFoundations.AiryKernel.positiveExtension_shift_continuous
-#print axioms RMTFoundations.AiryKernel.B_fredholmKernel
-#print axioms RMTFoundations.AiryKernel.K_fredholmKernel
-#print axioms RMTFoundations.AiryKernel.B_fredholmKernel_measurable
-#print axioms RMTFoundations.AiryKernel.K_fredholmKernel_measurable
-#print axioms RMTFoundations.AiryKernel.B_fredholmKernel_shift_continuous
-#print axioms RMTFoundations.AiryKernel.K_fredholmKernel_shift_continuous
-#print axioms RMTFoundations.AiryKernel.B_fredholmKernel_bound_uniform
-#print axioms RMTFoundations.AiryKernel.K_fredholmKernel_bound_uniform
-#print axioms RMTFoundations.AiryKernel.airy_fredholm_weight_probe
-#print axioms RMTFoundations.AiryKernel.B_square_eq_K_operator
-#print axioms RMTFoundations.AiryKernel.kernelFredholm_entire_of_kernel_bound
-#print axioms RMTFoundations.AiryKernel.B_fredholm_entire
-#print axioms RMTFoundations.AiryKernel.K_fredholm_entire
-#print axioms RMTFoundations.AiryKernel.B_fredholm_continuous
-#print axioms RMTFoundations.AiryKernel.K_fredholm_continuous
-#print axioms RMTFoundations.AiryKernel.B_fredholm_physical
-#print axioms RMTFoundations.AiryKernel.K_fredholm_physical
-#print axioms RMTFoundations.AiryKernel.TW1
-#print axioms RMTFoundations.AiryKernel.TW2
-#print axioms RMTFoundations.AiryKernel.TW1_continuous
-#print axioms RMTFoundations.AiryKernel.TW2_continuous
-#print axioms RMTFoundations.AiryKernel.TW1_im_zero
-#print axioms RMTFoundations.AiryKernel.TW2_im_zero
-#print axioms RMTFoundations.AiryKernel.B_physical_minor_integrable
-#print axioms RMTFoundations.AiryKernel.B_physical_fredholm_absolute
-#print axioms RMTFoundations.AiryKernel.K_physical_minor_integrable
-#print axioms RMTFoundations.AiryKernel.K_physical_fredholm_absolute
-#print axioms RMTFoundations.AiryKernel.kernelCoefficient_zero_order
-#print axioms RMTFoundations.AiryKernel.kernelCoefficient_zero_kernel_succ
-#print axioms RMTFoundations.AiryKernel.kernelFredholm_zero_kernel
-#print axioms RMTFoundations.AiryKernel.Ai_tendsto_atTop_zero
-#print axioms RMTFoundations.AiryKernel.B_fredholmKernel_tendsto_zero
-#print axioms RMTFoundations.AiryKernel.K_kernel_vanishing_bound
-#print axioms RMTFoundations.AiryKernel.B_kernel_vanishing_bound
-#print axioms RMTFoundations.AiryKernel.K_fredholmKernel_tendsto_zero
-#print axioms RMTFoundations.AiryKernel.B_fredholm_tendsto_atTop_one
-#print axioms RMTFoundations.AiryKernel.K_fredholm_tendsto_atTop_one
-#print axioms RMTFoundations.AiryKernel.TW1_tendsto_atTop_one
-#print axioms RMTFoundations.AiryKernel.TW2_tendsto_atTop_one
-#print axioms RMTFoundations.AiryKernel.TW1R
-#print axioms RMTFoundations.AiryKernel.TW2R
-#print axioms RMTFoundations.AiryKernel.TW1R_coe
-#print axioms RMTFoundations.AiryKernel.TW2R_coe
-#print axioms RMTFoundations.AiryKernel.TW1R_continuous
-#print axioms RMTFoundations.AiryKernel.TW2R_continuous
-#print axioms RMTFoundations.AiryKernel.TW1R_tendsto_atTop_one
-#print axioms RMTFoundations.AiryKernel.TW2R_tendsto_atTop_one
-#print axioms RMTFoundations.AiryKernel.B_kernel_bound_with_tendsto_constant
-#print axioms RMTFoundations.AiryKernel.K_kernel_bound_with_tendsto_constant
-#print axioms RMTFoundations.AiryKernel.fredholm_limits_real_joint_probe
-#print axioms RMTFoundations.AiryKernel.fredholmHalfLineMeasure
-#print axioms RMTFoundations.AiryKernel.fredholm_measurePreserving_shift
-#print axioms RMTFoundations.AiryKernel.fredholm_measurePreserving_pi_shift
-#print axioms RMTFoundations.AiryKernel.kernelCoefficient_halfLine_shift
-#print axioms RMTFoundations.AiryKernel.kernelFredholm_halfLine_shift
-#print axioms RMTFoundations.AiryKernel.K_fredholm_halfLine
-#print axioms RMTFoundations.AiryKernel.TW2_halfLine
-#print axioms RMTFoundations.AiryKernel.B_fredholm_halfLine
-#print axioms RMTFoundations.AiryKernel.TW1_halfLine
-#print axioms RMTFoundations.AiryKernel.B_fredholm_halfLine_full_shift
-#print axioms RMTFoundations.AiryKernel.K_halfLine_minor_integrable
-#print axioms RMTFoundations.AiryKernel.B_halfLine_minor_integrable
-#print axioms RMTFoundations.AiryKernel.K_halfLine_fredholm_absolute
-#print axioms RMTFoundations.AiryKernel.B_halfLine_fredholm_absolute
-#print axioms RMTFoundations.AiryKernel.fredholm_halfLine_pi_measure
-#print axioms RMTFoundations.AiryKernel.kernelCoefficient_halfLine_integral
-#print axioms RMTFoundations.AiryKernel.TW2_halfLine_series
-#print axioms RMTFoundations.AiryKernel.TW1_halfLine_series
-#print axioms RMTFoundations.AiryKernel.fredholm_shift_joint_probe

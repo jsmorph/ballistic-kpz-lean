@@ -18,7 +18,6 @@ open RMTFoundations.Fredholm RMTFoundations.Airy RMTFoundations.AiryBounds RMTFo
 set_option autoImplicit true
 set_option backward.isDefEq.respectTransparency false
 
-
 open MeasureTheory FourierTransform RMTFoundations.Airy
 open Set Filter Complex
 open scoped InnerProductSpace InnerProduct TemperedDistribution
@@ -60,8 +59,8 @@ theorem hasDerivAt_tailEnergy
     (x : ℝ /- [definition] -/ )
     : HasDerivAt (tailEnergy f f1 f2) (-(f x) ^ 2 / 2) x := by
   convert! ((h1 x).mul (h3 x)).sub (((h2 x).pow 2).div_const 2) |>.sub
-    (((hasDerivAt_id x).mul ((h1 x).pow 2)).div_const 2) using 1 <;>
-    (try simp only [tailEnergy, Pi.pow_apply, id_eq]) <;> ring
+    (((hasDerivAt_id x).mul ((h1 x).pow 2)).div_const 2) using 1;
+    (simp only [Pi.pow_apply, id_eq]); ring
 
 /-- An energy tending to zero and dissipating f² forbids a zero of f,
 provided f is positive on the nonnegative half-line. -/
@@ -120,7 +119,6 @@ theorem positive_of_third_order_ode
     rw [hx]
     nlinarith [sq_nonneg (f1 x)]
   · exact hp
-
 
 /-- Ordinary absolutely convergent upper tail, with Lebesgue measure. -/
 noncomputable def airyTailIntegral
@@ -192,7 +190,7 @@ theorem airyTailIntegral_pos_of_nonneg
 /-- x exp(-x) is bounded by a slower exponential. -/
 theorem linear_exp_bound
     (x : ℝ /- [definition] -/ )
-    (hx : 0 ≤ x /- [standing] -/ )
+    (_hx : 0 ≤ x /- [standing] -/ )
     : x * Real.exp (-x) ≤ 2 * Real.exp (-(1 / 2 : ℝ) * x) := by
   have h : x ≤ 2 * Real.exp (x / 2) := by
     nlinarith [Real.add_one_le_exp (x / 2)]
@@ -267,7 +265,7 @@ theorem decaying_airy_tail_pos
   have hd2 : ∀ x, HasDerivAt (fun t => -f t) (-f1 x) x := fun x => (h1 x).neg
   have hd3 : ∀ x, HasDerivAt (fun t => -f1 t) (x * (-f x)) x := by
     intro x
-    convert! (h2 x).neg using 1 <;> simp only [mul_neg]
+    convert! (h2 x).neg using 1; simp only [mul_neg]
   have he : Tendsto (tailEnergy (airyTailIntegral f) (fun x => -f x) (fun x => -f1 x))
       atTop (𝓝 0) := by
     have hprod := ht.mul hf1t.neg
@@ -351,9 +349,6 @@ theorem airy_tail_analytic_joint_probe :
     airyAiReal_zero_pos, ?_, airy_tail_positive⟩
   obtain ⟨x, _, hx⟩ := Ai_negative_witness
   exact ⟨x, hx⟩
-
-
-
 
 open Filter Set
 open scoped Topology BigOperators
@@ -579,7 +574,6 @@ theorem single_coupling_does_not_identify_trace :
     norm_num [c, lam]
   · norm_num [c, lam]
 
-
 /-- The first Fredholm coefficient is the ordinary diagonal integral. -/
 theorem kernelCoefficient_one
     {α : Type* /- [definition] -/ }
@@ -640,7 +634,7 @@ theorem airy_tail_energy_joint_probe :
   have h2 : ∀ x, HasDerivAt f1 (f2 x) x := fun x => (Ai_ODE_joint_probe.1 x).neg
   have h3 : ∀ x, HasDerivAt f2 (x * f1 x) x := by
     intro x
-    convert! (Ai_ODE_joint_probe.2.1 x).neg using 1 <;> simp only [f1, f2, mul_neg]
+    convert! (Ai_ODE_joint_probe.2.1 x).neg using 1; simp only [f1, mul_neg]
   have hp : ∀ x, 0 ≤ x → 0 < f x := airyTailIntegral_pos_of_nonneg RMTFoundations.Airy.airyAiReal hi
     (fun x hx => airyAiReal_pos_of_nonneg hx)
   obtain ⟨C, hC, hbound⟩ := Ai_halfline_exp_bound 0
@@ -879,7 +873,7 @@ theorem contraction_resolvent_tangent_lower
         (inner ℝ g g - inner ℝ g (B g)) =
       (inner ℝ g g)^2 / (inner ℝ g g - inner ℝ g (B g)) := by
     field_simp
-    <;> ring
+    ring
   rwa [he] at hv
 
 /-- Exact parity decomposition of the resolvent. In the Airy application the
@@ -992,7 +986,7 @@ theorem tangent_polynomial_gap
     : k^2 / (k-m) - (k+m) = m^2 / (k-m) ∧ k+m ≤ k^2 / (k-m) := by
   have he : k^2 / (k-m) - (k+m) = m^2 / (k-m) := by
     field_simp
-    <;> ring
+    ring
   refine ⟨he, ?_⟩
   have hn : 0 ≤ m^2 / (k-m) := div_nonneg (sq_nonneg m) hd.le
   linarith
@@ -1004,7 +998,6 @@ theorem tangent_gap_joint_probe :
       a+k+m < 0 ∧ 0 < a+k^2/(k-m) := by
   exact ⟨1, -1/2, -3/5, by norm_num, by norm_num, by norm_num,
     by norm_num, by norm_num, by norm_num⟩
-
 
 open MeasureTheory Set Filter
 open scoped Topology
@@ -1056,7 +1049,7 @@ theorem boundary_trace_joint_probe :
   · intro x
     dsimp [d]
     congr 2
-    ring
+    ring_nf
   · simpa [f] using boundary_trace_from_diagonal_derivative f d hc hd hi ht
 
 /-- Actual physical Airy diagonal trace derivative. The factor 1/2 is derived
@@ -1084,7 +1077,7 @@ theorem hasDerivAt_Airy_square_energy
   have hap := Ai_ODE_joint_probe.2.1 s
   convert! (hap.mul hap).sub ((hasDerivAt_id s).mul (ha.mul ha)) using 1 <;>
     (try funext t) <;>
-    (try simp only [Pi.mul_apply, Pi.sub_apply, Pi.pow_apply, pow_two, id_eq]) <;> ring
+    (simp only [Pi.mul_apply, Pi.sub_apply, pow_two, id_eq]); ring
 
 /-- An elementary energy sign certificate. No special-function premise is
 hidden in the scalar inequality. -/
@@ -1199,8 +1192,6 @@ theorem physical_boundary_joint_probe :
   · exact airyAiReal_zero_pos.ne'
   · exact Airy_boundary_positive_of_nonneg_shift B R hB hR 1 0 (by norm_num)
 
-
-
 open MeasureTheory Set Filter
 open scoped Topology ENNReal InnerProductSpace
 open RMTFoundations.Fredholm RMTFoundations.Airy
@@ -1215,7 +1206,7 @@ theorem airyBoundaryVector_apply_ae (s : ℝ /- [definition] -/ )
   filter_upwards [sliceLp_apply_ae (memLp_airyHankelShiftSlice s 0)] with x hx
   change (sliceLp halfLineMeasure (airyHankelShiftKernel s) 0) x = airyAiReal (s+x)
   rw [hx]
-  simp only [airyHankelShiftKernel, zero_add, add_zero, star_trivial, add_comm]
+  simp only [airyHankelShiftKernel, add_zero, star_trivial, add_comm]
 
 /-- Physical boundary-vector norm, from the Airy square integral. -/
 theorem airyBoundaryVector_inner_self (s : ℝ /- [definition] -/ )
@@ -1295,7 +1286,6 @@ theorem airyBoundaryVector_joint_probe :
     airyBoundaryVector_apply_ae (-1), airyBoundaryVector_norm_sq (-1),
     airyEnergy_pos (-1), airyBoundaryVector_hankel_apply_ae (-1)⟩
 
-
 open scoped InnerProductSpace
 
 /-- A strict contraction has a genuine right resolvent via the Banach-ring inverse. -/
@@ -1311,8 +1301,8 @@ theorem contraction_ringInverse_right
   have he : (1-B) * Ring.inverse (1-B) = (1 : E →L[ℝ] E) := by
     rw [NormedRing.inverse_one_sub B hB]
     exact (Units.oneSub B hB).val_inv
-  simpa only [ContinuousLinearMap.mul_apply, ContinuousLinearMap.sub_apply,
-    ContinuousLinearMap.one_apply] using congrArg (fun T : E →L[ℝ] E => T x) he
+  simpa only [mul_apply_eq_comp, sub_apply,
+    one_apply_eq_self] using congrArg (fun T : E →L[ℝ] E => T x) he
 
 /-- The same canonical inverse is also a genuine left resolvent. -/
 theorem contraction_ringInverse_left
@@ -1327,8 +1317,8 @@ theorem contraction_ringInverse_left
   have he : Ring.inverse (1-B) * (1-B) = (1 : E →L[ℝ] E) := by
     rw [NormedRing.inverse_one_sub B hB]
     exact (Units.oneSub B hB).inv_val
-  simpa only [ContinuousLinearMap.mul_apply, ContinuousLinearMap.sub_apply,
-    ContinuousLinearMap.one_apply] using congrArg (fun T : E →L[ℝ] E => T x) he
+  simpa only [mul_apply_eq_comp, sub_apply,
+    one_apply_eq_self] using congrArg (fun T : E →L[ℝ] E => T x) he
 
 /-- Nonzero symmetric contraction and nonzero vector satisfying both actual
 ring-inverse conclusions with the sole norm premise jointly. -/
@@ -1346,10 +1336,9 @@ theorem contraction_ringInverse_joint_probe :
     have he := congrArg (fun T : ℝ →L[ℝ] ℝ => T 1) h
     norm_num [B] at he
   · intro u v
-    simp only [B, ContinuousLinearMap.smul_apply, ContinuousLinearMap.id_apply,
+    simp only [B, smul_apply, ContinuousLinearMap.id_apply,
       RCLike.inner_apply, conj_trivial, smul_eq_mul]
     ring
-
 
 /-- The far-left energy argument now acts on the genuine Airy L² row.
 The contraction can be arbitrary: the row and scalar boundary are physical. -/
@@ -1396,16 +1385,16 @@ theorem airy_boundary_resolvent_joint_probe :
     linarith
   have hsym : ∀ x y, inner ℝ (B x) y = inner ℝ x (B y) := by
     intro x y
-    simp only [B, ContinuousLinearMap.smul_apply, ContinuousLinearMap.id_apply,
+    simp only [B, smul_apply, ContinuousLinearMap.id_apply,
       real_inner_smul_left, real_inner_smul_right]
   have hright : ∀ x, R x - B (R x) = x := by
     intro x
-    simp only [B, R, ContinuousLinearMap.smul_apply, ContinuousLinearMap.id_apply,
+    simp only [B, R, smul_apply, ContinuousLinearMap.id_apply,
       smul_smul, ← sub_smul]
     norm_num
   have hleft : ∀ x, R (x - B x) = x := by
     intro x
-    simp only [B, R, ContinuousLinearMap.smul_apply, ContinuousLinearMap.id_apply,
+    simp only [B, R, smul_apply, ContinuousLinearMap.id_apply,
       smul_sub, smul_smul, ← sub_smul]
     norm_num
   exact ⟨B, R, s, hB, hsym, hright, hleft, hs, airyBoundaryVector_ne_zero s,
@@ -1466,7 +1455,6 @@ theorem airy_hankel_inverse_boundary_pos_nonneg
   exact Airy_boundary_positive_of_nonneg_shift (airyHankelShift s)
     (Ring.inverse (1-airyHankelShift s)) hB
     (contraction_ringInverse_right (airyHankelShift s) hB) (airyBoundaryVector s) s hs
-
 
 /-- Real diagonal minors on a complete eigenbasis. -/
 theorem real_eigenbasis_minor
@@ -1622,7 +1610,6 @@ theorem TW1R_le_exp_neg_half_tail_of_eigenbasis
       (by have h := b.orthonormal.norm_eq_one i; intro hz; simp [hz] at h)
       (hdiag i) hnorm)
 
-
 /-- Strict positivity uses the convergent logarithm, rather than assuming
 nonnegativity of every Fredholm coefficient. -/
 theorem signed_tprod_pos
@@ -1692,26 +1679,26 @@ theorem real_eigenbasis_joint_probe
     intro i hi
     simp only [Finset.mem_singleton] at hi
     simp [P, InnerProductSpace.rankOne_apply,
-      orthonormal_iff_ite.mp b.orthonormal, hi, Ne.symm hi]
+      orthonormal_iff_ite.mp b.orthonormal, Ne.symm hi]
   have hTsum : Summable (fun i => ‖T (b i)‖ ^ 2) := by
     apply summable_of_ne_finset_zero (s := {0})
     intro i hi
     simp only [Finset.mem_singleton] at hi
     simp [T, P, InnerProductSpace.rankOne_apply,
-      orthonormal_iff_ite.mp b.orthonormal, hi, Ne.symm hi]
+      orthonormal_iff_ite.mp b.orthonormal, Ne.symm hi]
   have hfac : ∃ A B : lp (fun _ : ℕ => ℝ) 2 →L[ℝ] lp (fun _ : ℕ => ℝ) 2,
       T = A ∘L B ∧ Summable (fun i => ‖A (b i)‖ ^ 2) ∧
         Summable (fun i => ‖B (b i)‖ ^ 2) := by
     refine ⟨T, P, ?_, hTsum, hP⟩
     ext x
-    simp [T, P, InnerProductSpace.rankOne_apply, inner_smul_right,
-      orthonormal_iff_ite.mp b.orthonormal, b.orthonormal.norm_eq_one 0, smul_smul]
+    simp [T, P, InnerProductSpace.rankOne_apply,
+      b.orthonormal.norm_eq_one 0, smul_smul]
   have hd : ∀ i, T (b i) = lam i • b i := by
     intro i
     by_cases hi : i = 0
     · subst i
       simp [T, P, lam, InnerProductSpace.rankOne_apply,
-        orthonormal_iff_ite.mp b.orthonormal, b.orthonormal.norm_eq_one 0]
+        b.orthonormal.norm_eq_one 0]
     · simp [T, P, lam, InnerProductSpace.rankOne_apply,
         orthonormal_iff_ite.mp b.orthonormal, hi, Ne.symm hi]
   have hn : ‖T‖ < 1 := by
@@ -1933,7 +1920,6 @@ theorem TW1R_le_exp_neg_half_tail_of_eigenbasis_on
       (by have h := b.orthonormal.norm_eq_one i; intro hz; simp [hz] at h)
       (hdiag i) hnorm)
 
-
 /-- Strict upper bound for the actual TW1R. -/
 theorem TW1R_lt_one_of_eigenbasis_on
     {ι : Type* /- [definition] -/ }
@@ -1968,12 +1954,6 @@ theorem TW1R_pos_of_eigenbasis_on
     (fun i => eigenvalue_lt_one_of_norm (airyHankelShift s) (lam i) (b i)
       (by have h := b.orthonormal.norm_eq_one i; intro hz; simp [hz] at h)
       (hdiag i) hnorm)
-#check RMTFoundations.TWOneBounds.TW1R_le_one_of_eigenvalue_product_bridge
-#check RMTFoundations.TWOneBounds.airyBoundaryVector_norm_sq
-#check RMTFoundations.TWOneBounds.airyBoundaryVector_cubic_moment
-#check RMTFoundations.TWOneBounds.airy_boundary_cubic_lower
-#check RMTFoundations.TWOneBounds.airy_hankel_inverse_boundary_nonneg_far_left
-#check RMTFoundations.TWOneBounds.airy_hankel_inverse_boundary_pos_nonneg
 
 theorem compact_symmetric_real_eigenbasis
     {E : Type u /- [definition] -/ }
@@ -2084,7 +2064,6 @@ theorem airy_hankel_contraction_joint_probe
     TW1R_eq_airyOperatorTW1 s⟩
   simpa only [airyHankelShiftKernel,zero_add] using airyAiReal_pos_of_nonneg hs
 
-
 /-- The complete spectral basis is constructed, and the landed determinant
 bridge is called inside the proof. Strict contraction is the sole premise. -/
 theorem TW1R_bounds_of_contraction
@@ -2096,7 +2075,7 @@ theorem TW1R_bounds_of_contraction
   obtain ⟨ι,b,lam,hd⟩ := compact_symmetric_real_eigenbasis (airyHankelShift s)
     (isTraceClass_airyHankelShift s).isCompactOperator
     (ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric.mp (isSelfAdjoint_airyHankelShift s))
-  letI := airyL2_basis_countable b
+  let := airyL2_basis_countable b
   refine ⟨TW1R_pos_of_eigenbasis_on s b lam hd hnorm,
     TW1R_le_exp_neg_half_tail_of_eigenbasis_on s b lam hd hnorm, ?_⟩
   rw [← Real.exp_zero]
@@ -2127,11 +2106,10 @@ theorem airy_upper_bound_all_binder_joint_probe
   obtain ⟨ι,b,lam,hd⟩ := compact_symmetric_real_eigenbasis (airyHankelShift s)
     (isTraceClass_airyHankelShift s).isCompactOperator
     (ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric.mp (isSelfAdjoint_airyHankelShift s))
-  letI := airyL2_basis_countable b
+  let := airyL2_basis_countable b
   exact ⟨s,ι,b,lam,inferInstance,hs,hn,hd,airy_eigenbasis_absolute_on s b lam hd,
     airy_eigenbasis_trace_on s b lam hd,airy_eigenbasis_product_on s b lam hd,hk,hu,
     TW1R_pos_of_eigenbasis_on s b lam hd hn,TW1R_lt_one_of_eigenbasis_on s b lam hd hn⟩
-
 
 /-- Genuine operator trace identity, unconditional for every real level. -/
 theorem airy_hankel_trace_eq_half_tail
@@ -2141,7 +2119,7 @@ theorem airy_hankel_trace_eq_half_tail
   obtain ⟨ι,b,lam,hd⟩ := compact_symmetric_real_eigenbasis (airyHankelShift s)
     (isTraceClass_airyHankelShift s).isCompactOperator
     (ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric.mp (isSelfAdjoint_airyHankelShift s))
-  letI := airyL2_basis_countable b
+  let := airyL2_basis_countable b
   calc RMTFoundations.Airy.trace (airyHankelShift s) =
       ∑' i, inner ℝ (b i) (airyHankelShift s (b i)) :=
         trace_eq_tsum_inner (isTraceClass_airyHankelShift s) b
@@ -2179,7 +2157,6 @@ theorem TW1R_eventually_between_zero_one
   filter_upwards [he] with s hs
   have h := TW1R_bounds_of_contraction s hs
   exact ⟨h.1,h.2.1.trans_lt h.2.2⟩
-
 
 /-- The trace-product upper bound survives eigenvalue 1: that factor kills the determinant. -/
 theorem signed_tprod_le_exp_trace_of_le_one
@@ -2238,7 +2215,7 @@ theorem TW1R_bounds
   obtain ⟨ι,b,lam,hd⟩ := compact_symmetric_real_eigenbasis (airyHankelShift s)
     (isTraceClass_airyHankelShift s).isCompactOperator
     (ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric.mp (isSelfAdjoint_airyHankelShift s))
-  letI := airyL2_basis_countable b
+  let := airyL2_basis_countable b
   have hu : ∀ i, lam i ≤ 1 := fun i => eigenvalue_le_one_of_contraction
     (airyHankelShift s) (lam i) (b i)
     (by have h := b.orthonormal.norm_eq_one i; intro hz; simp [hz] at h)
@@ -2398,7 +2375,6 @@ theorem gaussian_laplace_entire
     (gaussian_laplace_integrable g hg a C ha hC hb z) hdm hbound hi
     (ae_of_all _ (fun t w _ => hd w t))).2.differentiableAt
 
-
 /-- Genuine pointwise response, defined at every real coordinate. -/
 noncomputable def airyResponse
     (s : ℝ /- [definition] -/ )
@@ -2522,7 +2498,6 @@ theorem norm_lt_one_of_no_unit_eigenvalue
          _ ≤ ‖T‖ - ε := ciSup_le hb
   linarith
 
-
 /-- Nondegenerate joint inhabitation of every spectral-reduction binder. -/
 theorem strict_spectral_joint_probe
     : ∃ T : ℝ →L[ℝ] ℝ, IsCompactOperator T ∧ T.IsSymmetric ∧ ‖T‖ ≤ 1 ∧
@@ -2532,7 +2507,7 @@ theorem strict_spectral_joint_probe
   have hc : IsCompactOperator T := isCompactOperator_of_locallyCompactSpace_dom T
   have hs : T.IsSymmetric := by
     intro x y
-    simp [T,inner_smul_left,inner_smul_right]
+    simp [T]
     ring
   have hn : ‖T‖ = 1/2 := by norm_num [T,norm_smul]
   have he : ∀ μ : ℝ, |μ| = 1 → ¬Module.End.HasEigenvalue T.toLinearMap μ := by
@@ -2617,7 +2592,6 @@ theorem zero_on_removed_region_of_integral_eq
   rw [hu] at hh
   have hzero : (∫ x in Ioc 0 1, F x) = 0 := by linarith
   exact (integral_eq_zero_iff_of_nonneg (fun x => hn x) hid).mp hzero
-
 
 /-- The genuine response has the operator's squared L2 norm. -/
 theorem airyResponse_norm_sq
@@ -2719,7 +2693,7 @@ theorem airyResponse_zero_of_equal_norm
 theorem norm_airyHankelShift_lt_one
     (s : ℝ /- [definition] -/ )
     : ‖airyHankelShift s‖ < 1 := by
-  letI : Nontrivial (Lp ℝ 2 halfLineMeasure) := ⟨⟨airyBoundaryVector s,0,airyBoundaryVector_ne_zero s⟩⟩
+  let : Nontrivial (Lp ℝ 2 halfLineMeasure) := ⟨⟨airyBoundaryVector s,0,airyBoundaryVector_ne_zero s⟩⟩
   apply norm_lt_one_of_no_unit_eigenvalue (airyHankelShift s)
     (isTraceClass_airyHankelShift s).isCompactOperator
     (ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric.mp (isSelfAdjoint_airyHankelShift s))
@@ -2761,9 +2735,7 @@ theorem airyResponse_boundary_zero_pos
       ∫ y : ℝ, (airyAiReal (s+y))^2 ∂halfLineMeasure := by
         apply integral_congr_ae
         filter_upwards [airyBoundaryVector_apply_ae s] with y hy
-        rw [hy]
-        simp only [zero_add,add_comm]
-        ring
+        rw [hy,zero_add,add_comm y s,sq]
        _ = airyEnergy s := airyAiReal_sq_integral s
 
 /-- The actual entire extension is nonzero and matches its real response at every shift. -/
@@ -2818,9 +2790,6 @@ theorem airy_boundary_certificate_joint_probe
     airyBoundaryVector_ne_zero 0,airyBoundaryVector_ne_zero sm,?_,?_⟩
   · exact airy_hankel_inverse_boundary_pos_of_nonneg 0 le_rfl
   · exact airy_hankel_inverse_boundary_nonneg_of_far_left sm hm
-
-
-
 
 /-- Upper-tail calculus; no operator-determinant premise occurs here. -/
 theorem shift_tail_hasDerivAt
@@ -2920,7 +2889,6 @@ theorem airy_square_shift_joint_probe
   simp only [zero_add, one_mul, Fin.sum_univ_two]
   linarith
 
-
 /-- General translation law for the actual integral response. -/
 theorem airyResponse_general_translate
     (s x : ℝ /- [definition] -/ )
@@ -3015,7 +2983,7 @@ theorem airyResponse_boundary_eq_inner
   unfold airyResponse
   apply integral_congr_ae
   filter_upwards [airyBoundaryVector_apply_ae s] with y hy
-  simp only [zero_add, add_zero, Real.inner_apply, hy, mul_comm, add_comm]
+  simp only [add_zero, Real.inner_apply, hy, mul_comm, add_comm]
 
 /-- The rank-one quadratic derivative uses the same Airy space and operator. -/
 theorem hasDerivAt_airyKernelShift_quadratic_rankOne
@@ -3065,12 +3033,6 @@ theorem airy_square_pairing_joint_probe
     airyBoundaryVector_ne_zero s, airyBoundaryVector_ne_zero s,
     hasDerivAt_airyKernelShift_pairing _ _ s, ?_, ?_⟩ <;>
     rw [airyBoundaryVector_inner_self] <;> exact (airyEnergy_pos s).ne'
-
-#check RMTFoundations.TWOneBounds.hasDerivAt_airyKernelIntegral_simultaneous_shift
-#check RMTFoundations.TWOneBounds.hasDerivAt_airyKernelShift_pairing
-#check RMTFoundations.TWOneBounds.airyKernelShift_quadratic_antitone
-#check RMTFoundations.TWOneBounds.TW1R_positive_bounds
-
 
 /-- The square kernel inherits strict contraction from the already proved Hankel strictness. -/
 theorem norm_airyKernelShift_lt_one
@@ -3132,180 +3094,4 @@ theorem airy_canonical_parity_joint_probe
     contraction_ringInverse_right (airyKernelShift s) (norm_airyKernelShift_lt_one s),
     airy_inverse_square_boundary_positive s⟩
 
-#check RMTFoundations.TWOneBounds.airy_boundary_resolvent_parity_identity
-#check RMTFoundations.TWOneBounds.airy_inverse_square_boundary_positive
-
 end RMTFoundations.TWOneBounds
-
-#print axioms RMTFoundations.TWOneBounds.tailEnergy
-#print axioms RMTFoundations.TWOneBounds.hasDerivAt_tailEnergy
-#print axioms RMTFoundations.TWOneBounds.positive_of_tail_energy
-#print axioms RMTFoundations.TWOneBounds.positive_of_third_order_ode
-#print axioms RMTFoundations.TWOneBounds.airyTailIntegral
-#print axioms RMTFoundations.TWOneBounds.exp_bound_integrable_Ioi
-#print axioms RMTFoundations.TWOneBounds.hasDerivAt_airyTailIntegral
-#print axioms RMTFoundations.TWOneBounds.airyTailIntegral_abs_le
-#print axioms RMTFoundations.TWOneBounds.airyTailIntegral_pos_of_nonneg
-#print axioms RMTFoundations.TWOneBounds.linear_exp_bound
-#print axioms RMTFoundations.TWOneBounds.linear_mul_exp_bound_integrable
-#print axioms RMTFoundations.TWOneBounds.airyTailIntegral_weighted_tendsto
-#print axioms RMTFoundations.TWOneBounds.decaying_airy_tail_pos
-#print axioms RMTFoundations.TWOneBounds.halfline_translate_integral
-#print axioms RMTFoundations.TWOneBounds.halfline_diagonal_integral
-#print axioms RMTFoundations.TWOneBounds.airy_tail_positive
-#print axioms RMTFoundations.TWOneBounds.B_diagonal_integral_eq_half_tail
-#print axioms RMTFoundations.TWOneBounds.B_diagonal_integral_positive
-#print axioms RMTFoundations.TWOneBounds.airy_tail_analytic_joint_probe
-#print axioms RMTFoundations.TWOneBounds.spectralCoeff
-#print axioms RMTFoundations.TWOneBounds.spectral_finset_summable
-#print axioms RMTFoundations.TWOneBounds.spectralCoeff_hasSum
-#print axioms RMTFoundations.TWOneBounds.spectralCoeff_radius_top
-#print axioms RMTFoundations.TWOneBounds.spectralCoeff_one
-#print axioms RMTFoundations.TWOneBounds.trace_coefficient_of_product_bridge
-#print axioms RMTFoundations.TWOneBounds.signed_tprod_le_exp_trace
-#print axioms RMTFoundations.TWOneBounds.signed_tprod_le_one
-#print axioms RMTFoundations.TWOneBounds.signed_tprod_joint_probe
-#print axioms RMTFoundations.TWOneBounds.series_le_one_of_product_bridge
-#print axioms RMTFoundations.TWOneBounds.determinant_bridge_joint_probe
-#print axioms RMTFoundations.TWOneBounds.single_coupling_does_not_identify_trace
-#print axioms RMTFoundations.TWOneBounds.kernelCoefficient_one
-#print axioms RMTFoundations.TWOneBounds.eigenvalue_lt_one_of_norm
-#print axioms RMTFoundations.TWOneBounds.eigenvalue_norm_joint_probe
-#print axioms RMTFoundations.TWOneBounds.airy_tail_energy_joint_probe
-#print axioms RMTFoundations.TWOneBounds.B_spectral_trace_of_product_bridge
-#print axioms RMTFoundations.TWOneBounds.TW1R_le_one_of_eigenvalue_product_bridge
-#print axioms RMTFoundations.TWOneBounds.contraction_resolvent_inner_nonneg
-#print axioms RMTFoundations.TWOneBounds.contraction_resolvent_polynomial_lower
-#print axioms RMTFoundations.TWOneBounds.contraction_resolvent_joint_probe
-#print axioms RMTFoundations.TWOneBounds.resolvent_variational_lower
-#print axioms RMTFoundations.TWOneBounds.contraction_resolvent_tangent_lower
-#print axioms RMTFoundations.TWOneBounds.resolvent_parity_identity
-#print axioms RMTFoundations.TWOneBounds.tangent_parity_joint_probe
-#print axioms RMTFoundations.TWOneBounds.boundary_sign_counterprobe
-#print axioms RMTFoundations.TWOneBounds.contraction_resolvent_half_norm_lower
-#print axioms RMTFoundations.TWOneBounds.tangent_polynomial_gap
-#print axioms RMTFoundations.TWOneBounds.tangent_gap_joint_probe
-#print axioms RMTFoundations.TWOneBounds.boundary_trace_from_diagonal_derivative
-#print axioms RMTFoundations.TWOneBounds.boundary_trace_joint_probe
-#print axioms RMTFoundations.TWOneBounds.hasDerivAt_B_diagonal_trace
-#print axioms RMTFoundations.TWOneBounds.hasDerivAt_Airy_square_energy
-#print axioms RMTFoundations.TWOneBounds.scalar_oscillator_energy_sign
-#print axioms RMTFoundations.TWOneBounds.Airy_square_energy_antitone
-#print axioms RMTFoundations.TWOneBounds.Airy_boundary_energy_nonneg_far_left
-#print axioms RMTFoundations.TWOneBounds.Airy_far_left_joint_probe
-#print axioms RMTFoundations.TWOneBounds.scalar_energy_joint_probe
-#print axioms RMTFoundations.TWOneBounds.Airy_boundary_positive_of_nonneg_shift
-#print axioms RMTFoundations.TWOneBounds.physical_boundary_joint_probe
-#print axioms RMTFoundations.TWOneBounds.airyBoundaryVector
-#print axioms RMTFoundations.TWOneBounds.airyBoundaryVector_apply_ae
-#print axioms RMTFoundations.TWOneBounds.airyBoundaryVector_inner_self
-#print axioms RMTFoundations.TWOneBounds.airyBoundaryVector_norm_sq
-#print axioms RMTFoundations.TWOneBounds.airyBoundaryVector_hankel_apply_ae
-#print axioms RMTFoundations.TWOneBounds.airyBoundaryVector_cubic_moment
-#print axioms RMTFoundations.TWOneBounds.airyEnergy_pos
-#print axioms RMTFoundations.TWOneBounds.airyBoundaryVector_ne_zero
-#print axioms RMTFoundations.TWOneBounds.airyBoundaryVector_joint_probe
-#print axioms RMTFoundations.TWOneBounds.contraction_ringInverse_right
-#print axioms RMTFoundations.TWOneBounds.contraction_ringInverse_left
-#print axioms RMTFoundations.TWOneBounds.contraction_ringInverse_joint_probe
-#print axioms RMTFoundations.TWOneBounds.airy_boundary_nonneg_far_left_of_resolvent
-#print axioms RMTFoundations.TWOneBounds.airy_boundary_resolvent_joint_probe
-#print axioms RMTFoundations.TWOneBounds.airy_boundary_cubic_lower
-#print axioms RMTFoundations.TWOneBounds.airy_hankel_boundary_nonneg_far_left
-#print axioms RMTFoundations.TWOneBounds.airy_hankel_inverse_boundary_nonneg_far_left
-#print axioms RMTFoundations.TWOneBounds.airy_hankel_inverse_boundary_pos_nonneg
-#print axioms RMTFoundations.TWOneBounds.real_eigenbasis_minor
-#print axioms RMTFoundations.TWOneBounds.real_eigenbasis_absolute
-#print axioms RMTFoundations.TWOneBounds.real_eigenbasis_product
-#print axioms RMTFoundations.TWOneBounds.airy_eigenbasis_product
-#print axioms RMTFoundations.TWOneBounds.airy_eigenbasis_absolute
-#print axioms RMTFoundations.TWOneBounds.airy_eigenbasis_trace
-#print axioms RMTFoundations.TWOneBounds.TW1R_le_one_of_eigenbasis
-#print axioms RMTFoundations.TWOneBounds.TW1R_le_exp_neg_half_tail_of_eigenbasis
-#print axioms RMTFoundations.TWOneBounds.signed_tprod_pos
-#print axioms RMTFoundations.TWOneBounds.TW1R_lt_one_of_eigenbasis
-#print axioms RMTFoundations.TWOneBounds.TW1R_pos_of_eigenbasis
-#print axioms RMTFoundations.TWOneBounds.real_eigenbasis_joint_probe
-#print axioms RMTFoundations.TWOneBounds.spectralCoeff_on
-#print axioms RMTFoundations.TWOneBounds.spectral_finset_summable_on
-#print axioms RMTFoundations.TWOneBounds.spectralCoeff_hasSum_on
-#print axioms RMTFoundations.TWOneBounds.spectralCoeff_radius_top_on
-#print axioms RMTFoundations.TWOneBounds.spectralCoeff_one_on
-#print axioms RMTFoundations.TWOneBounds.trace_coefficient_of_product_bridge_on
-#print axioms RMTFoundations.TWOneBounds.B_spectral_trace_of_product_bridge_on
-#print axioms RMTFoundations.TWOneBounds.airy_eigenbasis_product_on
-#print axioms RMTFoundations.TWOneBounds.airy_eigenbasis_absolute_on
-#print axioms RMTFoundations.TWOneBounds.airy_eigenbasis_trace_on
-#print axioms RMTFoundations.TWOneBounds.TW1R_le_exp_neg_half_tail_of_eigenbasis_on
-#print axioms RMTFoundations.TWOneBounds.TW1R_lt_one_of_eigenbasis_on
-#print axioms RMTFoundations.TWOneBounds.TW1R_pos_of_eigenbasis_on
-#print axioms RMTFoundations.TWOneBounds.compact_symmetric_real_eigenbasis
-#print axioms RMTFoundations.TWOneBounds.airy_hankel_norm_vanishing_envelope
-#print axioms RMTFoundations.TWOneBounds.airy_hankel_norm_tendsto_zero
-#print axioms RMTFoundations.TWOneBounds.airy_hankel_contraction_joint_probe
-#print axioms RMTFoundations.TWOneBounds.TW1R_bounds_of_contraction
-#print axioms RMTFoundations.TWOneBounds.TW1R_le_one_of_contraction
-#print axioms RMTFoundations.TWOneBounds.airy_upper_bound_all_binder_joint_probe
-#print axioms RMTFoundations.TWOneBounds.airy_hankel_trace_eq_half_tail
-#print axioms RMTFoundations.TWOneBounds.airy_hankel_trace_positive
-#print axioms RMTFoundations.TWOneBounds.hasDerivAt_airy_hankel_trace
-#print axioms RMTFoundations.TWOneBounds.TW1R_eventually_between_zero_one
-#print axioms RMTFoundations.TWOneBounds.signed_tprod_le_exp_trace_of_le_one
-#print axioms RMTFoundations.TWOneBounds.signed_tprod_nonneg_of_le_one
-#print axioms RMTFoundations.TWOneBounds.eigenvalue_le_one_of_contraction
-#print axioms RMTFoundations.TWOneBounds.TW1R_bounds
-#print axioms RMTFoundations.TWOneBounds.TW1R_le_one
-#print axioms RMTFoundations.TWOneBounds.TW1R_lt_one
-#print axioms RMTFoundations.TWOneBounds.airy_unconditional_upper_bound_joint_probe
-#print axioms RMTFoundations.TWOneBounds.norm_airyHankelShift_lt_one_of_pos
-#print axioms RMTFoundations.TWOneBounds.gaussian_linear_bound
-#print axioms RMTFoundations.TWOneBounds.gaussian_laplace_integrable
-#print axioms RMTFoundations.TWOneBounds.gaussian_laplace_entire
-#print axioms RMTFoundations.TWOneBounds.airyResponse
-#print axioms RMTFoundations.TWOneBounds.airyResponseSpectrum
-#print axioms RMTFoundations.TWOneBounds.airyResponseSpectrum_gaussian
-#print axioms RMTFoundations.TWOneBounds.airyResponseExtension
-#print axioms RMTFoundations.TWOneBounds.airyResponseExtension_entire
-#print axioms RMTFoundations.TWOneBounds.airyResponseExtension_real
-#print axioms RMTFoundations.TWOneBounds.norm_lt_one_of_no_unit_eigenvalue
-#print axioms RMTFoundations.TWOneBounds.strict_spectral_joint_probe
-#print axioms RMTFoundations.TWOneBounds.entire_zero_of_real_unit_interval
-#print axioms RMTFoundations.TWOneBounds.integral_Ioi_translate
-#print axioms RMTFoundations.TWOneBounds.zero_on_removed_region_of_integral_eq
-#print axioms RMTFoundations.TWOneBounds.airyResponse_norm_sq
-#print axioms RMTFoundations.TWOneBounds.airyResponse_sq_integrable
-#print axioms RMTFoundations.TWOneBounds.airyResponse_translate
-#print axioms RMTFoundations.TWOneBounds.airyResponse_continuous
-#print axioms RMTFoundations.TWOneBounds.airyResponse_zero_interval_of_equal_norm
-#print axioms RMTFoundations.TWOneBounds.airyResponse_zero_of_equal_norm
-#print axioms RMTFoundations.TWOneBounds.norm_airyHankelShift_lt_one
-#print axioms RMTFoundations.TWOneBounds.TW1R_positive_bounds
-#print axioms RMTFoundations.TWOneBounds.airy_strict_all_binder_joint_probe
-#print axioms RMTFoundations.TWOneBounds.airyResponse_boundary_zero_pos
-#print axioms RMTFoundations.TWOneBounds.airy_response_analytic_joint_probe
-#print axioms RMTFoundations.TWOneBounds.airyOperatorTW1_positive_bounds
-#print axioms RMTFoundations.TWOneBounds.airy_hankel_inverse_boundary_pos_of_nonneg
-#print axioms RMTFoundations.TWOneBounds.airy_hankel_inverse_boundary_nonneg_of_far_left
-#print axioms RMTFoundations.TWOneBounds.airy_boundary_certificate_joint_probe
-#print axioms RMTFoundations.TWOneBounds.shift_tail_hasDerivAt
-#print axioms RMTFoundations.TWOneBounds.airyKernelIntegral_shift_eq_tail
-#print axioms RMTFoundations.TWOneBounds.airy_product_all_tails_integrable
-#print axioms RMTFoundations.TWOneBounds.hasDerivAt_airyKernelIntegral_simultaneous_shift
-#print axioms RMTFoundations.TWOneBounds.hasDerivAt_airy_square_finite_quadratic
-#print axioms RMTFoundations.TWOneBounds.airy_square_finite_quadratic_antitone
-#print axioms RMTFoundations.TWOneBounds.airy_square_shift_joint_probe
-#print axioms RMTFoundations.TWOneBounds.airyResponse_general_translate
-#print axioms RMTFoundations.TWOneBounds.airyResponse_sq_all_tails_integrable
-#print axioms RMTFoundations.TWOneBounds.airyResponse_norm_sq_eq_fixed_tail
-#print axioms RMTFoundations.TWOneBounds.hasDerivAt_airyHankelShift_norm_sq
-#print axioms RMTFoundations.TWOneBounds.hasDerivAt_airyKernelShift_quadratic
-#print axioms RMTFoundations.TWOneBounds.airyKernelShift_quadratic_antitone
-#print axioms RMTFoundations.TWOneBounds.airy_square_operator_derivative_joint_probe
-#print axioms RMTFoundations.TWOneBounds.airyResponse_boundary_eq_inner
-#print axioms RMTFoundations.TWOneBounds.hasDerivAt_airyKernelShift_quadratic_rankOne
-#print axioms RMTFoundations.TWOneBounds.hasDerivAt_airyKernelShift_pairing
-#print axioms RMTFoundations.TWOneBounds.airy_square_pairing_joint_probe
-#print axioms RMTFoundations.TWOneBounds.norm_airyKernelShift_lt_one
-#print axioms RMTFoundations.TWOneBounds.airy_boundary_resolvent_parity_identity
-#print axioms RMTFoundations.TWOneBounds.airy_inverse_square_boundary_positive
-#print axioms RMTFoundations.TWOneBounds.airy_canonical_parity_joint_probe

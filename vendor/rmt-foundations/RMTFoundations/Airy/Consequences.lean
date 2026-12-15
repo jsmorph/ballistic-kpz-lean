@@ -21,7 +21,6 @@ open scoped Topology InnerProductSpace ENNReal
 open RMTFoundations.Airy RMTFoundations.AiryContinuity
 open RMTFoundations.AiryDistribution RMTFoundations.AiryKernel RMTFoundations.Fredholm
 
-
 section finite_matrix_helpers
 
 open Matrix
@@ -113,11 +112,11 @@ theorem det_mono {n : Type* /- [definition] -/} [Fintype n /- [standing] -/] [De
   have hE : (e • (1 : Matrix n n ℝ)).PosDef := by
     convert Matrix.PosDef.diagonal (n := n) (d := fun _ => e) (fun _ => he) using 1
     ext i j
-    simp [Matrix.diagonal, Matrix.one_apply] <;> split_ifs <;> ring
+    simp [Matrix.diagonal, Matrix.one_apply]
   have hBE : (B + e • (1 : Matrix n n ℝ)).PosDef :=
     Matrix.PosDef.posSemidef_add hB hE
   apply det_le_det_of_posDef A _ hA hBE
-  convert hBA.add hE.posSemidef using 1 <;> abel
+  convert hBA.add hE.posSemidef using 1; abel
 
 /-- All finite-dimensional order premises hold on distinct positive diagonal matrices. -/
 theorem matrix_order_joint_probe :
@@ -129,12 +128,11 @@ theorem matrix_order_joint_probe :
   refine ⟨Matrix.PosSemidef.diagonal (by intro i; norm_num),
     Matrix.PosDef.diagonal (by intro i; norm_num), ?_, ?_, ?_, ?_⟩
   · convert Matrix.PosSemidef.diagonal (n := Fin 2) (d := fun _ => (1/4:ℝ))
-      (by intro i; norm_num) using 1 <;> ext i j <;> simp [Matrix.diagonal] <;> split_ifs <;> norm_num
+      (by intro i; norm_num) using 1; ext i j; simp [Matrix.diagonal]; split_ifs <;> norm_num
   · convert Matrix.PosSemidef.diagonal (n := Fin 2) (d := fun _ => (1/2:ℝ))
-      (by intro i; norm_num) using 1 <;> ext i j <;> simp [Matrix.diagonal, Matrix.one_apply] <;> split_ifs <;> norm_num
+      (by intro i; norm_num) using 1; ext i j; simp [Matrix.diagonal, Matrix.one_apply]; split_ifs <;> norm_num
   · norm_num [Matrix.det_diagonal, Fin.prod_univ_two]
   · norm_num [Matrix.det_diagonal, Fin.prod_univ_two]
-
 
 end finite_matrix_helpers
 
@@ -156,7 +154,7 @@ theorem compression_quadratic {E ι : Type* /- [definition] -/}
   simp only [map_sum, map_smul]
   rw [sum_inner]
   simp [compression, dotProduct, Matrix.mulVec, inner_sum, inner_smul_left,
-    inner_smul_right, Finset.mul_sum, mul_assoc, mul_comm, mul_left_comm]
+    inner_smul_right, Finset.mul_sum, mul_comm, mul_left_comm]
 
 theorem compression_positive {E ι : Type* /- [definition] -/}
     [NormedAddCommGroup E /- [standing] -/] [InnerProductSpace ℝ E /- [standing] -/]
@@ -184,7 +182,7 @@ theorem compression_one_sub {E ι : Type* /- [definition] -/}
   classical
   ext i j
   simp [compression, inner_sub_right, orthonormal_iff_ite.mp b.orthonormal,
-    Matrix.one_apply, Subtype.val_inj]
+    Matrix.one_apply]
 
 theorem compression_sub {E ι : Type* /- [definition] -/}
     [NormedAddCommGroup E /- [standing] -/] [InnerProductSpace ℝ E /- [standing] -/]
@@ -236,7 +234,7 @@ theorem TW2R_mem_Icc_of_contraction
     filter_upwards [] with u
     congr 1
     ext i j
-    by_cases hij : i = j <;> simp [compression, Matrix.one_apply, hij]
+    by_cases hij : i = j <;> simp [compression, hij]
   exact ⟨ge_of_tendsto hlim (Eventually.of_forall fun t => (hfinite t).1),
     le_of_tendsto hlim (Eventually.of_forall fun t => (hfinite t).2)⟩
 
@@ -265,7 +263,7 @@ theorem TW2R_le_of_contractions
     apply det_mono _ _ hA hB
     have h := compression_positive b _ hOrder u
     rw [compression_sub] at h
-    convert h using 1 <;> abel
+    convert h using 1; abel
   have hlimS : Tendsto
       (fun u : Finset (canonicalIndex ℝ (Lp ℝ 2 halfLineMeasure)) =>
         (1 - compression b (airyKernelShift s) u).det) atTop (𝓝 (TW2R s)) := by
@@ -273,7 +271,7 @@ theorem TW2R_le_of_contractions
     filter_upwards [] with u
     congr 1
     ext i j
-    by_cases hij : i = j <;> simp [compression, Matrix.one_apply, hij]
+    by_cases hij : i = j <;> simp [compression, hij]
   have hlimT : Tendsto
       (fun u : Finset (canonicalIndex ℝ (Lp ℝ 2 halfLineMeasure)) =>
         (1 - compression b (airyKernelShift t) u).det) atTop (𝓝 (TW2R t)) := by
@@ -281,7 +279,7 @@ theorem TW2R_le_of_contractions
     filter_upwards [] with u
     congr 1
     ext i j
-    by_cases hij : i = j <;> simp [compression, Matrix.one_apply, hij]
+    by_cases hij : i = j <;> simp [compression, hij]
   exact le_of_tendsto_of_tendsto hlimS hlimT (Eventually.of_forall hfinite)
 
 /-- Global contraction of the shifted Airy kernel implies range and monotonicity of TW2. -/
@@ -402,8 +400,6 @@ theorem TW1R_le_one_of_operator_monotone
   filter_upwards [eventually_ge_atTop s] with t hst
   exact hMono hst
 
-
-
 open MeasureTheory FourierTransform RMTFoundations.Airy
 open Set Filter Complex
 open scoped InnerProductSpace InnerProduct TemperedDistribution
@@ -455,35 +451,3 @@ theorem global_bridge_contraction_joint_probe
     TW2R_eq_airyOperatorTW2 s⟩
 
 end RMTFoundations.AiryConsequences
-
-#print axioms RMTFoundations.AiryConsequences.det_le_one
-#print axioms RMTFoundations.AiryConsequences.det_le_det_of_posDef
-#print axioms RMTFoundations.AiryConsequences.det_mono
-#print axioms RMTFoundations.AiryConsequences.matrix_order_joint_probe
-#print axioms RMTFoundations.AiryConsequences.compression
-#print axioms RMTFoundations.AiryConsequences.compression_quadratic
-#print axioms RMTFoundations.AiryConsequences.compression_positive
-#print axioms RMTFoundations.AiryConsequences.compression_one_sub
-#print axioms RMTFoundations.AiryConsequences.compression_sub
-#print axioms RMTFoundations.AiryConsequences.positive_le_one_of_norm_le
-#print axioms RMTFoundations.AiryConsequences.TW2R_mem_Icc_of_contraction
-#print axioms RMTFoundations.AiryConsequences.TW2R_le_of_contractions
-#print axioms RMTFoundations.AiryConsequences.TW2R_global_range_mono_of_contraction
-#print axioms RMTFoundations.AiryConsequences.TW2R_tail_range_mono
-#print axioms RMTFoundations.AiryConsequences.airyOperatorTW2_tail_range_mono
-#print axioms RMTFoundations.AiryConsequences.airyOperatorTW1_continuous
-#print axioms RMTFoundations.AiryConsequences.airyOperatorTW2_continuous
-#print axioms RMTFoundations.AiryConsequences.airyOperatorTW1_tendsto_atTop_one
-#print axioms RMTFoundations.AiryConsequences.airyOperatorTW2_tendsto_atTop_one
-#print axioms RMTFoundations.AiryConsequences.airy_operator_det_continuous_coupling
-#print axioms RMTFoundations.AiryConsequences.airyOperatorTW2_trace_continuity
-#print axioms RMTFoundations.AiryConsequences.bridge_consequences_joint_probe
-#print axioms RMTFoundations.AiryConsequences.TW1R_le_one_iff_operator_bound
-#print axioms RMTFoundations.AiryConsequences.TW1R_left_endpoint_iff_operator_limit
-#print axioms RMTFoundations.AiryConsequences.TW2R_left_endpoint_iff_operator_limit
-#print axioms RMTFoundations.AiryConsequences.TW1R_le_one_of_operator_monotone
-#print axioms RMTFoundations.AiryConsequences.TW2R_mem_Icc_unconditional
-#print axioms RMTFoundations.AiryConsequences.TW2R_monotone_unconditional
-#print axioms RMTFoundations.AiryConsequences.airyOperatorTW2_mem_Icc
-#print axioms RMTFoundations.AiryConsequences.airyOperatorTW2_monotone
-#print axioms RMTFoundations.AiryConsequences.global_bridge_contraction_joint_probe

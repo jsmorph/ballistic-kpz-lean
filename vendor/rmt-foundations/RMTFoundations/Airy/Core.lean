@@ -17,7 +17,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Moritz Doll
 -/
 
-
 /-! # Generalized hypergeometric function
 
 In this file we define the generalized hypergeometric function as well as the Gaussian
@@ -61,8 +60,6 @@ Convergence:
 
 -/
 
-
-
 open Filter
 
 open scoped Nat Real Topology
@@ -75,12 +72,10 @@ variable {a : Multiset ℂ /- [definition] -/ } {b : Multiset ℂ /- [definition
 noncomputable def complex_regularizedHGFunCoeff (a : Multiset ℂ /- [definition] -/ ) (b : Multiset ℂ /- [definition] -/ ) (n : ℕ /- [definition] -/ ) : ℂ :=
   (a.map (ascPochhammer ℂ n).eval).prod / (n ! * (b.map (Gamma <| · + n)).prod)
 
-
-
 theorem complex_regularizedHGFunCoeff_eq_zero_iff :
     complex_regularizedHGFunCoeff a b n = 0 ↔
     (∃ j ∈ a, ∃ k < n, j = -k) ∨ ∃ j ∈ b, ∃ (m : ℕ), j + n = -m := by
-  apply Complex.regularizedHGFunCoeff_eq_zero_iff <;> assumption
+  apply Complex.regularizedHGFunCoeff_eq_zero_iff
 
 variable (a b n m /- [definition] -/ ) in
 theorem complex_regularizedHGFunCoeff_eq_zero_right (hb : -(n : ℂ) - m ∈ b := by grind [Nat.factorial_ne_zero, Complex.Gamma_eq_zero_iff, Complex.Gamma_add_one, complex_regularizedHGFunCoeff_eq_zero_iff]  /- [standing] -/ ) :
@@ -99,7 +94,7 @@ This is mainly used to calculate the convergence radius. -/
 theorem complex_regularizedHGFunCoeff_add_one (hb : ∀ k ∈ b, k ≠ -n /- [standing] -/ ) :
     complex_regularizedHGFunCoeff a b (n + 1) = complex_regularizedHGFunCoeff a b n *
       ((a.map (· + (n : ℂ))).prod / ((b.map (· + (n : ℂ))).prod  * (n + 1))) := by
-  apply Complex.regularizedHGFunCoeff_add_one <;> assumption
+  apply Complex.regularizedHGFunCoeff_add_one; assumption
 
 /-- Recursion formula for the coefficients of the hypergeometric series.
 
@@ -107,12 +102,12 @@ This is mainly used to calculate the convergence radius. -/
 theorem complex_regularizedHGFunCoeff_add_one_div_self (h : complex_regularizedHGFunCoeff a b n ≠ 0 /- [standing] -/ ) :
     complex_regularizedHGFunCoeff a b (n + 1) / complex_regularizedHGFunCoeff a b n =
       (a.map (· + (n : ℂ))).prod / ((b.map (· + (n : ℂ))).prod * (n + 1)) := by
-  apply Complex.regularizedHGFunCoeff_add_one_div_self <;> assumption
+  apply Complex.regularizedHGFunCoeff_add_one_div_self; assumption
 
 @[simp]
 theorem complex_regularizedHGFunCoeff_zero_neg_nat_add_one (n i : ℕ /- [definition] -/ ) :
     complex_regularizedHGFunCoeff 0 {-(n : ℂ) + 1} (i + n) = complex_regularizedHGFunCoeff 0 {(n : ℂ) + 1} i := by
-  apply Complex.regularizedHGFunCoeff_zero_neg_nat_add_one <;> assumption
+  apply Complex.regularizedHGFunCoeff_zero_neg_nat_add_one
 
 theorem multiset_prod_eq_pow_mul_multiset_prod (a : Multiset ℂ /- [definition] -/ ) (hn : n ≠ 0 /- [standing] -/ ) :
     (a.map (· + (n : ℂ))).prod = n ^ a.card * (a.map (· / (n : ℂ) + 1)).prod := calc
@@ -133,7 +128,7 @@ theorem complex_multiset_prod_div_multiset_prod_mul (a : Multiset ℂ /- [defini
         (a.map (fun x : ℂ ↦ (x + n) / n)).prod := by
       congr 1
       rw [← pow_succ', ← zpow_natCast, ← zpow_natCast, ← zpow_add' (by left; norm_cast)]
-      grind [Nat.factorial_ne_zero, Complex.Gamma_eq_zero_iff, Complex.Gamma_add_one, complex_regularizedHGFunCoeff_eq_zero_iff]
+      grind [Complex.Gamma_eq_zero_iff, complex_regularizedHGFunCoeff_eq_zero_iff]
     _ = _ := by ring
 
 variable (a b /- [definition] -/ ) in
@@ -144,12 +139,12 @@ noncomputable def complex_regularizedHGFunSeries : FormalMultilinearSeries ℂ �
 @[simp]
 theorem complex_regularizedHGFunSeries_coeff :
     (complex_regularizedHGFunSeries a b).coeff = complex_regularizedHGFunCoeff a b := by
-  apply Complex.regularizedHGFunSeries_coeff <;> assumption
+  apply Complex.regularizedHGFunSeries_coeff
 
 @[simp]
 theorem complex_regularizedHGFunSeries_eq_zero :
     complex_regularizedHGFunSeries a b n = 0 ↔ complex_regularizedHGFunCoeff a b n = 0 := by
-  apply Complex.regularizedHGFunSeries_eq_zero <;> assumption
+  apply Complex.regularizedHGFunSeries_eq_zero
 
 variable (a b /- [definition] -/ ) in
 /-- The regularized hypergeometric function. -/
@@ -157,7 +152,7 @@ noncomputable def complex_regularizedHGFun (z : ℂ /- [definition] -/ ) : ℂ :
 
 @[simp]
 theorem complex_regularizedHGFun_zero : complex_regularizedHGFun a b 0 = complex_regularizedHGFunCoeff a b 0 := by
-  apply Complex.regularizedHGFun_zero <;> assumption
+  apply Complex.regularizedHGFun_zero
 
 /-- If there exists `j` and `k : ℕ`, such that `a j = -k`, then the hypergeometric series is finite
 and has convergence radius `∞`. -/
@@ -170,7 +165,7 @@ variable (b /- [definition] -/ ) in
 are eventually non-vanishing. -/
 theorem complex_eventually_atTop_regularizedHGFunCoeff_ne_zero (h : ∀ j ∈ a, ∀ (k : ℕ), j ≠ -↑k /- [standing] -/ ) :
     ∀ᶠ (n : ℕ) in atTop, complex_regularizedHGFunCoeff a b n ≠ 0 := by
-  apply Complex.eventually_atTop_regularizedHGFunCoeff_ne_zero <;> assumption
+  apply Complex.eventually_atTop_regularizedHGFunCoeff_ne_zero; assumption
 
 variable (a /- [definition] -/ ) in
 theorem tendsto_multiset_prod_div_add_one :
@@ -195,25 +190,25 @@ theorem tendsto_multiset_prod_div_multiset_prod_mul :
 
 theorem complex_radius_regularizedHGFunSeries_eq_top (h : a.card ≤ b.card /- [standing] -/ ) :
     (complex_regularizedHGFunSeries a b).radius = ⊤ := by
-  apply Complex.radius_regularizedHGFunSeries_eq_top <;> assumption
+  apply Complex.radius_regularizedHGFunSeries_eq_top; assumption
 
 @[simp]
 theorem complex_radius_regularizedHGFunSeries_zero_eq_top : (complex_regularizedHGFunSeries 0 b).radius = ⊤ := by
-  apply Complex.radius_regularizedHGFunSeries_zero_eq_top <;> assumption
+  apply Complex.radius_regularizedHGFunSeries_zero_eq_top
 
 theorem complex_analyticOnNhd_regularizedHGFun_of_card_le (h : a.card ≤ b.card /- [standing] -/ ) :
     AnalyticOnNhd ℂ (complex_regularizedHGFun a b) .univ := by
-  apply Complex.analyticOnNhd_regularizedHGFun_of_card_le <;> assumption
+  apply Complex.analyticOnNhd_regularizedHGFun_of_card_le; assumption
 
 theorem complex_analyticAt_regularizedHGFun_of_card_le (h : a.card ≤ b.card /- [standing] -/ ) (z : ℂ /- [definition] -/ ) :
     AnalyticAt ℂ (complex_regularizedHGFun a b) z := by
-  apply Complex.analyticAt_regularizedHGFun_of_card_le <;> assumption
+  apply Complex.analyticAt_regularizedHGFun_of_card_le; assumption
 
 theorem complex_analyticOnNhd_regularizedHGFun_zero : AnalyticOnNhd ℂ (complex_regularizedHGFun 0 b) .univ := by
-  apply Complex.analyticOnNhd_regularizedHGFun_zero <;> assumption
+  apply Complex.analyticOnNhd_regularizedHGFun_zero
 
 theorem complex_analyticAt_regularizedHGFun_zero (z : ℂ /- [definition] -/ ) : AnalyticAt ℂ (complex_regularizedHGFun 0 b) z := by
-  apply Complex.analyticAt_regularizedHGFun_zero <;> assumption
+  apply Complex.analyticAt_regularizedHGFun_zero
 
 /-- If `a.card = b.card + 1`, then the hypergeometric series has convergence radius `1`, unless it
 is a polynomial. -/
@@ -227,11 +222,11 @@ theorem complex_radius_regularizedHGFunSeries_eq_one (h : a.card = b.card + 1 /-
 to `1`. -/
 theorem complex_radius_regularizedHGFunSeries_ge_one (h : a.card = b.card + 1 /- [standing] -/ ) :
     1 ≤ (complex_regularizedHGFunSeries a b).radius := by
-  apply Complex.radius_regularizedHGFunSeries_ge_one <;> assumption
+  apply Complex.radius_regularizedHGFunSeries_ge_one; assumption
 
 theorem complex_analyticOnNhd_regularizedHGFun_of_card_eq_add_one (h : a.card = b.card + 1 /- [standing] -/ ) :
     AnalyticOnNhd ℂ (complex_regularizedHGFun a b) (Metric.eball 0 1) := by
-  apply Complex.analyticOnNhd_regularizedHGFun_of_card_eq_add_one <;> assumption
+  apply Complex.analyticOnNhd_regularizedHGFun_of_card_eq_add_one; assumption
 
 theorem complex_analyticAt_regularizedHGFun_of_card_eq_add_one (h : a.card = b.card + 1 /- [standing] -/ ) {z : ℂ /- [definition] -/ }
     (hz : ‖z‖ < 1 /- [standing] -/ ) :
@@ -240,7 +235,7 @@ theorem complex_analyticAt_regularizedHGFun_of_card_eq_add_one (h : a.card = b.c
 
 theorem complex_regularizedHGFun_zero_singleton_neg_nat_add_one (n : ℕ /- [definition] -/ ) (z : ℂ /- [definition] -/ ) :
     complex_regularizedHGFun 0 {-(n : ℂ) + 1} z = z ^ n * complex_regularizedHGFun 0 {(n : ℂ) + 1} z := by
-  apply Complex.regularizedHGFun_zero_singleton_neg_nat_add_one <;> assumption
+  apply Complex.regularizedHGFun_zero_singleton_neg_nat_add_one
 
 section ZeroZero
 
@@ -248,12 +243,12 @@ section ZeroZero
 @[simp]
 theorem complex_regularizedHGFunSeries_zero_zero :
     complex_regularizedHGFunSeries 0 0 = NormedSpace.expSeries ℂ ℂ := by
-  apply Complex.regularizedHGFunSeries_zero_zero <;> assumption
+  apply Complex.regularizedHGFunSeries_zero_zero
 
 /-- The regularized hypergeometric function `₀F₀` is the complex exponential. -/
 @[simp]
 theorem complex_regularizedHGFun_zero_zero : complex_regularizedHGFun 0 0 = exp := by
-  apply Complex.regularizedHGFun_zero_zero <;> assumption
+  apply Complex.regularizedHGFun_zero_zero
 
 end ZeroZero
 
@@ -272,12 +267,12 @@ variable {a b c z : ℂ /- [definition] -/ }
 variable (a b c /- [definition] -/ ) in
 theorem complex_regularizedGaussHGFunSeries_symm :
     complex_regularizedGaussHGFunSeries a b c = complex_regularizedGaussHGFunSeries b a c := by
-  apply Complex.regularizedGaussHGFunSeries_symm <;> assumption
+  apply Complex.regularizedGaussHGFunSeries_symm
 
 variable (a b c /- [definition] -/ ) in
 theorem complex_regularizedGaussHGFun_symm :
     complex_regularizedGaussHGFun a b c = complex_regularizedGaussHGFun b a c := by
-  apply Complex.regularizedGaussHGFun_symm <;> assumption
+  apply Complex.regularizedGaussHGFun_symm
 
 theorem complex_Gamma_add_nat_mul (c : ℂ /- [definition] -/ ) (hc : ∀ k : ℕ, c ≠ -k /- [standing] -/ ) (n : ℕ /- [definition] -/ ) :
     Gamma (c + n) = (ascPochhammer ℂ n).eval c * Gamma c := by
@@ -293,47 +288,46 @@ theorem complex_Gamma_add_nat_mul (c : ℂ /- [definition] -/ ) (hc : ∀ k : �
 
 theorem complex_Gamma_add_nat_div_Gamma_eq (c : ℂ /- [definition] -/ ) (hc : ∀ k : ℕ, c ≠ -k /- [standing] -/ ) (n : ℕ /- [definition] -/ ) :
     Gamma (c + n) / Gamma c = (ascPochhammer ℂ n).eval c := by
-  apply Complex.Gamma_add_nat_div_Gamma_eq <;> assumption
+  apply Complex.Gamma_add_nat_div_Gamma_eq; assumption
 
 theorem complex_coeff_regularizedGaussHGFunSeries :
     (complex_regularizedGaussHGFunSeries a b c).coeff n =
     ((ascPochhammer ℂ n).eval a * (ascPochhammer ℂ n).eval b) / (n ! * Gamma (c + n)) := by
-  apply Complex.coeff_regularizedGaussHGFunSeries <;> assumption
+  apply Complex.coeff_regularizedGaussHGFunSeries
 
 theorem complex_Gamma_inv_mul_ordinaryHypergeometricSeries_eq (hc : ∀ k : ℕ, c ≠ -k /- [standing] -/ ) {n : ℕ /- [definition] -/ } :
     (Gamma c)⁻¹ * (ordinaryHypergeometricSeries ℂ a b c).coeff n =
       (complex_regularizedGaussHGFunSeries a b c).coeff n := by
-  apply Complex.Gamma_inv_mul_ordinaryHypergeometricSeries_eq <;> assumption
+  apply Complex.Gamma_inv_mul_ordinaryHypergeometricSeries_eq; assumption
 
 theorem complex_ordinaryHypergeometric_div_Gamma_eq (hc : ∀ k : ℕ, c ≠ -k /- [standing] -/ ) :
     ordinaryHypergeometric a b c z / Gamma c = complex_regularizedGaussHGFun a b c z := by
-  apply Complex.ordinaryHypergeometric_div_Gamma_eq <;> assumption
+  apply Complex.ordinaryHypergeometric_div_Gamma_eq; assumption
 
 variable (b c /- [definition] -/ ) in
 @[simp]
 theorem complex_radius_regularizedGaussHGFunSeries_eq_top_of_left (k : ℕ /- [definition] -/ ) :
     (complex_regularizedGaussHGFunSeries (-k) b c).radius = ⊤ := by
-  apply Complex.radius_regularizedGaussHGFunSeries_eq_top_of_left <;> assumption
+  apply Complex.radius_regularizedGaussHGFunSeries_eq_top_of_left
 
 variable (a c /- [definition] -/ ) in
 @[simp]
 theorem complex_radius_regularizedGaussHGFunSeries_eq_top_of_right (k : ℕ /- [definition] -/ ) :
     (complex_regularizedGaussHGFunSeries a (-k) c).radius = ⊤ := by
-  apply Complex.radius_regularizedGaussHGFunSeries_eq_top_of_right <;> assumption
+  apply Complex.radius_regularizedGaussHGFunSeries_eq_top_of_right
 
 variable (c /- [definition] -/ ) in
 
 theorem complex_radius_regularizedGaussHGFunSeries_eq_one (h : ∀ k : ℕ, a ≠ -k ∧ b ≠ -k /- [standing] -/ ) :
     (complex_regularizedGaussHGFunSeries a b c).radius = 1 := by
-  apply Complex.radius_regularizedGaussHGFunSeries_eq_one <;> assumption
+  apply Complex.radius_regularizedGaussHGFunSeries_eq_one; assumption
 
 variable (a b c /- [definition] -/ ) in
 theorem complex_radius_regularizedGaussHGFunSeries_ge_one :
     1 ≤ (complex_regularizedGaussHGFunSeries a b c).radius := by
-  apply Complex.radius_regularizedGaussHGFunSeries_ge_one <;> assumption
+  apply Complex.radius_regularizedGaussHGFunSeries_ge_one
 
 end Gaussian
-
 
 end source0
 
@@ -383,7 +377,6 @@ Both are entire functions since `₀F̃₁(; b; ·)` is entire
 -/
 
 open Nat FormalMultilinearSeries
-
 
 local notation "F̃₀₁(" b ")" => complex_regularizedHGFun 0 {(b : ℂ)}
 
@@ -445,7 +438,6 @@ theorem complex_airyAi_zero : complex_airyAi 0 = (3 : ℂ) ^ (-2 / 3 : ℂ) / Co
 theorem complex_airyBi_zero : complex_airyBi 0 = (3 : ℂ) ^ (-1 / 6 : ℂ) / Complex.Gamma (2 / 3) := by
   simp [complex_airyBi, complex_regularizedHGFun_zero, complex_regularizedHGFunCoeff, div_eq_mul_inv]
 
-
 end source1
 
 noncomputable section source2
@@ -490,7 +482,6 @@ second term vanishes, while for `b = 4/3` it is exactly what is needed for
 open scoped Nat
 
 open FormalMultilinearSeries Filter
-
 
 /-- The power series expansion of the regularized hypergeometric function with a singleton
 lower parameter: `₀F̃₁(; b; w) = ∑' n, w ^ n / (n ! * Γ (b + n))`. -/
@@ -761,7 +752,7 @@ theorem complex_hasDerivAt_regularizedHGFun_zero_singleton_comp_cube_div_nine (b
     HasDerivAt (fun z => complex_regularizedHGFun 0 {b} (z ^ 3 / 9))
       (3 * z ^ 2 / 9 * complex_regularizedHGFun 0 {b + 1} (z ^ 3 / 9)) z := by
   convert! (complex_hasDerivAt_regularizedHGFun_zero_singleton b (z ^ 3 / 9)).comp z
-    (complex_hasDerivAt_cube_div_nine z) using 1 <;> ring
+    (complex_hasDerivAt_cube_div_nine z) using 1; ring
 
 theorem complex_deriv_regularizedHGFun_zero_singleton_comp_cube_div_nine (b : ℂ /- [definition] -/ ) :
     deriv (fun z => complex_regularizedHGFun 0 {b} (z ^ 3 / 9))
@@ -823,7 +814,6 @@ theorem complex_hasDerivAt_deriv_z_mul_four_thirds (z : ℂ /- [definition] -/ )
     (fun n => complex_four_thirds_add_nat_ne_zero n) (z ^ 3 / 9)
   rw [show (4 / 3 : ℂ) + 1 + 1 = 4 / 3 + 2 by ring, ← hrec]
   ring
-
 
 theorem complex_airyAi_eq : complex_airyAi = fun w => (3 : ℂ) ^ (-2 / 3 : ℂ)
       * complex_regularizedHGFun 0 {(2 / 3 : ℂ)} (w ^ 3 / 9)
@@ -896,7 +886,6 @@ theorem complex_iteratedDeriv_two_airyBi (z : ℂ /- [definition] -/ ) : iterate
     deriv_const_mul _ (complex_hasDerivAt_deriv_z_mul_four_thirds z).differentiableAt, hdu23, hds]
   simp only [complex_airyBi_eq]
   ring
-
 
 /-- The regularized `₀F₁` coefficient with a real (cast) lower parameter is real, hence
 `star`-invariant. -/
@@ -980,7 +969,6 @@ theorem complex_airyBi_conj (z : ℂ /- [definition] -/ ) : complex_airyBi (star
 
 end AiryODE
 
-
 end source2
 
 noncomputable section source3
@@ -1017,7 +1005,6 @@ equation to them, and evaluates the derivatives at the origin.
 -/
 
 open scoped Topology
-
 
 /-- For real `t`, the complex power `(3 : ℂ) ^ (t : ℂ)` is the cast of the real power
 `3 ^ t`. -/
@@ -1074,7 +1061,6 @@ theorem complex_differentiableAt_deriv_airyBi (z : ℂ /- [definition] -/ ) : Di
   rw [complex_deriv_airyBi]
   exact ((complex_hasDerivAt_deriv_u_two_thirds z).differentiableAt.const_mul _).add
     ((complex_hasDerivAt_deriv_z_mul_four_thirds z).differentiableAt.const_mul _)
-
 
 /-- The real-valued Airy function of the first kind on `ℝ`.  It equals `complex_airyAi` at
 real points (`airyAiReal_ofReal`). -/
@@ -2598,7 +2584,6 @@ theorem hasDerivAt_airyBesselY1 {x : ℝ /- [definition] -/ } (hx : 0 < x /- [st
   have hBessel := schlaefliK13_bessel_eq hg_pos
   have hratio : x^(3/2:ℝ) / ((2/3) * x^(3/2:ℝ)) = 3/2 := by
     field_simp
-    try ring
   have hkey : x^(3/2:ℝ) * (((2/3) * x^(3/2:ℝ))^2 + 1/9) / ((2/3) * x^(3/2:ℝ))^2
       = x^(3/2:ℝ) + (1/4) * x^(-3/2:ℝ) := by
     rw [hgx2, div_eq_iff (ne_of_gt (by positivity : (0:ℝ) < (4/9:ℝ) * x^(3:ℝ)))]
@@ -2621,7 +2606,6 @@ theorem hasDerivAt_airyBesselY1 {x : ℝ /- [definition] -/ } (hx : 0 < x /- [st
             * (((2/3) * x^(3/2:ℝ))^2
               * iteratedDeriv 2 schlaefliK13 ((2/3) * x^(3/2:ℝ))) := by
           field_simp
-          try ring
       _ = (x^(3/2:ℝ) / ((2/3) * x^(3/2:ℝ))^2)
             * ((((2/3) * x^(3/2:ℝ))^2 + 1/9) * schlaefliK13 ((2/3) * x^(3/2:ℝ))
               - (2/3) * x^(3/2:ℝ) * deriv schlaefliK13 ((2/3) * x^(3/2:ℝ))) := by
@@ -2631,7 +2615,6 @@ theorem hasDerivAt_airyBesselY1 {x : ℝ /- [definition] -/ } (hx : 0 < x /- [st
             - (x^(3/2:ℝ) / ((2/3) * x^(3/2:ℝ)))
               * deriv schlaefliK13 ((2/3) * x^(3/2:ℝ)) := by
           field_simp
-          try ring
       _ = (x^(3/2:ℝ) + (1/4) * x^(-3/2:ℝ)) * schlaefliK13 ((2/3) * x^(3/2:ℝ))
             - (3/2) * deriv schlaefliK13 ((2/3) * x^(3/2:ℝ)) := by
           rw [hkey, hratio]
@@ -3036,7 +3019,6 @@ theorem schlaefliJ2_const :
   intro s _
   ring
 
-
 /-! ## Small-`z` asymptotics of `J₂` -/
 
 /-- The limiting centered integrand `k(s) = (e^{-s} - 1) s^{-4/3}` is integrable on
@@ -3408,7 +3390,6 @@ theorem schlaefliJ2_sub_tendsto :
     rw [schlaefliJ2_const, integral_Ici_eq_integral_Ioi] at hsplit
     linarith [hsplit]
   rwa [hval] at hsum
-
 
 /-! ## Small-`z` asymptotics of `J₁` -/
 
@@ -3799,7 +3780,6 @@ theorem schlaefliJ1_isBigO :
     _ ≤ z^(4/3:ℝ) + (3/4) * z^(4/3:ℝ) :=
         add_le_add_right (mul_le_mul_of_nonneg_left h14 (show (0:ℝ) ≤ 3/4 by norm_num)) _
     _ = 7/4 * z^(4/3:ℝ) := by ring
-
 
 end source7
 
@@ -4479,8 +4459,6 @@ theorem airyBesselY_slope_tendsto :
 
 end AiryMatching
 
-
-
 /-! ## Final assembly: the Airy–Bessel identity (DLMF 9.6.1)
 
 `airyBesselY_eq_pi_airyAiReal`: `airyBesselY x = π · airyAiReal x` for `0 < x`, i.e.
@@ -4675,7 +4653,6 @@ theorem airyAiReal_eq_airyBesselY_div_pi {x : ℝ /- [definition] -/ } (hx : 0 <
   field_simp [Real.pi_ne_zero]
 
 end AiryIdentity
-
 
 /-! ## Payoffs of the identity
 
@@ -5368,7 +5345,6 @@ theorem enorm_sq_eq_ofReal {G : Type* /- [definition] -/ } [NormedAddCommGroup G
     ‖v‖ₑ ^ 2 = ENNReal.ofReal (‖v‖ ^ 2) := by
   simp
 
-
 variable {𝕜 : Type* /- [definition] -/ } [RCLike 𝕜 /- [standing] -/ ]
 variable {E : Type* /- [definition] -/ } [NormedAddCommGroup E /- [standing] -/ ] [InnerProductSpace 𝕜 E /- [standing] -/ ]
 
@@ -5408,8 +5384,6 @@ theorem enorm_sq_eq_tsum {ι : Type* /- [definition] -/ } (b : HilbertBasis ι �
     _ = ENNReal.ofReal (‖x‖ ^ 2) := by rw [norm_sq_eq_tsum_norm_inner b x]
     _ = ‖x‖ₑ ^ 2 := (enorm_sq_eq_ofReal x).symm
 
-
-
 variable {𝕜 : Type* /- [definition] -/ } [RCLike 𝕜 /- [standing] -/ ]
 variable {E F : Type* /- [definition] -/ } [NormedAddCommGroup E /- [standing] -/ ] [InnerProductSpace 𝕜 E /- [standing] -/ ]
   [NormedAddCommGroup F /- [standing] -/ ] [InnerProductSpace 𝕜 F /- [standing] -/ ]
@@ -5436,7 +5410,7 @@ theorem sumSq_eq_sumSq_adjoint [CompleteSpace E /- [standing] -/ ] [CompleteSpac
     _ = ∑' i, ∑' j, ENNReal.ofReal (‖⟪c j, T (b i)⟫_𝕜‖ ^ 2) :=
         tsum_congr fun i => ENNReal.ofReal_tsum_of_nonneg (fun j => by positivity)
           (summable_norm_inner_sq c (T (b i)))
-    _ = ∑' j, ∑' i, ENNReal.ofReal (‖⟪c j, T (b i)⟫_𝕜‖ ^ 2) := ENNReal.tsum_comm
+    _ = ∑' j, ∑' i, ENNReal.ofReal (‖⟪c j, T (b i)⟫_𝕜‖ ^ 2) := tsum_comm
     _ = ∑' j, ∑' i, ENNReal.ofReal (‖⟪b i, (T†) (c j)⟫_𝕜‖ ^ 2) :=
         tsum_congr fun j => tsum_congr fun i => by rw [hadj j i]
     _ = ∑' j, ENNReal.ofReal (∑' i, ‖⟪b i, (T†) (c j)⟫_𝕜‖ ^ 2) :=
@@ -5498,7 +5472,7 @@ theorem sumSq_rankOne {ι : Type* /- [definition] -/ } (b : HilbertBasis ι 𝕜
     sumSq (rankOne 𝕜 v a) b = ‖v‖ₑ ^ 2 * ‖a‖ₑ ^ 2 := by
   calc ∑' i, ‖rankOne 𝕜 v a (b i)‖ₑ ^ 2
       = ∑' i, ‖⟪b i, v⟫_𝕜‖ₑ ^ 2 * ‖a‖ₑ ^ 2 := tsum_congr fun i => by
-        rw [rankOne_apply, enorm_smul, mul_pow, ← inner_conj_symm v (b i), RCLike.enorm_conj]
+        rw [rankOne_apply, eNorm_smul, mul_pow, ← inner_conj_symm v (b i), RCLike.eNorm_conj]
     _ = (∑' i, ‖⟪b i, v⟫_𝕜‖ₑ ^ 2) * ‖a‖ₑ ^ 2 := ENNReal.tsum_mul_right
     _ = ‖v‖ₑ ^ 2 * ‖a‖ₑ ^ 2 := by rw [enorm_sq_eq_tsum b v]
 
@@ -5513,7 +5487,6 @@ theorem isHilbertSchmidt_rankOne [CompleteSpace E /- [standing] -/ ] [CompleteSp
     exact ENNReal.ofReal_ne_top
   · rw [enorm_sq_eq_ofReal a]
     exact ENNReal.ofReal_ne_top
-
 
 end source12
 
@@ -5569,19 +5542,16 @@ open MeasureTheory Filter Complex
 open scoped ENNReal InnerProduct InnerProductSpace
 open scoped Classical
 
-
 /-- For an a.e.-strongly-measurable `f`, `(eLpNorm f 2 μ) ^ 2 = ∫⁻ x, ‖f x‖ₑ ^ 2 ∂μ`. -/
 theorem eLpNorm_two_sq_eq_lintegral {α E : Type* /- [definition] -/ } [MeasurableSpace α /- [standing] -/ ] [NormedAddCommGroup E /- [standing] -/ ]
     {μ : Measure α /- [definition] -/ } {f : α → E /- [definition] -/ } (hf : AEStronglyMeasurable f μ /- [standing] -/ ) :
     (eLpNorm f 2 μ) ^ 2 = ∫⁻ x, ‖f x‖ₑ ^ 2 ∂μ := by
-  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (by norm_num) (by norm_num) hf]
+  rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal (by norm_num) (by norm_num) hf]
   rw [show (2 : ℝ≥0∞).toReal = 2 by norm_num]
   simp_rw [show ∀ x : α, ‖f x‖ₑ ^ (2:ℝ) = ‖f x‖ₑ ^ 2 from fun x => by
     rw [show (2:ℝ) = ((2:ℕ):ℝ) by norm_num, ENNReal.rpow_natCast]]
   rw [← ENNReal.rpow_natCast _ (2 : ℕ), show ((2 : ℕ) : ℝ) = 2 by norm_num,
     ← ENNReal.rpow_mul, show (1/2 : ℝ) * 2 = 1 by norm_num, ENNReal.rpow_one]
-
-
 
 variable {𝕜 : Type* /- [definition] -/ } [RCLike 𝕜 /- [standing] -/ ] [BorelSpace 𝕜 /- [standing] -/ ]
 variable {X : Type* /- [definition] -/ } [MeasurableSpace X /- [standing] -/ ] {μ : Measure X /- [definition] -/ } [SFinite μ /- [standing] -/ ]
@@ -5610,7 +5580,7 @@ theorem slice_measurable_finite_ae {K : X × X → 𝕜 /- [definition] -/ } (hK
   have hmeas : ∀ᵐ x ∂μ, AEStronglyMeasurable (fun y => K (x, y)) μ :=
     AEStronglyMeasurable.prodMk_left hK.aestronglyMeasurable
   have hKnorm : AEMeasurable (fun p => ‖K p‖ₑ ^ 2) (μ.prod μ) :=
-    (hK.aestronglyMeasurable.enorm).pow_const (2 : ℕ)
+    (hK.aestronglyMeasurable.eNorm).pow_const (2 : ℕ)
   have hfin : ∀ᵐ x ∂μ, (∫⁻ y, ‖K (x, y)‖ₑ ^ 2 ∂μ) < ⊤ := by
     apply ae_lt_top' hKnorm.lintegral_prod_right'
     rw [(MeasureTheory.lintegral_prod _ hKnorm).symm,
@@ -5626,15 +5596,15 @@ theorem memLp_conj_slice_ae {K : X × X → 𝕜 /- [definition] -/ } (hK : MemL
   filter_upwards [slice_measurable_finite_ae hK] with x hx
   have hstar := continuous_star.comp_aestronglyMeasurable hx.1
   have hnorm : eLpNorm (fun y => star (K (x, y))) 2 μ = eLpNorm (fun y => K (x, y)) 2 μ := by
-    rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (by norm_num) (by norm_num) hstar,
-      eLpNorm_eq_lintegral_rpow_enorm_toReal (by norm_num) (by norm_num) hx.1]
+    rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal (by norm_num) (by norm_num) hstar,
+      eLpNorm_eq_lintegral_rpow_eNorm_toReal (by norm_num) (by norm_num) hx.1]
     congr 1
     apply lintegral_congr
     intro y
     simp
   change eLpNorm (fun y => star (K (x, y))) 2 μ < ⊤
   rw [hnorm]
-  refine (eLpNorm_lt_top_iff_lintegral_rpow_enorm_lt_top (by norm_num) (by norm_num) hx.1).2 ?_
+  refine (eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top (by norm_num) (by norm_num) hx.1).2 ?_
   rw [show (2 : ℝ≥0∞).toReal = 2 by norm_num]
   simp_rw [enorm_rpow_two]
   exact hx.2
@@ -5650,7 +5620,7 @@ theorem sliceLp_eq_toLp {K : X × X → 𝕜 /- [definition] -/ } {x : X /- [def
     (hx : MemLp (fun y => star (K (x, y))) 2 μ /- [standing] -/ ) :
     sliceLp μ K x = MemLp.toLp (fun y => star (K (x, y))) hx := by
   unfold sliceLp
-  exact dif_pos hx
+  exact dite_eq_left hx
 
 omit [BorelSpace 𝕜] [SFinite μ] in
 /-- The slice as a function is a.e. the conjugated slice of `K` at `x` when that is in
@@ -5666,7 +5636,7 @@ omit [BorelSpace 𝕜] in
 theorem enorm_sliceLp_sq {K : X × X → 𝕜 /- [definition] -/ } (hK : MemLp K 2 (μ.prod μ)  /- [standing] -/ ) :
     ∀ᵐ x ∂μ, ‖sliceLp μ K x‖ₑ ^ 2 = ∫⁻ y, ‖K (x, y)‖ₑ ^ 2 ∂μ := by
   filter_upwards [memLp_conj_slice_ae hK] with x hxs
-  have h0 : ‖sliceLp μ K x‖ₑ ^ 2 = (eLpNorm (sliceLp μ K x) 2 μ) ^ 2 := by rw [Lp.enorm_def]
+  have h0 : ‖sliceLp μ K x‖ₑ ^ 2 = (eLpNorm (sliceLp μ K x) 2 μ) ^ 2 := by rw [Lp.eNorm_def]
   rw [h0, eLpNorm_two_sq_eq_lintegral (Lp.aestronglyMeasurable _)]
   apply lintegral_congr_ae
   filter_upwards [sliceLp_apply_ae hxs] with y hy
@@ -5704,11 +5674,11 @@ theorem kernelIntegralFun_enorm_sq_le {K : X × X → 𝕜 /- [definition] -/ } 
     ∀ᵐ x ∂μ, ‖kernelIntegralFun K f x‖ₑ ^ 2
       ≤ (∫⁻ y, ‖K (x, y)‖ₑ ^ 2 ∂μ) * (eLpNorm f 2 μ) ^ 2 := by
   filter_upwards [slice_measurable_finite_ae hK] with x hx
-  have hnorm : AEMeasurable (fun y => ‖K (x, y)‖ₑ) μ := hx.1.enorm
-  have hnormf : AEMeasurable (fun y => ‖f y‖ₑ) μ := (Lp.aestronglyMeasurable f).enorm
+  have hnorm : AEMeasurable (fun y => ‖K (x, y)‖ₑ) μ := hx.1.eNorm
+  have hnormf : AEMeasurable (fun y => ‖f y‖ₑ) μ := (Lp.aestronglyMeasurable f).eNorm
   have hstep : ‖kernelIntegralFun K f x‖ₑ ≤ ∫⁻ y, ‖K (x, y)‖ₑ * ‖f y‖ₑ ∂μ :=
-    (enorm_integral_le_lintegral_enorm _).trans_eq
-      (lintegral_congr fun y => enorm_mul _ _)
+    (eNorm_integral_le_lintegral_eNorm _).trans_eq
+      (lintegral_congr fun y => eNorm_mul _ _)
   have hholder : ∫⁻ y, ‖K (x, y)‖ₑ * ‖f y‖ₑ ∂μ
       ≤ (∫⁻ y, (‖K (x, y)‖ₑ) ^ (2:ℝ) ∂μ) ^ (1/2 : ℝ) * (∫⁻ y, (‖f y‖ₑ) ^ (2:ℝ) ∂μ) ^ (1/2 : ℝ) :=
     ENNReal.lintegral_mul_le_Lp_mul_Lq μ Real.HolderConjugate.two_two hnorm hnormf
@@ -5729,7 +5699,7 @@ omit [BorelSpace 𝕜] in
 theorem eLpNorm_kernelIntegral_le {K : X × X → 𝕜 /- [definition] -/ } (hK : MemLp K 2 (μ.prod μ)  /- [standing] -/ ) (f : Lp 𝕜 2 μ /- [definition] -/ ) :
     eLpNorm (kernelIntegralFun K f) 2 μ ≤ eLpNorm K 2 (μ.prod μ) * eLpNorm f 2 μ := by
   have hmeas := kernelIntegralFun_aestronglyMeasurable hK f
-  have hKnorm : AEMeasurable (fun p => ‖K p‖ₑ) (μ.prod μ) := hK.aestronglyMeasurable.enorm
+  have hKnorm : AEMeasurable (fun p => ‖K p‖ₑ) (μ.prod μ) := hK.aestronglyMeasurable.eNorm
   have hmain : (∫⁻ x, ‖kernelIntegralFun K f x‖ₑ ^ (2:ℝ) ∂μ) ^ (1/2 : ℝ)
       ≤ ((eLpNorm K 2 (μ.prod μ)) ^ 2 * (eLpNorm f 2 μ) ^ 2) ^ (1/2 : ℝ) := by
     apply ENNReal.rpow_le_rpow _ (by norm_num : (0:ℝ) ≤ 1/2)
@@ -5746,7 +5716,7 @@ theorem eLpNorm_kernelIntegral_le {K : X × X → 𝕜 /- [definition] -/ } (hK 
           rw [eLpNorm_two_sq_eq_lintegral hK.aestronglyMeasurable]
   calc eLpNorm (kernelIntegralFun K f) 2 μ
       = (∫⁻ x, ‖kernelIntegralFun K f x‖ₑ ^ (2:ℝ) ∂μ) ^ (1/2 : ℝ) :=
-        eLpNorm_eq_lintegral_rpow_enorm_toReal (by norm_num) (by norm_num) hmeas
+        eLpNorm_eq_lintegral_rpow_eNorm_toReal (by norm_num) (by norm_num) hmeas
     _ ≤ ((eLpNorm K 2 (μ.prod μ)) ^ 2 * (eLpNorm f 2 μ) ^ 2) ^ (1/2 : ℝ) := hmain
     _ = (eLpNorm K 2 (μ.prod μ)) * (eLpNorm f 2 μ) := by
         rw [ENNReal.mul_rpow_of_nonneg _ _ (by norm_num : (0:ℝ) ≤ 1/2), rpow_half_sq',
@@ -5860,7 +5830,7 @@ theorem enorm_kernelOperator_le {K : X × X → 𝕜 /- [definition] -/ } (hK : 
     ‖kernelOperator hK‖ₑ ≤ eLpNorm K 2 (μ.prod μ) := by
   apply ContinuousLinearMap.opENorm_le_bound
   intro f
-  rw [Lp.enorm_def, Lp.enorm_def, eLpNorm_congr_ae (kernelOperator_apply_ae hK f)]
+  rw [Lp.eNorm_def, Lp.eNorm_def, eLpNorm_congr_ae (kernelOperator_apply_ae hK f)]
   exact eLpNorm_kernelIntegral_le hK f
 
 omit [BorelSpace 𝕜] in
@@ -5871,21 +5841,21 @@ theorem sumSq_kernelOperator_le {K : X × X → 𝕜 /- [definition] -/ } (hK : 
     (b : HilbertBasis ι 𝕜 (Lp 𝕜 2 μ)  /- [definition] -/ ) :
     sumSq (kernelOperator hK) b ≤ (eLpNorm K 2 (μ.prod μ)) ^ 2 := by
   have hKnorm : AEMeasurable (fun p => ‖K p‖ₑ ^ 2) (μ.prod μ) :=
-    (hK.aestronglyMeasurable.enorm).pow_const (2 : ℕ)
+    (hK.aestronglyMeasurable.eNorm).pow_const (2 : ℕ)
   rw [show (eLpNorm K 2 (μ.prod μ)) ^ 2 = ∫⁻ p, ‖K p‖ₑ ^ 2 ∂(μ.prod μ) from
     eLpNorm_two_sq_eq_lintegral hK.aestronglyMeasurable]
   unfold sumSq
-  rw [ENNReal.tsum_eq_iSup_sum]
+  rw [tsum_eq_iSup_sum]
   apply iSup_le
   intro s
   calc ∑ i ∈ s, ‖kernelOperator hK (b i)‖ₑ ^ 2
       = ∑ i ∈ s, ∫⁻ x, ‖(kernelOperator hK (b i)) x‖ₑ ^ 2 ∂μ := by
         apply Finset.sum_congr rfl
         intro i _
-        rw [Lp.enorm_def, eLpNorm_two_sq_eq_lintegral (Lp.aestronglyMeasurable _)]
+        rw [Lp.eNorm_def, eLpNorm_two_sq_eq_lintegral (Lp.aestronglyMeasurable _)]
     _ = ∫⁻ x, ∑ i ∈ s, ‖(kernelOperator hK (b i)) x‖ₑ ^ 2 ∂μ := by
         rw [lintegral_finsetSum' s (fun i _ =>
-          ((Lp.aestronglyMeasurable _).enorm).pow_const (2 : ℕ))]
+          ((Lp.aestronglyMeasurable _).eNorm).pow_const (2 : ℕ))]
     _ ≤ ∫⁻ x, ∫⁻ y, ‖K (x, y)‖ₑ ^ 2 ∂μ ∂μ := by
         apply lintegral_mono_ae
         have hb : ∀ i, i ∈ s → ∀ᵐ x ∂μ, (kernelOperator hK (b i)) x = ⟪sliceLp μ K x, b i⟫_𝕜 :=
@@ -5896,7 +5866,7 @@ theorem sumSq_kernelOperator_le {K : X × X → 𝕜 /- [definition] -/ } (hK : 
             = ∑ i ∈ s, ‖⟪b i, sliceLp μ K x⟫_𝕜‖ₑ ^ 2 := by
               apply Finset.sum_congr rfl
               intro i hi
-              rw [hx i hi, ← inner_conj_symm (sliceLp μ K x) (b i), RCLike.enorm_conj]
+              rw [hx i hi, ← inner_conj_symm (sliceLp μ K x) (b i), RCLike.eNorm_conj]
           _ ≤ ‖sliceLp μ K x‖ₑ ^ 2 := by
               rw [show (∑ i ∈ s, ‖⟪b i, sliceLp μ K x⟫_𝕜‖ₑ ^ 2)
                   = ENNReal.ofReal (∑ i ∈ s, ‖⟪b i, sliceLp μ K x⟫_𝕜‖ ^ 2) from
@@ -5935,13 +5905,13 @@ theorem sumSq_kernelOperator_eq {K : X × X → 𝕜 /- [definition] -/ } (hK : 
     [Countable ι /- [standing] -/ ] (b : HilbertBasis ι 𝕜 (Lp 𝕜 2 μ)  /- [definition] -/ ) :
     sumSq (kernelOperator hK) b = (eLpNorm K 2 (μ.prod μ)) ^ 2 := by
   have hKnorm : AEMeasurable (fun p => ‖K p‖ₑ ^ 2) (μ.prod μ) :=
-    (hK.aestronglyMeasurable.enorm).pow_const (2 : ℕ)
+    (hK.aestronglyMeasurable.eNorm).pow_const (2 : ℕ)
   rw [show (eLpNorm K 2 (μ.prod μ)) ^ 2 = ∫⁻ p, ‖K p‖ₑ ^ 2 ∂(μ.prod μ) from
     eLpNorm_two_sq_eq_lintegral hK.aestronglyMeasurable]
   calc sumSq (kernelOperator hK) b
       = ∑' i, ∫⁻ x, ‖(kernelOperator hK (b i)) x‖ₑ ^ 2 ∂μ :=
         tsum_congr fun i => by
-          rw [Lp.enorm_def, eLpNorm_two_sq_eq_lintegral (Lp.aestronglyMeasurable _)]
+          rw [Lp.eNorm_def, eLpNorm_two_sq_eq_lintegral (Lp.aestronglyMeasurable _)]
     _ = ∑' i, ∫⁻ x, ‖⟪sliceLp μ K x, b i⟫_𝕜‖ₑ ^ 2 ∂μ :=
         tsum_congr fun i =>
           lintegral_congr_ae ((kernelOperator_eval_inner_ae hK (b i)).mono fun x hx => by
@@ -5951,7 +5921,7 @@ theorem sumSq_kernelOperator_eq {K : X × X → 𝕜 /- [definition] -/ } (hK : 
         symm
         apply lintegral_tsum
         intro i
-        exact (((Lp.aestronglyMeasurable _).enorm).pow_const (2 : ℕ)).congr
+        exact (((Lp.aestronglyMeasurable _).eNorm).pow_const (2 : ℕ)).congr
           ((kernelOperator_eval_inner_ae hK (b i)).mono fun x hx => by
             dsimp only
             rw [hx])
@@ -5961,7 +5931,7 @@ theorem sumSq_kernelOperator_eq {K : X × X → 𝕜 /- [definition] -/ } (hK : 
         rw [show (∑' i, ‖⟪sliceLp μ K x, b i⟫_𝕜‖ₑ ^ 2)
             = ∑' i, ‖⟪b i, sliceLp μ K x⟫_𝕜‖ₑ ^ 2 from
           tsum_congr fun i => by
-            rw [← inner_conj_symm (sliceLp μ K x) (b i), RCLike.enorm_conj]]
+            rw [← inner_conj_symm (sliceLp μ K x) (b i), RCLike.eNorm_conj]]
         exact enorm_sq_eq_tsum b (sliceLp μ K x)
     _ = ∫⁻ x, ∫⁻ y, ‖K (x, y)‖ₑ ^ 2 ∂μ ∂μ := lintegral_congr_ae (enorm_sliceLp_sq hK)
     _ = ∫⁻ p, ‖K p‖ₑ ^ 2 ∂(μ.prod μ) := (MeasureTheory.lintegral_prod _ hKnorm).symm
@@ -5975,7 +5945,6 @@ theorem hsENorm_kernelOperator {K : X × X → 𝕜 /- [definition] -/ } (hK : M
   rw [hsENorm_eq_tsum_basis (kernelOperator hK) b]
   show (sumSq (kernelOperator hK) b) ^ (1/2 : ℝ) = eLpNorm K 2 (μ.prod μ)
   rw [sumSq_kernelOperator_eq hK b, rpow_half_sq']
-
 
 end source13
 
@@ -6036,7 +6005,6 @@ open Filter
 open scoped Topology ENNReal InnerProduct InnerProductSpace
 open scoped Classical
 
-
 variable {𝕜 : Type* /- [definition] -/ } [RCLike 𝕜 /- [standing] -/ ]
 
 section Composition
@@ -6050,8 +6018,9 @@ theorem sumSq_comp_le (S : F →L[𝕜] G /- [definition] -/ ) (T : E →L[𝕜]
   unfold sumSq
   calc ∑' i, ‖(S ∘L T) (b i)‖ₑ ^ 2
       ≤ ∑' i, (‖S‖ₑ * ‖T (b i)‖ₑ) ^ 2 := by
-        apply ENNReal.tsum_le_tsum
+        apply tsum_le_tsum
         intro i
+        dsimp only
         rw [ContinuousLinearMap.comp_apply]
         exact pow_le_pow_left' (ContinuousLinearMap.le_opENorm S (T (b i))) 2
     _ = ∑' i, ‖S‖ₑ ^ 2 * ‖T (b i)‖ₑ ^ 2 := tsum_congr fun i => mul_pow _ _ _
@@ -6060,7 +6029,7 @@ theorem sumSq_comp_le (S : F →L[𝕜] G /- [definition] -/ ) (T : E →L[𝕜]
 /-- The adjoint is an isometry: `‖T†‖ₑ = ‖T‖ₑ`. -/
 theorem enorm_adjoint [CompleteSpace E /- [standing] -/ ] [CompleteSpace F /- [standing] -/ ] (T : E →L[𝕜] F /- [definition] -/ ) :
     ‖T†‖ₑ = ‖T‖ₑ :=
-  (ContinuousLinearMap.adjoint).enorm_map T
+  (ContinuousLinearMap.adjoint).eNorm_map T
 
 /-- Composing on the right by a bounded operator: `sumSq (S ∘L T) b ≤ ‖T‖ₑ² * sumSq S c`,
 via two adjoint flips. -/
@@ -6114,7 +6083,7 @@ theorem IsHilbertSchmidt.comp_left {T : E →L[𝕜] E /- [definition] -/ } (hT 
     (S : E →L[𝕜] E /- [definition] -/ ) : IsHilbertSchmidt (S ∘L T) := by
   apply isHilbertSchmidt_of_sumSq_ne_top
   exact ne_of_lt ((sumSq_comp_le S T (canonicalBasis 𝕜 E)).trans_lt
-    (ENNReal.mul_lt_top (ENNReal.pow_lt_top (lt_top_iff_ne_top.2 enorm_ne_top))
+    (ENNReal.mul_lt_top (ENNReal.pow_lt_top (lt_top_iff_ne_top.2 eNorm_ne_top))
       (lt_top_iff_ne_top.2 hT.sumSq_ne_top)))
 
 /-- The Hilbert–Schmidt class is closed under right composition by bounded operators. -/
@@ -6122,7 +6091,7 @@ theorem IsHilbertSchmidt.comp_right {S : E →L[𝕜] E /- [definition] -/ } (hS
     (T : E →L[𝕜] E /- [definition] -/ ) : IsHilbertSchmidt (S ∘L T) := by
   apply isHilbertSchmidt_of_sumSq_ne_top
   exact ne_of_lt ((sumSq_comp_le_right S T (canonicalBasis 𝕜 E) (canonicalBasis 𝕜 E)).trans_lt
-    (ENNReal.mul_lt_top (ENNReal.pow_lt_top (lt_top_iff_ne_top.2 enorm_ne_top))
+    (ENNReal.mul_lt_top (ENNReal.pow_lt_top (lt_top_iff_ne_top.2 eNorm_ne_top))
       (lt_top_iff_ne_top.2 hS.sumSq_ne_top)))
 
 /-- The squared enorm of `T x` is bounded by the sum of squares times `‖x‖ₑ²`
@@ -6133,7 +6102,7 @@ theorem enorm_sq_apply_le_sumSq_mul (T : E →L[𝕜] E /- [definition] -/ ) {ι
       = ∑' i, ‖⟪b i, T x⟫_𝕜‖ₑ ^ 2 := (enorm_sq_eq_tsum b (T x)).symm
     _ = ∑' i, ‖⟪(T†) (b i), x⟫_𝕜‖ₑ ^ 2 := tsum_congr fun i => by
         rw [← ContinuousLinearMap.adjoint_inner_left]
-    _ ≤ ∑' i, (‖(T†) (b i)‖ₑ * ‖x‖ₑ) ^ 2 := ENNReal.tsum_le_tsum fun i =>
+    _ ≤ ∑' i, (‖(T†) (b i)‖ₑ * ‖x‖ₑ) ^ 2 := tsum_le_tsum fun i =>
         pow_le_pow_left' (by simpa only [← ofReal_norm, ← ENNReal.ofReal_mul (norm_nonneg _)] using ENNReal.ofReal_le_ofReal (norm_inner_le_norm _ _)) 2
     _ = ∑' i, ‖(T†) (b i)‖ₑ ^ 2 * ‖x‖ₑ ^ 2 := tsum_congr fun i => mul_pow _ _ _
     _ = sumSq (T†) b * ‖x‖ₑ ^ 2 := ENNReal.tsum_mul_right
@@ -6195,11 +6164,11 @@ theorem summable_norm_sq_inner_adjoint_fst {A : E →L[𝕜] E /- [definition] -
   have hfin : (∑' p : ι × ι', ‖⟪(A†) (b p.1), c p.2⟫_𝕜‖ₑ ^ 2) ≠ ⊤ := by
     have step : ∀ i, (∑' j, ‖⟪(A†) (b i), c j⟫_𝕜‖ₑ ^ 2) = ‖(A†) (b i)‖ₑ ^ 2 := fun i => by
       rw [tsum_congr fun j => show ‖⟪(A†) (b i), c j⟫_𝕜‖ₑ ^ 2 = ‖⟪c j, (A†) (b i)⟫_𝕜‖ₑ ^ 2 by
-        rw [← inner_conj_symm, RCLike.enorm_conj]]
+        rw [← inner_conj_symm, RCLike.eNorm_conj]]
       exact enorm_sq_eq_tsum c ((A†) (b i))
     have htot : (∑' p : ι × ι', ‖⟪(A†) (b p.1), c p.2⟫_𝕜‖ₑ ^ 2)
         = ∑' i, ‖(A†) (b i)‖ₑ ^ 2 := by
-      rw [ENNReal.tsum_prod']
+      rw [tsum_prod']
       exact tsum_congr step
     rw [htot]
     exact hA.adjoint.sumSq_ne_top_basis b
@@ -6215,7 +6184,7 @@ theorem summable_norm_sq_inner_snd {B : E →L[𝕜] E /- [definition] -/ } (hB 
     have step : ∀ i, (∑' j, ‖⟪c j, B (b i)⟫_𝕜‖ₑ ^ 2) = ‖B (b i)‖ₑ ^ 2 := fun i =>
       enorm_sq_eq_tsum c (B (b i))
     have htot : (∑' p : ι × ι', ‖⟪c p.2, B (b p.1)⟫_𝕜‖ₑ ^ 2) = ∑' i, ‖B (b i)‖ₑ ^ 2 := by
-      rw [ENNReal.tsum_prod']
+      rw [tsum_prod']
       exact tsum_congr step
     rw [htot]
     exact hB.sumSq_ne_top_basis b
@@ -6344,8 +6313,9 @@ theorem tendsto_sumSq_tail_rpow (T : E →L[𝕜] E /- [definition] -/ ) (hT : I
     intro s s' hss'
     apply ENNReal.rpow_le_rpow _ (by norm_num : (0:ℝ) ≤ 1/2)
     rw [sumSq_sub_basisTruncation, sumSq_sub_basisTruncation]
-    apply ENNReal.tsum_le_tsum
+    apply tsum_le_tsum
     intro j
+    dsimp only
     by_cases hj : j ∈ s'
     · rw [ite_eq_left hj]
       exact zero_le
@@ -6419,7 +6389,6 @@ theorem IsTraceClass.isCompactOperator {T : E →L[𝕜] E /- [definition] -/ } 
     IsCompactOperator T :=
   hT.isHilbertSchmidt.isCompactOperator
 
-
 end source14
 
 noncomputable section source15
@@ -6492,7 +6461,6 @@ file claims it.
 
 open Filter
 open scoped ENNReal NNReal InnerProduct InnerProductSpace
-
 
 variable {𝕜 : Type* /- [definition] -/ } [RCLike 𝕜 /- [standing] -/ ]
 variable {E : Type* /- [definition] -/ } [NormedAddCommGroup E /- [standing] -/ ] [InnerProductSpace 𝕜 E /- [standing] -/ ] [CompleteSpace E /- [standing] -/ ]
@@ -6903,7 +6871,6 @@ theorem differentiable_fredholmDetTwo_of_hsNorm_eq_zero {K : E →L[𝕜] E /- [
 
 end Determinant
 
-
 end source15
 
 noncomputable section source16
@@ -6972,7 +6939,6 @@ which is what `det₂` sees — has no such obstruction.
 open Filter
 open scoped ENNReal NNReal InnerProduct InnerProductSpace
 
-
 variable {𝕜 : Type* /- [definition] -/ } [RCLike 𝕜 /- [standing] -/ ]
 variable {E : Type* /- [definition] -/ } [NormedAddCommGroup E /- [standing] -/ ] [InnerProductSpace 𝕜 E /- [standing] -/ ] [CompleteSpace E /- [standing] -/ ]
 
@@ -7032,7 +6998,7 @@ theorem hsENorm_neg (T : E →L[𝕜] E /- [definition] -/ ) : hsENorm (-T) = hs
   unfold hsENorm
   congr 1
   unfold sumSq
-  exact tsum_congr fun i => by rw [neg_apply, enorm_neg]
+  exact tsum_congr fun i => by rw [neg_apply, eNorm_neg]
 
 /-- The real Hilbert–Schmidt norm is even. -/
 theorem hsNorm_neg (T : E →L[𝕜] E /- [definition] -/ ) : hsNorm (-T) = hsNorm T := by
@@ -7066,11 +7032,12 @@ theorem IsHilbertSchmidt.sub {S T : E →L[𝕜] E /- [definition] -/ } (hS : Is
     calc sumSq (S - T) (canonicalBasis 𝕜 E)
         = ∑' i, ‖(S - T) (canonicalBasis 𝕜 E i)‖ₑ ^ 2 := rfl
       _ ≤ ∑' i, 4 * (‖S (canonicalBasis 𝕜 E i)‖ₑ ^ 2 + ‖T (canonicalBasis 𝕜 E i)‖ₑ ^ 2) := by
-          apply ENNReal.tsum_le_tsum
+          apply tsum_le_tsum
           intro i
+          dsimp only
           rw [sub_apply]
           have h1 : ‖S (canonicalBasis 𝕜 E i) - T (canonicalBasis 𝕜 E i)‖ₑ
-              ≤ ‖S (canonicalBasis 𝕜 E i)‖ₑ + ‖T (canonicalBasis 𝕜 E i)‖ₑ := enorm_sub_le
+              ≤ ‖S (canonicalBasis 𝕜 E i)‖ₑ + ‖T (canonicalBasis 𝕜 E i)‖ₑ := eNorm_sub_le
           refine (pow_le_pow_left' h1 2).trans ?_
           have hsup : (‖S (canonicalBasis 𝕜 E i)‖ₑ ⊔ ‖T (canonicalBasis 𝕜 E i)‖ₑ) ^ 2
               ≤ ‖S (canonicalBasis 𝕜 E i)‖ₑ ^ 2 + ‖T (canonicalBasis 𝕜 E i)‖ₑ ^ 2 := by
@@ -7102,7 +7069,7 @@ theorem IsHilbertSchmidt.sub {S T : E →L[𝕜] E /- [definition] -/ } (hS : Is
                 rw [show (2 : ℝ≥0∞) ^ 2 = 4 from by norm_num]
       _ = 4 * (sumSq S (canonicalBasis 𝕜 E) + sumSq T (canonicalBasis 𝕜 E)) := by
           unfold sumSq
-          rw [← ENNReal.tsum_add, ← ENNReal.tsum_mul_left]
+          rw [← tsum_add, ← ENNReal.tsum_mul_left]
   exact ne_of_lt (lt_of_le_of_lt hle
     (ENNReal.mul_lt_top (Ne.lt_top ENNReal.ofNat_ne_top)
       (ENNReal.add_lt_top.2 ⟨hS.sumSq_ne_top.lt_top, hT.sumSq_ne_top.lt_top⟩)))
@@ -7882,7 +7849,6 @@ theorem norm_exp_neg_trace_pow_div_tail_sub_le {A B : E →L[𝕜] E /- [definit
 
 end LipschitzTail
 
-
 end source16
 
 noncomputable section source17
@@ -7930,7 +7896,6 @@ with kernel `Ai(x + t)` on `(s, ∞) × (0, ∞)`; the Airy kernel operator is t
 
 open MeasureTheory Filter Complex
 open scoped ENNReal Topology InnerProduct
-
 
 /-- Lebesgue measure restricted to the positive half-line `(0, ∞)`: the ambient measure
 of the Hilbert space `L²(ν)` on which the Airy kernel operator acts. -/
@@ -8681,12 +8646,10 @@ theorem airyAiReal_sq_integral (x : ℝ /- [definition] -/ ) :
 
 end Energy
 
-
 end source17
 
 open MeasureTheory Set Filter
 open scoped ENNReal InnerProductSpace
-
 
 noncomputable abbrev halfLineShiftMeasure (s : ℝ /- [definition] -/) : Measure ℝ :=
   volume.restrict (Ioi s)
@@ -8719,11 +8682,11 @@ noncomputable def shiftIsometry (s : ℝ /- [definition] -/) :
   invFun := Lp.compMeasurePreserving (fun x : ℝ => x - s) (measurePreserving_shift_sub s)
   left_inv f := by
     rw [← Lp.compMeasurePreserving_comp_apply]
-    simp only [Function.comp_def, sub_add_cancel, add_sub_cancel_right]
+    simp only [Function.comp_def, sub_add_cancel]
     exact Lp.compMeasurePreserving_id_apply f
   right_inv f := by
     rw [← Lp.compMeasurePreserving_comp_apply]
-    simp only [Function.comp_def, sub_add_cancel, add_sub_cancel_right]
+    simp only [Function.comp_def, add_sub_cancel_right]
     exact Lp.compMeasurePreserving_id_apply f
   map_add' := (Lp.compMeasurePreserving (fun x : ℝ => x + s)
     (measurePreserving_shift_add s)).map_add
@@ -8766,8 +8729,6 @@ theorem shiftedUnitVector_ne_zero (s : ℝ /- [definition] -/) : shiftedUnitVect
   have hn := shiftedUnitVector_norm s
   rw [h, norm_zero] at hn
   exact zero_ne_one hn
-
-
 
 /- Additions authorized by the 2026-10-07 domain decision. Upstream API is retained. -/
 
@@ -8901,7 +8862,6 @@ theorem isTraceClass_airyKernelShift (s : ℝ /- [definition] -/) :
     IsTraceClass (airyKernelShift s) :=
   ⟨airyHankelShift s, airyHankelShift s, isHilbertSchmidt_airyHankelShift s,
     isHilbertSchmidt_airyHankelShift s, rfl⟩
-
 
 /- Scalar Airy kernel and its genuine half-line realization. -/
 
@@ -9066,485 +9026,7 @@ theorem airyKernelIntegral_bound :
       simp only [mul_zero, neg_zero, Real.exp_zero]
       ring
 
-
 noncomputable abbrev quadrantMeasure : Measure (ℝ × ℝ) :=
   halfLineMeasure.prod halfLineMeasure
 
 end RMTFoundations.Airy
-
-#print axioms RMTFoundations.Airy.complex_regularizedHGFunCoeff
-#print axioms RMTFoundations.Airy.complex_regularizedHGFunCoeff_eq_zero_iff
-#print axioms RMTFoundations.Airy.complex_regularizedHGFunCoeff_eq_zero_right
-#print axioms RMTFoundations.Airy.complex_regularizedHGFunCoeff_eq_zero_left
-#print axioms RMTFoundations.Airy.complex_regularizedHGFunCoeff_add_one
-#print axioms RMTFoundations.Airy.complex_regularizedHGFunCoeff_add_one_div_self
-#print axioms RMTFoundations.Airy.complex_regularizedHGFunCoeff_zero_neg_nat_add_one
-#print axioms RMTFoundations.Airy.multiset_prod_eq_pow_mul_multiset_prod
-#print axioms RMTFoundations.Airy.complex_multiset_prod_div_multiset_prod_mul
-#print axioms RMTFoundations.Airy.complex_regularizedHGFunSeries
-#print axioms RMTFoundations.Airy.complex_regularizedHGFunSeries_coeff
-#print axioms RMTFoundations.Airy.complex_regularizedHGFunSeries_eq_zero
-#print axioms RMTFoundations.Airy.complex_regularizedHGFun
-#print axioms RMTFoundations.Airy.complex_regularizedHGFun_zero
-#print axioms RMTFoundations.Airy.complex_radius_regularizedHGFunSeries_eq_top_of_finite
-#print axioms RMTFoundations.Airy.complex_eventually_atTop_regularizedHGFunCoeff_ne_zero
-#print axioms RMTFoundations.Airy.tendsto_multiset_prod_div_add_one
-#print axioms RMTFoundations.Airy.tendsto_multiset_prod_div_multiset_prod_mul
-#print axioms RMTFoundations.Airy.complex_radius_regularizedHGFunSeries_eq_top
-#print axioms RMTFoundations.Airy.complex_radius_regularizedHGFunSeries_zero_eq_top
-#print axioms RMTFoundations.Airy.complex_analyticOnNhd_regularizedHGFun_of_card_le
-#print axioms RMTFoundations.Airy.complex_analyticAt_regularizedHGFun_of_card_le
-#print axioms RMTFoundations.Airy.complex_analyticOnNhd_regularizedHGFun_zero
-#print axioms RMTFoundations.Airy.complex_analyticAt_regularizedHGFun_zero
-#print axioms RMTFoundations.Airy.complex_radius_regularizedHGFunSeries_eq_one
-#print axioms RMTFoundations.Airy.complex_radius_regularizedHGFunSeries_ge_one
-#print axioms RMTFoundations.Airy.complex_analyticOnNhd_regularizedHGFun_of_card_eq_add_one
-#print axioms RMTFoundations.Airy.complex_analyticAt_regularizedHGFun_of_card_eq_add_one
-#print axioms RMTFoundations.Airy.complex_regularizedHGFun_zero_singleton_neg_nat_add_one
-#print axioms RMTFoundations.Airy.complex_regularizedHGFunSeries_zero_zero
-#print axioms RMTFoundations.Airy.complex_regularizedHGFun_zero_zero
-#print axioms RMTFoundations.Airy.complex_regularizedGaussHGFunSeries
-#print axioms RMTFoundations.Airy.complex_regularizedGaussHGFun
-#print axioms RMTFoundations.Airy.complex_regularizedGaussHGFunSeries_symm
-#print axioms RMTFoundations.Airy.complex_regularizedGaussHGFun_symm
-#print axioms RMTFoundations.Airy.complex_Gamma_add_nat_mul
-#print axioms RMTFoundations.Airy.complex_Gamma_add_nat_div_Gamma_eq
-#print axioms RMTFoundations.Airy.complex_coeff_regularizedGaussHGFunSeries
-#print axioms RMTFoundations.Airy.complex_Gamma_inv_mul_ordinaryHypergeometricSeries_eq
-#print axioms RMTFoundations.Airy.complex_ordinaryHypergeometric_div_Gamma_eq
-#print axioms RMTFoundations.Airy.complex_radius_regularizedGaussHGFunSeries_eq_top_of_left
-#print axioms RMTFoundations.Airy.complex_radius_regularizedGaussHGFunSeries_eq_top_of_right
-#print axioms RMTFoundations.Airy.complex_radius_regularizedGaussHGFunSeries_eq_one
-#print axioms RMTFoundations.Airy.complex_radius_regularizedGaussHGFunSeries_ge_one
-#print axioms RMTFoundations.Airy.complex_airyAi
-#print axioms RMTFoundations.Airy.complex_airyBi
-#print axioms RMTFoundations.Airy.complex_airyAi_def
-#print axioms RMTFoundations.Airy.complex_airyBi_def
-#print axioms RMTFoundations.Airy.complex_analyticAt_airyAi
-#print axioms RMTFoundations.Airy.complex_analyticOnNhd_airyAi
-#print axioms RMTFoundations.Airy.complex_analyticAt_airyBi
-#print axioms RMTFoundations.Airy.complex_analyticOnNhd_airyBi
-#print axioms RMTFoundations.Airy.complex_airyAi_zero
-#print axioms RMTFoundations.Airy.complex_airyBi_zero
-#print axioms RMTFoundations.Airy.complex_regularizedHGFun_zero_singleton_eq_tsum
-#print axioms RMTFoundations.Airy.complex_regularizedHGFunCoeff_zero_singleton_succ
-#print axioms RMTFoundations.Airy.complex_radius_regularizedHGFunSeries_zero_singleton_succ
-#print axioms RMTFoundations.Airy.complex_hasDerivAt_partialSum_regularizedHGFunSeries_zero_singleton
-#print axioms RMTFoundations.Airy.complex_hasDerivAt_regularizedHGFun_zero_singleton
-#print axioms RMTFoundations.Airy.complex_regularizedHGFun_zero_singleton_recurrence
-#print axioms RMTFoundations.Airy.complex_hasDerivAt_cube_div_nine
-#print axioms RMTFoundations.Airy.complex_hasDerivAt_regularizedHGFun_zero_singleton_comp_cube_div_nine
-#print axioms RMTFoundations.Airy.complex_deriv_regularizedHGFun_zero_singleton_comp_cube_div_nine
-#print axioms RMTFoundations.Airy.complex_hasDerivAt_deriv_regularizedHGFun_zero_singleton_comp_cube_div_nine
-#print axioms RMTFoundations.Airy.complex_two_thirds_add_nat_ne_zero
-#print axioms RMTFoundations.Airy.complex_four_thirds_add_nat_ne_zero
-#print axioms RMTFoundations.Airy.complex_hasDerivAt_deriv_u_two_thirds
-#print axioms RMTFoundations.Airy.complex_hasDerivAt_z_mul_four_thirds
-#print axioms RMTFoundations.Airy.complex_deriv_z_mul_four_thirds
-#print axioms RMTFoundations.Airy.complex_hasDerivAt_deriv_z_mul_four_thirds
-#print axioms RMTFoundations.Airy.complex_airyAi_eq
-#print axioms RMTFoundations.Airy.complex_airyBi_eq
-#print axioms RMTFoundations.Airy.complex_deriv_airyAi
-#print axioms RMTFoundations.Airy.complex_deriv_airyBi
-#print axioms RMTFoundations.Airy.complex_iteratedDeriv_two_airyAi
-#print axioms RMTFoundations.Airy.complex_iteratedDeriv_two_airyBi
-#print axioms RMTFoundations.Airy.complex_star_regularizedHGFunCoeff_zero_singleton_real
-#print axioms RMTFoundations.Airy.complex_regularizedHGFun_zero_singleton_real_conj
-#print axioms RMTFoundations.Airy.complex_airyAi_conj
-#print axioms RMTFoundations.Airy.complex_airyBi_conj
-#print axioms RMTFoundations.Airy.complex_three_cpow_ofReal
-#print axioms RMTFoundations.Airy.complex_Gamma_four_thirds
-#print axioms RMTFoundations.Airy.complex_regularizedHGFun_zero_singleton_apply_zero
-#print axioms RMTFoundations.Airy.complex_deriv_airyAi_zero
-#print axioms RMTFoundations.Airy.complex_deriv_airyBi_zero
-#print axioms RMTFoundations.Airy.complex_differentiableAt_deriv_airyAi
-#print axioms RMTFoundations.Airy.complex_differentiableAt_deriv_airyBi
-#print axioms RMTFoundations.Airy.airyAiReal
-#print axioms RMTFoundations.Airy.airyBiReal
-#print axioms RMTFoundations.Airy.airyAiReal_ofReal
-#print axioms RMTFoundations.Airy.airyBiReal_ofReal
-#print axioms RMTFoundations.Airy.hasDerivAt_airyAiReal
-#print axioms RMTFoundations.Airy.hasDerivAt_airyBiReal
-#print axioms RMTFoundations.Airy.deriv_airyAiReal
-#print axioms RMTFoundations.Airy.deriv_airyBiReal
-#print axioms RMTFoundations.Airy.hasDerivAt_deriv_airyAiReal
-#print axioms RMTFoundations.Airy.hasDerivAt_deriv_airyBiReal
-#print axioms RMTFoundations.Airy.iteratedDeriv_two_airyAiReal
-#print axioms RMTFoundations.Airy.iteratedDeriv_two_airyBiReal
-#print axioms RMTFoundations.Airy.deriv_airyAiReal_zero
-#print axioms RMTFoundations.Airy.deriv_airyBiReal_zero
-#print axioms RMTFoundations.Airy.airyAiReal_zero
-#print axioms RMTFoundations.Airy.airyBiReal_zero
-#print axioms RMTFoundations.Airy.real_Gamma_four_thirds
-#print axioms RMTFoundations.Airy.airyAiReal_zero_pos
-#print axioms RMTFoundations.Airy.deriv_airyAiReal_zero_neg
-#print axioms RMTFoundations.Airy.airyBiReal_zero_pos
-#print axioms RMTFoundations.Airy.deriv_airyBiReal_zero_pos
-#print axioms RMTFoundations.Airy.gaussianTail
-#print axioms RMTFoundations.Airy.hasDerivAt_exp_neg_sq_div
-#print axioms RMTFoundations.Airy.integrableOn_exp_neg_sq_div_Ioi
-#print axioms RMTFoundations.Airy.integrableOn_mul_exp_neg_sq_div_Ioi
-#print axioms RMTFoundations.Airy.integrableOn_neg_mul_exp_neg_sq_div_Ioi
-#print axioms RMTFoundations.Airy.tendsto_exp_neg_sq_div_atTop
-#print axioms RMTFoundations.Airy.integral_Ioi_neg_mul_exp_neg_sq_div
-#print axioms RMTFoundations.Airy.gaussianTail_le
-#print axioms RMTFoundations.Airy.integrableOn_exp_neg_sq_div_div_pow
-#print axioms RMTFoundations.Airy.intervalIntegral_exp_neg_sq_div
-#print axioms RMTFoundations.Airy.gaussianTail_eq
-#print axioms RMTFoundations.Airy.intervalIntegral_exp_neg_sq_div_div_sq
-#print axioms RMTFoundations.Airy.integral_Ioi_exp_neg_sq_div_div_sq
-#print axioms RMTFoundations.Airy.gaussianTail_sub_eq
-#print axioms RMTFoundations.Airy.gaussianTail_asymptotic
-#print axioms RMTFoundations.Airy.gaussianTail_isEquivalent
-#print axioms RMTFoundations.Airy.one_add_sq_div_two_le_cosh
-#print axioms RMTFoundations.Airy.cosh_le_exp_abs
-#print axioms RMTFoundations.Airy.schlaefliK13
-#print axioms RMTFoundations.Airy.schlaefliK13_integrand_le
-#print axioms RMTFoundations.Airy.integrable_schlaefliK13_dom
-#print axioms RMTFoundations.Airy.integrable_schlaefliK13_integrand
-#print axioms RMTFoundations.Airy.integrableOn_schlaefliK13_integrand
-#print axioms RMTFoundations.Airy.schlaefliK13_pos
-#print axioms RMTFoundations.Airy.schlaefliK13_le
-#print axioms RMTFoundations.Airy.airyK13_schlaefli_le
-#print axioms RMTFoundations.Airy.schlaefliJ1
-#print axioms RMTFoundations.Airy.schlaefliJ2
-#print axioms RMTFoundations.Airy.schlaefliK13_eq_s_form
-#print axioms RMTFoundations.Airy.continuousOn_schlaefliJ_kernel
-#print axioms RMTFoundations.Airy.integrableOn_schlaefliJ_kernel
-#print axioms RMTFoundations.Airy.schlaefli_sIntegrand_split
-#print axioms RMTFoundations.Airy.schlaefliK13_eq_J12
-#print axioms RMTFoundations.Airy.integrable_schlaefli_dom
-#print axioms RMTFoundations.Airy.hasDerivAt_schlaefliK13
-#print axioms RMTFoundations.Airy.hasDerivAt_schlaefliK13_two
-#print axioms RMTFoundations.Airy.hasDerivAt_deriv_schlaefliK13
-#print axioms RMTFoundations.Airy.schlaefliK13Antideriv
-#print axioms RMTFoundations.Airy.schlaefliK13Comb
-#print axioms RMTFoundations.Airy.hasDerivAt_schlaefliK13Antideriv
-#print axioms RMTFoundations.Airy.schlaefliK13Antideriv_zero
-#print axioms RMTFoundations.Airy.tendsto_schlaefliK13Antideriv_atTop
-#print axioms RMTFoundations.Airy.integral_schlaefliK13Comb
-#print axioms RMTFoundations.Airy.schlaefliK13_bessel_eq
-#print axioms RMTFoundations.Airy.airyBesselY
-#print axioms RMTFoundations.Airy.airyBesselY1
-#print axioms RMTFoundations.Airy.sqrt_div_three
-#print axioms RMTFoundations.Airy.hasDerivAt_rpow_half
-#print axioms RMTFoundations.Airy.hasDerivAt_rpow_neg_half
-#print axioms RMTFoundations.Airy.hasDerivAt_g
-#print axioms RMTFoundations.Airy.hasDerivAt_airyBesselY
-#print axioms RMTFoundations.Airy.hasDerivAt_airyBesselY1
-#print axioms RMTFoundations.Airy.iteratedDeriv_two_airyBesselY
-#print axioms RMTFoundations.Airy.real_Gamma_one_third_mul_Gamma_two_thirds
-#print axioms RMTFoundations.Airy.airyBesselY0_eq
-#print axioms RMTFoundations.Airy.airyBesselY1_eq
-#print axioms RMTFoundations.Airy.integrableOn_and_integral_rpow_Ioi
-#print axioms RMTFoundations.Airy.integral_Ioo_rpow
-#print axioms RMTFoundations.Airy.integrableOn_and_integral_Ioc_zero_rpow
-#print axioms RMTFoundations.Airy.schlaefliJ2ConstAntideriv
-#print axioms RMTFoundations.Airy.hasDerivAt_schlaefliJ2ConstAntideriv
-#print axioms RMTFoundations.Airy.schlaefliJ2ConstAntideriv_zero
-#print axioms RMTFoundations.Airy.continuousWithinAt_schlaefliJ2ConstAntideriv_zero
-#print axioms RMTFoundations.Airy.tendsto_schlaefliJ2ConstAntideriv_atTop
-#print axioms RMTFoundations.Airy.integrableOn_rpow_mul_exp_neg_sub_one
-#print axioms RMTFoundations.Airy.integrableOn_rpow_mul_exp_neg
-#print axioms RMTFoundations.Airy.schlaefliJ2_const
-#print axioms RMTFoundations.Airy.integrableOn_exp_sub_one_mul_rpow
-#print axioms RMTFoundations.Airy.schlaefliJ2_sub_eq_integral
-#print axioms RMTFoundations.Airy.integrableOn_centeredJ2
-#print axioms RMTFoundations.Airy.centeredJ2_split
-#print axioms RMTFoundations.Airy.integrableOn_Ioo_rpow_of_pos
-#print axioms RMTFoundations.Airy.tendsto_centeredJ2_Ioi_one
-#print axioms RMTFoundations.Airy.tendsto_airyAsympK_Ioo
-#print axioms RMTFoundations.Airy.abs_centeredJ2_diff_le
-#print axioms RMTFoundations.Airy.continuousOn_centeredJ2_diff
-#print axioms RMTFoundations.Airy.tendsto_centeredJ2_diff_Ioo
-#print axioms RMTFoundations.Airy.centeredJ2_Ioc_eq_add
-#print axioms RMTFoundations.Airy.schlaefliJ2_sub_tendsto
-#print axioms RMTFoundations.Airy.integrableOn_Ioc_rpow_of_pos
-#print axioms RMTFoundations.Airy.abs_exp_sub_one_mul_rpow_le
-#print axioms RMTFoundations.Airy.schlaefliJ1_decomp
-#print axioms RMTFoundations.Airy.abs_schlaefliJ1_R1_le
-#print axioms RMTFoundations.Airy.abs_schlaefliJ1_R2_le_aux
-#print axioms RMTFoundations.Airy.abs_schlaefliJ1_R2_le
-#print axioms RMTFoundations.Airy.schlaefliJ1_isBigO
-#print axioms RMTFoundations.Airy.airyODE_ftc
-#print axioms RMTFoundations.Airy.airyODE_int_lim
-#print axioms RMTFoundations.Airy.airyODE_deriv_lim
-#print axioms RMTFoundations.Airy.airyODE_deriv_lim_zero
-#print axioms RMTFoundations.Airy.airyODE_deriv_zero
-#print axioms RMTFoundations.Airy.airy_ode_uniqueness
-#print axioms RMTFoundations.Airy.rpow_three_inv
-#print axioms RMTFoundations.Airy.airyG_half_rpow_pos
-#print axioms RMTFoundations.Airy.airyG_half_rpow_neg
-#print axioms RMTFoundations.Airy.sqrt_div_three_rpow
-#print axioms RMTFoundations.Airy.coeffJ1
-#print axioms RMTFoundations.Airy.coeffJ2
-#print axioms RMTFoundations.Airy.tendsto_airyG
-#print axioms RMTFoundations.Airy.schlaefliJ1_tendsto
-#print axioms RMTFoundations.Airy.mul_rpow_neg_half
-#print axioms RMTFoundations.Airy.airyBesselY_eq_J12
-#print axioms RMTFoundations.Airy.airyBesselY_tendsto_zero_right
-#print axioms RMTFoundations.Airy.airyBesselY_slope_tendsto
-#print axioms RMTFoundations.Airy.hasDerivAt_deriv_airyAiReal'
-#print axioms RMTFoundations.Airy.airyBesselYExt
-#print axioms RMTFoundations.Airy.airyBesselYExt_eq
-#print axioms RMTFoundations.Airy.airyIdentityW
-#print axioms RMTFoundations.Airy.hW0
-#print axioms RMTFoundations.Airy.hdiff
-#print axioms RMTFoundations.Airy.hcont
-#print axioms RMTFoundations.Airy.hW''
-#print axioms RMTFoundations.Airy.hslopes
-#print axioms RMTFoundations.Airy.airyBesselY_eq_pi_airyAiReal
-#print axioms RMTFoundations.Airy.airyAiReal_eq_airyBesselY_div_pi
-#print axioms RMTFoundations.Airy.airyBesselY_pos
-#print axioms RMTFoundations.Airy.airyAiReal_pos
-#print axioms RMTFoundations.Airy.airyAiReal_pos_of_nonneg
-#print axioms RMTFoundations.Airy.airyAiReal_le
-#print axioms RMTFoundations.Airy.airyLaplace_exp_identity
-#print axioms RMTFoundations.Airy.airyLaplace_weight_le
-#print axioms RMTFoundations.Airy.airyAiReal_sq_le
-#print axioms RMTFoundations.Airy.airyLaplace_sq_subst
-#print axioms RMTFoundations.Airy.airyAiReal_laplace_half
-#print axioms RMTFoundations.Airy.airyEnergyFull
-#print axioms RMTFoundations.Airy.hasDerivAt_airyEnergyFull
-#print axioms RMTFoundations.Airy.airyEnergy_monotoneOn
-#print axioms RMTFoundations.Airy.airyAiReal_abs_le_nonpos
-#print axioms RMTFoundations.Airy.airyAiReal_laplace
-#print axioms RMTFoundations.Airy.enorm_sq_eq_ofReal
-#print axioms RMTFoundations.Airy.inner_mul_inner_eq_norm_sq
-#print axioms RMTFoundations.Airy.norm_sq_eq_tsum_norm_inner
-#print axioms RMTFoundations.Airy.summable_norm_inner_sq
-#print axioms RMTFoundations.Airy.enorm_sq_eq_tsum
-#print axioms RMTFoundations.Airy.sumSq
-#print axioms RMTFoundations.Airy.sumSq_eq_sumSq_adjoint
-#print axioms RMTFoundations.Airy.canonicalIndex
-#print axioms RMTFoundations.Airy.canonicalBasis
-#print axioms RMTFoundations.Airy.sumSq_independent
-#print axioms RMTFoundations.Airy.hsENorm
-#print axioms RMTFoundations.Airy.hsENorm_eq_tsum_basis
-#print axioms RMTFoundations.Airy.IsHilbertSchmidt
-#print axioms RMTFoundations.Airy.rankOne
-#print axioms RMTFoundations.Airy.rankOne_apply
-#print axioms RMTFoundations.Airy.sumSq_rankOne
-#print axioms RMTFoundations.Airy.isHilbertSchmidt_rankOne
-#print axioms RMTFoundations.Airy.eLpNorm_two_sq_eq_lintegral
-#print axioms RMTFoundations.Airy.enorm_rpow_two
-#print axioms RMTFoundations.Airy.rpow_half_sq
-#print axioms RMTFoundations.Airy.rpow_half_sq'
-#print axioms RMTFoundations.Airy.slice_measurable_finite_ae
-#print axioms RMTFoundations.Airy.memLp_conj_slice_ae
-#print axioms RMTFoundations.Airy.sliceLp
-#print axioms RMTFoundations.Airy.sliceLp_eq_toLp
-#print axioms RMTFoundations.Airy.sliceLp_apply_ae
-#print axioms RMTFoundations.Airy.enorm_sliceLp_sq
-#print axioms RMTFoundations.Airy.kernelIntegralFun
-#print axioms RMTFoundations.Airy.kernelIntegralFun_aestronglyMeasurable
-#print axioms RMTFoundations.Airy.integrable_kernelFun_slice_ae
-#print axioms RMTFoundations.Airy.kernelIntegralFun_enorm_sq_le
-#print axioms RMTFoundations.Airy.eLpNorm_kernelIntegral_le
-#print axioms RMTFoundations.Airy.memLp_kernelIntegral
-#print axioms RMTFoundations.Airy.kernelIntegralFun_eq_inner_ae
-#print axioms RMTFoundations.Airy.kernelIntegralFun_add_ae
-#print axioms RMTFoundations.Airy.kernelIntegralFun_smul_ae
-#print axioms RMTFoundations.Airy.kernelOperator
-#print axioms RMTFoundations.Airy.kernelOperator_apply_ae
-#print axioms RMTFoundations.Airy.kernelOperator_eval_inner_ae
-#print axioms RMTFoundations.Airy.enorm_kernelOperator_le
-#print axioms RMTFoundations.Airy.sumSq_kernelOperator_le
-#print axioms RMTFoundations.Airy.isHilbertSchmidt_kernelOperator
-#print axioms RMTFoundations.Airy.hsENorm_kernelOperator_le
-#print axioms RMTFoundations.Airy.sumSq_kernelOperator_eq
-#print axioms RMTFoundations.Airy.hsENorm_kernelOperator
-#print axioms RMTFoundations.Airy.sumSq_comp_le
-#print axioms RMTFoundations.Airy.enorm_adjoint
-#print axioms RMTFoundations.Airy.sumSq_comp_le_right
-#print axioms RMTFoundations.Airy.IsHilbertSchmidt.sumSq_ne_top
-#print axioms RMTFoundations.Airy.IsHilbertSchmidt.sumSq_ne_top_basis
-#print axioms RMTFoundations.Airy.isHilbertSchmidt_of_sumSq_ne_top
-#print axioms RMTFoundations.Airy.IsHilbertSchmidt.adjoint
-#print axioms RMTFoundations.Airy.IsHilbertSchmidt.comp_left
-#print axioms RMTFoundations.Airy.IsHilbertSchmidt.comp_right
-#print axioms RMTFoundations.Airy.enorm_sq_apply_le_sumSq_mul
-#print axioms RMTFoundations.Airy.opENorm_le_sumSq_rpow_half
-#print axioms RMTFoundations.Airy.IsTraceClass
-#print axioms RMTFoundations.Airy.IsTraceClass.isHilbertSchmidt
-#print axioms RMTFoundations.Airy.summable_norm_sq_apply_basis
-#print axioms RMTFoundations.Airy.summable_norm_inner_diagonal
-#print axioms RMTFoundations.Airy.summable_inner_diagonal
-#print axioms RMTFoundations.Airy.summable_norm_sq_inner_adjoint_fst
-#print axioms RMTFoundations.Airy.summable_norm_sq_inner_snd
-#print axioms RMTFoundations.Airy.summable_uncurry_inner_mul_inner
-#print axioms RMTFoundations.Airy.tsum_inner_comp_eq
-#print axioms RMTFoundations.Airy.trace
-#print axioms RMTFoundations.Airy.trace_eq_tsum_inner
-#print axioms RMTFoundations.Airy.trace_comp_comm
-#print axioms RMTFoundations.Airy.basisTruncation
-#print axioms RMTFoundations.Airy.basisTruncation_apply_basis
-#print axioms RMTFoundations.Airy.sumSq_sub_basisTruncation
-#print axioms RMTFoundations.Airy.tendsto_sumSq_tail
-#print axioms RMTFoundations.Airy.tendsto_sumSq_tail_rpow
-#print axioms RMTFoundations.Airy.tendsto_basisTruncation
-#print axioms RMTFoundations.Airy.isCompactOperator_inner_smul
-#print axioms RMTFoundations.Airy.isCompactOperator_basisTruncation
-#print axioms RMTFoundations.Airy.IsHilbertSchmidt.isCompactOperator
-#print axioms RMTFoundations.Airy.IsTraceClass.isCompactOperator
-#print axioms RMTFoundations.Airy.IsTraceClass.comp_right
-#print axioms RMTFoundations.Airy.IsTraceClass.comp_left
-#print axioms RMTFoundations.Airy.pow_eq_comp_one_sub
-#print axioms RMTFoundations.Airy.IsHilbertSchmidt.isTraceClass_pow
-#print axioms RMTFoundations.Airy.hsNorm
-#print axioms RMTFoundations.Airy.hsNorm_nonneg
-#print axioms RMTFoundations.Airy.hsENorm_adjoint
-#print axioms RMTFoundations.Airy.hsNorm_adjoint
-#print axioms RMTFoundations.Airy.hsENorm_comp_le
-#print axioms RMTFoundations.Airy.toReal_pow
-#print axioms RMTFoundations.Airy.pow_succ_eq_comp
-#print axioms RMTFoundations.Airy.hsENorm_pow_le
-#print axioms RMTFoundations.Airy.hsNorm_pow_le
-#print axioms RMTFoundations.Airy.IsHilbertSchmidt.pow
-#print axioms RMTFoundations.Airy.tsum_mul_sq_le
-#print axioms RMTFoundations.Airy.norm_trace_comp_le
-#print axioms RMTFoundations.Airy.norm_trace_pow_le
-#print axioms RMTFoundations.Airy.fredholmDetTwoCoeff
-#print axioms RMTFoundations.Airy.fredholmDetTwoCoeff_zero
-#print axioms RMTFoundations.Airy.fredholmDetTwoCoeff_one
-#print axioms RMTFoundations.Airy.norm_fredholmDetTwoCoeff_le
-#print axioms RMTFoundations.Airy.summable_norm_fredholmDetTwoCoeff_mul_pow
-#print axioms RMTFoundations.Airy.summable_norm_fredholmDetTwoTerm
-#print axioms RMTFoundations.Airy.fredholmDetTwoSeries
-#print axioms RMTFoundations.Airy.inv_hsNorm_le_radius
-#print axioms RMTFoundations.Airy.fredholmDetTwoSeries_radius_pos
-#print axioms RMTFoundations.Airy.fredholmDetTwo
-#print axioms RMTFoundations.Airy.fredholmDetTwo_eq_exp_tsum
-#print axioms RMTFoundations.Airy.fredholmDetTwo_zero
-#print axioms RMTFoundations.Airy.hasFDerivAt_fredholmDetTwo_zero
-#print axioms RMTFoundations.Airy.deriv_fredholmDetTwo_zero
-#print axioms RMTFoundations.Airy.differentiableOn_fredholmDetTwo
-#print axioms RMTFoundations.Airy.differentiable_fredholmDetTwo_of_hsNorm_eq_zero
-#print axioms RMTFoundations.Airy.trace_add_of_summable
-#print axioms RMTFoundations.Airy.trace_add
-#print axioms RMTFoundations.Airy.trace_sub
-#print axioms RMTFoundations.Airy.trace_smul
-#print axioms RMTFoundations.Airy.trace_sum
-#print axioms RMTFoundations.Airy.smul_pow_clm
-#print axioms RMTFoundations.Airy.neg_pow_clm
-#print axioms RMTFoundations.Airy.hsENorm_neg
-#print axioms RMTFoundations.Airy.hsNorm_neg
-#print axioms RMTFoundations.Airy.IsHilbertSchmidt.neg
-#print axioms RMTFoundations.Airy.IsHilbertSchmidt.isTraceClass_comp
-#print axioms RMTFoundations.Airy.hsNorm_comp_le
-#print axioms RMTFoundations.Airy.IsHilbertSchmidt.sub
-#print axioms RMTFoundations.Airy.trace_pow_comp_comm
-#print axioms RMTFoundations.Airy.plemeljSummable
-#print axioms RMTFoundations.Airy.summable_trace_pow_div
-#print axioms RMTFoundations.Airy.summable_norm_trace_pow_div
-#print axioms RMTFoundations.Airy.summable_norm_trace_pow_div_tail
-#print axioms RMTFoundations.Airy.summable_trace_pow_div_tail
-#print axioms RMTFoundations.Airy.tsum_norm_trace_pow_div_tail_le
-#print axioms RMTFoundations.Airy.tsum_norm_trace_pow_div_tail_le_of_le_half
-#print axioms RMTFoundations.Airy.norm_tsum_trace_pow_div_tail_le
-#print axioms RMTFoundations.Airy.norm_tsum_trace_pow_div_tail_le_of_le_half
-#print axioms RMTFoundations.Airy.tsum_trace_pow_div_eq_trace_add_tail
-#print axioms RMTFoundations.Airy.hasSum_pow_div_factorial
-#print axioms RMTFoundations.Airy.summable_pow_div_factorial
-#print axioms RMTFoundations.Airy.tsum_pow_div_factorial
-#print axioms RMTFoundations.Airy.summable_norm_pow_div_factorial
-#print axioms RMTFoundations.Airy.tsum_norm_pow_div_factorial
-#print axioms RMTFoundations.Airy.norm_exp_le
-#print axioms RMTFoundations.Airy.norm_exp_sub_one_le
-#print axioms RMTFoundations.Airy.norm_exp_sub_one_sub_le
-#print axioms RMTFoundations.Airy.fredholmDetOne
-#print axioms RMTFoundations.Airy.fredholmDetOne_zero
-#print axioms RMTFoundations.Airy.fredholmDetOne_one_eq_exp_neg_tsum
-#print axioms RMTFoundations.Airy.fredholmDetOne_eq_exp_neg_trace_mul_detTwo
-#print axioms RMTFoundations.Airy.fredholmDetOne_cyclic
-#print axioms RMTFoundations.Airy.norm_one_sub_fredholmDetOne_one_sub_trace_le
-#print axioms RMTFoundations.Airy.comp_sum
-#print axioms RMTFoundations.Airy.sub_pow_eq_sum_comp
-#print axioms RMTFoundations.Airy.norm_trace_sub_pow_le
-#print axioms RMTFoundations.Airy.summable_norm_trace_pow_div_tail_of_hs
-#print axioms RMTFoundations.Airy.summable_trace_pow_div_tail_of_hs
-#print axioms RMTFoundations.Airy.tsum_norm_trace_pow_div_tail_le_of_hs
-#print axioms RMTFoundations.Airy.norm_tsum_trace_pow_div_tail_le_of_hs
-#print axioms RMTFoundations.Airy.norm_trace_pow_div_tail_sub_le
-#print axioms RMTFoundations.Airy.norm_exp_neg_trace_pow_div_tail_sub_le
-#print axioms RMTFoundations.Airy.halfLineMeasure
-#print axioms RMTFoundations.Airy.airyAiReal_abs_le_exp
-#print axioms RMTFoundations.Airy.airyAiReal_abs_le_exp'
-#print axioms RMTFoundations.Airy.exp_neg_sq
-#print axioms RMTFoundations.Airy.integrableOn_exp_neg_two_mul
-#print axioms RMTFoundations.Airy.integral_exp_neg_two_mul_Ioi
-#print axioms RMTFoundations.Airy.lintegral_exp_neg_two_mul_Ioi
-#print axioms RMTFoundations.Airy.measurable_airyAiReal
-#print axioms RMTFoundations.Airy.airyHankelKernel
-#print axioms RMTFoundations.Airy.measurableSet_hankelCut
-#print axioms RMTFoundations.Airy.measurable_airyHankelKernel
-#print axioms RMTFoundations.Airy.hankelDom
-#print axioms RMTFoundations.Airy.measurable_hankelDom
-#print axioms RMTFoundations.Airy.enorm_sq_airyHankelKernel_le
-#print axioms RMTFoundations.Airy.lintegral_hankelDom_slice
-#print axioms RMTFoundations.Airy.setLIntegral_halfLineMeasure_Ioi
-#print axioms RMTFoundations.Airy.lintegral_hankelDom_sq
-#print axioms RMTFoundations.Airy.memLp_airyHankelKernel
-#print axioms RMTFoundations.Airy.eLpNorm_airyHankelKernel_le
-#print axioms RMTFoundations.Airy.airyHankel
-#print axioms RMTFoundations.Airy.isHilbertSchmidt_airyHankel
-#print axioms RMTFoundations.Airy.tendsto_hsENorm_airyHankel
-#print axioms RMTFoundations.Airy.enorm_airyHankel_le_hsENorm
-#print axioms RMTFoundations.Airy.airyKernelOp
-#print axioms RMTFoundations.Airy.isTraceClass_airyKernelOp
-#print axioms RMTFoundations.Airy.hsENorm_airyKernelOp_le
-#print axioms RMTFoundations.Airy.tendsto_hsENorm_airyKernelOp
-#print axioms RMTFoundations.Airy.continuous_airyAiReal
-#print axioms RMTFoundations.Airy.hasDerivAt_airyAiReal'
-#print axioms RMTFoundations.Airy.continuous_deriv_airyAiReal
-#print axioms RMTFoundations.Airy.deriv_deriv_airyAiReal
-#print axioms RMTFoundations.Airy.airyEnergy
-#print axioms RMTFoundations.Airy.hasDerivAt_airyEnergy
-#print axioms RMTFoundations.Airy.hasDerivAt_airyEnergy_comp_add
-#print axioms RMTFoundations.Airy.integrable_airyAiReal_sq_Ioi
-#print axioms RMTFoundations.Airy.integrable_airyAiReal_sq_comp_add_Ioi
-#print axioms RMTFoundations.Airy.integrable_airyAiReal_mul_Ioi
-#print axioms RMTFoundations.Airy.airyEnergy_tendsto_nhds
-#print axioms RMTFoundations.Airy.airyEnergy_tendsto_zero
-#print axioms RMTFoundations.Airy.airyAiReal_sq_integral
-#print axioms RMTFoundations.Airy.halfLineShiftMeasure
-#print axioms RMTFoundations.Airy.measurePreserving_shift_add
-#print axioms RMTFoundations.Airy.measurePreserving_shift_sub
-#print axioms RMTFoundations.Airy.shiftIsometry
-#print axioms RMTFoundations.Airy.shiftIsometry_apply_ae
-#print axioms RMTFoundations.Airy.shiftIsometry_symm_apply_ae
-#print axioms RMTFoundations.Airy.shifted_unit_interval_measure
-#print axioms RMTFoundations.Airy.shiftedUnitVector
-#print axioms RMTFoundations.Airy.shiftedUnitVector_norm
-#print axioms RMTFoundations.Airy.shiftedUnitVector_ne_zero
-#print axioms RMTFoundations.Airy.airyHankelShiftKernel
-#print axioms RMTFoundations.Airy.measurable_airyHankelShiftKernel
-#print axioms RMTFoundations.Airy.airyHankelShiftKernel_swap
-#print axioms RMTFoundations.Airy.memLp_expWeight
-#print axioms RMTFoundations.Airy.memLp_expPair
-#print axioms RMTFoundations.Airy.airyHankelShiftKernel_bound
-#print axioms RMTFoundations.Airy.memLp_airyHankelShiftKernel
-#print axioms RMTFoundations.Airy.airyHankelShift
-#print axioms RMTFoundations.Airy.isHilbertSchmidt_airyHankelShift
-#print axioms RMTFoundations.Airy.airyHankelShift_apply_ae
-#print axioms RMTFoundations.Airy.integrable_expWeight_mul_abs
-#print axioms RMTFoundations.Airy.integrable_airyHankelShift_pair
-#print axioms RMTFoundations.Airy.airyHankelShift_inner
-#print axioms RMTFoundations.Airy.isSelfAdjoint_airyHankelShift
-#print axioms RMTFoundations.Airy.airyKernelShift
-#print axioms RMTFoundations.Airy.isTraceClass_airyKernelShift
-#print axioms RMTFoundations.Airy.airyKernelIntegral
-#print axioms RMTFoundations.Airy.airyKernelIntegral_symm
-#print axioms RMTFoundations.Airy.memLp_airyHankelShiftSlice
-#print axioms RMTFoundations.Airy.airyHankelShift_slice_apply_ae
-#print axioms RMTFoundations.Airy.airyKernelShift_apply_ae
-#print axioms RMTFoundations.Airy.airyKernelGenuine
-#print axioms RMTFoundations.Airy.airyKernelGenuine_apply_ae
-#print axioms RMTFoundations.Airy.shiftIsometry_conjugates_airyKernelGenuine
-#print axioms RMTFoundations.Airy.airyHankelGenuine
-#print axioms RMTFoundations.Airy.isHilbertSchmidt_airyHankelGenuine
-#print axioms RMTFoundations.Airy.isTraceClass_airyKernelGenuine
-#print axioms RMTFoundations.Airy.airyKernelIntegral_diagonal
-#print axioms RMTFoundations.Airy.measurable_airyKernelIntegral
-#print axioms RMTFoundations.Airy.airyKernelIntegral_bound
-#print axioms RMTFoundations.Airy.quadrantMeasure

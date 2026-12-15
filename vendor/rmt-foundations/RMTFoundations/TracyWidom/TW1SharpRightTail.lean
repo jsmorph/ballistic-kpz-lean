@@ -65,7 +65,6 @@ theorem TW1R_sharp_right_tail_relative_bounds
   unfold tailModel
   positivity
 
-
 /-- Requested F1 normalization with its literal exponential and denominator. -/
 theorem TW1_rightTail_isEquivalent :
     (fun s => 1 - TW1R s) ~[atTop]
@@ -156,14 +155,3 @@ theorem TW1R_sharp_right_tail_all_binder_joint_probe :
       positivity), TW1_rightTail_sharp_bounds (1 / 4) (by norm_num)⟩
 
 end RMTFoundations.TracyWidom
-
-#print axioms RMTFoundations.TracyWidom.signedTrace_eq_hankelSignedTrace
-#print axioms RMTFoundations.TracyWidom.squareTrace_eq_airyTraceIntegral
-#print axioms RMTFoundations.TracyWidom.TW1R_tail_div_signedTrace_tendsto_one
-#print axioms RMTFoundations.TracyWidom.TW1R_sharp_right_tail
-#print axioms RMTFoundations.TracyWidom.TW1R_sharp_right_tail_ratio
-#print axioms RMTFoundations.TracyWidom.TW1R_sharp_right_tail_relative_bounds
-#print axioms RMTFoundations.TracyWidom.TW1R_sharp_right_tail_all_binder_joint_probe
-#print axioms RMTFoundations.TracyWidom.TW1_rightTail_isEquivalent
-#print axioms RMTFoundations.TracyWidom.TW1_rightTail_ratio_tendsto_one
-#print axioms RMTFoundations.TracyWidom.TW1_rightTail_sharp_bounds

@@ -177,7 +177,7 @@ theorem fourierAiryPhase_hasDerivAt (x : ℝ /- [definition] -/) :
     HasDerivAt fourierAiryPhase
       (((2 * Real.pi : ℂ)^3 * Complex.I * (x : ℂ)^2) * fourierAiryPhase x) x := by
   have h := (((((hasDerivAt_id x).ofReal_comp).const_mul (2 * Real.pi : ℂ)).pow 3).const_mul Complex.I).div_const 3
-  convert! h.cexp using 1 <;> simp only [fourierAiryPhase, id_eq, Pi.pow_apply, Nat.cast_ofNat, Complex.ofReal_one]
+  convert! h.cexp using 1; simp only [fourierAiryPhase, id_eq, Pi.pow_apply, Nat.cast_ofNat, Complex.ofReal_one]
   ring
 /-- Uniqueness after regularity: this lemma does not assert distributional regularity. -/
 theorem classical_fourier_ode_solution (f : ℝ → ℂ /- [definition] -/)
@@ -188,7 +188,7 @@ theorem classical_fourier_ode_solution (f : ℝ → ℂ /- [definition] -/)
   have hg : ∀ t, HasDerivAt g 0 t := by
     intro t
     have h := (hf t).div (fourierAiryPhase_hasDerivAt t) (Complex.exp_ne_zero _)
-    convert! h using 1 <;> ring
+    convert! h using 1; ring
   have hc : g x = g 0 := is_const_of_deriv_eq_zero
     (fun t => (hg t).differentiableAt) (fun t => (hg t).deriv) x 0
   dsimp [g] at hc
@@ -206,7 +206,7 @@ theorem polynomial_real_eval_hasTemperateGrowth (P : Polynomial ℂ /- [definiti
   | add p q hp hq => simpa only [Polynomial.eval_add, Pi.add_apply] using! hp.add hq
   | monomial n a =>
     simpa only [Polynomial.eval_monomial, Pi.mul_apply, Pi.pow_apply] using!
-      (Function.HasTemperateGrowth.const a).mul (Function.Complex.hasTemperateGrowth_ofReal.pow n)
+      (Function.HasTemperateGrowth.const a).mul (Complex.hasTemperateGrowth_ofReal.pow n)
 noncomputable def fourierAiryPhaseDerivativePolynomial : ℕ → Polynomial ℂ
   | 0 => 1
   | n+1 => (fourierAiryPhaseDerivativePolynomial n).derivative +
@@ -248,8 +248,8 @@ theorem inverseFourierAiryPhase_hasTemperateGrowth : inverseFourierAiryPhase.Has
 theorem inverseFourierAiryPhase_hasDerivAt (x : ℝ /- [definition] -/) :
     HasDerivAt inverseFourierAiryPhase
       (-((2 * Real.pi : ℂ)^3 * Complex.I * (x : ℂ)^2) * inverseFourierAiryPhase x) x := by
-  convert! (fourierAiryPhase_hasDerivAt (-x)).scomp x (hasDerivAt_neg' (x := x)) using 1 <;>
-    simp [Complex.ofReal_neg, neg_sq, inverseFourierAiryPhase, Complex.real_smul] <;> ring
+  convert! (fourierAiryPhase_hasDerivAt (-x)).scomp x (hasDerivAt_neg' (x := x)) using 1;
+    simp [Complex.ofReal_neg, inverseFourierAiryPhase]
 theorem fourierAiryPhase_mul_inverse (x : ℝ /- [definition] -/) :
     fourierAiryPhase x * inverseFourierAiryPhase x = 1 := by
   simp only [inverseFourierAiryPhase, fourierAiryPhase]
@@ -354,7 +354,7 @@ theorem tempered_deriv_zero_eq_constant_on_tests
     T φ = (∫ x : ℝ, φ x) * T ψ := by
   let η := φ - (∫ x : ℝ, φ x) • ψ
   have hη : ∫ x : ℝ, η x = 0 := by
-    simp only [η, SchwartzMap.sub_apply, SchwartzMap.smul_apply, smul_eq_mul]
+    simp only [η, sub_apply, smul_apply, smul_eq_mul]
     rw [integral_sub φ.integrable (ψ.integrable.const_mul _), integral_const_mul, hψ]
     ring
   have hh := DFunLike.congr_fun hT (schwartzZeroIntegralPrimitive η hη)
@@ -418,13 +418,12 @@ theorem schwartzPrimitive_nonzero_probe :
         (fun t => (normalizedSchwartzTest.hasDerivAt t).differentiableAt) hd x 0)
     have hi := normalizedSchwartzTest_integral
     rw [he] at hi
-    simpa [MeasureTheory.Measure.real, Real.volume_univ] using hi
+    simp [MeasureTheory.Measure.real] at hi
   refine ⟨φ, hn, hφ, ?_, schwartzZeroIntegralPrimitive_deriv φ hφ⟩
   intro hz
   have h := schwartzZeroIntegralPrimitive_deriv φ hφ
   rw [hz, map_zero] at h
   exact hn h.symm
-
 
 theorem schwartz_deriv_smulLeft (g g' : ℝ → ℂ /- [definition] -/)
     (hg : g.HasTemperateGrowth /- [standing] -/)
@@ -455,7 +454,6 @@ theorem tempered_deriv_smulLeft (g g' : ℝ → ℂ /- [definition] -/)
     schwartz_deriv_smulLeft g g' hg hg' hder, add_apply, map_add]
   abel
 
-
 theorem schwartz_lineDeriv_one (φ : 𝓢(ℝ, ℂ) /- [definition] -/ ) :
     ∂_{(1 : ℝ)} φ = SchwartzMap.derivCLM ℂ ℂ φ := by
   ext x
@@ -478,7 +476,7 @@ theorem tempered_cubic_ode_integrating_factor (U : 𝓢'(ℝ, ℂ) /- [definitio
   let g' : ℝ → ℂ := fun x => -α * (x : ℂ)^2 * inverseFourierAiryPhase x
   have hg' : g'.HasTemperateGrowth := by
     exact ((Function.HasTemperateGrowth.const (-α)).mul
-      (Function.Complex.hasTemperateGrowth_ofReal.pow 2)).mul
+      (Complex.hasTemperateGrowth_ofReal.pow 2)).mul
       inverseFourierAiryPhase_hasTemperateGrowth
   have hder : ∀ x : ℝ, HasDerivAt inverseFourierAiryPhase (g' x) x := by
     intro x
@@ -496,7 +494,7 @@ theorem tempered_cubic_ode_integrating_factor (U : 𝓢'(ℝ, ℂ) /- [definitio
     congr 1
     ext x
     simp only [SchwartzMap.smulLeftCLM_apply_apply hg',
-      SchwartzMap.smulLeftCLM_apply_apply Function.Complex.hasTemperateGrowth_ofReal,
+      SchwartzMap.smulLeftCLM_apply_apply Complex.hasTemperateGrowth_ofReal,
       SchwartzMap.smulLeftCLM_apply_apply inverseFourierAiryPhase_hasTemperateGrowth,
       smul_apply, smul_eq_mul, g']
     ring
@@ -557,7 +555,7 @@ theorem airyAiTempered_ode :
   simp only [SchwartzMap.derivCLM_apply]
   rw [hd]
   simpa only [SchwartzMap.derivCLM_apply,
-    SchwartzMap.smulLeftCLM_apply_apply Function.Complex.hasTemperateGrowth_ofReal,
+    SchwartzMap.smulLeftCLM_apply_apply Complex.hasTemperateGrowth_ofReal,
     smul_eq_mul, Complex.ofReal_mul, mul_assoc, mul_left_comm] using
       airyAi_schwartz_weak_ode φ
 theorem airyAiTempered_ne_zero : airyAiTempered ≠ 0 := by
@@ -630,7 +628,7 @@ theorem fourierAiryPhaseTempered_ne_zero : fourierAiryPhaseTempered ≠ 0 := by
   intro hz
   have h := fourierAiryPhaseTempered_normalization_test
   rw [hz] at h
-  simpa using h
+  simp at h
 theorem airyAi_fourier_eq_phase_iff_coefficient_one :
     𝓕 airyAiTempered = fourierAiryPhaseTempered ↔ airyFourierCoefficient = 1 := by
   constructor
@@ -639,13 +637,12 @@ theorem airyAi_fourier_eq_phase_iff_coefficient_one :
   · intro h
     rw [airyAi_fourier_eq_coefficient_phase, h]
     ext φ
-    simp [smul_apply, smul_eq_mul]
+    simp
 /-- An explicit scalar goal for the unfinished unit normalization. -/
 theorem airyAi_fourier_eq_phase_iff_scalar_integral_one :
     𝓕 airyAiTempered = fourierAiryPhaseTempered ↔
       (∫ x : ℝ, (𝓕 airyFourierNormalizationTest) x * (airyAiReal x : ℂ)) = 1 := by
   rw [airyAi_fourier_eq_phase_iff_coefficient_one, airyFourierCoefficient_integral]
-
 
 open Asymptotics
 open scoped Asymptotics
@@ -1045,7 +1042,6 @@ theorem airyAiReal_isEquivalent :
     = ((1 / Real.pi) * Real.sqrt (x / 3) * Real.sqrt (Real.pi / (2 * ((2/3) * x ^ (3/2 : ℝ))))) *
       Real.exp (-((2/3) * x ^ (3/2 : ℝ))) from by ring, airyAiReal_prefactor hx, neg_mul]
 
-
 noncomputable def airyLaplaceProfile (r : ℝ /- [definition] -/) : ℝ :=
   Real.sqrt r * airyAiReal (r^2) * Real.exp ((2/3) * r^3)
 theorem airyLaplaceProfile_continuous : Continuous airyLaplaceProfile := by
@@ -1074,7 +1070,7 @@ theorem airyLaplaceProfile_tendsto :
       norm_num
     rw [hpow, hcube]
     calc _ = (1 / (2 * Real.sqrt Real.pi)) * (Real.sqrt r * r^(-1/2 : ℝ)) *
-        (Real.exp (-((2/3)*r^3)) * Real.exp ((2/3)*r^3)) := by ring
+        (Real.exp (-((2/3)*r^3)) * Real.exp ((2/3)*r^3)) := by ring_nf
       _ = _ := by rw [hroot, ← Real.exp_add]; simp
   apply (hm.trans_eventuallyEq heq).tendsto_const
 /-- Genuine non-event readiness for the future Laplace saddle calculation. -/
@@ -1108,7 +1104,7 @@ theorem laplaceSaddle_exponent_le (β u : ℝ /- [definition] -/)
     mul_nonneg (sq_nonneg _) (by linarith)
   apply (mul_le_mul_iff_of_pos_right hA).mp
   calc (-u^2 - (2/3) * u^3 / (β * Real.sqrt β)) * (β * Real.sqrt β) =
-      -(u^2 * (β * Real.sqrt β)) - (2/3) * u^3 := by field_simp <;> ring
+      -(u^2 * (β * Real.sqrt β)) - (2/3) * u^3 := by field_simp
     _ ≤ -(1/3) * u^2 * (β * Real.sqrt β) := by nlinarith [hmul]
 theorem laplaceSaddle_factor_le (β u : ℝ /- [definition] -/)
     (hβ : 1 ≤ β /- [standing] -/) :
@@ -1134,7 +1130,7 @@ theorem laplaceSaddle_density_bound (g : ℝ → ℝ /- [definition] -/)
     have hr : 0 ≤ β + u / Real.sqrt β := by
       apply (mul_le_mul_iff_of_pos_right hs).mp
       calc (0 : ℝ) * Real.sqrt β ≤ β * Real.sqrt β + u := by linarith
-        _ = (β + u / Real.sqrt β) * Real.sqrt β := by field_simp <;> ring
+        _ = (β + u / Real.sqrt β) * Real.sqrt β := by field_simp
     rw [Real.norm_eq_abs, abs_mul, abs_mul, abs_mul,
       abs_of_nonneg (by norm_num : (0 : ℝ) ≤ 2), abs_of_nonneg (Real.sqrt_nonneg _),
       abs_of_pos (Real.exp_pos _)]
@@ -1231,7 +1227,7 @@ theorem laplaceSaddle_cubic_identity (q u : ℝ /- [definition] -/)
     (hq : q ≠ 0 /- [standing] -/) :
     (2/3)*(q^2+u/q)^3 - u^2 - (2/3)*u^3/q^3 =
       q^2*(q^2+u/q)^2-(q^2)^3/3 := by
-  field_simp <;> ring
+  field_simp; ring
 noncomputable def airyLaplaceSquareDensity (β r : ℝ /- [definition] -/) : ℝ :=
   if 0 < r then 2 * r * airyAiReal (r^2) * Real.exp (β*r^2-β^3/3) else 0
 theorem airyLaplaceSaddle_pointwise (β u : ℝ /- [definition] -/)
@@ -1252,7 +1248,7 @@ theorem airyLaplaceSaddle_pointwise (β u : ℝ /- [definition] -/)
     · intro h
       apply (mul_le_mul_iff_of_pos_right hq).mp
       calc (0 : ℝ) * Real.sqrt β ≤ β * Real.sqrt β + u := by linarith
-        _ = (β + u / Real.sqrt β) * Real.sqrt β := by field_simp <;> ring
+        _ = (β + u / Real.sqrt β) * Real.sqrt β := by field_simp
   change (if -(β * Real.sqrt β) ≤ u then
     2 * Real.sqrt (1 + u / (β * Real.sqrt β)) * airyLaplaceProfile r *
       Real.exp (-u^2 - (2/3)*u^3/(β*Real.sqrt β)) else 0) =
@@ -1260,7 +1256,7 @@ theorem airyLaplaceSaddle_pointwise (β u : ℝ /- [definition] -/)
       2*r*airyAiReal (r^2)*Real.exp (β*r^2-β^3/3) else 0)
   by_cases hrp : 0 < r
   · have hu := hr.mp hrp.le
-    have hs : 1 + u / (β * Real.sqrt β) = r / β := by dsimp [r]; field_simp <;> ring
+    have hs : 1 + u / (β * Real.sqrt β) = r / β := by dsimp [r]; field_simp
     have hroot : Real.sqrt (r / β) * Real.sqrt r = r / Real.sqrt β := by
       rw [Real.sqrt_div hrp.le]
       calc Real.sqrt r / Real.sqrt β * Real.sqrt r = (Real.sqrt r)^2 / Real.sqrt β := by ring
@@ -1284,7 +1280,7 @@ theorem airyLaplaceSaddle_pointwise (β u : ℝ /- [definition] -/)
         dsimp [r] at hh
         field_simp at hh
         linarith
-      simp [hu, airyLaplaceProfile, hrz, hzero, hβ.ne', hq.ne']
+      simp [airyLaplaceProfile, hrz, hzero, hβ.ne', hq.ne']
     · have hneg : ¬ -(β * Real.sqrt β) ≤ u := by
         intro hu
         exact hrz (le_antisymm (le_of_not_gt hrp) (hr.mpr hu))
@@ -1478,7 +1474,6 @@ theorem airyLaplace_normalized_tendsto :
   congr 2
   ring
 
-
 open MeasureTheory Filter
 open scoped Topology SchwartzMap TemperedDistribution ContDiff
 
@@ -1524,7 +1519,7 @@ theorem laplaceCutoffTest_hasDerivAt (κ : ℂ /- [definition] -/)
   have hb := (laplaceCutoffBump.hasDerivAt (x/R)).scomp x ((hasDerivAt_id x).div_const R)
   have h := he.fun_mul hb
   convert! h using 1
-  simp only [laplaceCutoffDerivative, id_eq, Complex.real_smul, Complex.ofReal_div,
+  simp only [laplaceCutoffDerivative, id_eq, Complex.real_smul,
     Complex.ofReal_one, one_div, Complex.ofReal_inv, Function.comp_apply,
     SchwartzMap.derivCLM_apply]
   ring
@@ -1542,8 +1537,8 @@ theorem laplaceCutoffDerivative_hasDerivAt (κ : ℂ /- [definition] -/)
     ((hasDerivAt_id x).div_const R)
   have h := he.fun_mul ((hb.const_mul κ).add (hb'.const_mul (R : ℂ)⁻¹))
   convert! h using 1
-  simp only [laplaceCutoffDerivative, id_eq, Complex.real_smul,
-    Complex.ofReal_div, Complex.ofReal_one, one_div, Complex.ofReal_inv,
+  simp only [id_eq, Complex.real_smul,
+    Complex.ofReal_one, one_div, Complex.ofReal_inv,
     Function.comp_apply, Pi.add_apply, SchwartzMap.derivCLM_apply]
   ring
 theorem laplaceCutoffTest_second_deriv (κ : ℂ /- [definition] -/)
@@ -1567,8 +1562,7 @@ theorem laplaceCutoffTest_joint_probe :
   refine ⟨by norm_num, laplaceCutoffBump_zero, laplaceCutoffTest_zero 1 1 (by norm_num), ?_⟩
   intro h
   have hh := congrArg (fun f : 𝓢(ℝ, ℂ) => f 0) h
-  simpa [laplaceCutoffTest_zero] using hh
-
+  simp [laplaceCutoffTest_zero] at hh
 
 open Filter
 
@@ -1701,7 +1695,7 @@ theorem realLaplaceIntegral_hasDerivAt (f : ℝ → ℝ /- [definition] -/)
     ((hxf (β/2) hlo).norm.add (hxf (2*β) hhi).norm)
     (ae_of_all _ (fun x y hy => by
       have h := (((hasDerivAt_id y).mul_const x).exp).const_mul (f x)
-      convert! h using 1 <;> first | rfl | (simp only [id_eq, one_mul]; ring)))
+      convert! h using 1; (simp only [id_eq, one_mul]; ring)))
   exact hd.2
 
 theorem realLaplaceIntegral_eq_exp_cubic (f : ℝ → ℝ /- [definition] -/)
@@ -1718,7 +1712,7 @@ theorem realLaplaceIntegral_eq_exp_cubic (f : ℝ → ℝ /- [definition] -/)
     have hL' := hL.comp t (Real.hasDerivAt_exp t)
     have he := (((((Real.hasDerivAt_exp t).pow 3).neg).div_const 3).exp)
     have h := hL'.fun_mul he
-    convert! h using 1 <;> first | rfl | (simp only [pow_succ, Function.comp_apply, Pi.pow_apply, Pi.neg_apply]; ring)
+    convert! h using 1; (simp only [pow_succ, Function.comp_apply, Pi.neg_apply]; ring)
   have hc (t : ℝ) : g t = g 0 :=
     is_const_of_deriv_eq_zero (fun u => (hg u).differentiableAt)
       (fun u => (hg u).deriv) t 0
@@ -1728,7 +1722,7 @@ theorem realLaplaceIntegral_eq_exp_cubic (f : ℝ → ℝ /- [definition] -/)
   have hb : realLaplaceIntegral f β * Real.exp (-β^3/3) = 1 := by
     simpa only [g, Real.exp_log hβ] using (hc (Real.log β)).trans hz
   have he : Real.exp (-β^3/3) * Real.exp (β^3/3) = 1 := by
-    rw [← Real.exp_add]; convert Real.exp_zero using 1 <;> ring
+    rw [← Real.exp_add,neg_div,neg_add_cancel,Real.exp_zero]
   have hh := congrArg (fun r : ℝ => r*Real.exp (β^3/3)) hb
   simpa only [mul_assoc, he, mul_one, one_mul] using hh
 open MeasureTheory Filter
@@ -1767,9 +1761,9 @@ theorem complexLaplaceIntegral_vertical_hasDerivAt (f : ℝ → ℂ /- [definiti
     (ae_of_all _ (fun x η _ => by
       have hk : HasDerivAt (fun η : ℝ => airyLaplaceFrequency β η) q η := by
         have h := (((hasDerivAt_id η).ofReal_comp).const_mul ((2*Real.pi : ℝ)*Complex.I)).const_sub (β : ℂ)
-        convert! h using 1 <;> first | rfl | (simp only [q, Complex.ofReal_one, mul_one]; ring)
+        convert! h using 1; (simp only [q, Complex.ofReal_one, mul_one]; ring)
       have h := (hk.mul_const (x : ℂ)).cexp |>.mul_const (f x)
-      convert! h using 1 <;> first | rfl | (dsimp [q]; ring)))
+      convert! h using 1; (dsimp [q]; ring)))
   have hh := hd.2
   rw [integral_const_mul] at hh
   exact hh
@@ -1789,12 +1783,12 @@ theorem complexLaplaceIntegral_vertical_eq_exp_cubic (f : ℝ → ℂ /- [defini
   have hg (η : ℝ) : HasDerivAt g 0 η := by
     have hk : HasDerivAt (fun η : ℝ => airyLaplaceFrequency β η) q η := by
       have h := (((hasDerivAt_id η).ofReal_comp).const_mul ((2*Real.pi : ℝ)*Complex.I)).const_sub (β : ℂ)
-      convert! h using 1 <;> first | rfl | (simp only [q, Complex.ofReal_one, mul_one]; ring)
+      convert! h using 1; (simp only [q, Complex.ofReal_one, mul_one]; ring)
     have hL := complexLaplaceIntegral_vertical_hasDerivAt f β η hβ hf hxf
     rw [hm _ (by rwa [airyLaplaceFrequency_re])] at hL
     have he := (((hk.pow 3).neg).div_const 3).cexp
     have h := hL.fun_mul he
-    convert! h using 1 <;> first | rfl | (dsimp [q]; simp only [pow_succ]; ring)
+    convert! h using 1; (dsimp [q]; simp only [pow_succ]; ring)
   have hc : g ξ = g 0 := is_const_of_deriv_eq_zero
     (fun η => (hg η).differentiableAt) (fun η => (hg η).deriv) ξ 0
   have hzero : airyLaplaceFrequency β 0 = (β : ℂ) := by simp [airyLaplaceFrequency]
@@ -1805,7 +1799,7 @@ theorem complexLaplaceIntegral_vertical_eq_exp_cubic (f : ℝ → ℂ /- [defini
     simpa only [add_neg_cancel, neg_div, Complex.exp_zero] using hc
   have he : Complex.exp (-(airyLaplaceFrequency β ξ)^3/3) *
       Complex.exp ((airyLaplaceFrequency β ξ)^3/3) = 1 := by
-    rw [← Complex.exp_add]; convert Complex.exp_zero using 1 <;> ring
+    rw [← Complex.exp_add,neg_div,neg_add_cancel,Complex.exp_zero]
   have hh := congrArg (fun r : ℂ => r*Complex.exp ((airyLaplaceFrequency β ξ)^3/3)) hb
   simpa only [mul_assoc, he, mul_one, one_mul] using hh
 theorem airyLaplaceComplex_integrable (κ : ℂ /- [definition] -/)
@@ -1908,7 +1902,6 @@ theorem airyAi_laplace_all_binder_probe :
     exact ⟨airyLaplaceComplex_integrable κ hκ, airyLaplaceComplexCoordinate_integrable κ hκ,
       airyLaplaceComplex_coordinate_identity κ hκ⟩
 
-
 open FourierTransform
 open scoped SchwartzMap
 
@@ -1965,7 +1958,6 @@ theorem laplaceCubicPhase_bound (β ξ : ℝ /- [definition] -/)
   apply Real.exp_le_exp.mpr
   have hp : β^3 ≤ 1 := by simpa using pow_le_pow_left₀ hβ hβ1 3
   have hnn : 0 ≤ β*(2*Real.pi*ξ)^2 := mul_nonneg hβ (sq_nonneg _)
-  norm_num at hp
   linarith
 
 theorem laplaceCubicPhase_tendsto (ξ : ℝ /- [definition] -/) :
@@ -1978,7 +1970,7 @@ theorem laplaceCubicPhase_tendsto (ξ : ℝ /- [definition] -/) :
   have hv : (0 - (2*Real.pi : ℝ)*Complex.I*(ξ:ℂ))^3/3 = Complex.I*(2*Real.pi*(ξ:ℂ))^3/3 := by
     simp only [Complex.ofReal_mul, Complex.ofReal_ofNat]
     ring_nf
-    simp [Complex.I_sq]
+    simp
     ring
   rw [hv] at he
   exact he
@@ -2092,8 +2084,6 @@ theorem airyAi_fourier_normalized_joint_probe :
     airyFourierCoefficient_eq_one, airyAi_fourier_unit_normalization⟩
   simpa using airyLaplaceReal_eq_exp_cubic 1 (by norm_num)
 
-
-
 theorem airyDamped_fourier_eq
     (β ξ : ℝ /- [definition] -/)
     (hβ : 0 < β /- [standing] -/) :
@@ -2158,158 +2148,3 @@ theorem airyDamped_joint_probe
     airyDamped_fourier_integrable β hβ, fun ξ => airyDamped_fourier_norm_le β ξ hβ,
     fun x => airyDamped_inverse_fourier β x hβ⟩
 end RMTFoundations.Airy
-
-#print axioms RMTFoundations.Airy.airyAiReal_globally_bounded
-#print axioms RMTFoundations.Airy.airyAiComplexReal
-#print axioms RMTFoundations.Airy.airyAiComplexReal_memLp_top
-#print axioms RMTFoundations.Airy.airyAiTempered
-#print axioms RMTFoundations.Airy.airyAiTempered_apply
-#print axioms RMTFoundations.Airy.airyAiReal_deriv_polynomial_bound
-#print axioms RMTFoundations.Airy.schwartz_mul_polynomial_bound_integrable
-#print axioms RMTFoundations.Airy.airyAi_schwartz_integrable
-#print axioms RMTFoundations.Airy.airyAi_deriv_schwartz_integrable
-#print axioms RMTFoundations.Airy.airyAi_coordinate_schwartz_integrable
-#print axioms RMTFoundations.Airy.airyAi_schwartz_weak_ode
-#print axioms RMTFoundations.Airy.coordinateMultiplier
-#print axioms RMTFoundations.Airy.coordinateMultiplier_fourier_deriv
-#print axioms RMTFoundations.Airy.coordinateMultiplier_fourier
-#print axioms RMTFoundations.Airy.airy_tempered_fourier_ode
-#print axioms RMTFoundations.Airy.fourierAiryPhase
-#print axioms RMTFoundations.Airy.fourierAiryPhase_hasDerivAt
-#print axioms RMTFoundations.Airy.classical_fourier_ode_solution
-#print axioms RMTFoundations.Airy.fourierAiryPhase_norm
-#print axioms RMTFoundations.Airy.polynomial_real_eval_hasTemperateGrowth
-#print axioms RMTFoundations.Airy.fourierAiryPhaseDerivativePolynomial
-#print axioms RMTFoundations.Airy.fourierAiryPhase_iteratedDeriv
-#print axioms RMTFoundations.Airy.fourierAiryPhase_hasTemperateGrowth
-#print axioms RMTFoundations.Airy.inverseFourierAiryPhase
-#print axioms RMTFoundations.Airy.inverseFourierAiryPhase_hasTemperateGrowth
-#print axioms RMTFoundations.Airy.inverseFourierAiryPhase_hasDerivAt
-#print axioms RMTFoundations.Airy.fourierAiryPhase_mul_inverse
-#print axioms RMTFoundations.Airy.schwartzCumulative
-#print axioms RMTFoundations.Airy.schwartzCumulative_eq_interval
-#print axioms RMTFoundations.Airy.schwartzCumulative_hasDerivAt
-#print axioms RMTFoundations.Airy.schwartzCumulative_deriv
-#print axioms RMTFoundations.Airy.schwartzCumulative_smooth
-#print axioms RMTFoundations.Airy.schwartz_tail_moment_bound
-#print axioms RMTFoundations.Airy.schwartzCumulative_decay
-#print axioms RMTFoundations.Airy.schwartzZeroIntegralPrimitive
-#print axioms RMTFoundations.Airy.schwartzZeroIntegralPrimitive_deriv
-#print axioms RMTFoundations.Airy.tempered_deriv_zero_eq_constant_on_tests
-#print axioms RMTFoundations.Airy.normalizedSchwartzTest
-#print axioms RMTFoundations.Airy.normalizedSchwartzTest_integral
-#print axioms RMTFoundations.Airy.tempered_deriv_zero_eq_constant
-#print axioms RMTFoundations.Airy.schwartz_deriv_integral_zero
-#print axioms RMTFoundations.Airy.schwartzPrimitive_nonzero_probe
-#print axioms RMTFoundations.Airy.schwartz_deriv_smulLeft
-#print axioms RMTFoundations.Airy.tempered_deriv_smulLeft
-#print axioms RMTFoundations.Airy.schwartz_lineDeriv_one
-#print axioms RMTFoundations.Airy.tempered_lineDeriv_one
-#print axioms RMTFoundations.Airy.fourierAiryPhaseTempered
-#print axioms RMTFoundations.Airy.tempered_cubic_ode_integrating_factor
-#print axioms RMTFoundations.Airy.phase_multiplier_inverse
-#print axioms RMTFoundations.Airy.phase_multiplier_volume
-#print axioms RMTFoundations.Airy.tempered_cubic_ode_solution
-#print axioms RMTFoundations.Airy.tempered_airy_fourier_proportional
-#print axioms RMTFoundations.Airy.airyAiTempered_ode
-#print axioms RMTFoundations.Airy.airyAiTempered_ne_zero
-#print axioms RMTFoundations.Airy.airyFourierNormalizationTest
-#print axioms RMTFoundations.Airy.fourierAiryPhaseTempered_normalization_test
-#print axioms RMTFoundations.Airy.airyFourierCoefficient
-#print axioms RMTFoundations.Airy.airyAi_fourier_eq_coefficient_phase
-#print axioms RMTFoundations.Airy.airyFourierCoefficient_integral
-#print axioms RMTFoundations.Airy.airyFourierCoefficient_ne_zero
-#print axioms RMTFoundations.Airy.airyAi_fourier_joint_probe
-#print axioms RMTFoundations.Airy.fourierAiryPhaseTempered_ne_zero
-#print axioms RMTFoundations.Airy.airyAi_fourier_eq_phase_iff_coefficient_one
-#print axioms RMTFoundations.Airy.airyAi_fourier_eq_phase_iff_scalar_integral_one
-#print axioms RMTFoundations.Airy.airyLeadF
-#print axioms RMTFoundations.Airy.continuous_airyLeadF
-#print axioms RMTFoundations.Airy.cosh_sub_one_sub_half_sq_le
-#print axioms RMTFoundations.Airy.tendsto_div_sqrt_atTop
-#print axioms RMTFoundations.Airy.mul_cosh_div_sqrt_sub_one_ge
-#print axioms RMTFoundations.Airy.tendsto_mul_cosh_div_sqrt_sub_one
-#print axioms RMTFoundations.Airy.tendsto_integral_airyLeadF_mul
-#print axioms RMTFoundations.Airy.sqrt_two_div_pi_mul_integral_exp_neg_half_sq
-#print axioms RMTFoundations.Airy.schlaefli_master_isEquivalent
-#print axioms RMTFoundations.Airy.schlaefliK13_isEquivalent
-#print axioms RMTFoundations.Airy.sqrt_pi_div_two_mul_g
-#print axioms RMTFoundations.Airy.sqrt_pi_div_two_mul_pi
-#print axioms RMTFoundations.Airy.airyAiReal_prefactor
-#print axioms RMTFoundations.Airy.airyAiReal_isEquivalent
-#print axioms RMTFoundations.Airy.airyLaplaceProfile
-#print axioms RMTFoundations.Airy.airyLaplaceProfile_continuous
-#print axioms RMTFoundations.Airy.airyLaplaceProfile_tendsto
-#print axioms RMTFoundations.Airy.airyLaplaceProfile_bounded
-#print axioms RMTFoundations.Airy.laplaceSaddleDensity
-#print axioms RMTFoundations.Airy.laplaceSaddle_exponent_le
-#print axioms RMTFoundations.Airy.laplaceSaddle_factor_le
-#print axioms RMTFoundations.Airy.laplaceSaddle_density_bound
-#print axioms RMTFoundations.Airy.laplaceSaddle_envelope_integrable
-#print axioms RMTFoundations.Airy.laplaceSaddle_pointwise_tendsto
-#print axioms RMTFoundations.Airy.laplaceSaddle_integral_tendsto
-#print axioms RMTFoundations.Airy.laplaceSaddle_joint_probe
-#print axioms RMTFoundations.Airy.laplaceSaddle_cubic_identity
-#print axioms RMTFoundations.Airy.airyLaplaceSquareDensity
-#print axioms RMTFoundations.Airy.airyLaplaceSaddle_pointwise
-#print axioms RMTFoundations.Airy.airyLaplaceSaddle_integral_eq
-#print axioms RMTFoundations.Airy.airyLaplacePositive_normalized_tendsto
-#print axioms RMTFoundations.Airy.airyLaplacePositive_integrable
-#print axioms RMTFoundations.Airy.airyLaplaceNegative_integrable
-#print axioms RMTFoundations.Airy.airyLaplace_integrable
-#print axioms RMTFoundations.Airy.laplaceMomentNegative_bound
-#print axioms RMTFoundations.Airy.airyLaplaceCoordinate_integrable
-#print axioms RMTFoundations.Airy.laplaceCubic_exp_tendsto_zero
-#print axioms RMTFoundations.Airy.airyLaplaceNegative_normalized_tendsto
-#print axioms RMTFoundations.Airy.airyLaplace_normalized_tendsto
-#print axioms RMTFoundations.Airy.laplaceCutoffBump
-#print axioms RMTFoundations.Airy.laplaceCutoffBump_hasCompactSupport
-#print axioms RMTFoundations.Airy.laplaceCutoffBump_zero
-#print axioms RMTFoundations.Airy.laplaceCutoffTest
-#print axioms RMTFoundations.Airy.laplaceCutoffTest_apply
-#print axioms RMTFoundations.Airy.laplaceCutoffTest_zero
-#print axioms RMTFoundations.Airy.laplaceCutoffDerivative
-#print axioms RMTFoundations.Airy.laplaceCutoffTest_hasDerivAt
-#print axioms RMTFoundations.Airy.laplaceCutoffDerivative_hasDerivAt
-#print axioms RMTFoundations.Airy.laplaceCutoffTest_second_deriv
-#print axioms RMTFoundations.Airy.laplaceCutoffTest_joint_probe
-#print axioms RMTFoundations.Airy.schwartz_scaled_integrable
-#print axioms RMTFoundations.Airy.schwartz_scaled_integral_tendsto
-#print axioms RMTFoundations.Airy.weakAiry_laplace_identity
-#print axioms RMTFoundations.Airy.realLaplaceIntegral
-#print axioms RMTFoundations.Airy.realLaplaceIntegral_hasDerivAt
-#print axioms RMTFoundations.Airy.realLaplaceIntegral_eq_exp_cubic
-#print axioms RMTFoundations.Airy.airyLaplaceFrequency
-#print axioms RMTFoundations.Airy.complexLaplaceIntegral
-#print axioms RMTFoundations.Airy.airyLaplaceFrequency_re
-#print axioms RMTFoundations.Airy.complexLaplaceIntegral_vertical_hasDerivAt
-#print axioms RMTFoundations.Airy.complexLaplaceIntegral_vertical_eq_exp_cubic
-#print axioms RMTFoundations.Airy.airyLaplaceComplex_integrable
-#print axioms RMTFoundations.Airy.airyLaplaceComplexCoordinate_integrable
-#print axioms RMTFoundations.Airy.airyLaplaceComplex_coordinate_identity
-#print axioms RMTFoundations.Airy.airyLaplaceReal_coordinate_identity
-#print axioms RMTFoundations.Airy.airyLaplaceReal_eq_exp_cubic
-#print axioms RMTFoundations.Airy.airyLaplaceComplex_real_eq_exp_cubic
-#print axioms RMTFoundations.Airy.airyLaplaceComplex_vertical_eq_exp_cubic
-#print axioms RMTFoundations.Airy.airyAi_laplace_all_binder_probe
-#print axioms RMTFoundations.Airy.laplaceDampingSequence
-#print axioms RMTFoundations.Airy.laplaceDampingSequence_pos
-#print axioms RMTFoundations.Airy.laplaceDampingSequence_le_one
-#print axioms RMTFoundations.Airy.laplaceDampingSequence_tendsto
-#print axioms RMTFoundations.Airy.laplaceDamped
-#print axioms RMTFoundations.Airy.fourier_laplaceDamped_eq
-#print axioms RMTFoundations.Airy.fourier_integral_pairing
-#print axioms RMTFoundations.Airy.airyLaplaceFrequency_cubic_re
-#print axioms RMTFoundations.Airy.laplaceCubicPhase_bound
-#print axioms RMTFoundations.Airy.laplaceCubicPhase_tendsto
-#print axioms RMTFoundations.Airy.laplaceCubicPhase_schwartz_integral_tendsto
-#print axioms RMTFoundations.Airy.laplaceDamped_schwartz_integral_tendsto
-#print axioms RMTFoundations.Airy.airyAi_fourier_unit_normalization
-#print axioms RMTFoundations.Airy.airyFourierCoefficient_eq_one
-#print axioms RMTFoundations.Airy.airyAi_fourier_normalized_joint_probe
-#print axioms RMTFoundations.Airy.airyDamped_fourier_eq
-#print axioms RMTFoundations.Airy.airyDamped_fourier_norm
-#print axioms RMTFoundations.Airy.airyDamped_fourier_norm_le
-#print axioms RMTFoundations.Airy.airyDamped_fourier_integrable
-#print axioms RMTFoundations.Airy.airyDamped_inverse_fourier
-#print axioms RMTFoundations.Airy.airyDamped_joint_probe

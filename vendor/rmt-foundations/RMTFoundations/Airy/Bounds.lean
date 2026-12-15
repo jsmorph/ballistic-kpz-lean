@@ -11,12 +11,8 @@ namespace RMTFoundations.AiryBounds
 
 open RMTFoundations.Airy
 
-
-
-
 open MeasureTheory Set Filter
 open scoped Topology ENNReal
-
 
 theorem Ai_contDiff (n : WithTop ℕ∞ /- [definition] -/) : ContDiff ℝ n RMTFoundations.Airy.airyAiReal :=
   (complex_analyticOnNhd_airyAi.contDiff (n := n)).real_of_complex
@@ -101,13 +97,8 @@ theorem Ai_halfline_exp_bound (a : ℝ /- [definition] -/) :
       _ ≤ C₁ * Real.exp (-u) := mul_le_mul_of_nonneg_left he hC₁.le
       _ ≤ C * Real.exp (-u) := mul_le_mul_of_nonneg_right (le_max_right _ _) (Real.exp_pos _).le
 
-
-
-
-
 open MeasureTheory Set Filter
 open scoped Topology ENNReal
-
 
 noncomputable def shiftedKernel (f : ℝ → ℝ /- [definition] -/)
     (s : ℝ /- [definition] -/) (q : ℝ × ℝ /- [definition] -/) : ℝ := f (q.1 + q.2 + s)
@@ -138,7 +129,7 @@ theorem integrable_quadrant_exp (C : ℝ /- [definition] -/) :
 theorem integrable_shiftedKernel_sq (f : ℝ → ℝ /- [definition] -/)
     (hf : Continuous f /- [standing] -/)
     (s C : ℝ /- [definition] -/)
-    (hC : 0 ≤ C /- [standing] -/)
+    (_hC : 0 ≤ C /- [standing] -/)
     (hbound : ∀ u : ℝ, s ≤ u → |f u| ≤ C * Real.exp (-u) /- [standing] -/ ) :
     Integrable (fun q : ℝ × ℝ => shiftedKernel f s q ^ 2) RMTFoundations.Airy.quadrantMeasure := by
   apply Integrable.mono' (integrable_quadrant_exp (C * Real.exp (-s)))
@@ -157,8 +148,7 @@ theorem integrable_shiftedKernel_sq (f : ℝ → ℝ /- [definition] -/)
       ring
     rw [heq] at hb
     unfold shiftedKernel
-    nlinarith [sq_abs (f (q.1 + q.2 + s)), abs_nonneg (f (q.1 + q.2 + s)),
-      mul_nonneg (mul_nonneg hC (Real.exp_pos (-s)).le) (Real.exp_pos (-(q.1 + q.2))).le]
+    nlinarith [sq_abs (f (q.1 + q.2 + s)), abs_nonneg (f (q.1 + q.2 + s))]
 
 theorem memLp_shiftedKernel (f : ℝ → ℝ /- [definition] -/)
     (hf : Continuous f /- [standing] -/)
@@ -178,7 +168,6 @@ theorem kernelBounds_inhabitation (s : ℝ /- [definition] -/) :
   refine ⟨Real.continuous_exp.comp continuous_neg, zero_le_one, ?_, (Real.exp_pos _).ne'⟩
   intro u _
   simp [abs_of_pos (Real.exp_pos _)]
-
 
 theorem ae_positive_quadrant : ∀ᵐ q ∂ RMTFoundations.Airy.quadrantMeasure, 0 < q.1 ∧ 0 < q.2 := by
   change ∀ᵐ q ∂((volume.restrict (Ioi (0 : ℝ))).prod (volume.restrict (Ioi (0 : ℝ)))),
@@ -253,28 +242,18 @@ theorem tendsto_shiftedKernel_eLpNorm (f : ℝ → ℝ /- [definition] -/)
   have heq : ∀ s, eLpNorm (shiftedKernel f s - shiftedKernel f s₀) 2 RMTFoundations.Airy.quadrantMeasure =
       (∫⁻ q, F s q ∂ RMTFoundations.Airy.quadrantMeasure) ^ (1 / 2 : ℝ) := by
     intro s
-    rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (by norm_num) (by norm_num)]
+    rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal (by norm_num) (by norm_num)]
     · norm_num
       congr 1
       apply lintegral_congr
       intro q
-      simp only [Pi.sub_apply, ENNReal.rpow_two, F]
+      simp only [F]
       rw [← ofReal_norm, ← ENNReal.ofReal_pow (norm_nonneg _)]
       congr 1
       rw [Real.norm_eq_abs, sq_abs]
     · exact ((continuous_shiftedKernel f hf s).sub
         (continuous_shiftedKernel f hf s₀)).aestronglyMeasurable
   exact ht'.congr (fun s => (heq s).symm)
-
-
-
-
-
-
-
-
-
-
 
 theorem Ai_kernel_sq_integrable (s : ℝ /- [definition] -/) :
     Integrable (fun q => RMTFoundations.Airy.airyHankelShiftKernel s q ^ 2) RMTFoundations.Airy.quadrantMeasure := by
@@ -312,9 +291,6 @@ theorem Ai_kernel_inhabitation :
     RMTFoundations.Airy.airyAiReal 0 ≠ 0 ∧ RMTFoundations.Airy.airyHankelShiftKernel 0 (1, 1) ≠ 0 := by
   exact ⟨airyAiReal_zero_pos.ne', (airyAiReal_pos (by norm_num : (0 : ℝ) < 1 + 1 + 0)).ne'⟩
 
-
-
-
 theorem H_integral_apply_ae (s : ℝ /- [definition] -/)
     (f : Lp ℝ 2 RMTFoundations.Airy.halfLineMeasure /- [definition] -/) :
     ∀ᵐ x ∂ RMTFoundations.Airy.halfLineMeasure, (RMTFoundations.Airy.airyHankelShift s f) x = ∫ t, RMTFoundations.Airy.airyAiReal (x + t + s) * f t ∂ RMTFoundations.Airy.halfLineMeasure :=
@@ -327,30 +303,4 @@ theorem H_hsENorm_le (s : ℝ /- [definition] -/) :
     hsENorm (RMTFoundations.Airy.airyHankelShift s) ≤ eLpNorm (RMTFoundations.Airy.airyHankelShiftKernel s) 2 RMTFoundations.Airy.quadrantMeasure :=
   hsENorm_kernelOperator_le (Ai_kernel_memLp s)
 
-
 end RMTFoundations.AiryBounds
-
-#print axioms RMTFoundations.AiryBounds.Ai_contDiff
-#print axioms RMTFoundations.AiryBounds.Ai_continuous
-#print axioms RMTFoundations.AiryBounds.Ai_ODE
-#print axioms RMTFoundations.AiryBounds.Ai_superexponential_bound
-#print axioms RMTFoundations.AiryBounds.Ai_halfline_exp_bound
-#print axioms RMTFoundations.AiryBounds.shiftedKernel
-#print axioms RMTFoundations.AiryBounds.continuous_shiftedKernel
-#print axioms RMTFoundations.AiryBounds.integrable_exp_square
-#print axioms RMTFoundations.AiryBounds.integrable_quadrant_exp
-#print axioms RMTFoundations.AiryBounds.integrable_shiftedKernel_sq
-#print axioms RMTFoundations.AiryBounds.memLp_shiftedKernel
-#print axioms RMTFoundations.AiryBounds.kernelBounds_inhabitation
-#print axioms RMTFoundations.AiryBounds.ae_positive_quadrant
-#print axioms RMTFoundations.AiryBounds.abs_shiftedKernel_le
-#print axioms RMTFoundations.AiryBounds.tendsto_shiftedKernel_eLpNorm
-#print axioms RMTFoundations.AiryBounds.Ai_kernel_sq_integrable
-#print axioms RMTFoundations.AiryBounds.Ai_kernel_memLp
-#print axioms RMTFoundations.AiryBounds.Ai_double_integral_finite
-#print axioms RMTFoundations.AiryBounds.Ai_kernelLp
-#print axioms RMTFoundations.AiryBounds.Ai_kernelLp_continuous
-#print axioms RMTFoundations.AiryBounds.Ai_kernel_inhabitation
-#print axioms RMTFoundations.AiryBounds.H_integral_apply_ae
-#print axioms RMTFoundations.AiryBounds.H_hilbertSchmidt
-#print axioms RMTFoundations.AiryBounds.H_hsENorm_le

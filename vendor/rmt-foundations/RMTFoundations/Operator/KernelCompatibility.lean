@@ -99,10 +99,4 @@ theorem kernelFredholm_operator_joint_probe
   simpa only [Complex.ofReal_neg, Complex.ofReal_one] using
     kernelFredholm_gram_eq_realOperatorDet_square (Measure.dirac (0 : ℝ)) b H hH hself r hr hev (-1)
 
-
 end RMTFoundations.Fredholm
-
-#print axioms RMTFoundations.Fredholm.kernelFredholm_eq_gram
-#print axioms RMTFoundations.Fredholm.kernelFredholm_convolution_eq_realOperatorDet_comp
-#print axioms RMTFoundations.Fredholm.kernelFredholm_gram_eq_realOperatorDet_square
-#print axioms RMTFoundations.Fredholm.kernelFredholm_operator_joint_probe

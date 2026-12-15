@@ -32,10 +32,7 @@ public import Mathlib.MeasureTheory.Integral.DominatedConvergence
 
 namespace RMTFoundations.Fredholm
 
-
-
 open Filter Topology
-
 
 /-- The Fredholm power series, with the plus convention. -/
 noncomputable def fredholmSeries
@@ -47,7 +44,7 @@ noncomputable def fredholmSeries
 theorem factorial_weight_summable
     (c : ℕ → ℂ /- [definition] -/ )
     (M : ℝ /- [definition] -/ )
-    (hM : 0 ≤ M /- [standing] -/ )
+    (_hM : 0 ≤ M /- [standing] -/ )
     (hc : ∀ n, ‖c n‖ ≤ M ^ n / (n.factorial : ℝ)  /- [standing] -/ )
     (R : ℝ /- [definition] -/ )
     (hR : 0 ≤ R /- [standing] -/ )
@@ -126,7 +123,6 @@ theorem fredholmSeries_zero
   · intro n hn
     simp [zero_pow hn]
 
-
 /-- Uniform convergence of truncations on every bounded disk. -/
 theorem fredholmSeries_uniform_closedBall
     (c : ℕ → ℂ /- [definition] -/ )
@@ -134,7 +130,7 @@ theorem fredholmSeries_uniform_closedBall
     (hM : 0 ≤ M /- [standing] -/ )
     (hc : ∀ n, ‖c n‖ ≤ M ^ n / (n.factorial : ℝ)  /- [standing] -/ )
     (R : ℝ /- [definition] -/ )
-    (hR : 0 ≤ R /- [standing] -/ )
+    (_hR : 0 ≤ R /- [standing] -/ )
     : TendstoUniformlyOn
       (fun N z => ∑ n ∈ Finset.range N, c n * z ^ n)
       (fredholmSeries c) atTop (Metric.closedBall 0 R) := by
@@ -155,7 +151,7 @@ theorem fredholmSeries_family_continuous
     [TopologicalSpace X /- [definition] -/ ]
     (c : X → ℕ → ℂ /- [definition] -/ )
     (M : ℝ /- [definition] -/ )
-    (hM : 0 ≤ M /- [standing] -/ )
+    (_hM : 0 ≤ M /- [standing] -/ )
     (hc : ∀ x n, ‖c x n‖ ≤ M ^ n / (n.factorial : ℝ)  /- [standing] -/ )
     (hcont : ∀ n, Continuous (fun x => c x n)  /- [standing] -/ )
     (z : ℂ /- [definition] -/ )
@@ -230,7 +226,6 @@ theorem entire_joint_probe
     by simp [rankOneCoeff], rankOneCoeff_bound 2, ?_, ?_⟩
   · rw [rankOneCoeff_series]; norm_num
   · exact fredholmSeries_entire _ _ (by positivity) (rankOneCoeff_bound 2)
-
 
 /-- The product model for an absolutely summable diagonal. The operator connection
 for general (possibly nonnormal) trace-class operators remains a separate obligation. -/
@@ -357,7 +352,6 @@ theorem diagonal_joint_probe
   · rw [singleDiagonal_det]; norm_num
   · rw [singleDiagonal_det]; norm_num
 
-
 /-- Degree coefficients of the diagonal elementary-symmetric expansion. -/
 noncomputable def diagonalCoeff
     (a : ℕ → ℂ /- [definition] -/ )
@@ -421,7 +415,6 @@ theorem diagonalDet_entire
       (diagonalDet_eq_fredholmSeries a ha z).symm
   rw [heq] at h
   simpa only [hr, Metric.eball_top] using h.analyticOnNhd
-
 
 /-- A finite product bound used in trace-norm stability. -/
 theorem finite_diagonal_norm_le
@@ -542,7 +535,6 @@ theorem l1Det_continuous
     simpa using hcont.tendsto a
   exact squeeze_zero (fun b => norm_nonneg _) (fun b => l1Det_difference_le b a) hbound
 
-
 /-- Diagonal trace moments; their use below is justified by absolute double summability. -/
 noncomputable def diagonalTracePower
     (a : ℕ → ℂ /- [definition] -/ )
@@ -640,7 +632,6 @@ theorem l1_joint_probe
     norm_num
   · exact diagonalDet_entire a (by simpa using a.property.summable (by norm_num))
 
-
 /-- A nonzero small-norm witness satisfying every Plemelj premise jointly. -/
 theorem plemelj_joint_probe
     : ∃ a : ℕ → ℂ, Summable (fun i => ‖a i‖) ∧ a 0 = 1 / 2 ∧
@@ -652,7 +643,7 @@ theorem plemelj_joint_probe
   have ha := singleDiagonal_summable (1 / 2)
   have hsmall : ∀ i, ‖(1 : ℂ) * a i‖ ≤ (1 / 2 : ℝ) := by
     intro i
-    by_cases hi : i = 0 <;> simp [a, singleDiagonal, hi] <;> norm_num
+    by_cases hi : i = 0 <;> simp [a, singleDiagonal, hi]
   refine ⟨a, ha, by simp [a, singleDiagonal], hsmall, ?_, ?_⟩
   · rw [singleDiagonal_det]; norm_num
   · exact diagonalDet_eq_plemelj a ha 1 (1 / 2) (by norm_num) (by norm_num) hsmall
@@ -665,7 +656,6 @@ theorem entire_exp_obstruction
   rw [singleDiagonal_det] at h
   norm_num at h
   exact Complex.exp_ne_zero _ h.symm
-
 
 /-- Diagonal perturbations remain ℓ¹ under multiplication of the identities. -/
 theorem diagonal_comp_summable
@@ -697,7 +687,7 @@ theorem diagonal_matrix_det
     by_cases hij : i = j
     · subst j
       simp
-    · simp [Matrix.diagonal_apply, Matrix.one_apply, hij]
+    · simp [hij]
   rw [heq, Matrix.det_diagonal]
   exact (Finset.prod_range (fun i => (1 : ℂ) + z * a i)).symm
 
@@ -711,14 +701,9 @@ theorem diagonal_matrix_det_tendsto
   simp_rw [diagonal_matrix_det]
   exact diagonalDet_truncations a ha z
 
-
-
-
-
 open Filter Topology
 open scoped InnerProductSpace
 open InnerProductSpace
-
 
 /-- Complex (and real) Hadamard inequality in an orthonormal coordinate system. -/
 theorem orthonormal_det_bound
@@ -771,7 +756,6 @@ theorem orthonormal_det_bound_indexed
   intro i hi
   simpa only [e.orthonormal.norm_eq_one i, one_mul] using norm_inner_le_norm (e i) (v i)
 
-
 /-- Cross-Gram Hadamard bound in an arbitrary Hilbert space, without a dimension bound. -/
 theorem crossGram_det_bound
     {𝕜 : Type* /- [definition] -/ }
@@ -797,7 +781,7 @@ theorem crossGram_det_bound
   have hv : LinearIndependent 𝕜 v := LinearIndependent.of_comp f
     (Matrix.linearIndependent_cols_of_det_ne_zero hG)
   let V := Submodule.span 𝕜 (Set.range v)
-  letI : FiniteDimensional 𝕜 V := FiniteDimensional.span_of_finite 𝕜 (Set.finite_range v)
+  let : FiniteDimensional 𝕜 V := FiniteDimensional.span_of_finite 𝕜 (Set.finite_range v)
   let vv : ι → V := fun i => ⟨v i, Submodule.subset_span (Set.mem_range_self i)⟩
   let uu : ι → V := fun i => V.orthogonalProjectionOnto (u i)
   have hd : Module.finrank 𝕜 V = Fintype.card ι := finrank_span_eq_card hv
@@ -885,7 +869,7 @@ theorem nuclearMinor_bound
   rw [nuclearMinor, ← Finset.prod_coe_sort s (fun i : ℕ => ‖u i‖ * ‖v i‖),
     Finset.prod_mul_distrib]
   convert crossGram_det_bound (𝕜 := ℂ) (fun i : s => u i) (fun i : s => v i) using 1
-  congr 2 <;> exact Subsingleton.elim _ _
+  congr 2
 
 noncomputable def nuclearDet
     {E : Type* /- [definition] -/ }
@@ -1192,8 +1176,7 @@ theorem matrix_det_principal_minors
       ∑ s ∈ Finset.univ.powerset,
         Polynomial.C (Matrix.det (M.submatrix (Subtype.val : s → ι)
           (Subtype.val : s → ι))) * Polynomial.X ^ s.card := by
-    apply Polynomial.ext
-    intro k
+    ext k
     rw [Matrix.coeff_det_one_add_X_smul_eq_sum_minors]
     simp only [Polynomial.finsetSum_coeff, Polynomial.coeff_C_mul_X_pow,
       Finset.powersetCard_eq_filter, Finset.sum_filter, eq_comm]
@@ -1206,7 +1189,7 @@ theorem matrix_det_principal_minors
       Polynomial.X * Polynomial.C (M i j)) =
       (if i = j then 1 else 0) + z * M i j
     by_cases hij : i = j <;>
-      simp only [hij, if_true, if_false, Polynomial.eval_add, Polynomial.eval_mul,
+      simp only [hij, ite_true, ite_false, Polynomial.eval_add, Polynomial.eval_mul,
         Polynomial.eval_one, Polynomial.eval_zero, Polynomial.eval_X, Polynomial.eval_C]
   rw [hmap] at he
   simpa only [map_sum, map_mul, map_pow, Polynomial.coe_evalRingHom,
@@ -1352,17 +1335,17 @@ theorem hsFactor_joint_probe
     apply summable_of_ne_finset_zero (s := {0})
     intro i hi
     simp only [Finset.mem_singleton] at hi
-    simp [B, rankOne_apply, orthonormal_iff_ite.mp b.orthonormal, hi, Ne.symm hi]
+    simp [B, rankOne_apply, orthonormal_iff_ite.mp b.orthonormal, Ne.symm hi]
   have hA : Summable (fun i => ‖A (b i)‖ ^ 2) := by
     apply summable_of_ne_finset_zero (s := {0})
     intro i hi
     simp only [Finset.mem_singleton] at hi
-    simp [A, B, rankOne_apply, orthonormal_iff_ite.mp b.orthonormal, hi, Ne.symm hi]
+    simp [A, B, rankOne_apply, orthonormal_iff_ite.mp b.orthonormal, Ne.symm hi]
   refine ⟨b, A, B, hA, hB, ?_, ?_, hsFactorDet_entire b A B hA hB,
     hsFactor_nuclearOperator_eq_comp b A B hA hB⟩
-  · simp [A, B, rankOne_apply, norm_smul, orthonormal_iff_ite.mp b.orthonormal,
+  · simp [A, B, rankOne_apply, norm_smul,
       b.orthonormal.norm_eq_one 0]
-  · simp [B, rankOne_apply, orthonormal_iff_ite.mp b.orthonormal,
+  · simp [B, rankOne_apply,
       b.orthonormal.norm_eq_one 0]
 
 /-- The finite matrix approximations converge uniformly on every bounded coupling disk. -/
@@ -1642,10 +1625,6 @@ theorem operator_joint_probe
   · rw [heval]; norm_num
   · rw [heval]; norm_num
 
-
-
-
-
 /-- A summably close family in l2 has a genuine l2 envelope.
 The envelope is constructed from the sum of coordinate norm sequences. -/
 theorem l2_summable_distance_envelope
@@ -1771,7 +1750,6 @@ theorem nuclearDet_l2_continuous
     exact ((lp.evalCLM ℂ (fun _ : ℕ => E) 2 i).continuous.comp continuous_snd).tendsto p
       |>.comp hall
 
-
 /-- The columns of a genuine HS operator as a point of the l2 Banach space. -/
 noncomputable def hsColumns
     {E : Type* /- [definition] -/ }
@@ -1793,7 +1771,7 @@ theorem hsColumns_norm_sq
     (A : E →L[ℂ] E /- [definition] -/ )
     (hA : Summable (fun i => ‖A (b i)‖ ^ 2)  /- [standing] -/ )
     : ‖hsColumns b A hA‖ ^ 2 = ∑' i, ‖A (b i)‖ ^ 2 := by
-  simpa only [ENNReal.toReal_ofNat, Real.rpow_two, hsColumns, lp.coeFn_sub, Pi.sub_apply, ContinuousLinearMap.sub_apply] using
+  simpa only [ENNReal.toReal_ofNat, Real.rpow_two, hsColumns, lp.coeFn_sub, Pi.sub_apply, sub_apply] using
     (lp.hasSum_norm (by norm_num : 0 < (2 : ENNReal).toReal) (hsColumns b A hA)).tsum_eq.symm
 
 /-- The HS square sum is preserved by adjunction, proved by Parseval and Tonelli. -/
@@ -1836,7 +1814,7 @@ theorem hsColumns_difference_norm_sq
     (hB : Summable (fun i => ‖B (b i)‖ ^ 2)  /- [standing] -/ )
     : ‖hsColumns b A hA - hsColumns b B hB‖ ^ 2 =
       ∑' i, ‖(A - B) (b i)‖ ^ 2 := by
-  simpa only [ENNReal.toReal_ofNat, Real.rpow_two, hsColumns, lp.coeFn_sub, Pi.sub_apply, ContinuousLinearMap.sub_apply] using
+  simpa only [ENNReal.toReal_ofNat, Real.rpow_two, hsColumns, lp.coeFn_sub, Pi.sub_apply, sub_apply] using
     (lp.hasSum_norm (by norm_num : 0 < (2 : ENNReal).toReal)
       (hsColumns b A hA - hsColumns b B hB)).tsum_eq.symm
 
@@ -1850,7 +1828,7 @@ theorem hs_square_summable_sub
     (hA : Summable (fun i => ‖A (b i)‖ ^ 2)  /- [standing] -/ )
     (hB : Summable (fun i => ‖B (b i)‖ ^ 2)  /- [standing] -/ )
     : Summable (fun i => ‖(A - B) (b i)‖ ^ 2) := by
-  simpa only [ENNReal.toReal_ofNat, Real.rpow_two, hsColumns, lp.coeFn_sub, Pi.sub_apply, ContinuousLinearMap.sub_apply] using
+  simpa only [ENNReal.toReal_ofNat, Real.rpow_two, hsColumns, lp.coeFn_sub, Pi.sub_apply, sub_apply] using
     (lp.hasSum_norm (by norm_num : 0 < (2 : ENNReal).toReal)
       (hsColumns b A hA - hsColumns b B hB)).summable
 
@@ -1893,7 +1871,6 @@ theorem hsColumns_adjoint_tendsto_of_square
   apply hsColumns_tendsto_of_square b (fun x => (A x).adjoint) A₀.adjoint
     (fun x => hs_adjoint_square_summable b _ (hA x)) (hs_adjoint_square_summable b _ hA₀) l
   convert hconv using 1
-  congr 1
   ext x
   rw [← ContinuousLinearMap.adjoint.map_sub]
   exact hs_adjoint_square_tsum_eq b (A x - A₀) (hs_square_summable_sub b _ _ (hA x) hA₀)
@@ -1945,8 +1922,6 @@ theorem operatorDet_comp_tendsto_of_hs
   simpa only [operatorDet_eq_hsFactorDet] using
     hsFactorDet_tendsto_of_hs b B A B₀ A₀ hB hA hB₀ hA₀ l hconvB hconvA z
 
-
-
 /-- Continuous families of HS factors give continuous Fredholm determinants.
 Each square-distance premise is the genuine HS-norm convergence at that point. -/
 theorem operatorDet_comp_family_continuous
@@ -1969,8 +1944,6 @@ theorem operatorDet_comp_family_continuous
     operatorDet_comp_tendsto_of_hs b A B (A t) (B t) hA hB (hA t) (hB t)
       (𝓝 t) (hconvA t) (hconvB t) z)
 
-
-
 /-- All HS continuity binders are jointly inhabited on infinite-dimensional l2,
 with a norm-two factor and a norm-one factor. No event or coefficient premise is used. -/
 theorem hs_continuity_joint_probe
@@ -1984,16 +1957,13 @@ theorem hs_continuity_joint_probe
         (𝓝 0) (𝓝 (operatorDet b (A ∘L B) z)) := by
   obtain ⟨b, A, B, hA, hB, hAn, hBn, _⟩ := hsFactor_joint_probe
   have hconvA : Tendsto (fun _ : ℝ => ∑' i, ‖(A - A) (b i)‖ ^ 2) (𝓝 0) (𝓝 0) := by
-    simpa using (tendsto_const_nhds : Tendsto (fun _ : ℝ => (0 : ℝ)) (𝓝 0) (𝓝 0))
+    simp
   have hconvB : Tendsto (fun _ : ℝ => ∑' i, ‖(B - B) (b i)‖ ^ 2) (𝓝 0) (𝓝 0) := by
-    simpa using (tendsto_const_nhds : Tendsto (fun _ : ℝ => (0 : ℝ)) (𝓝 0) (𝓝 0))
+    simp
   refine ⟨b, A, B, hA, hB, hAn, hBn, hconvA, hconvB, ?_⟩
   intro z
   exact operatorDet_comp_tendsto_of_hs b (fun _ : ℝ => A) (fun _ : ℝ => B) A B
     (fun _ => hA) (fun _ => hB) hA hB (𝓝 0) hconvA hconvB z
-
-
-
 
 open scoped Classical
 
@@ -2312,8 +2282,7 @@ theorem realMatrix_det_principal_minors
       ∑ s ∈ Finset.univ.powerset,
         Polynomial.C (Matrix.det (M.submatrix (Subtype.val : s → ι)
           (Subtype.val : s → ι))) * Polynomial.X ^ s.card := by
-    apply Polynomial.ext
-    intro k
+    ext k
     rw [Matrix.coeff_det_one_add_X_smul_eq_sum_minors]
     simp only [Polynomial.finsetSum_coeff, Polynomial.coeff_C_mul_X_pow,
       Finset.powersetCard_eq_filter, Finset.sum_filter, eq_comm]
@@ -2326,7 +2295,7 @@ theorem realMatrix_det_principal_minors
       Polynomial.X * Polynomial.C (M i j)) =
       (if i = j then 1 else 0) + z * M i j
     by_cases hij : i = j <;>
-      simp only [hij, if_true, if_false, Polynomial.eval_add, Polynomial.eval_mul,
+      simp only [hij, ite_true, ite_false, Polynomial.eval_add, Polynomial.eval_mul,
         Polynomial.eval_one, Polynomial.eval_zero, Polynomial.eval_X, Polynomial.eval_C]
   rw [hmap] at he
   simpa only [map_sum, map_mul, map_pow, Polynomial.coe_evalRingHom,
@@ -2422,17 +2391,17 @@ theorem realHsFactor_joint_probe
     apply summable_of_ne_finset_zero (s := {0})
     intro i hi
     simp only [Finset.mem_singleton] at hi
-    simp [B, rankOne_apply, orthonormal_iff_ite.mp b.orthonormal, hi, Ne.symm hi]
+    simp [B, rankOne_apply, orthonormal_iff_ite.mp b.orthonormal, Ne.symm hi]
   have hA : Summable (fun i => ‖A (b i)‖ ^ 2) := by
     apply summable_of_ne_finset_zero (s := {0})
     intro i hi
     simp only [Finset.mem_singleton] at hi
-    simp [A, B, rankOne_apply, orthonormal_iff_ite.mp b.orthonormal, hi, Ne.symm hi]
+    simp [A, B, rankOne_apply, orthonormal_iff_ite.mp b.orthonormal, Ne.symm hi]
   refine ⟨b, A, B, hA, hB, ?_, ?_, realHSFactorDet_entire b A B hA hB,
     realHsFactor_nuclearOperator_eq_comp b A B hA hB⟩
-  · simp [A, B, rankOne_apply, norm_smul, orthonormal_iff_ite.mp b.orthonormal,
+  · simp [A, B, rankOne_apply, norm_smul,
       b.orthonormal.norm_eq_one 0]
-  · simp [B, rankOne_apply, orthonormal_iff_ite.mp b.orthonormal,
+  · simp [B, rankOne_apply,
       b.orthonormal.norm_eq_one 0]
 
 theorem realHSFactorDet_absolute
@@ -2638,7 +2607,7 @@ theorem realHsColumns_norm_sq
     (A : E →L[ℝ] E /- [definition] -/ )
     (hA : Summable (fun i => ‖A (b i)‖ ^ 2)  /- [standing] -/ )
     : ‖realHsColumns b A hA‖ ^ 2 = ∑' i, ‖A (b i)‖ ^ 2 := by
-  simpa only [ENNReal.toReal_ofNat, Real.rpow_two, realHsColumns, lp.coeFn_sub, Pi.sub_apply, ContinuousLinearMap.sub_apply] using
+  simpa only [ENNReal.toReal_ofNat, Real.rpow_two, realHsColumns, lp.coeFn_sub, Pi.sub_apply, sub_apply] using
     (lp.hasSum_norm (by norm_num : 0 < (2 : ENNReal).toReal) (realHsColumns b A hA)).tsum_eq.symm
 
 theorem realHs_adjoint_square_tsum_eq
@@ -2679,7 +2648,7 @@ theorem realHsColumns_difference_norm_sq
     (hB : Summable (fun i => ‖B (b i)‖ ^ 2)  /- [standing] -/ )
     : ‖realHsColumns b A hA - realHsColumns b B hB‖ ^ 2 =
       ∑' i, ‖(A - B) (b i)‖ ^ 2 := by
-  simpa only [ENNReal.toReal_ofNat, Real.rpow_two, realHsColumns, lp.coeFn_sub, Pi.sub_apply, ContinuousLinearMap.sub_apply] using
+  simpa only [ENNReal.toReal_ofNat, Real.rpow_two, realHsColumns, lp.coeFn_sub, Pi.sub_apply, sub_apply] using
     (lp.hasSum_norm (by norm_num : 0 < (2 : ENNReal).toReal)
       (realHsColumns b A hA - realHsColumns b B hB)).tsum_eq.symm
 
@@ -2692,7 +2661,7 @@ theorem realHs_square_summable_sub
     (hA : Summable (fun i => ‖A (b i)‖ ^ 2)  /- [standing] -/ )
     (hB : Summable (fun i => ‖B (b i)‖ ^ 2)  /- [standing] -/ )
     : Summable (fun i => ‖(A - B) (b i)‖ ^ 2) := by
-  simpa only [ENNReal.toReal_ofNat, Real.rpow_two, realHsColumns, lp.coeFn_sub, Pi.sub_apply, ContinuousLinearMap.sub_apply] using
+  simpa only [ENNReal.toReal_ofNat, Real.rpow_two, realHsColumns, lp.coeFn_sub, Pi.sub_apply, sub_apply] using
     (lp.hasSum_norm (by norm_num : 0 < (2 : ENNReal).toReal)
       (realHsColumns b A hA - realHsColumns b B hB)).summable
 
@@ -2733,7 +2702,6 @@ theorem realHsColumns_adjoint_tendsto_of_square
   apply realHsColumns_tendsto_of_square b (fun x => (A x).adjoint) A₀.adjoint
     (fun x => realHs_adjoint_square_summable b _ (hA x)) (realHs_adjoint_square_summable b _ hA₀) l
   convert hconv using 1
-  congr 1
   ext x
   rw [← ContinuousLinearMap.adjoint.map_sub]
   exact realHs_adjoint_square_tsum_eq b (A x - A₀) (realHs_square_summable_sub b _ _ (hA x) hA₀)
@@ -2782,8 +2750,6 @@ theorem realOperatorDet_comp_tendsto_of_hs
   simpa only [realOperatorDet_eq_hsFactorDet] using
     realHSFactorDet_tendsto_of_hs b B A B₀ A₀ hB hA hB₀ hA₀ l hconvB hconvA z
 
-
-
 /-- Continuous families of HS factors give continuous Fredholm determinants.
 Each square-distance premise is the genuine HS-norm convergence at that point. -/
 theorem realOperatorDet_comp_family_continuous
@@ -2806,8 +2772,6 @@ theorem realOperatorDet_comp_family_continuous
     realOperatorDet_comp_tendsto_of_hs b A B (A t) (B t) hA hB (hA t) (hB t)
       (𝓝 t) (hconvA t) (hconvB t) z)
 
-
-
 /-- All HS continuity binders are jointly inhabited on infinite-dimensional l2,
 with a norm-two factor and a norm-one factor. No event or coefficient premise is used. -/
 theorem realHs_continuity_joint_probe
@@ -2821,15 +2785,13 @@ theorem realHs_continuity_joint_probe
         (𝓝 0) (𝓝 (realOperatorDet b (A ∘L B) z)) := by
   obtain ⟨b, A, B, hA, hB, hAn, hBn, _⟩ := realHsFactor_joint_probe
   have hconvA : Tendsto (fun _ : ℝ => ∑' i, ‖(A - A) (b i)‖ ^ 2) (𝓝 0) (𝓝 0) := by
-    simpa using (tendsto_const_nhds : Tendsto (fun _ : ℝ => (0 : ℝ)) (𝓝 0) (𝓝 0))
+    simp
   have hconvB : Tendsto (fun _ : ℝ => ∑' i, ‖(B - B) (b i)‖ ^ 2) (𝓝 0) (𝓝 0) := by
-    simpa using (tendsto_const_nhds : Tendsto (fun _ : ℝ => (0 : ℝ)) (𝓝 0) (𝓝 0))
+    simp
   refine ⟨b, A, B, hA, hB, hAn, hBn, hconvA, hconvB, ?_⟩
   intro z
   exact realOperatorDet_comp_tendsto_of_hs b (fun _ : ℝ => A) (fun _ : ℝ => B) A B
     (fun _ => hA) (fun _ => hB) hA hB (𝓝 0) hconvA hconvB z
-
-
 
 theorem realOperatorDet_matrix_det_tendsto
     {E ι : Type* /- [definition] -/ }
@@ -2848,10 +2810,6 @@ theorem realOperatorDet_matrix_det_tendsto
     tendsto_finset_powerset_atTop_atTop
   simpa only [Function.comp_def, realNuclearTruncation_eq_matrix_det, realOperatorDet,
     realNuclearDet] using h
-
-
-
-
 
 /-- Parseval and Tonelli identify the two square sums even across different bases. -/
 theorem hs_adjoint_other_basis
@@ -2932,7 +2890,7 @@ theorem basisProjection_apply_basis
     (j : ℕ /- [definition] -/ )
     : basisProjection b s (b j) = if j ∈ s then b j else 0 := by
   classical
-  simp [basisProjection, ContinuousLinearMap.sum_apply, rankOne_apply,
+  simp [basisProjection, rankOne_apply,
     orthonormal_iff_ite.mp b.orthonormal]
 
 /-- Strong convergence of the finite basis projections to the identity. -/
@@ -2944,9 +2902,8 @@ theorem basisProjection_tendsto
     (b : HilbertBasis ℕ ℂ E /- [definition] -/ )
     (x : E /- [definition] -/ )
     : Tendsto (fun s : Finset ℕ => basisProjection b s x) atTop (𝓝 x) := by
-  simpa only [basisProjection, ContinuousLinearMap.sum_apply, rankOne_apply, HasSum, SummationFilter.unconditional, HilbertBasis.repr_apply_apply]
+  simpa only [basisProjection, sum_apply, rankOne_apply, HasSum, SummationFilter.unconditional, HilbertBasis.repr_apply_apply]
     using b.hasSum_repr x
-
 
 /-- A right finite-basis compression is Hilbert--Schmidt. -/
 theorem basisProjection_comp_hs
@@ -2983,7 +2940,7 @@ theorem basisProjection_comp_square_distance
       fun i => f i - g i := by
     funext i
     by_cases hi : i ∈ s <;>
-      simp [g, f, ContinuousLinearMap.sub_apply, ContinuousLinearMap.comp_apply,
+      simp [g, f, ContinuousLinearMap.comp_apply,
         basisProjection_apply_basis, hi]
   have hgsum : (∑' i, g i) = ∑ i ∈ s, f i := by
     rw [tsum_eq_sum (s := s) (f := g)]
@@ -3016,7 +2973,6 @@ theorem basisProjection_comp_hs_tendsto
       Tendsto (fun s : Finset ℕ => (∑' i, ‖A (c i)‖ ^ 2) - ∑ i ∈ s, ‖A (c i)‖ ^ 2)
         atTop (𝓝 ((∑' i, ‖A (c i)‖ ^ 2) - ∑' i, ‖A (c i)‖ ^ 2)))
 
-
 /-- Rectangular Sylvester identity for two actual finite Hilbert-basis compressions. -/
 theorem basisProjection_finite_sylvester
     {E : Type* /- [definition] -/ }
@@ -3036,8 +2992,8 @@ theorem basisProjection_finite_sylvester
   have hMN : Matrix.of (fun i j : s =>
       inner ℂ (b i) ((A ∘L basisProjection c t ∘L B) (b j))) = M * N := by
     ext i j
-    simp only [Matrix.of_apply, Matrix.mul_apply, M, N, ContinuousLinearMap.comp_apply,
-      basisProjection, ContinuousLinearMap.sum_apply, rankOne_apply,
+    simp only [Matrix.of_apply, M, N, ContinuousLinearMap.comp_apply,
+      basisProjection, sum_apply, rankOne_apply,
       map_sum, map_smul, inner_sum, inner_smul_right]
     rw [← Finset.sum_coe_sort t]
     apply Finset.sum_congr rfl
@@ -3046,8 +3002,8 @@ theorem basisProjection_finite_sylvester
   have hNM : Matrix.of (fun i j : t =>
       inner ℂ (c i) ((B ∘L basisProjection b s ∘L A) (c j))) = N * M := by
     ext i j
-    simp only [Matrix.of_apply, Matrix.mul_apply, M, N, ContinuousLinearMap.comp_apply,
-      basisProjection, ContinuousLinearMap.sum_apply, rankOne_apply,
+    simp only [Matrix.of_apply, M, N, ContinuousLinearMap.comp_apply,
+      basisProjection, sum_apply, rankOne_apply,
       map_sum, map_smul, inner_sum, inner_smul_right]
     rw [← Finset.sum_coe_sort s]
     apply Finset.sum_congr rfl
@@ -3056,7 +3012,6 @@ theorem basisProjection_finite_sylvester
   rw [hMN, hNM]
   simpa only [Matrix.smul_mul, Matrix.mul_smul] using
     Matrix.det_one_add_mul_comm (z • M) N
-
 
 /-- The determinant of an actual finite-rank factorization is a finite Gram determinant.
 No assumption that its range is spanned by the chosen basis is made. -/
@@ -3122,8 +3077,7 @@ theorem operatorDet_sylvester_bases
     (fun t : Finset ℕ => A ∘L basisProjection c t) (fun _ => B) A B
     (fun t => hs_square_summable_basis c b _ (basisProjection_comp_hs c A t))
     (fun _ => hB) hA hB atTop (basisProjection_comp_hs_tendsto b c A hA)
-    (by simpa using (tendsto_const_nhds :
-      Tendsto (fun _ : Finset ℕ => (0 : ℝ)) atTop (𝓝 0))) z
+    (by simp) z
   have hright := operatorDet_matrix_det_tendsto c _ hT z
   have heq : (fun t : Finset ℕ => operatorDet b (A ∘L basisProjection c t ∘L B) z) =
       (fun t : Finset ℕ => Matrix.det ((1 : Matrix t t ℂ) + z • Matrix.of
@@ -3148,9 +3102,6 @@ theorem operatorDet_basis_independent
   (operatorDet_sylvester_bases b c A B hA hB z).trans
     (operatorDet_sylvester_bases c c B A (hs_square_summable_basis b c B hB)
       (hs_square_summable_basis b c A hA) z)
-
-
-
 
 /-- Parseval and Tonelli identify the two square sums even across different bases. -/
 theorem realHs_adjoint_other_basis
@@ -3231,7 +3182,7 @@ theorem realBasisProjection_apply_basis
     (j : ι /- [definition] -/ )
     : realBasisProjection b s (b j) = if j ∈ s then b j else 0 := by
   classical
-  simp [realBasisProjection, ContinuousLinearMap.sum_apply, rankOne_apply,
+  simp [realBasisProjection, rankOne_apply,
     orthonormal_iff_ite.mp b.orthonormal]
 
 /-- Strong convergence of the finite basis projections to the identity. -/
@@ -3243,9 +3194,8 @@ theorem realBasisProjection_tendsto
     (b : HilbertBasis ι ℝ E /- [definition] -/ )
     (x : E /- [definition] -/ )
     : Tendsto (fun s : Finset ι => realBasisProjection b s x) atTop (𝓝 x) := by
-  simpa only [realBasisProjection, ContinuousLinearMap.sum_apply, rankOne_apply, HasSum, SummationFilter.unconditional, HilbertBasis.repr_apply_apply]
+  simpa only [realBasisProjection, sum_apply, rankOne_apply, HasSum, SummationFilter.unconditional, HilbertBasis.repr_apply_apply]
     using b.hasSum_repr x
-
 
 /-- A right finite-basis compression is Hilbert--Schmidt. -/
 theorem realBasisProjection_comp_hs
@@ -3282,7 +3232,7 @@ theorem realBasisProjection_comp_square_distance
       fun i => f i - g i := by
     funext i
     by_cases hi : i ∈ s <;>
-      simp [g, f, ContinuousLinearMap.sub_apply, ContinuousLinearMap.comp_apply,
+      simp [g, f, ContinuousLinearMap.comp_apply,
         realBasisProjection_apply_basis, hi]
   have hgsum : (∑' i, g i) = ∑ i ∈ s, f i := by
     rw [tsum_eq_sum (s := s) (f := g)]
@@ -3315,7 +3265,6 @@ theorem realBasisProjection_comp_hs_tendsto
       Tendsto (fun s : Finset ι => (∑' i, ‖A (c i)‖ ^ 2) - ∑ i ∈ s, ‖A (c i)‖ ^ 2)
         atTop (𝓝 ((∑' i, ‖A (c i)‖ ^ 2) - ∑' i, ‖A (c i)‖ ^ 2)))
 
-
 /-- Rectangular Sylvester identity for two actual finite Hilbert-basis compressions. -/
 theorem realBasisProjection_finite_sylvester
     {E ι : Type* /- [definition] -/ }
@@ -3335,8 +3284,8 @@ theorem realBasisProjection_finite_sylvester
   have hMN : Matrix.of (fun i j : s =>
       inner ℝ (b i) ((A ∘L realBasisProjection c t ∘L B) (b j))) = M * N := by
     ext i j
-    simp only [Matrix.of_apply, Matrix.mul_apply, M, N, ContinuousLinearMap.comp_apply,
-      realBasisProjection, ContinuousLinearMap.sum_apply, rankOne_apply,
+    simp only [Matrix.of_apply, M, N, ContinuousLinearMap.comp_apply,
+      realBasisProjection, sum_apply, rankOne_apply,
       map_sum, map_smul, inner_sum, inner_smul_right]
     rw [← Finset.sum_coe_sort t]
     apply Finset.sum_congr rfl
@@ -3345,8 +3294,8 @@ theorem realBasisProjection_finite_sylvester
   have hNM : Matrix.of (fun i j : t =>
       inner ℝ (c i) ((B ∘L realBasisProjection b s ∘L A) (c j))) = N * M := by
     ext i j
-    simp only [Matrix.of_apply, Matrix.mul_apply, M, N, ContinuousLinearMap.comp_apply,
-      realBasisProjection, ContinuousLinearMap.sum_apply, rankOne_apply,
+    simp only [Matrix.of_apply, M, N, ContinuousLinearMap.comp_apply,
+      realBasisProjection, sum_apply, rankOne_apply,
       map_sum, map_smul, inner_sum, inner_smul_right]
     rw [← Finset.sum_coe_sort s]
     apply Finset.sum_congr rfl
@@ -3355,7 +3304,6 @@ theorem realBasisProjection_finite_sylvester
   rw [hMN, hNM]
   simpa only [Matrix.smul_mul, Matrix.mul_smul] using
     Matrix.det_one_add_mul_comm (z • M) N
-
 
 /-- The determinant of an actual finite-rank factorization is a finite Gram determinant.
 No assumption that its range is spanned by the chosen basis is made. -/
@@ -3421,8 +3369,7 @@ theorem realOperatorDet_sylvester_bases
     (fun t : Finset ι => A ∘L realBasisProjection c t) (fun _ => B) A B
     (fun t => realHs_square_summable_basis c b _ (realBasisProjection_comp_hs c A t))
     (fun _ => hB) hA hB atTop (realBasisProjection_comp_hs_tendsto b c A hA)
-    (by simpa using (tendsto_const_nhds :
-      Tendsto (fun _ : Finset ι => (0 : ℝ)) atTop (𝓝 0))) z
+    (by simp) z
   have hright := realOperatorDet_matrix_det_tendsto c _ hT z
   have heq : (fun t : Finset ι => realOperatorDet b (A ∘L realBasisProjection c t ∘L B) z) =
       (fun t : Finset ι => Matrix.det ((1 : Matrix t t ℝ) + z • Matrix.of
@@ -3447,8 +3394,6 @@ theorem realOperatorDet_basis_independent
   (realOperatorDet_sylvester_bases b c A B hA hB z).trans
     (realOperatorDet_sylvester_bases c c B A (realHs_square_summable_basis b c B hB)
       (realHs_square_summable_basis b c A hA) z)
-
-
 
 open MeasureTheory
 
@@ -3498,9 +3443,9 @@ theorem kernelGramMinor_aestronglyMeasurable
   have hm : AEMeasurable (fun x : Fin n → X =>
       fun i j : Fin n => inner 𝕜 (r (x i)) (c (x j)))
       (Measure.pi (fun _ : Fin n => μ)) := by
-    apply aemeasurable_pi_lambda
+    apply AEMeasurable.of_eval
     intro i
-    apply aemeasurable_pi_lambda
+    apply AEMeasurable.of_eval
     intro j
     exact ((hr.comp_quasiMeasurePreserving (Measure.quasiMeasurePreserving_eval _ i)).inner
       (hc.comp_quasiMeasurePreserving (Measure.quasiMeasurePreserving_eval _ j))).aemeasurable
@@ -3719,10 +3664,8 @@ theorem kernel_joint_probe
   have hc : MemLp c 2 (Measure.dirac (0 : ℝ)) := memLp_const _
   refine ⟨r, c, hr, hc, ?_, ?_, ?_, kernelFredholmSeries_memLp_entire (𝕜 := ℂ) _ r c hr hc⟩
   · simp [r]
-  · simp [c, Complex.norm_ofNat]
+  · simp [c]
   · simp [r, c, inner]
-
-
 
 open MeasureTheory
 
@@ -3875,9 +3818,6 @@ theorem andreief_joint_probe
   rw [integral_det_product _ 1 f g hfg, hd]
   norm_num
 
-
-
-
 /-- Coefficient form of rectangular Sylvester: the actual principal-minor sums agree. -/
 theorem matrix_principal_minor_sylvester
     {R ι κ : Type* /- [definition] -/ }
@@ -3922,7 +3862,6 @@ theorem matrix_det_rectangular_principal_minors
     Matrix.det_submatrix_equiv_self e (A * B)
   exact hd.symm.trans h
 
-
 /-- The genuine operator series agrees with the previously compiled entire diagonal determinant. -/
 theorem operatorDet_eq_diagonalDet
     {E : Type* /- [definition] -/ }
@@ -3957,7 +3896,6 @@ theorem operatorDet_diagonal_eq_plemelj
       (-z) ^ (m + 1) * diagonalTracePower a (m + 1) / ((m + 1 : ℕ) : ℂ)) := by
   rw [operatorDet_eq_diagonalDet b T a ha hdiag]
   exact diagonalDet_eq_plemelj a ha z q hq hq1 hsmall
-
 
 /-- The reversed feature product factors after reindexing a cardinal-n feature set. -/
 theorem det_reverse_features_factor
@@ -4066,8 +4004,6 @@ theorem finite_feature_coefficient
   rw [hi s hs]
   exact mul_div_cancel_left₀ _ (by exact_mod_cast Nat.factorial_ne_zero n)
 
-
-
 /-- A polynomial's coefficient series is its classical evaluation. -/
 theorem polynomial_coeff_tsum
     {𝕜 : Type* /- [definition] -/ }
@@ -4122,7 +4058,7 @@ theorem finite_feature_series
       Polynomial.X * Polynomial.C (M i j)) =
       (if i = j then 1 else 0) + z * M i j
     by_cases hij : i = j <;>
-      simp only [hij, if_true, if_false, Polynomial.eval_add, Polynomial.eval_mul,
+      simp only [hij, ite_true, ite_false, Polynomial.eval_add, Polynomial.eval_mul,
         Polynomial.eval_one, Polynomial.eval_zero, Polynomial.eval_X, Polynomial.eval_C]
   simpa only [hcoeff, M] using (polynomial_coeff_tsum P z).trans heval
 
@@ -4225,7 +4161,6 @@ theorem kernelFredholmSeries_dominated_tendsto
           (by positivity)) (by positivity)
     _ = _ := by rw [mul_pow]; ring
 
-
 theorem realBasisProjection_inner
     {E ι : Type* /- [definition] -/ }
     [NormedAddCommGroup E /- [definition] -/ ]
@@ -4235,7 +4170,7 @@ theorem realBasisProjection_inner
     (x y : E /- [definition] -/ )
     : inner ℝ (realBasisProjection b s x) (realBasisProjection b s y) =
       ∑ i ∈ s, inner ℝ x (b i) * inner ℝ (b i) y := by
-  simp only [realBasisProjection, ContinuousLinearMap.sum_apply, rankOne_apply]
+  simp only [realBasisProjection, sum_apply, rankOne_apply]
   rw [b.orthonormal.inner_sum]
   simp only [starRingEnd_apply, star_trivial, real_inner_comm x]
 
@@ -4474,7 +4409,7 @@ theorem kernel_operator_all_binder_probe
     rw [orthonormal_iff_ite]
     intro i j
     have hij : i = j := Subsingleton.elim _ _
-    simp [hij, v, hi, he0, he1]
+    simp [hij, v, he1]
   have hspan : Submodule.span ℝ (Set.range v) = ⊤ := by
     apply top_le_iff.mp
     intro f _
@@ -4499,7 +4434,7 @@ theorem kernel_operator_all_binder_probe
     filter_upwards [Lp.coeFn_smul (2 : ℝ) e, heae] with t ht he
     simpa [r, Pi.smul_apply, he] using ht
   refine ⟨b, H, r, hH, hself, hr, ?_, ?_, hev, hrow, ?_⟩
-  · simp [H, hb, rankOne_apply, hi, he0, norm_smul, he1]
+  · simp [H, hb, rankOne_apply, norm_smul, he1]
   · simp [r, norm_smul, he1]
   · exact kernelFredholmSeries_gram_eq_realOperatorDet_square μ b H hH hself r hr hev (-1)
 
@@ -4577,8 +4512,8 @@ theorem convolution_operator_all_binder_probe
       MemLp r 2 (Measure.dirac (0 : ℝ)) ∧ ‖H (b 0)‖ = 2 ∧ ‖r 0‖ = 2 ∧
       (∀ y, ∀ᵐ t ∂Measure.dirac (0 : ℝ), (r y) t = 2) ∧
       (∀ f, ∀ᵐ x ∂Measure.dirac (0 : ℝ), (H f) x = ∫ t, (2 : ℝ) * f t ∂Measure.dirac (0 : ℝ)) ∧
-      (∑' n, ((((∫ x : Fin n → ℝ,
-        Matrix.det (fun i j : Fin n => ∫ t : ℝ, (2 : ℝ) * 2 ∂Measure.dirac (0 : ℝ))
+      (∑' n, ((((∫ _x : Fin n → ℝ,
+        Matrix.det (fun _i _j : Fin n => ∫ _t : ℝ, (2 : ℝ) * 2 ∂Measure.dirac (0 : ℝ))
         ∂(Measure.pi (fun _ => Measure.dirac (0 : ℝ)))) / (n.factorial : ℝ)) : ℝ) : ℂ) * (-1 : ℂ) ^ n) =
         (realOperatorDet b (H ∘L H) (-1) : ℂ) := by
   obtain ⟨b, H, r, hH, hself, hr, hnorm, hrnorm, hev, hrow, _⟩ := kernel_operator_all_binder_probe
@@ -4596,234 +4531,4 @@ theorem convolution_operator_all_binder_probe
     (fun x _ => hrow x) (fun y _ => hrow y) hap (by simpa only [hself] using hap) (-1)
   simpa only [Complex.ofReal_neg, Complex.ofReal_one] using h
 
-
 end RMTFoundations.Fredholm
-
-#print axioms RMTFoundations.Fredholm.fredholmSeries
-#print axioms RMTFoundations.Fredholm.factorial_weight_summable
-#print axioms RMTFoundations.Fredholm.fredholmSeries_absolute
-#print axioms RMTFoundations.Fredholm.fredholmSeries_hasSum
-#print axioms RMTFoundations.Fredholm.fredholmSeries_radius_top
-#print axioms RMTFoundations.Fredholm.fredholmSeries_entire
-#print axioms RMTFoundations.Fredholm.fredholmSeries_continuous
-#print axioms RMTFoundations.Fredholm.fredholmSeries_zero
-#print axioms RMTFoundations.Fredholm.fredholmSeries_uniform_closedBall
-#print axioms RMTFoundations.Fredholm.fredholmSeries_family_continuous
-#print axioms RMTFoundations.Fredholm.fredholmSeries_convolution
-#print axioms RMTFoundations.Fredholm.rankOneCoeff
-#print axioms RMTFoundations.Fredholm.rankOneCoeff_bound
-#print axioms RMTFoundations.Fredholm.rankOneCoeff_series
-#print axioms RMTFoundations.Fredholm.entire_joint_probe
-#print axioms RMTFoundations.Fredholm.diagonalDet
-#print axioms RMTFoundations.Fredholm.diagonalDet_hasProd
-#print axioms RMTFoundations.Fredholm.diagonalDet_absolute
-#print axioms RMTFoundations.Fredholm.diagonalDet_eq_tsum
-#print axioms RMTFoundations.Fredholm.diagonalDet_truncations
-#print axioms RMTFoundations.Fredholm.diagonalDet_norm_le
-#print axioms RMTFoundations.Fredholm.diagonalDet_eq_exp_log
-#print axioms RMTFoundations.Fredholm.diagonalDet_multiplicative
-#print axioms RMTFoundations.Fredholm.diagonalDet_zero
-#print axioms RMTFoundations.Fredholm.singleDiagonal
-#print axioms RMTFoundations.Fredholm.singleDiagonal_summable
-#print axioms RMTFoundations.Fredholm.singleDiagonal_det
-#print axioms RMTFoundations.Fredholm.diagonal_joint_probe
-#print axioms RMTFoundations.Fredholm.diagonalCoeff
-#print axioms RMTFoundations.Fredholm.diagonalCoeff_hasSum
-#print axioms RMTFoundations.Fredholm.diagonalCoeff_absolute
-#print axioms RMTFoundations.Fredholm.diagonalDet_eq_fredholmSeries
-#print axioms RMTFoundations.Fredholm.diagonalCoeff_radius_top
-#print axioms RMTFoundations.Fredholm.diagonalDet_entire
-#print axioms RMTFoundations.Fredholm.finite_diagonal_norm_le
-#print axioms RMTFoundations.Fredholm.finite_diagonal_difference_le
-#print axioms RMTFoundations.Fredholm.diagonalDet_difference_le
-#print axioms RMTFoundations.Fredholm.l1Det
-#print axioms RMTFoundations.Fredholm.l1_norm_eq
-#print axioms RMTFoundations.Fredholm.l1Det_difference_le
-#print axioms RMTFoundations.Fredholm.l1Det_continuous
-#print axioms RMTFoundations.Fredholm.diagonalTracePower
-#print axioms RMTFoundations.Fredholm.diagonal_plemelj_double_absolute
-#print axioms RMTFoundations.Fredholm.diagonalDet_eq_plemelj
-#print axioms RMTFoundations.Fredholm.l1_joint_probe
-#print axioms RMTFoundations.Fredholm.plemelj_joint_probe
-#print axioms RMTFoundations.Fredholm.entire_exp_obstruction
-#print axioms RMTFoundations.Fredholm.diagonal_comp_summable
-#print axioms RMTFoundations.Fredholm.diagonal_matrix_det
-#print axioms RMTFoundations.Fredholm.diagonal_matrix_det_tendsto
-#print axioms RMTFoundations.Fredholm.orthonormal_det_bound
-#print axioms RMTFoundations.Fredholm.orthonormal_det_bound_indexed
-#print axioms RMTFoundations.Fredholm.crossGram_det_bound
-#print axioms RMTFoundations.Fredholm.nuclearOperator
-#print axioms RMTFoundations.Fredholm.nuclearOperator_absolute
-#print axioms RMTFoundations.Fredholm.nuclearOperator_hasSum
-#print axioms RMTFoundations.Fredholm.hs_vectors_nuclear_mass
-#print axioms RMTFoundations.Fredholm.nuclearMinor
-#print axioms RMTFoundations.Fredholm.nuclearMinor_bound
-#print axioms RMTFoundations.Fredholm.nuclearDet
-#print axioms RMTFoundations.Fredholm.nuclearDet_absolute
-#print axioms RMTFoundations.Fredholm.nuclearDet_hasSum
-#print axioms RMTFoundations.Fredholm.nuclearCoeff
-#print axioms RMTFoundations.Fredholm.nuclearCoeff_hasSum
-#print axioms RMTFoundations.Fredholm.nuclearCoeff_absolute
-#print axioms RMTFoundations.Fredholm.nuclearCoeff_radius_top
-#print axioms RMTFoundations.Fredholm.nuclearDet_entire
-#print axioms RMTFoundations.Fredholm.nuclearDet_norm_le
-#print axioms RMTFoundations.Fredholm.hilbertBasis_norm_sq_hasSum
-#print axioms RMTFoundations.Fredholm.hs_adjoint_square_summable
-#print axioms RMTFoundations.Fredholm.hsFactorDet
-#print axioms RMTFoundations.Fredholm.hsFactorDet_entire
-#print axioms RMTFoundations.Fredholm.hsFactor_nuclearOperator_eq_comp
-#print axioms RMTFoundations.Fredholm.nuclearMinor_diagonal
-#print axioms RMTFoundations.Fredholm.nuclearDet_diagonal
-#print axioms RMTFoundations.Fredholm.nuclearMinor_family_continuous
-#print axioms RMTFoundations.Fredholm.nuclearDet_dominated_family_continuous
-#print axioms RMTFoundations.Fredholm.matrix_det_principal_minors
-#print axioms RMTFoundations.Fredholm.nuclear_joint_probe
-#print axioms RMTFoundations.Fredholm.nuclearMinor_subtype_map
-#print axioms RMTFoundations.Fredholm.nuclearTruncation_eq_matrix_det
-#print axioms RMTFoundations.Fredholm.nuclearTruncation_matrix_det_tendsto
-#print axioms RMTFoundations.Fredholm.hsFactor_joint_probe
-#print axioms RMTFoundations.Fredholm.nuclearTruncation_uniform_closedBall
-#print axioms RMTFoundations.Fredholm.hsFactorDet_absolute
-#print axioms RMTFoundations.Fredholm.nuclearDet_orthonormal_diagonal
-#print axioms RMTFoundations.Fredholm.operatorDet
-#print axioms RMTFoundations.Fredholm.operatorMinor_factorization
-#print axioms RMTFoundations.Fredholm.operatorDet_eq_hsFactorDet
-#print axioms RMTFoundations.Fredholm.operatorDet_absolute
-#print axioms RMTFoundations.Fredholm.operatorDet_entire
-#print axioms RMTFoundations.Fredholm.hsFactorDet_factorization_independent
-#print axioms RMTFoundations.Fredholm.nuclearMinor_zero_column
-#print axioms RMTFoundations.Fredholm.nuclearDet_finite_support
-#print axioms RMTFoundations.Fredholm.operatorDet_matrix_det_tendsto
-#print axioms RMTFoundations.Fredholm.operatorDet_diagonal
-#print axioms RMTFoundations.Fredholm.operator_joint_probe
-#print axioms RMTFoundations.Fredholm.l2_summable_distance_envelope
-#print axioms RMTFoundations.Fredholm.nuclearDet_dominated_tendsto
-#print axioms RMTFoundations.Fredholm.nuclearDet_l2_continuous
-#print axioms RMTFoundations.Fredholm.hsColumns
-#print axioms RMTFoundations.Fredholm.hsColumns_norm_sq
-#print axioms RMTFoundations.Fredholm.hs_adjoint_square_tsum_eq
-#print axioms RMTFoundations.Fredholm.hsColumns_difference_norm_sq
-#print axioms RMTFoundations.Fredholm.hs_square_summable_sub
-#print axioms RMTFoundations.Fredholm.hsColumns_tendsto_of_square
-#print axioms RMTFoundations.Fredholm.hsColumns_adjoint_tendsto_of_square
-#print axioms RMTFoundations.Fredholm.hsFactorDet_tendsto_of_hs
-#print axioms RMTFoundations.Fredholm.operatorDet_comp_tendsto_of_hs
-#print axioms RMTFoundations.Fredholm.operatorDet_comp_family_continuous
-#print axioms RMTFoundations.Fredholm.hs_continuity_joint_probe
-#print axioms RMTFoundations.Fredholm.realNuclearOperator
-#print axioms RMTFoundations.Fredholm.realL2_summable_distance_envelope
-#print axioms RMTFoundations.Fredholm.realNuclearOperator_absolute
-#print axioms RMTFoundations.Fredholm.realNuclearOperator_hasSum
-#print axioms RMTFoundations.Fredholm.realHs_vectors_nuclear_mass
-#print axioms RMTFoundations.Fredholm.realNuclearMinor
-#print axioms RMTFoundations.Fredholm.realNuclearMinor_bound
-#print axioms RMTFoundations.Fredholm.realNuclearDet
-#print axioms RMTFoundations.Fredholm.realNuclearDet_absolute
-#print axioms RMTFoundations.Fredholm.realNuclearDet_hasSum
-#print axioms RMTFoundations.Fredholm.realNuclearCoeff
-#print axioms RMTFoundations.Fredholm.realNuclearCoeff_hasSum
-#print axioms RMTFoundations.Fredholm.realNuclearCoeff_absolute
-#print axioms RMTFoundations.Fredholm.realNuclearCoeff_radius_top
-#print axioms RMTFoundations.Fredholm.realNuclearDet_entire
-#print axioms RMTFoundations.Fredholm.realNuclearDet_norm_le
-#print axioms RMTFoundations.Fredholm.realHilbertBasis_norm_sq_hasSum
-#print axioms RMTFoundations.Fredholm.realHs_adjoint_square_summable
-#print axioms RMTFoundations.Fredholm.realHSFactorDet
-#print axioms RMTFoundations.Fredholm.realHSFactorDet_entire
-#print axioms RMTFoundations.Fredholm.realHsFactor_nuclearOperator_eq_comp
-#print axioms RMTFoundations.Fredholm.realMatrix_det_principal_minors
-#print axioms RMTFoundations.Fredholm.realNuclearMinor_subtype_map
-#print axioms RMTFoundations.Fredholm.realNuclearTruncation_eq_matrix_det
-#print axioms RMTFoundations.Fredholm.realNuclearTruncation_matrix_det_tendsto
-#print axioms RMTFoundations.Fredholm.realHsFactor_joint_probe
-#print axioms RMTFoundations.Fredholm.realHSFactorDet_absolute
-#print axioms RMTFoundations.Fredholm.realOperatorDet
-#print axioms RMTFoundations.Fredholm.realOperatorMinor_factorization
-#print axioms RMTFoundations.Fredholm.realOperatorDet_eq_hsFactorDet
-#print axioms RMTFoundations.Fredholm.realOperatorDet_absolute
-#print axioms RMTFoundations.Fredholm.realOperatorDet_entire
-#print axioms RMTFoundations.Fredholm.realHSFactorDet_factorization_independent
-#print axioms RMTFoundations.Fredholm.realNuclearDet_dominated_tendsto
-#print axioms RMTFoundations.Fredholm.realNuclearDet_l2_continuous
-#print axioms RMTFoundations.Fredholm.realHsColumns
-#print axioms RMTFoundations.Fredholm.realHsColumns_norm_sq
-#print axioms RMTFoundations.Fredholm.realHs_adjoint_square_tsum_eq
-#print axioms RMTFoundations.Fredholm.realHsColumns_difference_norm_sq
-#print axioms RMTFoundations.Fredholm.realHs_square_summable_sub
-#print axioms RMTFoundations.Fredholm.realHsColumns_tendsto_of_square
-#print axioms RMTFoundations.Fredholm.realHsColumns_adjoint_tendsto_of_square
-#print axioms RMTFoundations.Fredholm.realHSFactorDet_tendsto_of_hs
-#print axioms RMTFoundations.Fredholm.realOperatorDet_comp_tendsto_of_hs
-#print axioms RMTFoundations.Fredholm.realOperatorDet_comp_family_continuous
-#print axioms RMTFoundations.Fredholm.realHs_continuity_joint_probe
-#print axioms RMTFoundations.Fredholm.realOperatorDet_matrix_det_tendsto
-#print axioms RMTFoundations.Fredholm.hs_adjoint_other_basis
-#print axioms RMTFoundations.Fredholm.hs_square_summable_basis
-#print axioms RMTFoundations.Fredholm.hs_square_tsum_basis_eq
-#print axioms RMTFoundations.Fredholm.basisProjection
-#print axioms RMTFoundations.Fredholm.basisProjection_apply_basis
-#print axioms RMTFoundations.Fredholm.basisProjection_tendsto
-#print axioms RMTFoundations.Fredholm.basisProjection_comp_hs
-#print axioms RMTFoundations.Fredholm.basisProjection_comp_square_distance
-#print axioms RMTFoundations.Fredholm.basisProjection_comp_hs_tendsto
-#print axioms RMTFoundations.Fredholm.basisProjection_finite_sylvester
-#print axioms RMTFoundations.Fredholm.operatorDet_finite_projection
-#print axioms RMTFoundations.Fredholm.operatorDet_sylvester_bases
-#print axioms RMTFoundations.Fredholm.operatorDet_basis_independent
-#print axioms RMTFoundations.Fredholm.realHs_adjoint_other_basis
-#print axioms RMTFoundations.Fredholm.realHs_square_summable_basis
-#print axioms RMTFoundations.Fredholm.realHs_square_tsum_basis_eq
-#print axioms RMTFoundations.Fredholm.realBasisProjection
-#print axioms RMTFoundations.Fredholm.realBasisProjection_apply_basis
-#print axioms RMTFoundations.Fredholm.realBasisProjection_tendsto
-#print axioms RMTFoundations.Fredholm.realBasisProjection_comp_hs
-#print axioms RMTFoundations.Fredholm.realBasisProjection_comp_square_distance
-#print axioms RMTFoundations.Fredholm.realBasisProjection_comp_hs_tendsto
-#print axioms RMTFoundations.Fredholm.realBasisProjection_finite_sylvester
-#print axioms RMTFoundations.Fredholm.realOperatorDet_finite_projection
-#print axioms RMTFoundations.Fredholm.realOperatorDet_sylvester_bases
-#print axioms RMTFoundations.Fredholm.realOperatorDet_basis_independent
-#print axioms RMTFoundations.Fredholm.kernelGramMinor
-#print axioms RMTFoundations.Fredholm.kernelGramMinor_bound
-#print axioms RMTFoundations.Fredholm.kernelGramMinor_aestronglyMeasurable
-#print axioms RMTFoundations.Fredholm.kernelGramMinor_integrable
-#print axioms RMTFoundations.Fredholm.kernelGramMinor_integral_bound
-#print axioms RMTFoundations.Fredholm.kernelFredholmCoeff
-#print axioms RMTFoundations.Fredholm.kernelFredholmCoeff_bound
-#print axioms RMTFoundations.Fredholm.kernelFredholmSeries
-#print axioms RMTFoundations.Fredholm.kernelFredholmSeries_absolute
-#print axioms RMTFoundations.Fredholm.kernelFredholmCoeff_radius_top
-#print axioms RMTFoundations.Fredholm.kernelFredholmSeries_entire
-#print axioms RMTFoundations.Fredholm.kernelFredholmSeries_memLp_entire
-#print axioms RMTFoundations.Fredholm.kernelFredholmCoeff_zero
-#print axioms RMTFoundations.Fredholm.kernelFredholmSeries_zero
-#print axioms RMTFoundations.Fredholm.kernel_joint_probe
-#print axioms RMTFoundations.Fredholm.det_pair_permutation_sum
-#print axioms RMTFoundations.Fredholm.det_product_leibniz
-#print axioms RMTFoundations.Fredholm.det_product_integrable
-#print axioms RMTFoundations.Fredholm.integral_det_product
-#print axioms RMTFoundations.Fredholm.andreief_joint_probe
-#print axioms RMTFoundations.Fredholm.matrix_principal_minor_sylvester
-#print axioms RMTFoundations.Fredholm.matrix_det_rectangular_principal_minors
-#print axioms RMTFoundations.Fredholm.operatorDet_eq_diagonalDet
-#print axioms RMTFoundations.Fredholm.operatorDet_diagonal_eq_plemelj
-#print axioms RMTFoundations.Fredholm.det_reverse_features_factor
-#print axioms RMTFoundations.Fredholm.det_reverse_features_integrable
-#print axioms RMTFoundations.Fredholm.integral_det_reverse_features
-#print axioms RMTFoundations.Fredholm.finite_feature_coefficient
-#print axioms RMTFoundations.Fredholm.polynomial_coeff_tsum
-#print axioms RMTFoundations.Fredholm.finite_feature_series
-#print axioms RMTFoundations.Fredholm.kernelFredholmCoeff_dominated_tendsto
-#print axioms RMTFoundations.Fredholm.kernelFredholmSeries_dominated_tendsto
-#print axioms RMTFoundations.Fredholm.realBasisProjection_inner
-#print axioms RMTFoundations.Fredholm.realBasisProjection_norm_le
-#print axioms RMTFoundations.Fredholm.kernelFredholmSeries_real_projection
-#print axioms RMTFoundations.Fredholm.kernelFredholmSeries_eq_realOperatorDet_of_entries
-#print axioms RMTFoundations.Fredholm.kernelFredholmSeries_eq_realOperatorDet_comp
-#print axioms RMTFoundations.Fredholm.kernelFredholmSeries_gram_eq_realOperatorDet_square
-#print axioms RMTFoundations.Fredholm.kernelIntegralSeries_eq_gram
-#print axioms RMTFoundations.Fredholm.kernelIntegralSeries_eq_realOperatorDet_comp
-#print axioms RMTFoundations.Fredholm.kernel_operator_all_binder_probe
-#print axioms RMTFoundations.Fredholm.convolutionKernel_eq_gram
-#print axioms RMTFoundations.Fredholm.kernelIntegralSeries_convolution_eq_realOperatorDet_comp
-#print axioms RMTFoundations.Fredholm.convolution_operator_all_binder_probe

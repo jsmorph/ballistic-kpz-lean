@@ -31,4 +31,6 @@ The 22 modules below form the transitive imports of the sharp order-one right-ta
 
 ## Changes for Lean 4.36
 
-The port uses Lean’s module system and Mathlib v4.36.0.  It adds interval types in the Airy integral proofs, updates Mathlib identifiers and tactics, and sets a separate heartbeat limit for the library.  The [project proof](../../KPZ/GOE/Tail.lean) uses the Fredholm formula in `Airy/KernelDeterminant.lean` and the ratio limit in `TracyWidom/TW1SharpRightTail.lean`.
+The port uses Lean’s module system and Mathlib v4.36.0.  It adds interval types in the Airy integral proofs, updates Mathlib identifiers and tactics, and sets a separate heartbeat limit for the library.  The [project proof](../../KPZ/GOE/Tail.lean) uses the Fredholm formula in `Airy/KernelDeterminant.lean` and the ratio limit in `TracyWidom/TW1SharpRightTail.lean`.  The [moment proof](../../KPZ/GOE/Moments.lean) uses the trace bound and its linear lower estimate from [Left tail](RMTFoundations/TracyWidom/LeftTail.lean).
+
+The port collects the 1,544 axiom checks in a [separate audit](Audit.lean) and removes diagnostic commands from the imported modules.  `lake env lean vendor/rmt-foundations/Audit.lean` runs those checks.

@@ -29,7 +29,7 @@ theorem l2_operator_rows_aestronglyMeasurable
   apply aestronglyMeasurable_of_tendsto_ae (atTop : Filter (Finset ι))
     (f := fun s x => realBasisProjection b s (r x))
   · intro s
-    simp only [realBasisProjection, ContinuousLinearMap.sum_apply, rankOne_apply]
+    simp only [realBasisProjection, sum_apply, rankOne_apply]
     exact s.aestronglyMeasurable_fun_sum (fun i _ => (hc i).smul aestronglyMeasurable_const)
   · exact Eventually.of_forall (fun x => realBasisProjection_tendsto b (r x))
 
@@ -77,7 +77,7 @@ theorem l2_operator_rows_memLp
     apply tsum_congr
     intro i
     rw [← ofReal_integral_eq_lintegral_ofReal (hi i) (Eventually.of_forall (fun _ => sq_nonneg _)), hint i]
-  refine (eLpNorm_lt_top_iff_lintegral_rpow_enorm_lt_top (by norm_num) (by norm_num) hm).2 ?_
+  refine (eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top (by norm_num) (by norm_num) hm).2 ?_
   norm_num only [ENNReal.toReal_ofNat]
   simp_rw [ENNReal.rpow_two, ← ofReal_norm, ← ENNReal.ofReal_pow (norm_nonneg _) 2]
   rw [hlin, ← ENNReal.ofReal_tsum_of_nonneg (fun _ => sq_nonneg _) hA]
@@ -135,7 +135,7 @@ theorem integral_rows_all_binder_probe
       (∀ f, ∀ᵐ x ∂Measure.dirac (0 : ℝ), (H f) x = ∫ t, (2 : ℝ) * f t ∂Measure.dirac (0 : ℝ)) ∧
       AEStronglyMeasurable r (Measure.dirac (0 : ℝ)) ∧ MemLp r 2 (Measure.dirac (0 : ℝ)) ∧
       RMTFoundations.AiryKernel.kernelFredholm (Measure.dirac (0 : ℝ))
-        (fun x y => ∫ t : ℝ, (2 : ℝ) * 2 ∂Measure.dirac (0 : ℝ)) (-1) =
+        (fun _x _y => ∫ _t : ℝ, (2 : ℝ) * 2 ∂Measure.dirac (0 : ℝ)) (-1) =
         (realOperatorDet b (H ∘L H) (-1) : ℂ) := by
   obtain ⟨b, H, r, hH, hself, _, hnorm, hrnorm, hev, hrow, _⟩ := kernel_operator_all_binder_probe
   have hap (f : Lp ℝ 2 (Measure.dirac (0 : ℝ))) : ∀ᵐ x ∂Measure.dirac (0 : ℝ),
@@ -153,10 +153,4 @@ theorem integral_rows_all_binder_probe
     (fun x _ => hrow x) (fun y _ => hrow y) hap (by simpa only [hself] using hap) (-1)
   simpa only [Complex.ofReal_neg, Complex.ofReal_one] using h
 
-
 end RMTFoundations.Fredholm
-
-#print axioms RMTFoundations.Fredholm.l2_operator_rows_aestronglyMeasurable
-#print axioms RMTFoundations.Fredholm.l2_operator_rows_memLp
-#print axioms RMTFoundations.Fredholm.kernelFredholm_convolution_eq_of_integral_factors
-#print axioms RMTFoundations.Fredholm.integral_rows_all_binder_probe

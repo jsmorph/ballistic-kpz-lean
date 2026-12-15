@@ -103,7 +103,7 @@ theorem tendsto_norm_airyKernelShift_atTop :
   have he := tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds
     tendsto_traceENorm_airyKernelShift_atTop (Eventually.of_forall fun _ => zero_le)
     (Eventually.of_forall fun s => enorm_le_traceENorm (airyKernelShift s))
-  simpa only [toReal_enorm, ENNReal.toReal_zero, Function.comp_def] using
+  simpa only [toReal_eNorm, ENNReal.toReal_zero, Function.comp_def] using
     (ENNReal.tendsto_toReal ENNReal.zero_ne_top).comp he
 
 /-- The norm-disk condition is proved eventually, without asserting it on the left tail. -/
@@ -118,7 +118,6 @@ theorem distribution_joint_probe (s : ℝ /- [definition] -/) :
   exact ⟨shiftedUnitVector_norm 0, airyAiReal_zero_pos.ne',
     isSelfAdjoint_airyHankelShift s, isPositive_airyKernelShift s,
     isTraceClass_airyKernelShift s, traceENorm_airyKernelShift_ne_top s⟩
-
 
 /-- Restricting the output to a later half-line decreases its measure. -/
 theorem halfLineShiftMeasure_le (d : ℝ /- [definition] -/)
@@ -216,26 +215,3 @@ theorem comparison_joint_probe (s : ℝ /- [definition] -/) :
     airyHankelShift_norm_antitone s (s + 1) h _, airyKernelShift_loewner_antitone h⟩
 
 end RMTFoundations.AiryDistribution
-
-#print axioms RMTFoundations.AiryDistribution.airyKernelShift_quadratic
-#print axioms RMTFoundations.AiryDistribution.airyKernelShift_quadratic_nonneg
-#print axioms RMTFoundations.AiryDistribution.isSelfAdjoint_airyKernelShift
-#print axioms RMTFoundations.AiryDistribution.isPositive_airyKernelShift
-#print axioms RMTFoundations.AiryDistribution.airyKernelShift_nonneg
-#print axioms RMTFoundations.AiryDistribution.airyHankelShift_eLpNorm_exp_bound
-#print axioms RMTFoundations.AiryDistribution.tendsto_airyHankelShift_eLpNorm_atTop
-#print axioms RMTFoundations.AiryDistribution.tendsto_hsENorm_airyHankelShift_atTop
-#print axioms RMTFoundations.AiryDistribution.tendsto_traceENorm_airyKernelShift_atTop
-#print axioms RMTFoundations.AiryDistribution.tendsto_traceNorm_airyKernelShift_atTop
-#print axioms RMTFoundations.AiryDistribution.tendsto_norm_airyKernelShift_atTop
-#print axioms RMTFoundations.AiryDistribution.eventually_norm_airyKernelShift_lt_one
-#print axioms RMTFoundations.AiryDistribution.distribution_joint_probe
-#print axioms RMTFoundations.AiryDistribution.halfLineShiftMeasure_le
-#print axioms RMTFoundations.AiryDistribution.rightShift
-#print axioms RMTFoundations.AiryDistribution.rightShift_norm_apply_le
-#print axioms RMTFoundations.AiryDistribution.rightShift_apply_ae
-#print axioms RMTFoundations.AiryDistribution.airyHankelShift_add_eq_rightShift
-#print axioms RMTFoundations.AiryDistribution.airyHankelShift_norm_antitone
-#print axioms RMTFoundations.AiryDistribution.airyKernelShift_quadratic_antitone
-#print axioms RMTFoundations.AiryDistribution.airyKernelShift_loewner_antitone
-#print axioms RMTFoundations.AiryDistribution.comparison_joint_probe
