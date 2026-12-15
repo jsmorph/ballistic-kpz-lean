@@ -25,7 +25,7 @@ Lean 4.36.0 and Mathlib v4.36.0 check [`KPZ.theorem_1_1`](KPZ/Theorem.lean) with
 - [x] [Flat exponential limit](KPZ/Triangle/Limit.lean) and [identification of the flat maximum](KPZ/Flat/Comparison.lean) (§§33–36).
 - [x] [Pressure error and regular variation](KPZ/Slabs/Pressure.lean) (§37).
 - [x] [Second derivative under a tilt](KPZ/ResponseTilt/Limit.lean), [Gaussian response asymptotic](KPZ/Response/Asymptotic.lean), and [doubling estimate](KPZ/Response/Doubling.lean) (§§38–39).
-- [x] [Scale limits](KPZ/OnePoint/Coefficient.lean), [fixed coefficient](KPZ/ResponseTilt/Theorem.lean) $a^3=\kappa V_*^2/8$, [integer thresholds](KPZ/OnePoint/Distribution.lean), [standard deviation units](KPZ/OnePoint/Deviation.lean), and [Theorem 1.1 for independent Poisson clocks](KPZ/ClockPath/General.lean).
+- [x] [Scale limits](KPZ/OnePoint/Coefficient.lean), [fixed coefficient](KPZ/ResponseTilt/Theorem.lean) $a^3=\kappa V_*^2/8$, [integer thresholds](KPZ/OnePoint/Distribution.lean), [standard deviation units](KPZ/OnePoint/Deviation.lean), [fixed units for the flat marginal](KPZ/OnePoint/Units.lean), and [Theorem 1.1 for independent Poisson clocks](KPZ/ClockPath/General.lean).
 
 ## Proof dependencies
 
@@ -386,7 +386,7 @@ flowchart TD
     gaussianShift["Proved · §39<br/>Finite Gaussian shift and<br/>random reachable radius"]:::proved
     tiltDerivative["Proved · §39<br/>Second derivative equals<br/>the covariance limit"]:::proved
     response["Proved · §39<br/>Response asymptotic and<br/>continuum covariance D²/2"]:::proved
-    coefficient["Proved · §39<br/>Fixed coefficient a³ = κ V∗² / 8<br/>and transfer of all moments"]:::proved
+    coefficient["Proved · §§39–40<br/>a³ = κ V∗² / 8<br/>Fixed units for the flat marginal"]:::proved
     target["Proved · Theorem 1.1<br/>Flat GOE limit at scale ∛t<br/>with all fixed moments"]:::goal
 
 

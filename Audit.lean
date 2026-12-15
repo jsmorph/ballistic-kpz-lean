@@ -1304,3 +1304,5 @@ end
 #print axioms KPZ.ClockPath.PoissonFamily.adapted
 #print axioms KPZ.ClockPath.PoissonFamily.adapted_eq
 #print axioms KPZ.ClockPath.PoissonFamily.adapted_solves
+#print axioms KPZ.FlatLimit.coefficient_unique
+#print axioms KPZ.fixed_units

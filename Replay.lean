@@ -5,7 +5,7 @@ open Lean
 
 private def targets : Array Name :=
   #[`KPZ.theorem_1_1, `KPZ.flat_asymptotics, `KPZ.flat_cdf, `KPZ.deviation_limit,
-    `KPZ.theorem_39_1, `KPZ.height_coefficient, `KPZ.ClockPath.flat_process,
+    `KPZ.theorem_39_1, `KPZ.height_coefficient, `KPZ.fixed_units, `KPZ.ClockPath.flat_process,
     `KPZ.ClockPath.count_independent, `KPZ.ClockPath.increment_law, `KPZ.ClockPath.count_increments,
     `KPZ.ClockPath.unique_ae, `KPZ.ClockPath.poisson_count, `KPZ.ClockPath.PoissonFamily.solves,
     `KPZ.ClockPath.PoissonFamily.unique_solution_ae, `KPZ.ClockPath.PoissonFamily.path_law,

@@ -715,7 +715,7 @@ The [Gaussian walk coupling](KPZ/GaussianLimits/Steps.lean) uses a Brownian samp
 
 The [final step in §39](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/kpz.tex#L13831-L13859) uses the response asymptotic, the doubling bound, and regular variation.  The Lean proof compares the logarithms of the response divided by time on each sequence `m * 2^k`.  The doubling bound makes the errors summable with a geometric bound uniform in the starting integer.  Regular variation makes all the limits equal.  The bound at the starting integer gives convergence through the integers.  Monotonicity of the scale extends convergence to all real times by rounding.
 
-The theorem `fixed_coefficient` assumes these three estimates and convergence in law and moments at the intrinsic scale.  It proves the limit of the response divided by time and the formula for the constant.  The implication `flat_law_of_intrinsic` also assumes the existence of a nondegenerate GOE edge law.  Both statements quantify over a scale and response.  The inputs for the deposition model remain open.
+The theorem `fixed_coefficient` assumes these three estimates and convergence in law and moments at the intrinsic scale.  It proves the limit of the response divided by time and the formula for the constant.  The implication `flat_law_of_intrinsic` also assumes the existence of a nondegenerate GOE edge law.  Both statements quantify over a scale and response.  The [proof for the deposition model](KPZ/OnePoint/Coefficient.lean) supplies the estimates from the preceding sections and the [matrix limit](KPZ/GOE/Limit.lean).
 
 The implication `Calibration.SubsequenceLimits.flat_law` specializes the scale to β.  The centered exponential bound gives uniform bounds for even moments of the normalized height.  Weak convergence then gives convergence of every fixed moment, and the GOE right tail precludes zero variance.  The proof still assumes existence of the GOE limit and its right tail, lower power growth and a centered exponential bound, the subsequential laws, the finite-time upper pressure estimate, and the two response estimates.
 
@@ -761,6 +761,12 @@ For fixed $t$, the [depth bound](KPZ/ResponseTilt/Depth.lean) gives all exponent
 
 The [second derivative](KPZ/ResponseTilt/Derivative.lean) at zero weights the gain by $((B_R-B_{-R})/V)^2-2R/V$.  A tilt restricted to the first $R$ increments on each side has the same effect on the gain as one restricted to $\min(R,D)$.  This gives an integrable bound for [passage to the limit](KPZ/ResponseTilt/Dominated.lean) in the covariance formula.  The [identity](KPZ/ResponseTilt/Limit.lean) holds at each real $t\ge 0$.  [The height coefficient](KPZ/ResponseTilt/Theorem.lean) uses the limit of the second derivative divided by time at positive integer times.
 
+## Fixed units for the flat marginal
+
+[Uniqueness of the height coefficient](KPZ/OnePoint/Units.lean) follows from convergence of the standard deviation divided by $t^{1/3}$ and the positive variance of the GOE law.  For two stationary slope laws, Theorem 39.1 gives the same limit $P_*$ of $\beta(t)^3/t$.  Comparing the limits of the spatial width divided by $t^{2/3}$ then gives the same positive variance rate $V_*$, hence the same response rate $\kappa$.
+
+The [fixed units in §40](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/kpz.tex#L13996-L14010) satisfy $c^3=\kappa V_*^2/2$, $b=2c^2/V_*$, and $a=c/4^{1/3}$.  Both $12^{1/3}\beta(t)$ and $ct^{1/3}$ give the limiting flat height $4^{-1/3}\xi_1$ after centering, with all fixed moments.  The joint limit of the passage field and the two profiles requires further work.
+
 ## The process version of Theorem 1.1
 
 The [right limits](KPZ/ClockPath/Right.lean) of finite-box histories at rational times give a jointly measurable version on the interval probability space.  Each box attains a shortest prefix among rational times larger than a given real time.  For each deterministic time, the probability of a ring before a nearby later cut tends to zero with the length of the interval.  This proves agreement with the original marginal.  [Independence of the site processes](KPZ/ClockPath/Independence.lean) follows from grouping the dyadic clock counts by site.  [Increments](KPZ/ClockPath/Counts.lean) have Poisson law of mean equal to elapsed time and satisfy Mathlib’s `HasIndepIncrements`.
@@ -794,6 +800,10 @@ The 23,670-job build passed.  The [axiom audit](Audit.lean) checked 34,402 decla
 `lake env lean --run Replay.lean` checked 107,483 declarations for 16 target theorems on one core.  The run took 6 minutes 40 seconds and used 8.6 GiB of peak resident memory.
 
 After adding adaptedness, the build passed 23,672 jobs and the audit checked 34,415 project declarations in 2,390 modules.  All 1,248 reports used the same three axioms.  Replay checked 107,501 declarations for 18 targets in 6 minutes 24 seconds.
+
+The full `lake env leanchecker --fresh -v KPZ` run on the [arbitrary-clock version](https://github.com/jsmorph/ballistic-kpz-lean/commit/d9e75640c8f8cf8f995889ce8e1edbfcfbb04b02) passed in 24 minutes 57 seconds on one core with 10.3 GiB of peak resident memory.  It included the imports outside the dependency set selected by `Replay.lean`.
+
+The build with fixed units passed 23,674 jobs.  The audit checked 34,421 declarations in 2,391 KPZ modules and produced 1,250 axiom reports.
 
 ## Gaussian matrix edge
 
