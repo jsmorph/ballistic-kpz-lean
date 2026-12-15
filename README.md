@@ -6,7 +6,7 @@ James Stephens directed the research draft.  [Theorem 1.1](https://github.com/ja
 
 Lean 4.36.0 and Mathlib v4.36.0 check [`KPZ.theorem_1_1`](KPZ/Theorem.lean) without hypotheses.  Its [statement](KPZ/OnePoint.lean) uses the infinite-line height and the Gaussian matrix definition of the limit law.  [`KPZ.flat_asymptotics`](KPZ/Theorem.lean#L17) includes the mean expansion, variance asymptotic, and absolute moments of all real orders $p\ge 0$.  [`KPZ.ClockPath.flat_poisson`](KPZ/ClockPath/General.lean) applies on any probability space with the stated clocks and evolution.  The [axiom audit](Audit.lean) and [kernel replay](Replay.lean) found only `propext`, `Classical.choice`, and `Quot.sound`.  The [source register](SOURCES.md) lists outside materials and adaptations.
 
-The checklist tracks the proof of Theorem 1.1 and related results.  Some intermediate lemmas in the draft have only special cases in Lean.
+The checklist covers Theorem 1.1 and related results.  Some intermediate lemmas have only special cases in Lean.  The [paper-lemmas branch](https://github.com/jsmorph/ballistic-kpz-lean/tree/paper-lemmas) adds results from §§5, 14, 23, and 26.
 
 - [x] [Independent rate-one Poisson processes](KPZ/ClockPath/Counts.lean), [their joint law](KPZ/ClockPath/Poisson.lean), and an [adapted solution](KPZ/ClockPath/Adapted.lean).
 - [x] [Path formula](KPZ/Deposition.lean), [duality](KPZ/Height.lean), [updates at every ring](KPZ/ClockPath/Dynamics.lean), and [pathwise uniqueness](KPZ/ClockPath/Uniqueness.lean) (§2).
@@ -831,8 +831,20 @@ flowchart TD
 
 ## Build
 
-`lake exe cache get && lake build && lake env lean Audit.lean`
+Theorem 1.1 and the right-continuous clock model use these targets.
+
+```sh
+lake exe cache get
+lake build KPZ.Theorem KPZ.ClockPath.General
+lake env leanchecker --fresh KPZ.ClockPath.General
+```
 
 Theorem 1.1 uses the first row of Proposition 3.1.  The second row has a separate target, `lake build KPZ.Folded.Fourteen`.
 
-`lake env lean --run Replay.lean` rechecks the main theorems and their dependencies in an empty Lean kernel environment.
+The full build includes §40.  The [audit](Audit.lean) checks axiom dependencies.  [Replay](Replay.lean) rechecks selected proofs and their dependencies in an empty Lean kernel.
+
+```sh
+lake build
+lake env lean Audit.lean
+lake env lean --run Replay.lean
+```
