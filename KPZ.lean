@@ -14,10 +14,9 @@ public import KPZ.Response.EarlyMass
 public import KPZ.Response.FreshEstimate
 public import KPZ.GOE.Reduction
 public import KPZ.Separation.Factors
-public import KPZ.Intrinsic.Theorem
 public import KPZ.Superlinear.Angular
-public import KPZ.Comparison.Perturb.Theorem
-public import KPZ.Response.OpportunityMass
-public import KPZ.Response.CenterDensity
-public import KPZ.Centered.Resampling
-public import KPZ.Gain.Poincare
+public import KPZ.Gain.Estimate
+public import KPZ.Intrinsic.Stationary
+public import KPZ.Geodesics.Free.Coercivity
+public import KPZ.HeightMoments.Variance
+public import KPZ.Response.CountableOrder

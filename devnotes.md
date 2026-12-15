@@ -19,7 +19,8 @@ The [research draft](https://github.com/jameshstephens/ballistic-kpz/blob/664382
 - [x] Prove superlinear loss and the two angular bounds.
 - [ ] Bound the upper growth exponent of β away from 1/2.
 - [x] Derive tightness, compact supremum moments, and the single-site meeting estimate from scale and tail estimates.
-- [ ] Prove centered tails.
+- [x] Prove centered tails and both variance lower bounds.
+- [x] Establish Proposition 20.1 and the geometry of subsequential limits.
 - [ ] Prove the GOE identification, the scale ratios, and the response estimates.
 
 Section 3 cites two verification programs.  Neither file appears in the source revision.  The text specifies the state update and the integer recursion.
@@ -393,17 +394,25 @@ For any fixed D ≥ 1, the [simultaneous lower bound](KPZ/Centered/Lower.lean) a
 ## Averaging across spatial translations
 
 - [x] Prove the modified Poincaré bound for the auxiliary finite product.
-- [ ] Control the variance after smoothing the individual block variables.
+- [x] Bound the variance by selecting which block variables to average out.
 - [ ] Approximate the averaged passage cost in mean square by the block labels.
 - [ ] Deduce a strict improvement over square-root growth at a fixed scale ratio.
 
 [Armstrong and Bou-Rabee’s proof](vendor/fpp-variance/README.md) gives the logarithmic bound on a product of finite alphabets.  For $D=\sum_i \|f-E_i f\|_1^2$, $A=\sum_i \|f-E_i f\|_2^2$, $k>0$, and positive atom masses at least $a$, [the finite-product estimate](KPZ/Gain/Poincare.lean) reads $\operatorname{Var}(f)\le e^k D+4A/(ak)$.  The logarithmic bound applies if the variance exceeds the first term and $D>0$.  If $D=0$, every martingale increment has zero first absolute moment.  Summing the squared increments gives zero variance.  This step accommodates product measures with missing letters.
 
-The [slab resampling bound](KPZ/Centered/Resampling.lean) uses the concentration inequality for deletion on the independent time intervals.  A bound on all pairs of sites in a short slab follows by [telescoping the quadrangle inequalities](KPZ/Centered/Bounds.lean) on a mesh.  Applied along a maximizing path, these bounds control the sum of the squared costs of replacing its segments.  Closing the centered tail induction requires a choice of slab length and cutoff levels.
+The [block selection argument](KPZ/Gain/Selection.lean) replaces the smoothing operator of §17.  Let $w_b$ be nonnegative weights and $V(S)$ the variance after averaging out the labels in $S$.  Minimize $V(S)+2L\sum_{b\in S}w_b$.  Comparison with the empty set bounds the weight of the deleted labels.  Comparison with $S\cup\{b\}$ bounds each remaining squared coordinate norm by $2Lw_b$, by orthogonality.  Conditional averaging contracts the first absolute moments.
+
+For a function of labels and additional independent variables, [the variance lost by hiding a set of coordinates](KPZ/Gain/OneSided.lean) equals the expected square of the positive change on replacing them.  This loss is [subadditive](KPZ/Gain/Projection.lean) over groups of coordinates.  Suppose the sum of the losses over time intervals is at most $A+L\sum_{b\in S}w_b$.  The [product estimate](KPZ/Gain/Estimate.lean) absorbs the second term into half the original variance.  The estimate allows an initial set of labels to be hidden for free in the minimization.  Their approximation error enters $A$.
+
+## Centered estimates and variance
+
+The [slab resampling bound](KPZ/Centered/Resampling.lean) uses the concentration inequality for deletion on the independent time intervals.  A bound on all pairs of sites in a short slab follows by [telescoping the quadrangle inequalities](KPZ/Centered/Bounds.lean) on a mesh.  Applied along a maximizing path, these bounds control the sum of the squared costs of replacing its segments.  At relative cost $r=1+B/β$, the [partition](KPZ/Centered/Split.lean) uses $\lceil r^a\rceil$ slabs for a sufficiently small fixed $a>0$.  Lower growth of β saves a factor $r^{a^2/8}$ in the [induction](KPZ/Centered/Induction.lean), giving exponent $1/2-a^2/8$.  [Uniform estimates](KPZ/Centered/Theorem.lean) retain this exponent on polynomially growing windows.
+
+For every $H>0$, [the probability of a vertical score above $vt+Hβ(t)$](KPZ/HeightMoments/Saving.lean) has a positive lower bound for $t\ge1$.  On a bounded time interval, the proof counts rings at the origin.  At large times it uses the local passage estimate and the gain on a finite number of cells.  Since the mean of either score is at most $vt$, the event with $H=1$ gives the [variance lower bound](KPZ/HeightMoments/Variance.lean).
 
 ## Passage fields
 
-The [motion estimate](KPZ/Comparison/Motion/Theorem.lean) controls the intermediate displacements simultaneously over countable time sets.  The [perturbation bound](KPZ/Comparison/Perturb/Theorem.lean) allows both endpoints to move inside a compact window.  Both use the fixed-endpoint tail hypothesis of §19.
+The [motion estimate](KPZ/Comparison/Motion/Theorem.lean) controls the intermediate displacements simultaneously over countable time sets.  The [perturbation bound](KPZ/Comparison/Perturb/Theorem.lean) allows both endpoints to move inside a compact window.  The [endpoint hypotheses](KPZ/Intrinsic/Limits.lean) follow from centered tails, lower growth of β, angular contraction, and superlinear loss.
 
 The [interpolated field](KPZ/Intrinsic/Field.lean) uses [Scott Armstrong’s domain](vendor/kpz-directed-landscape/README.md), with coordinates (x,s,y,t) and s < t.  Its value at each grid point of positive duration is the negative truncated cost divided by the amplitude.  Each time coordinate has mesh 1/n and each spatial coordinate has mesh 1/W.  Grid points of nonpositive duration receive value zero.
 
@@ -414,6 +423,10 @@ For the difference of two linear interpolants, [the weight calculation](KPZ/Inte
 The [simultaneous estimate](KPZ/Comparison/Shape/Master.lean) gives the shape inequalities of Proposition 19.2 for any prescribed countable set of times, with exceptional probability at most C exp(−r).  The bound allows the spatial logarithm at either endpoint.  The [localization estimate](KPZ/Comparison/Motion/Localization.lean) applies at all cuts in the same set.  Arbitrary clock cuts require an extension beyond countable sets.
 
 At the pressure scale, the [tightness proof](KPZ/Intrinsic/Tightness.lean) takes the exponent α from lower power growth of β and uses the endpoint bound on a compact neighborhood of the observation window.  Following [Armstrong’s proof on compact restrictions](vendor/kpz-directed-landscape/README.md), the [Hölder seminorm bound](KPZ/Intrinsic/Holder.lean) and a moment at one point control the supremum.  For a requested power p, the proof uses the larger of p and 1 + 4/α.  Each of the finitely many small scales uses [a finite sum of vertex bounds](KPZ/Intrinsic/Fixed.lean).  Portmanteau transfers the bound to [each subsequential limit](KPZ/Intrinsic/Theorem.lean).
+
+Every sequence of integer times tending to infinity has a [subsequence](KPZ/Intrinsic/Limits.lean) whose rescaled field laws converge.  Portmanteau gives approximating fields on which the countable estimates hold.  The [limit geometry](KPZ/Geodesics/Theorem.lean) includes the planar inequality, composition with an attained maximum, and continuous geodesics between all time-ordered pairs.  The [free-terminal estimate](KPZ/Geodesics/Free/Coercivity.lean) bounds the field above by a superlinearly decreasing function of the endpoint for each compact set of starts and time gaps bounded away from zero.
+
+[Proposition 20.1](KPZ/Intrinsic/Stationary.lean) applies the optimizer tail and the two moment bounds to any stationary slope law satisfying Theorem 6.1.  [Theorem 6.1](KPZ/Equilibrium/Theorem.lean) supplies such a law.
 
 ## Exposure along a path
 
@@ -426,6 +439,8 @@ In `Response.Ramp.separated_paths`, the two near maximizers stay in disjoint spa
 [The diameter estimate](KPZ/Response/Diameter.lean) concerns the eligible sites at one cut in the middle third of an interval of length N.  Under the two scale estimates, the centered tail, and superlinear loss, a pair of near maximizers has separation at most C N^(−σ) W(N) at the cut except on an event of probability C N^(−σ).  The admissible cost error is β(N^(1−κ)) with 0 < κ < 1/2.
 
 [Row frequencies](KPZ/Response/CenterDensity.lean) follow from independence on the two parity classes of dyadic indices and a density bound for the changed law at each pair of centers.  The [exceptional mass estimate](KPZ/Response/OpportunityMass.lean) also requires the interval frequencies, bounds for discarded mass in each system, and agreement for all fillings of the fresh holes.
+
+The [local exchange reduction](KPZ/Response/LocalTrials.lean) counts successful radii for a finite list of dyadic shells.  It assumes one-system mass bounds, meeting and diameter estimates on enough radii, local shell bounds uniform over swaps, changes of measure on four rows, and the confinement and matching conclusions for all fillings.  For the conditioning argument, [finite Strassen coupling](vendor/atlas-lean/README.md) and compactness of couplings with fixed marginals give [simultaneous ordering](KPZ/Response/CountableOrder.lean) of countably many continuous natural-valued observations.
 
 ## Poisson insertion
 
@@ -461,7 +476,7 @@ For `Calibration.StandardLaw.flat_law_of_trials`, the geometric estimate of §30
 
 [Le Chen’s exact ratio](vendor/rmt-foundations/RMTFoundations/TracyWidom/TW1SharpRightTail.lean) has denominator exp(−2x^{3/2}/3)/(4√π x^{3/4}).  Taking logarithms and dividing by x√x removes both the prefactor and the relative error.  The proof `GOE.fredholm_log_tail` uses the order-one determinant directly.  The proof `GOE.right_tail` transfers it to any probability measure with that distribution function.
 
-For a probability measure with `log P(X > x) ∼ −(2/3) x√x`, the event `X > q²` gives a lower bound for `log E exp(qX)` with leading term `q³/3`.  For `0 < a < 1`, the upper tail makes `exp((2a/3)(X−1)₊^{3/2})` integrable.  Young’s inequality gives a matching upper bound as `a` increases to one.  This proves the implication used in [§37](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/kpz.tex#L13175-L13294).  The matrix input `GOE.MatrixLimit` requires convergence of the distribution functions at each real argument.  The limit inherits monotonicity, and Chen’s continuity and endpoint theorems give a probability measure.  Subtraction gives convergence on every bounded interval (a,b], hence weak convergence.  The left-tail trace estimate gives a negative exponential moment.  Together with the right-tail limit this gives all moments and positive variance.  The proof `GOE.MatrixLimit.flat_law` also supplies the stationary slopes by Theorem 6.1.
+For a probability measure with `log P(X > x) ∼ −(2/3) x√x`, the event `X > q²` gives a lower bound for `log E exp(qX)` with leading term `q³/3`.  For `0 < a < 1`, the upper tail makes `exp((2a/3)(X−1)₊^{3/2})` integrable.  Young’s inequality gives a matching upper bound as `a` increases to one.  This proves the implication used in [§37](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/kpz.tex#L13175-L13294).  The matrix input `GOE.MatrixLimit` requires convergence of the distribution functions at each real argument.  The limit inherits monotonicity, and Chen’s continuity and endpoint theorems give a probability measure.  Subtraction gives convergence on every bounded interval (a,b], hence weak convergence.  The left-tail trace estimate gives a negative exponential moment.  Together with the right-tail limit this gives all moments and positive variance.  The proof `GOE.MatrixLimit.flat_law` supplies stationary slopes by Theorem 6.1 and centered tails by the slab induction.  It uses `LocalExchange.trials` to obtain paired trials from the geometric assumptions.
 
 If β grows at least as a positive power, the pressure bounds control second moments of the tilted exponentials.  Clipping at a fixed height transfers expectations through weak convergence.  Assuming the upper bound in Proposition 37.1, taking the slab duration to infinity then identifies every subsequential coefficient as ∛3 and gives `n ψ(z/β(n)) → z³`.  Inversion gives `β(un)/β(n) → ∛u`.  The lower inequality in Proposition 37.1 follows from the supremum formula for pressure.
 

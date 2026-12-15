@@ -12,7 +12,7 @@ noncomputable section
 
 open Calibration Fields Real
 
-variable {t : ℝ≥0} {A C E D p u v : ℝ}
+variable {t : ℝ≥0} {A C E D p u v : ℝ} {W : ℤ → ℝ}
 
 theorem points_card (M : Mesh t D C) : ((Points M).card:ℝ) ≤ 2*M.I.card := by
   have hh : (Points M).card ≤ (M.I.card:ℕ)*2 :=
@@ -38,12 +38,12 @@ private theorem small_cell {m : ℕ} (hm : m ≤ cellSize t) (j : ℤ) (e : ℝ)
   have he := hh _ (h x hx) _ (h y hy)
   rwa [Q0_shift,sub_add_cancel,sub_add_cancel] at he
 
-theorem Concentration.shift (h : Concentration t A p) (hu : 1 ≤ u) (x y : ℤ)
+theorem Concentration.shift (h : Concentration t A p W) (hu : 1 ≤ u) (x y : ℤ)
     (hxy : |(y:ℝ)-x| ≤ t/2) :
-    (clocks t).real {ω | A*u^p*unitCost t (y-x) < |Q0 t x y ω - B t (y-x)|} ≤
+    (clocks t).real {ω | A*u^p*W (y-x) < |Q0 t x y ω - B t (y-x)|} ≤
       10*exp (-u) := by
   have hh := h u hu (y-x) (by rwa [Int.cast_sub])
-  have hm : MeasurableSet {ω | A*u^p*unitCost t (y-x) < |Q0 t 0 (y-x) ω - B t (y-x)|} :=
+  have hm : MeasurableSet {ω | A*u^p*W (y-x) < |Q0 t 0 (y-x) ω - B t (y-x)|} :=
     measurableSet_lt measurable_const (continuous_abs.measurable.comp
       ((measurable_Q0 _ _ _).sub measurable_const))
   rw [← (relabel_clocks (Equiv.addRight x) t).measureReal_preimage hm.nullMeasurableSet] at hh
@@ -52,9 +52,9 @@ theorem Concentration.shift (h : Concentration t A p) (hu : 1 ≤ u) (x y : ℤ)
   intro ω hω
   simpa only [Set.mem_preimage,Set.mem_ofPred_eq,Q0_shift,sub_add_cancel,zero_add] using hω
 
-private theorem failure_pair (h : Concentration t A p) (hu : 1 ≤ u)
+private theorem failure_pair (h : Concentration t A p W) (hu : 1 ≤ u)
     (ht : 0 < t) (he : u ≤ reachRate (1/2)*t) (x y : ℤ) :
-    (clocks t).real {ω | ¬(|(y:ℝ)-x| ≤ t/2 → Controlled t x y (A*u^p) ω)} ≤
+    (clocks t).real {ω | ¬(|(y:ℝ)-x| ≤ t/2 → Controlled t x y (A*u^p) ω W)} ≤
       11*exp (-u) := by
   by_cases hxy : |(y:ℝ)-x| ≤ t/2
   case neg =>
@@ -77,16 +77,16 @@ private theorem sum_bad {X : Type*} [MeasurableSpace X] {μ : Measure X} [IsProb
   apply (measureReal_biUnion_finset_le I E).trans
   exact (Finset.sum_le_sum (fun i _ => h i)).trans_eq (by simp)
 
-theorem Mesh.uniform_tail (M : Mesh t D C) (hC : 1 ≤ C) (hE : 1 ≤ E)
-    (ha : 1 ≤ A) (hp : 0 < p) (h : Concentration t A p)
+theorem Mesh.uniform_tail (M : Mesh t D C) (hW : Admissible t W) (hC : 1 ≤ C) (hE : 1 ≤ E)
+    (ha : 1 ≤ A) (hp : 0 < p) (h : Concentration t A p W)
     (hu : 1 ≤ u) (ht : 0 < t) (he : u ≤ reachRate (1/2)*t)
     (hw : (clocks t).real {ω | ¬ConeAccurate t 1 (1/2) v ω} ≤ 18*exp (-u))
     (hc : (clocks t).real {ω | ¬Central t (E*(A*u^p)*beta t) ω} ≤ E*exp (-u)) :
-    (clocks t).real {ω | ¬EveryPair t D ((2*C+1+4*E)*(A*u^p)) ω} ≤
+    (clocks t).real {ω | ¬EveryPair t D ((2*C+1+4*E)*(A*u^p)) ω W} ≤
       18*exp (-u) + (M.I.card * (E*exp (-u)) +
         (Points M).card * ((Points M).card * (11*exp (-u)))) := by
   let U := fun i => {ω | ¬SmallOn (fun x y => Q0 t x y ω) (cell M.m i) (E*(A*u^p)*beta t)}
-  let V := fun x y : ℤ => {ω | ¬(|(y:ℝ)-x| ≤ t/2 → Controlled t x y (A*u^p) ω)}
+  let V := fun x y : ℤ => {ω | ¬(|(y:ℝ)-x| ≤ t/2 → Controlled t x y (A*u^p) ω W)}
   have h₁ := sum_bad M.I U (fun i => (small_cell M.size i _).trans hc)
   have h₂ := sum_bad (Points M) (fun x => ⋃ y ∈ Points M, V x y)
     (fun x => sum_bad (Points M) (V x) (failure_pair h hu ht he x))
@@ -97,7 +97,7 @@ theorem Mesh.uniform_tail (M : Mesh t D C) (hC : 1 ≤ C) (hE : 1 ≤ E)
   by_contra hf
   obtain ⟨ha',hb'⟩ := not_or.mp hf
   obtain ⟨hc',hd'⟩ := not_or.mp hb'
-  exact hn (M.interpolate hC hE (one_le_mul_of_one_le_of_one_le ha (one_le_rpow hu hp.le))
+  exact hn (M.interpolate hW hC hE (one_le_mul_of_one_le_of_one_le ha (one_le_rpow hu hp.le))
     ht hω hd (by_contra fun h => ha' h)
     (fun i hi => by_contra fun h => hc' (Set.mem_iUnion₂.mpr ⟨i,hi,h⟩))
     (fun x hx y hy => by_contra fun h => hd' (Set.mem_iUnion₂.mpr

@@ -692,3 +692,58 @@ import KPZ
 #print axioms KPZ.Gain.variance_bound
 #print axioms KPZ.Centered.Good.budget
 #print axioms KPZ.Centered.Layout.resample
+#print axioms KPZ.Gain.diff_sq
+#print axioms KPZ.Gain.erase_bound
+#print axioms KPZ.Gain.loss_cover
+#print axioms KPZ.Gain.loss_rise
+#print axioms KPZ.Gain.loss_rows
+#print axioms KPZ.Gain.influence_budget
+#print axioms KPZ.Gain.product_estimate
+#print axioms KPZ.Geodesics.pressure_geometry
+#print axioms KPZ.Geodesics.Geometry
+#print axioms KPZ.Geodesics.Geodesic.partition
+#print axioms KPZ.Geodesics.pressure_composition
+#print axioms KPZ.Centered.Regime.weighted_uniform
+#print axioms KPZ.Centered.Powers.split
+#print axioms KPZ.Response.Coordinates.Shell.frequency
+#print axioms KPZ.Response.LocalExchange.trials
+
+section
+
+open KPZ KPZ.Fields KPZ.Calibration KPZ.Response
+
+#check near_mean angular_contraction Centered.tail beta_growth
+#check Comparison.Motion.localization Comparison.Endpoint.estimates
+#check Comparison.Motion.motion Comparison.Endpoint.estimates
+#check Comparison.Perturb.perturbation Comparison.Endpoint.estimates
+#check Comparison.Shape.master Comparison.Endpoint.estimates
+#check flat_oscillation angular_contraction Centered.tail beta_growth superlinear_loss
+#check free_motion angular_contraction Centered.tail beta_growth superlinear_loss
+#check Truncation.integrated angular_contraction Centered.tail beta_growth superlinear_loss
+#check Experiment.early_mass angular_contraction Centered.tail beta_growth superlinear_loss
+#check Diameter.diameter angular_contraction beta_growth Centered.tail superlinear_loss
+#check Usable.finite_panels beta_growth (local_passage (by norm_num))
+#check Ramp.separated_paths beta_growth (local_passage (by norm_num))
+#check Force.local_gain angular_contraction beta_growth (local_passage (by norm_num))
+#check path_cost_tails (local_passage (by norm_num : (0.99:ℝ) < 1)).estimates_of_fixed beta_growth
+
+end
+
+#print axioms KPZ.Centered.strong_tail
+#print axioms KPZ.Centered.tail
+#print axioms KPZ.Centered.strong_uniform
+#print axioms KPZ.Fields.local_passage
+#print axioms KPZ.Fields.relative_passage
+#print axioms KPZ.Comparison.Endpoint.estimates
+#print axioms KPZ.Intrinsic.pressure_tight
+#print axioms KPZ.Intrinsic.compact_moments
+#print axioms KPZ.Intrinsic.limits
+#print axioms KPZ.Intrinsic.pressure_limits
+#print axioms KPZ.Fields.maxIncrement_spec
+#print axioms KPZ.Fields.stationary_intrinsic
+#print axioms KPZ.Geodesics.Free.coercive
+#print axioms KPZ.HeightMoments.variance_lower
+#print axioms KPZ.HeightMoments.vertical_range
+#print axioms KPZ.HeightMoments.free_range
+#print axioms KPZ.HeightMoments.saving
+#print axioms KPZ.Response.Transport.Dominates.couple

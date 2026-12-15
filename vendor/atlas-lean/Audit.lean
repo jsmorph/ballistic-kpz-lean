@@ -1,0 +1,5 @@
+import MathlibExt.Probability.StrassenCoupling
+
+#print axioms MathlibExt.Probability.StrassenCouplingWanted.IsUpperSet
+#print axioms MathlibExt.Probability.StrassenCouplingWanted.forall_isUpperSet_sum_le_iff_exists_coupling
+#print axioms MathlibExt.Probability.StrassenCouplingWanted.strassen_coupling_finite_poset

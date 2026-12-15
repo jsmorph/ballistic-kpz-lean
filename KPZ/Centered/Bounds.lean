@@ -27,10 +27,10 @@ theorem reach_scale :
   rw [mul_one,← mul_assoc,← rpow_add (NNReal.coe_pos.mpr ht),add_halves,rpow_one,mul_comm] at h₁
   exact h₁
 
-theorem EveryPair.mono (h : EveryPair t D C ω) (he : C ≤ E) : EveryPair t D E ω := by
+theorem EveryPair.mono {W : ℤ → ℝ} (hW : Admissible t W) (h : EveryPair t D C ω W) (he : C ≤ E) : EveryPair t D E ω W := by
   intro x y hx hy hz
   have hh := h x y hx hy hz
-  exact ⟨hh.1,hh.2.trans (mul_le_mul_of_nonneg_right he (unit_pos _ _).le)⟩
+  exact ⟨hh.1,hh.2.trans (mul_le_mul_of_nonneg_right he (hW.pos _).le)⟩
 
 private theorem mesh_cost (M : Mesh t D C) (hD : 1 ≤ D) (hE : 1 ≤ E) (hr : 1 ≤ r)
     (hm : (M.I.card:ℝ) ≤ 13*D^r) (u : ℝ) :
@@ -48,11 +48,12 @@ private theorem mesh_cost (M : Mesh t D C) (hD : 1 ≤ D) (hE : 1 ≤ E) (hr : 1
     mul_le_mul_of_nonneg_right h₁ (mul_nonneg he (exp_pos (-u)).le),
     mul_le_mul_of_nonneg_right hb (exp_pos (-u)).le,exp_pos (-u)]
 
-theorem Regime.uniform (R : Regime) (hw : WindowTail) :
+theorem Regime.weighted_uniform (R : Regime) (hw : WindowTail) :
     ∃ C p₀ r δ : ℝ, 1 ≤ C ∧ 1 ≤ p₀ ∧ 1 ≤ r ∧ 0 < δ ∧
-      ∀ᶠ t : ℝ≥0 in atTop, ∀ A p : ℝ, 1 ≤ A → p₀ ≤ p → Concentration t A p →
+      ∀ᶠ t : ℝ≥0 in atTop, ∀ W, Admissible t W →
+      ∀ A p : ℝ, 1 ≤ A → p₀ ≤ p → Concentration t A p W →
       ∀ D u : ℝ, 1 ≤ D → 1 ≤ u → u ≤ (t:ℝ)^δ →
-        (clocks t).real {ω | ¬EveryPair t D (C*(A*u^p)) ω} ≤ C*D^r*exp (-u) := by
+        (clocks t).real {ω | ¬EveryPair t D (C*(A*u^p)) ω W} ≤ C*D^r*exp (-u) := by
   obtain ⟨C,r,hC,hr,hm⟩ := R.mesh hw
   obtain ⟨B,q,δ,hB,hq,hδ,h⟩ := hw
   let E := max 1 B
@@ -66,7 +67,7 @@ theorem Regime.uniform (R : Regime) (hw : WindowTail) :
   refine ⟨V,max 1 q,2*r,min δ (1/8),by linarith,le_max_left _ _,by linarith,
     by positivity,?_⟩
   filter_upwards [hm,h,h₀,reach_scale,eventually_ge_atTop 1]
-    with t hm h h₀ ht' ht A p hA hp hf D u hD hu hu'
+    with t hm h h₀ ht' ht W hW A p hA hp hf D u hD hu hu'
   have ht₁ : 1 ≤ (t:ℝ) := by exact_mod_cast ht
   have ht₀ := zero_lt_one.trans_le ht
   have hu₀ := zero_lt_one.trans_le hu
@@ -90,11 +91,20 @@ theorem Regime.uniform (R : Regime) (hw : WindowTail) :
   obtain ⟨M,hM⟩ := hm D hD
   have hc := h₀ u hu h₂
   rw [show (6:ℝ)*(2*1+1)=18 by norm_num] at hc
-  apply le_trans _ ((M.uniform_tail hC hE hA hp' hf hu ht₀ h₃ hc h₄).trans
+  apply le_trans _ ((M.uniform_tail hW hC hE hA hp' hf hu ht₀ h₃ hc h₄).trans
     ((mesh_cost M hD hE hr hM u).trans (mul_le_mul_of_nonneg_right
       (mul_le_mul_of_nonneg_right hv' (by positivity)) (exp_pos _).le)))
-  exact measureReal_mono (fun _ hz he => hz (EveryPair.mono he
+  exact measureReal_mono (fun _ hz he => hz (EveryPair.mono hW he
     (mul_le_mul_of_nonneg_right hv (by positivity))))
+
+theorem Regime.uniform (R : Regime) (hw : WindowTail) :
+    ∃ C p₀ r δ : ℝ, 1 ≤ C ∧ 1 ≤ p₀ ∧ 1 ≤ r ∧ 0 < δ ∧
+      ∀ᶠ t : ℝ≥0 in atTop, ∀ A p : ℝ, 1 ≤ A → p₀ ≤ p → Concentration t A p →
+      ∀ D u : ℝ, 1 ≤ D → 1 ≤ u → u ≤ (t:ℝ)^δ →
+        (clocks t).real {ω | ¬EveryPair t D (C*(A*u^p)) ω} ≤ C*D^r*exp (-u) := by
+  obtain ⟨C,p₀,r,δ,hC,hp,hr,hδ,h⟩ := R.weighted_uniform hw
+  refine ⟨C,p₀,r,δ,hC,hp,hr,hδ,?_⟩
+  filter_upwards [h] with t he using he _ (unit_admissible t)
 
 end
 end KPZ.Centered
