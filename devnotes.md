@@ -513,7 +513,7 @@ For §30, the probability of reaching a kth opportunity with no previous success
 
 In §27, the [local changes](KPZ/Response/CoarseOutput.lean) force paths above the tested score to pass through a common ring.  The original score $U$, the gain $V$, and the tolerance $b$ bound the new score between $U+V-5b$ and $U+V+4b$.  The upper bound uses cuts in a countable dense set.  For the lower bound a choice within $b$ of the supremum suffices.  Induction gives [all integer conditional moments of the count](KPZ/Response/CoarseMoment.lean), uniformly over finite subfamilies of a countable grid.  Refilling the selected tiles and applying Cauchy–Schwarz gives the [projection estimate](KPZ/Response/CoarseProject.lean).
 
-At the readout time, the two strict inequalities for the offers force the [two optimal prefixes to be disjoint](KPZ/Response/AnnulusSeam.lean).  Along paths that satisfy the motion estimates, each retained scale gives [a pair of witnesses](KPZ/Response/AnnulusDetection.lean) for the preceding count.  The readout time can be added to the countable cut set without changing the events used for the count.
+At the readout time, the two strict inequalities for the offers force the [two optimal prefixes to be disjoint](KPZ/Response/AnnulusSeam.lean).  Along paths that satisfy the motion estimates, each retained scale gives [a pair of witnesses](KPZ/Response/AnnulusDetection.lean) for the preceding count.  The readout time can be added to the countable cut set without changing the events used for the count.  The [second moment of the count](KPZ/Response/AnnulusEvents.lean) grows at most as the square of the number of scales times the fourth power of the largest test radius.
 
 For §30, [exchanging counts in a fixed set of cells](KPZ/Response/PairLaw.lean) preserves the joint law including the marked sites.  [The matching test](KPZ/Response/Matching.lean) makes the product of weights invariant and reverses the sign.  The [paired trial reduction](KPZ/Response/PairedTrials.lean) uses separated blocks of radii.  It requires a bounded density for each change to the four rows and a bound on the weighted mass where the original tests fail or more than one tenth of the opportunities are missing.
 
@@ -566,7 +566,7 @@ Each pair of endpoints contributes a difference of currents multiplied by $p/(nD
 
 The [spatial coupling](KPZ/Spatial/Theorem.lean) for the normalized kernel retains the clocks in disjoint enlargements of the output intervals and resamples each exterior.  Passage bounds confine the optimal paths for a finite mesh.  Tightness and closedness give a coupling in the limit.  The probability bound for failure is $Ck(M+1)e^{-u}$ for $R≥Cu^p$, uniformly over input shifts with a fixed Lipschitz bound and a bounded range of times.
 
-In §35, disjoint Brownian increments and this coupling give [approximate independence of the observations](KPZ/Jump/Separate.lean).  The Gaussian change of measure gives a [bound on the product of three clipped jump averages](KPZ/Jump/Cycle.lean).  Cauchy–Schwarz bounds the contribution of a failed coupling by the square root of the failure probability times the second moment norm of the density.
+In §35, disjoint Brownian increments and this coupling give [approximate independence of the observations](KPZ/Jump/Separate.lean).  The Gaussian change of measure gives a [bound on the product of three clipped jump averages](KPZ/Jump/Cycle.lean).  Cauchy–Schwarz bounds the contribution of a failed coupling by the square root of the failure probability times the second moment norm of the density.  Subdivision bounds the [single jump](KPZ/Jump/Single.lean) by comparison with the exponential of $h(p^3-q^3)/24$.  The [gap estimate](KPZ/Jump/Transform.lean) has the same cubic correction.  Both estimates use real exponential moments of clipped variables.
 
 ## Reference process
 
@@ -580,6 +580,16 @@ The [endpoint estimate](KPZ/Modulus/Theorem.lean) takes a child interval of rela
 
 - [ ] Pass the pinned identity to the limit.
 - [ ] Identify the normalized flat maximum in the reference process.
+
+## From a stationary comparison to flat input
+
+For §36, [composition in law](KPZ/Flat/Composition.lean) retains the initial profile along with the final one.  The [character tests](KPZ/Flat/Tests.lean) allow arbitrary real coefficients with sum zero.  An extra coefficient at the pinned value gives arbitrary tests of the input at rational positions and the output at zero.  The finite-dimensional characteristic functions determine the joint law.
+
+Equality of these laws gives [equality of conditional output distributions](KPZ/Flat/Conditional.lean) for almost every input.  In any such full-measure set and for any $δ>0$ there is [an input satisfying $|f(x)|≤δ(1+|x|)$](KPZ/Flat/SmallBall.lean) for all $x$.  Two independent profiles can be chosen with a common bound outside a compact interval and close throughout the interval.  Their difference divided by $√2$ has [the original Gaussian law](KPZ/Flat/Gaussian.lean).  Coercivity bounds the [change of the maximum](KPZ/Flat/Continuity.lean) by a sample-dependent constant times $δ$.  Reversal and time translation give the [flat maximum law](KPZ/Flat/Transfer.lean) from the reference law once the stationary pair comparison holds.
+
+- [x] Transfer equality of the stationary pair laws to flat initial data.
+- [ ] Deduce the zero-sum test identities from the averaged comparison and the reference adjoint.
+- [ ] Prove the averaged comparison for the two kernels.
 
 ## From the passage field to real times
 

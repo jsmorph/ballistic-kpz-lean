@@ -18,19 +18,21 @@ namespace Truncation
 
 open scoped ENNReal
 
-private theorem flat_norm :
+private theorem flat_norm {p : ℝ≥0∞} (hp : 1 ≤ p) (hp' : p ≠ ∞) :
     ∃ B : ℝ, 0 < B ∧ ∀ n : ℝ≥0, 1 ≤ (n:ℝ) → ∀ t : ℝ≥0, (t:ℝ) ≤ (n:ℝ)^2 →
-      ∀ i : ℤ, NormBound (clocks t) (flatLevel i) 4 (B*(n:ℝ)^2) := by
+      ∀ i : ℤ, NormBound (clocks t) (flatLevel i) p (B*(n:ℝ)^2) := by
   have hB : 0 < branching 1 := by unfold branching; positivity
-  have hf : 0 < (Nat.factorial 6:ℝ) := by positivity
+  obtain ⟨m,hm⟩ := exists_nat_gt p.toReal
+  have hm' : 0 < m := Nat.cast_pos.mp (ENNReal.toReal_nonneg.trans_lt hm)
+  have hf : 0 < (Nat.factorial (m+2):ℝ) := by positivity
   have hs := shellSum_pos
-  let D := ((1+2^4*(Nat.factorial 6:ℝ)*shellSum)^((4:ℝ≥0∞).toReal)⁻¹)
+  let D := ((1+2^m*(Nat.factorial (m+2):ℝ)*shellSum)^p.toReal⁻¹)
   refine ⟨D*(branching 1+1),by unfold D; positivity,?_⟩
   intro n hn t ht i
   have hn₀ := zero_lt_one.trans_le hn
   rw [mul_assoc]
-  apply norm_of_tail (m := 4) (r := 1) (by norm_num) (by norm_num)
-    (by norm_num) (by norm_num) (by positivity) hf (measurable_flatLevel i)
+  apply norm_of_tail (m := m) (r := 1) hp hp'
+    hm' (by simpa using hm.le) (by positivity) hf (measurable_flatLevel i)
   intro u hu
   have hu₀ := zero_lt_one.trans_le hu
   apply le_trans _ ((short_seed_tail t i u).trans ?_)
@@ -43,7 +45,7 @@ private theorem flat_norm :
       le_mul_of_one_le_left (mul_pos hB (by positivity : 0 < (n:ℝ)^2)).le hu,
       le_mul_of_one_le_right hu₀.le (one_le_pow₀ hn (n := 2))]
   · rw [exp_neg,← one_div,div_le_div_iff₀ (exp_pos _) (by positivity),one_mul,mul_comm]
-    exact (div_le_iff₀ hf).mp (pow_div_factorial_le_exp u hu₀.le 6)
+    exact (div_le_iff₀ hf).mp (pow_div_factorial_le_exp u hu₀.le (m+2))
 
 theorem P_measurable (z : ℤ) : Measurable (Experiment.P z) := by
   let F := fun i : ℤ => fun p : Slices => |flatLevel i p.2 - flatLevel z p.2|
@@ -62,18 +64,18 @@ private theorem two_norm {Ω : Type} [MeasurableSpace Ω] {μ : Measure Ω} [IsP
   rw [lpNorm_const hp (NeZero.ne _),Real.norm_of_nonneg zero_le_two,
     probReal_univ,Real.one_rpow,mul_one]
 
-theorem P_norm :
+theorem P_norm_of_power {p : ℝ≥0∞} (hp : 1 ≤ p) (hp' : p ≠ ∞) :
     ∃ B : ℝ, 0 < B ∧ ∀ n : ℝ≥0, 1 ≤ (n:ℝ) → ∀ s t : ℝ≥0, (t:ℝ) ≤ (n:ℝ)^2 →
-      ∀ z : ℤ, NormBound ((clocks s).prod (clocks t)) (Experiment.P z) 4 (B*(n:ℝ)^2) := by
-  obtain ⟨B,hB,h⟩ := flat_norm
+      ∀ z : ℤ, NormBound ((clocks s).prod (clocks t)) (Experiment.P z) p (B*(n:ℝ)^2) := by
+  obtain ⟨B,hB,h⟩ := flat_norm hp hp'
   refine ⟨2+10*B,by positivity,?_⟩
   intro n hn s t ht z
   let μ := (clocks s).prod (clocks t)
-  have hf (i) : NormBound μ (flatLevel i ∘ Prod.snd) 4 (B*(n:ℝ)^2) :=
+  have hf (i) : NormBound μ (flatLevel i ∘ Prod.snd) p (B*(n:ℝ)^2) :=
     (h n hn t ht i).comp measurePreserving_snd
-  have hh := NormBound.finset_sum (by norm_num : (1:ℝ≥0∞) ≤ 4)
-    (fun i => ((hf i).sub (hf z) (by norm_num)).abs) (window z 2)
-  refine ((two_norm (by norm_num)).add hh (by norm_num)).mono_ae
+  have hh := NormBound.finset_sum hp
+    (fun i => ((hf i).sub (hf z) hp).abs) (window z 2)
+  refine ((two_norm ((zero_lt_one.trans_le hp).ne')).add hh hp).mono_ae
     (P_measurable z).aestronglyMeasurable ?_ |>.mono ?_
   · refine ae_of_all _ fun p => ?_
     rw [abs_of_nonneg (Experiment.P_pos z p).le]
@@ -85,16 +87,36 @@ theorem P_norm :
     push_cast
     linarith only [one_le_pow₀ hn (n := 2)]
 
+theorem P_norm :
+    ∃ B : ℝ, 0 < B ∧ ∀ n : ℝ≥0, 1 ≤ (n:ℝ) → ∀ s t : ℝ≥0, (t:ℝ) ≤ (n:ℝ)^2 →
+      ∀ z : ℤ, NormBound ((clocks s).prod (clocks t)) (Experiment.P z) 4 (B*(n:ℝ)^2) :=
+  P_norm_of_power (by norm_num) (by norm_num)
+
 def weightBound (z : ℤ) (p : Slices) := 16 * (Experiment.P z p)^2 + 2
+
+theorem weight_four :
+    ∃ B : ℝ, 0 < B ∧ ∀ n : ℝ≥0, 1 ≤ (n:ℝ) → ∀ s t : ℝ≥0, (t:ℝ) ≤ (n:ℝ)^2 →
+      ∀ z : ℤ, NormBound ((clocks s).prod (clocks t)) (weightBound z) 4 (B*(n:ℝ)^4) := by
+  obtain ⟨B,hB,h⟩ := P_norm_of_power (by norm_num : (1:ℝ≥0∞) ≤ 8) (by norm_num)
+  have : ENNReal.HolderTriple 8 8 4 := by
+    constructor
+    rw [← ENNReal.toReal_eq_toReal_iff' (by finiteness) (by finiteness),
+      ENNReal.toReal_add (by finiteness) (by finiteness)]
+    norm_num
+  refine ⟨16*B^2+2,by positivity,fun n hn s t ht z => ?_⟩
+  have h₁ := h n hn s t ht z
+  have h₂ : NormBound ((clocks s).prod (clocks t)) (Experiment.P z ^ 2) 4 ((B*(n:ℝ)^2)^2) := by
+    rw [pow_two,pow_two]
+    exact h₁.mul h₁
+  have hh := (h₂.const_mul (by norm_num : (0:ℝ) ≤ 16)).add
+    (two_norm (by norm_num)) (by norm_num)
+  exact hh.mono (by linarith only [one_le_pow₀ hn (n := 4)])
 
 theorem weight_norm :
     ∃ B : ℝ, 0 < B ∧ ∀ n : ℝ≥0, 1 ≤ (n:ℝ) → ∀ s t : ℝ≥0, (t:ℝ) ≤ (n:ℝ)^2 →
       ∀ z : ℤ, NormBound ((clocks s).prod (clocks t)) (weightBound z) 2 (B*(n:ℝ)^4) := by
-  obtain ⟨B,hB,h⟩ := P_norm
-  refine ⟨16*B^2+2,by positivity,fun n hn s t ht z => ?_⟩
-  have hh := ((h n hn s t ht z).sq.const_mul (by norm_num : (0:ℝ) ≤ 16)).add
-    (two_norm (by norm_num)) (by norm_num)
-  exact hh.mono (by linarith only [one_le_pow₀ hn (n := 4)])
+  obtain ⟨B,hB,h⟩ := weight_four
+  exact ⟨B,hB,fun n hn s t ht z => (h n hn s t ht z).down (by norm_num)⟩
 
 theorem indicator_norm {Ω : Type} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
     {E : Set Ω} {d : ℝ} (he : MeasurableSet E) (hd : 0 ≤ d) (hb : μ.real E ≤ d^2) :

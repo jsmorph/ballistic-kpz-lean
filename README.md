@@ -22,7 +22,7 @@ James Stephens directed the work.  [Theorem 1.1](https://github.com/jameshstephe
 - [x] Prove the [passage field limit](KPZ/Intrinsic/FieldLimit.lean) (Theorem 19.4), [equilibrium bounds](KPZ/Intrinsic/Stationary.lean) (Proposition 20.1), [stationarity of the limiting profile](KPZ/Profiles/Theorem.lean) (Proposition 20.2), and [spatial mixing](KPZ/Mixing/Theorem.lean) (Theorem 21.1).
 - [ ] Prove the meeting and exchange estimates (§§22–30).  Lean proves [association](KPZ/Response/PoissonHarris.lean), [meeting for one start](KPZ/Intrinsic/Meeting.lean), [the cost of inserting extra rings](KPZ/Delay/RingCost.lean), [integrated truncation](KPZ/Response/IntegratedError.lean), [disjoint occurrence](KPZ/Response/ColorPaths.lean), [score and retention estimates](KPZ/Response/CoarseOutput.lean), and [detection of separated paths](KPZ/Response/AnnulusDetection.lean).  The [paired trial argument](KPZ/Response/LocalTrials.lean) requires [five local estimates](KPZ/Response/LocalExchange.lean).
 - [ ] Identify the stationary spatial law as Brownian (§§31–32).  Lean proves the [variance lower bound](KPZ/Delay/Theorem.lean).  Local exchange implies a [positive variance rate and Brownian limits](KPZ/Brownian/FromLocal.lean).
-- [ ] Identify the flat maximum of each limiting field (§§33–36).  For a Brownian profile limit, Lean proves [invariance under linear drift](KPZ/TiltLaw/Invariant.lean), [quadratic current and cost](KPZ/TiltLaw/Current.lean), [normalization to variance two](KPZ/Drift/ZoomPair.lean), and [coupling on separated intervals](KPZ/Spatial/Theorem.lean).  The reference process has a [discrete adjoint](KPZ/Reference/Adjoint.lean) and a [Brownian input limit](KPZ/Reference/TimeChange.lean).
+- [ ] Identify the flat maximum of each limiting field (§§33–36).  For a Brownian profile limit, Lean proves [invariance under linear drift](KPZ/TiltLaw/Invariant.lean), [quadratic current and cost](KPZ/TiltLaw/Current.lean), [normalization to variance two](KPZ/Drift/ZoomPair.lean), and [coupling on separated intervals](KPZ/Spatial/Theorem.lean).  The reference process has a [discrete adjoint](KPZ/Reference/Adjoint.lean) and a [Brownian input limit](KPZ/Reference/TimeChange.lean).  [Agreement at stationary input implies agreement at flat input](KPZ/Flat/Transfer.lean).
 - [x] Prove [Proposition 37.1 on the pressure error](KPZ/Slabs/Pressure.lean) and deduce [regular variation of β](KPZ/Slabs/Pressure.lean) and the [coefficient](KPZ/Slabs/Rate.lean) from the field comparison and GOE tail.
 - [ ] Prove the Gaussian response asymptotic and doubling estimate (§§38–39).  Lean derives [joint convergence](KPZ/GaussianLimits/Theorem.lean), [doubling](KPZ/Response/Doubling.lean), and [the asymptotic](KPZ/Response/Asymptotic.lean) from the three open inputs.
 - [x] Deduce the [fixed coefficient](KPZ/FixedCoefficient.lean) $a^3=\kappa V_*^2/8$ and transfer all moments from the intrinsic limit, regular variation, monotonicity, and the response estimates.
@@ -276,6 +276,11 @@ flowchart TD
     refLimit["Open · §34<br/>Reference process<br/>in the scaling limit"]:::pending
     modulus["Proved · §34<br/>Endpoint modulus from<br/>quadratic shape bounds"]:::proved
     airy["Open · External<br/>Directed landscape and<br/>Airy maximum identity"]:::pending
+    jumpTransform["Proved · §35<br/>Cubic term in the clipped<br/>jump and gap transforms"]:::proved
+    compositionLaw["Proved · §36<br/>Composition of independent<br/>layers in law"]:::proved
+    pairTests["Open · §36<br/>Averaged comparison<br/>of stationary pairs"]:::pending
+    pinTests["Proved · §36<br/>Zero-sum tests determine<br/>the pinned joint law"]:::proved
+    flatZero["Proved · §36<br/>From stationary pairs<br/>to flat initial data"]:::proved
     comparison["Open · §§33–36<br/>Law of the flat maximum<br/>of a limiting kernel"]:::pending
     realTime["Proved · §36<br/>Real-time height convergence<br/>from field convergence"]:::proved
     standard["Conditional proof · §§36–37<br/>Standardized GOE law and<br/>convergence of all moments"]:::conditional
@@ -529,7 +534,11 @@ flowchart TD
     normalizeLaw --> localCopies --> jumpCycle
     airy --> refLimit
     normalizeLaw --> modulus
-    modulus & jumpCycle & refLimit & matrixBridge --> comparison
+    jumpCycle --> jumpTransform
+    normalizeLaw --> compositionLaw
+    modulus & jumpTransform & refLimit & compositionLaw --> pairTests
+    pairTests --> pinTests --> flatZero
+    flatZero & matrixBridge --> comparison
     increments & localizeAll --> coding
     localization --> endpoint
     endpoint & standard --> blocks
