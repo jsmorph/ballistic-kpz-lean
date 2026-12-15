@@ -17,6 +17,12 @@ srcDir = "vendor/kpz-directed-landscape"
 weakLeanArgs = ["-j2"]
 leanOptions = { autoImplicit = false, relaxedAutoImplicit = false }
 
+[[lean_lib]]
+name = "CurvatureVariance"
+srcDir = "vendor/fpp-variance"
+weakLeanArgs = ["-j2"]
+leanOptions = { autoImplicit = false, relaxedAutoImplicit = false }
+
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4.git"

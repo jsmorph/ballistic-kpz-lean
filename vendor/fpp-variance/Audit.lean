@@ -1,0 +1,185 @@
+import CurvatureVariance.Infra.EfronStein.Coordinates
+import CurvatureVariance.Infra.Entropy.Atoms
+import CurvatureVariance.Infra.Entropy.Basic
+import CurvatureVariance.Infra.Entropy.CoordinateBound
+import CurvatureVariance.Infra.Entropy.FiniteCoordinates
+import CurvatureVariance.Infra.Entropy.Instance
+import CurvatureVariance.Infra.Entropy.LogSum
+import CurvatureVariance.Infra.Entropy.Martingale
+import CurvatureVariance.Infra.Entropy.ModifiedPoincare
+import CurvatureVariance.Infra.Entropy.ModifiedPoincareAtoms
+import CurvatureVariance.Infra.Entropy.Splice
+import CurvatureVariance.Infra.Entropy.Tensorization
+import CurvatureVariance.Providers.VarianceMulLogLeOfEntropyLe
+import CurvatureVariance.Statements.Inputs.CoordDiff
+import CurvatureVariance.Statements.Inputs.Entropy
+import CurvatureVariance.Statements.Inputs.VarianceMulLogLeOfEntropyLe
+
+#print axioms CurvatureVariance.Infra.EfronStein.condExp_prod_fst_integral
+#print axioms CurvatureVariance.Infra.EfronStein.condExp_comp_measurableEquiv
+#print axioms CurvatureVariance.Infra.EfronStein.condExp_equiv_fst_integral
+#print axioms CurvatureVariance.Infra.EfronStein.measurePreserving_swap_first
+#print axioms CurvatureVariance.Infra.EfronStein.comap_restrict_eq_iSup
+#print axioms CurvatureVariance.Infra.EfronStein.indepFun_restrict_infinitePi
+#print axioms CurvatureVariance.Infra.EfronStein.measurePreserving_infinitePi_split
+#print axioms CurvatureVariance.Infra.EfronStein.coordinateSigma
+#print axioms CurvatureVariance.Infra.EfronStein.coordinateSigma_le
+#print axioms CurvatureVariance.Infra.EfronStein.coordinateSigma_eq_iSup
+#print axioms CurvatureVariance.Infra.EfronStein.coordinateSigma_mono
+#print axioms CurvatureVariance.Infra.EfronStein.iSup_coordinateSigma_eq_pi
+#print axioms CurvatureVariance.Infra.EfronStein.coordinateFiltration
+#print axioms CurvatureVariance.Infra.EfronStein.iIndep_coordinateSigma
+#print axioms CurvatureVariance.Infra.EfronStein.iIndepFun_restrict_infinitePi
+#print axioms CurvatureVariance.Infra.EfronStein.iIndepFun_comp_restrict_infinitePi
+#print axioms CurvatureVariance.Infra.EfronStein.resample
+#print axioms CurvatureVariance.Infra.EfronStein.resample_apply_of_mem
+#print axioms CurvatureVariance.Infra.EfronStein.resample_apply_of_notMem
+#print axioms CurvatureVariance.Infra.EfronStein.resample_congr_left
+#print axioms CurvatureVariance.Infra.EfronStein.update_eq_resample
+#print axioms CurvatureVariance.Infra.EfronStein.resample_update_of_mem
+#print axioms CurvatureVariance.Infra.EfronStein.measurable_resample
+#print axioms CurvatureVariance.Infra.EfronStein.measurePreserving_resample
+#print axioms CurvatureVariance.Infra.EfronStein.measurePreserving_swap_outside
+#print axioms CurvatureVariance.Infra.EfronStein.condExp_coordinateSigma_ae_eq
+#print axioms CurvatureVariance.Infra.EfronStein.measurePreserving_update_pair
+#print axioms CurvatureVariance.Infra.EfronStein.measurePreserving_update_infinitePi
+#print axioms CurvatureVariance.Infra.Entropy.entropyDensity_le_sq_div
+#print axioms CurvatureVariance.Infra.Entropy.entropy_le_variance_div
+#print axioms CurvatureVariance.Infra.Entropy.variance_sq_le_mul_variance
+#print axioms CurvatureVariance.Infra.Entropy.entropy_sq_le_four_div_mul_variance_of_atoms
+#print axioms CurvatureVariance.Infra.Entropy.mul_log_ge
+#print axioms CurvatureVariance.Infra.Entropy.entropyDensity
+#print axioms CurvatureVariance.Infra.Entropy.entropyDensity_nonneg
+#print axioms CurvatureVariance.Infra.Entropy.entropyDensity_zero_right
+#print axioms CurvatureVariance.Infra.Entropy.entropyDensity_self
+#print axioms CurvatureVariance.Infra.Entropy.entropy
+#print axioms CurvatureVariance.Infra.Entropy.eentropy
+#print axioms CurvatureVariance.Infra.Entropy.integrable_entropyDensity
+#print axioms CurvatureVariance.Infra.Entropy.integral_entropyDensity
+#print axioms CurvatureVariance.Infra.Entropy.entropy_eq_integral_entropyDensity
+#print axioms CurvatureVariance.Infra.Entropy.integral_eq_zero_imp_ae_zero
+#print axioms CurvatureVariance.Infra.Entropy.entropy_nonneg
+#print axioms CurvatureVariance.Infra.Entropy.entropyDensity_integral_ae_nonneg
+#print axioms CurvatureVariance.Infra.Entropy.eentropy_eq_ofReal_entropy
+#print axioms CurvatureVariance.Infra.Entropy.integrable_mul_log_of_eentropy_ne_top
+#print axioms CurvatureVariance.Infra.Entropy.eentropy_eq_top_of_not_integrable
+#print axioms CurvatureVariance.Infra.Entropy.mul_log_div_le_entropy_sq
+#print axioms CurvatureVariance.Infra.Entropy.ofReal_mul_log_div_le_eentropy_sq
+#print axioms CurvatureVariance.Infra.Entropy.ae_of_atoms
+#print axioms CurvatureVariance.Infra.Entropy.sq_le_div_of_atom
+#print axioms CurvatureVariance.Infra.Entropy.integral_sub_mean_sq
+#print axioms CurvatureVariance.Infra.Entropy.coordMean
+#print axioms CurvatureVariance.Infra.Entropy.scaledDiff
+#print axioms CurvatureVariance.Infra.Entropy.scaledDiff_apply
+#print axioms CurvatureVariance.Infra.Entropy.extendCoord_scaledDiff
+#print axioms CurvatureVariance.Infra.Entropy.extendCoord_scaledDiff_integrateOut
+#print axioms CurvatureVariance.Infra.Entropy.variance_mul_log_le_of_finite_coordinate_lsi
+#print axioms CurvatureVariance.Infra.Entropy.br_instance_of_coordinate_lsi
+#print axioms CurvatureVariance.Infra.Entropy.mul_log_add_sub_le_mul_log_div
+#print axioms CurvatureVariance.Infra.Entropy.mul_log_div_le_tsum
+#print axioms CurvatureVariance.Infra.Entropy.integrateOut_sub_ae
+#print axioms CurvatureVariance.Infra.Entropy.integrable_mul_of_memLp_two
+#print axioms CurvatureVariance.Infra.Entropy.integral_mul_integrateOut_of_subset
+#print axioms CurvatureVariance.Infra.Entropy.integral_sq_sub_integrateOut
+#print axioms CurvatureVariance.Infra.Entropy.tailSet_succ_subset
+#print axioms CurvatureVariance.Infra.Entropy.tailSet_succ_union
+#print axioms CurvatureVariance.Infra.Entropy.tailSet_succ_eq
+#print axioms CurvatureVariance.Infra.Entropy.integrateOut_tailSet_zero
+#print axioms CurvatureVariance.Infra.Entropy.tendsto_integral_sq_integrateOut
+#print axioms CurvatureVariance.Infra.Entropy.hasSum_integral_sq_increment
+#print axioms CurvatureVariance.Infra.Entropy.memLp_coordDiff
+#print axioms CurvatureVariance.Infra.Entropy.increment_ae_eq
+#print axioms CurvatureVariance.Infra.Entropy.increment_eq_zero
+#print axioms CurvatureVariance.Infra.Entropy.integral_abs_increment_le
+#print axioms CurvatureVariance.Infra.Entropy.tsum_le_tsum_of_injective
+#print axioms CurvatureVariance.Infra.Entropy.ofReal_integral_le_lintegral_ofReal'
+#print axioms CurvatureVariance.Infra.Entropy.lintegral_lintegral_glue_ae
+#print axioms CurvatureVariance.Infra.Entropy.extendCoord
+#print axioms CurvatureVariance.Infra.Entropy.productDomain
+#print axioms CurvatureVariance.Infra.Entropy.increment
+#print axioms CurvatureVariance.Infra.Entropy.integrateOut_update_of_mem
+#print axioms CurvatureVariance.Infra.Entropy.extendCoord_sub
+#print axioms CurvatureVariance.Infra.Entropy.extendCoord_ae_eq_zero
+#print axioms CurvatureVariance.Infra.Entropy.energyMart
+#print axioms CurvatureVariance.Infra.Entropy.extendCoord_integrateOut_ae_eq
+#print axioms CurvatureVariance.Infra.Entropy.extendCoord_increment_ae_eq
+#print axioms CurvatureVariance.Infra.Entropy.memLp_energyMart
+#print axioms CurvatureVariance.Infra.Entropy.integral_sq_sub_energyMart
+#print axioms CurvatureVariance.Infra.Entropy.sum_range_integral_sq_extendCoord_increment_le
+#print axioms CurvatureVariance.Infra.Entropy.lintegral_coordEntropy_sq_le
+#print axioms CurvatureVariance.Infra.Entropy.variance_mul_log_le_of_logSobolev_of_commute
+#print axioms CurvatureVariance.Infra.Entropy.variance_mul_log_le_of_logSobolev
+#print axioms CurvatureVariance.Infra.Entropy.variance_mul_log_le_of_atoms
+#print axioms CurvatureVariance.Infra.Entropy.integrable_comp_glue
+#print axioms CurvatureVariance.Infra.Entropy.ae_integrable_glue
+#print axioms CurvatureVariance.Infra.Entropy.integrable_integral_glue
+#print axioms CurvatureVariance.Infra.Entropy.integral_integral_glue
+#print axioms CurvatureVariance.Infra.Entropy.lintegral_lintegral_glue
+#print axioms CurvatureVariance.Infra.Entropy.measurable_integral_glue
+#print axioms CurvatureVariance.Infra.Entropy.integral_sq_integral_glue_le
+#print axioms CurvatureVariance.Infra.Entropy.splice
+#print axioms CurvatureVariance.Infra.Entropy.splice_apply_of_mem
+#print axioms CurvatureVariance.Infra.Entropy.splice_apply_of_notMem
+#print axioms CurvatureVariance.Infra.Entropy.splice_splice_left
+#print axioms CurvatureVariance.Infra.Entropy.splice_univ
+#print axioms CurvatureVariance.Infra.Entropy.splice_splice
+#print axioms CurvatureVariance.Infra.Entropy.splice_update
+#print axioms CurvatureVariance.Infra.Entropy.splice_singleton
+#print axioms CurvatureVariance.Infra.Entropy.measurable_splice
+#print axioms CurvatureVariance.Infra.Entropy.measurable_splice_right
+#print axioms CurvatureVariance.Infra.Entropy.measurePreserving_splice
+#print axioms CurvatureVariance.Infra.Entropy.measurable_update
+#print axioms CurvatureVariance.Infra.Entropy.measurePreserving_update
+#print axioms CurvatureVariance.Infra.Entropy.integrateOut
+#print axioms CurvatureVariance.Infra.Entropy.coordAvg
+#print axioms CurvatureVariance.Infra.Entropy.coordDiff
+#print axioms CurvatureVariance.Infra.Entropy.integrateOut_splice
+#print axioms CurvatureVariance.Infra.Entropy.measurable_integrateOut
+#print axioms CurvatureVariance.Infra.Entropy.measurable_coordAvg
+#print axioms CurvatureVariance.Infra.Entropy.integrable_integrateOut
+#print axioms CurvatureVariance.Infra.Entropy.integrable_coordAvg
+#print axioms CurvatureVariance.Infra.Entropy.integral_integrateOut
+#print axioms CurvatureVariance.Infra.Entropy.ae_integrable_splice
+#print axioms CurvatureVariance.Infra.Entropy.ae_integrable_update
+#print axioms CurvatureVariance.Infra.Entropy.aestronglyMeasurable_integrateOut
+#print axioms CurvatureVariance.Infra.Entropy.aestronglyMeasurable_coordAvg
+#print axioms CurvatureVariance.Infra.Entropy.integral_sq_integrateOut_le
+#print axioms CurvatureVariance.Infra.Entropy.memLp_integrateOut
+#print axioms CurvatureVariance.Infra.Entropy.memLp_coordAvg
+#print axioms CurvatureVariance.Infra.Entropy.abs_integrateOut_le
+#print axioms CurvatureVariance.Infra.Entropy.integral_abs_integrateOut_le
+#print axioms CurvatureVariance.Infra.Entropy.integrateOut_mul_left
+#print axioms CurvatureVariance.Infra.Entropy.integral_mul_integrateOut
+#print axioms CurvatureVariance.Infra.Entropy.integrateOut_integrateOut
+#print axioms CurvatureVariance.Infra.Entropy.coordAvg_eq_integrateOut
+#print axioms CurvatureVariance.Infra.Entropy.coordAvg_integrateOut
+#print axioms CurvatureVariance.Infra.Entropy.measurable_pi_iff'
+#print axioms CurvatureVariance.Infra.Entropy.measurable_eval_coordinateSigma
+#print axioms CurvatureVariance.Infra.Entropy.splice_mem_iff_of_coordinateSigma
+#print axioms CurvatureVariance.Infra.Entropy.measurable_splice_left_coordinateSigma
+#print axioms CurvatureVariance.Infra.Entropy.stronglyMeasurable_integrateOut_coordinateSigma
+#print axioms CurvatureVariance.Infra.Entropy.integrateOut_ae_eq_condExp
+#print axioms CurvatureVariance.Infra.Entropy.tailSet
+#print axioms CurvatureVariance.Infra.Entropy.compl_tailSet
+#print axioms CurvatureVariance.Infra.Entropy.tailSet_antitone
+#print axioms CurvatureVariance.Infra.Entropy.headFiltration
+#print axioms CurvatureVariance.Infra.Entropy.pi_le_iSup_headFiltration
+#print axioms CurvatureVariance.Infra.Entropy.tendsto_integrateOut_ae
+#print axioms CurvatureVariance.Infra.Entropy.entropyDensity_ge
+#print axioms CurvatureVariance.Infra.Entropy.continuous_entropyDensity
+#print axioms CurvatureVariance.Infra.Entropy.measurable_entropyDensity
+#print axioms CurvatureVariance.Infra.Entropy.ofReal_integral_le_lintegral_ofReal
+#print axioms CurvatureVariance.Infra.Entropy.integrable_mul_log_of_lintegral_ne_top
+#print axioms CurvatureVariance.Infra.Entropy.lintegral_entropyDensity_eq
+#print axioms CurvatureVariance.Infra.Entropy.eentropy_integral_le
+#print axioms CurvatureVariance.Infra.Entropy.coordEntropy
+#print axioms CurvatureVariance.Infra.Entropy.measurable_coordEntropy
+#print axioms CurvatureVariance.Infra.Entropy.lintegral_entropyDensity_eq_coordEntropy
+#print axioms CurvatureVariance.Infra.Entropy.measurePreserving_update_splice
+#print axioms CurvatureVariance.Infra.Entropy.lintegral_coordEntropy_integrateOut_le
+#print axioms CurvatureVariance.Infra.Entropy.integrateOut_univ
+#print axioms CurvatureVariance.Infra.Entropy.eentropy_le_tsum_coordEntropy
+#print axioms CurvatureVariance.Providers.variance_mul_log_le_of_entropy_le
+#print axioms CurvatureVariance.coordDiff
+#print axioms CurvatureVariance.entropy
+#print axioms CurvatureVariance.variance_mul_log_le_of_entropy_le

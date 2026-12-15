@@ -390,7 +390,20 @@ The [mean estimate](KPZ/Centered/Classification.lean) classifies a displacement 
 
 For any fixed D ≥ 1, the [simultaneous lower bound](KPZ/Centered/Lower.lean) applies to every starting point within D spatial widths and every reachable end, except on a set of probability at most 14D exp(−u).  The reference cost is the mean inside the half-speed cone and vt outside it.
 
+## Averaging across spatial translations
+
+- [x] Prove the modified Poincaré bound for the auxiliary finite product.
+- [ ] Control the variance after smoothing the individual block variables.
+- [ ] Approximate the averaged passage cost in mean square by the block labels.
+- [ ] Deduce a strict improvement over square-root growth at a fixed scale ratio.
+
+[Armstrong and Bou-Rabee’s proof](vendor/fpp-variance/README.md) gives the logarithmic bound on a product of finite alphabets.  For $D=\sum_i \|f-E_i f\|_1^2$, $A=\sum_i \|f-E_i f\|_2^2$, $k>0$, and positive atom masses at least $a$, [the finite-product estimate](KPZ/Gain/Poincare.lean) reads $\operatorname{Var}(f)\le e^k D+4A/(ak)$.  The logarithmic bound applies if the variance exceeds the first term and $D>0$.  If $D=0$, every martingale increment has zero first absolute moment.  Summing the squared increments gives zero variance.  This step accommodates product measures with missing letters.
+
+The [slab resampling bound](KPZ/Centered/Resampling.lean) uses the concentration inequality for deletion on the independent time intervals.  A bound on all pairs of sites in a short slab follows by [telescoping the quadrangle inequalities](KPZ/Centered/Bounds.lean) on a mesh.  Applied along a maximizing path, these bounds control the sum of the squared costs of replacing its segments.  Closing the centered tail induction requires a choice of slab length and cutoff levels.
+
 ## Passage fields
+
+The [motion estimate](KPZ/Comparison/Motion/Theorem.lean) controls the intermediate displacements simultaneously over countable time sets.  The [perturbation bound](KPZ/Comparison/Perturb/Theorem.lean) allows both endpoints to move inside a compact window.  Both use the fixed-endpoint tail hypothesis of §19.
 
 The [interpolated field](KPZ/Intrinsic/Field.lean) uses [Scott Armstrong’s domain](vendor/kpz-directed-landscape/README.md), with coordinates (x,s,y,t) and s < t.  Its value at each grid point of positive duration is the negative truncated cost divided by the amplitude.  Each time coordinate has mesh 1/n and each spatial coordinate has mesh 1/W.  Grid points of nonpositive duration receive value zero.
 
@@ -411,6 +424,8 @@ For §23 the exposure estimate applies successively to a chosen itinerary.  With
 In `Response.Ramp.separated_paths`, the two near maximizers stay in disjoint spatial intervals throughout a block.  Deleting one interval gives a test for increasing the optimal score.  [Local forcing](KPZ/Response/LocalForcing.lean) gives the positive chance of a gain in §19 for a fixed number of cells.  The proof of `Response.Force.separation` now requires angular contraction, growth of β, and the local passage bound at speed 0.99.  The bound on the chance of a loss in §19 remains open.
 
 [The diameter estimate](KPZ/Response/Diameter.lean) concerns the eligible sites at one cut in the middle third of an interval of length N.  Under the two scale estimates, the centered tail, and superlinear loss, a pair of near maximizers has separation at most C N^(−σ) W(N) at the cut except on an event of probability C N^(−σ).  The admissible cost error is β(N^(1−κ)) with 0 < κ < 1/2.
+
+[Row frequencies](KPZ/Response/CenterDensity.lean) follow from independence on the two parity classes of dyadic indices and a density bound for the changed law at each pair of centers.  The [exceptional mass estimate](KPZ/Response/OpportunityMass.lean) also requires the interval frequencies, bounds for discarded mass in each system, and agreement for all fillings of the fresh holes.
 
 ## Poisson insertion
 

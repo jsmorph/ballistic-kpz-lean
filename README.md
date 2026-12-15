@@ -18,9 +18,9 @@ James Stephens directed the work.  [Theorem 1.1](https://github.com/jameshstephe
 - [x] Construct [stationary mean-zero slopes with current $v$](KPZ/Equilibrium/Theorem.lean) (Theorem 6.1).
 - [x] Prove [shape separation and polynomial variance growth](KPZ/ShapeSeparation.lean) (Theorems 8.1 and 16.1).  The proof uses the [penalty approximation](KPZ/MeshComparison.lean), [improvement at a sharp change](KPZ/Separation/Factors.lean), and [comparison at two periods](KPZ/Recovery/Sequence.lean).
 - [x] Prove the [pressure limit](KPZ/Pressure.lean) and bound its [inverse scale](KPZ/Quadratic.lean) by $v\sqrt{s}$ (§17).
-- [ ] Complete Theorem 18.1.  Lean proves [lower power growth of β](KPZ/Fields/Scales.lean), [superlinear loss](KPZ/Superlinear/Theorem.lean), [both angular bounds](KPZ/Superlinear/Angular.lean), and the [central window estimate](KPZ/Centered/Window.lean).  The upper exponent below 1/2, centered tails, and the two sets of moment estimates remain open.
-- [ ] Construct limiting passage fields and stationary profiles (§§19–21).  Given centered tails, Lean proves [tightness](KPZ/Intrinsic/Tightness.lean) and [compact supremum moments](KPZ/Intrinsic/Theorem.lean) from the [endpoint estimates](KPZ/Comparison/Endpoint/Theorem.lean) using [Armstrong’s library](vendor/kpz-directed-landscape/README.md).  The [simultaneous shape estimate](KPZ/Comparison/Shape/Master.lean) and [localization](KPZ/Comparison/Motion/Localization.lean) cover countable sets of times.  Lean constructs [stationary heights](KPZ/Intervals/Variational.lean) and derives [moment bounds](KPZ/Fields/Moments.lean) and [gradient coupling](KPZ/Response/Coding.lean) under localization estimates.
-- [ ] Prove the meeting and exchange estimates (§§22–30).  Lean proves [Poisson association](KPZ/Response/PoissonHarris.lean), [domination along a path](KPZ/Response/Exposure.lean), and the [generator identity](KPZ/Response/MarkGenerator.lean).  The [single-site meeting estimate](KPZ/Response/SingletonMeeting.lean), [integrated truncation error](KPZ/Response/IntegratedError.lean), and [early-time mass bound](KPZ/Response/EarlyMass.lean) require the scale and tail estimates.  The [paired trial reduction](KPZ/Response/PairedTrials.lean) requires local changes of measure and a bound on exceptional mass.
+- [ ] Complete Theorem 18.1.  Lean proves [lower power growth of β](KPZ/Fields/Scales.lean), [superlinear loss](KPZ/Superlinear/Theorem.lean), [both angular bounds](KPZ/Superlinear/Angular.lean), the [central window estimate](KPZ/Centered/Window.lean), and the [finite-alphabet variance bound](KPZ/Gain/Poincare.lean) using [Armstrong and Bou-Rabee’s proof](vendor/fpp-variance/README.md).  The upper exponent below 1/2, centered tails, and the two sets of moment estimates remain open.
+- [ ] Construct limiting passage fields and stationary profiles (§§19–21).  Given centered tails, Lean proves [tightness](KPZ/Intrinsic/Tightness.lean) and [compact supremum moments](KPZ/Intrinsic/Theorem.lean) from the [endpoint estimates](KPZ/Comparison/Endpoint/Theorem.lean) using [Armstrong’s library](vendor/kpz-directed-landscape/README.md).  The [simultaneous shape estimate](KPZ/Comparison/Shape/Master.lean), [motion](KPZ/Comparison/Motion/Theorem.lean), and [endpoint perturbation](KPZ/Comparison/Perturb/Theorem.lean) cover countable sets of times.  Lean constructs [stationary heights](KPZ/Intervals/Variational.lean) and derives [moment bounds](KPZ/Fields/Moments.lean) and [gradient coupling](KPZ/Response/Coding.lean) under localization estimates.
+- [ ] Prove the meeting and exchange estimates (§§22–30).  Lean proves [Poisson association](KPZ/Response/PoissonHarris.lean), [domination along a path](KPZ/Response/Exposure.lean), and the [generator identity](KPZ/Response/MarkGenerator.lean).  The [single-site meeting estimate](KPZ/Response/SingletonMeeting.lean), [integrated truncation error](KPZ/Response/IntegratedError.lean), and [early-time mass bound](KPZ/Response/EarlyMass.lean) require the scale and tail estimates.  The [paired trial reduction](KPZ/Response/OpportunityMass.lean) uses [row frequencies](KPZ/Response/CenterDensity.lean), local changes of measure, and exceptional mass bounds.
 - [ ] Identify the stationary spatial law as Brownian (§§31–32).
 - [ ] Derive the GOE limit with moments in standard deviation units (§§33–36).
 - [x] Derive the [pressure error and regular variation](KPZ/Calibration/Reduction.lean) (§37) from the [local passage estimate](KPZ/Calibration/LocalKernel.lean), the standardized law and scale ratios, and the GOE upper tail.
@@ -147,6 +147,8 @@ flowchart TD
     roadLower["Proved · §17<br/>Lower road price after<br/>a decrease in angular width"]:::proved
     roadBand["Proved · §17<br/>Growth on bands<br/>from road prices"]:::proved
     contact["Proved · §17<br/>Lower power growth of β<br/>and angular contraction"]:::proved
+    poincare["Proved · §17<br/>Modified Poincaré inequality<br/>for a finite product"]:::proved
+    slabTail["Conditional proof · §18<br/>Full-time tail estimate from<br/>shorter slab estimates"]:::conditional
     resample["Proved · §18<br/>Exponential concentration from<br/>single-coordinate changes"]:::proved
     centralTail["Proved · §18<br/>Upper tail, second moment,<br/>and central window bound"]:::proved
     linearPrices["Proved · §18<br/>Near-linear price ratios if<br/>superlinear growth fails"]:::proved
@@ -174,6 +176,7 @@ flowchart TD
     flatMotion["Conditional proof · §32<br/>Free displacement and<br/>flat height oscillation"]:::conditional
     flatTransfer["Conditional proof · §32<br/>Flat and stationary profiles<br/>on expanding windows"]:::conditional
     shapeAll["Conditional proof · §19<br/>Simultaneous shape bounds<br/>at countably many times"]:::conditional
+    perturb["Conditional proof · §19<br/>Motion and endpoint perturbation<br/>on countable time sets"]:::conditional
     localizeAll["Conditional proof · §19<br/>Localization at<br/>countably many cuts"]:::conditional
     gridField["Proved · §19<br/>Continuous interpolation and<br/>increment bound on each cell"]:::proved
     endpointMotion["Conditional proof · §19<br/>Motion at a fixed cut and<br/>two-endpoint tail estimates"]:::conditional
@@ -189,6 +192,7 @@ flowchart TD
     clipping["Conditional proof · §26<br/>Integrated truncation error<br/>and sum at a fixed cut"]:::conditional
     early["Conditional proof · §27<br/>Displacement at early cuts<br/>and integrated early mass"]:::conditional
     bins["Proved · §30<br/>Independent count arrays and<br/>clock reconstruction"]:::proved
+    opportunity["Conditional proof · §§28–30<br/>Row frequencies and<br/>exceptional mass bounds"]:::conditional
     paired["Conditional proof · §30<br/>Swaps and paired trials under<br/>a bound on exceptional mass"]:::conditional
     selection["Proved · §30<br/>Selection and cancellation<br/>under a bounded change of law"]:::proved
     panelAvoid["Conditional proof · §23<br/>Exponential bound on avoiding<br/>a path on selected panels"]:::conditional
@@ -294,7 +298,9 @@ flowchart TD
     spread & width & roadBand --> contact --> scales
     edgeGap --> far
     scores & width --> meanCost
-    deletion --> resample --> scales
+    deletion --> resample
+    resample & lowerTail & centralTail --> slabTail --> scales
+    poincare --> scales
     contact & barrierMoments --> centralTail --> scales
     separation & contact --> linearPrices
     linearPrices & edgeCost & meanBound --> jump
@@ -312,7 +318,7 @@ flowchart TD
     cutGap & firstMoment --> escape --> increments --> fields
     clocks & scores --> gridField
     cutGap & scales & local --> endpointMotion
-    endpointMotion --> shapeAll --> localizeAll --> fields
+    endpointMotion --> shapeAll --> localizeAll --> perturb --> fields
     gridField & endpointMotion --> fieldTight --> holderMoments --> fields
     clocks & intervals & paths --> insertion
     insertion & scores --> merger
@@ -322,7 +328,7 @@ flowchart TD
     near & scales & increments --> clipping
     clipping & cutGap --> early
     intervals --> bins
-    bins & localWeights --> paired --> exchange
+    bins & localWeights --> paired --> opportunity --> exchange
     fields & localWeights & selection & early --> exchange --> brownian
 
     matrix["Proved<br/>GOE matrix model and<br/>uniqueness of any edge limit"]:::proved

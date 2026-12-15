@@ -15,8 +15,9 @@ public import KPZ.Response.FreshEstimate
 public import KPZ.GOE.Reduction
 public import KPZ.Separation.Factors
 public import KPZ.Intrinsic.Theorem
-public import KPZ.Centered.Exponential
 public import KPZ.Superlinear.Angular
-public import KPZ.Comparison.Motion.Support
-public import KPZ.Response.PairedTrials
-public import KPZ.Centered.Lower
+public import KPZ.Comparison.Perturb.Theorem
+public import KPZ.Response.OpportunityMass
+public import KPZ.Response.CenterDensity
+public import KPZ.Centered.Resampling
+public import KPZ.Gain.Poincare

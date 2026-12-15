@@ -682,3 +682,13 @@ import KPZ
 #print axioms KPZ.Response.Coordinates.Stable.weight
 #print axioms KPZ.Response.Coordinates.SameOutside.stable_iff
 #print axioms KPZ.Response.Coordinates.Trial.hasTrials
+#print axioms KPZ.Comparison.Motion.motion
+#print axioms KPZ.Comparison.Perturb.perturbation
+#print axioms KPZ.Centered.Regime.uniform
+#print axioms KPZ.Response.Coordinates.Trial.Geometry.trials
+#print axioms KPZ.Response.Coordinates.Change.center_density
+#print axioms KPZ.Response.Coordinates.Trial.Rows.regular_rare
+#print axioms KPZ.Gain.influences_pos
+#print axioms KPZ.Gain.variance_bound
+#print axioms KPZ.Centered.Good.budget
+#print axioms KPZ.Centered.Layout.resample
