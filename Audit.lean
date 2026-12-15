@@ -1214,3 +1214,13 @@ end
 #print axioms KPZ.Response.Coordinates.Nest.reduction
 #print axioms KPZ.Response.Coordinates.Nest.probe_grid
 #print axioms KPZ.Response.Coordinates.Nest.slice_rare
+#print axioms KPZ.Response.Coordinates.Nest.Replacement.same
+#print axioms KPZ.Response.Coordinates.Nest.Replacement.upper
+#print axioms KPZ.Response.Coordinates.Nest.Replacement.retain
+#print axioms KPZ.Response.Coordinates.Nest.mesh
+#print axioms KPZ.Response.Coordinates.Nest.box_subset
+#print axioms KPZ.Response.Coordinates.Nest.regular_geometry
+#print axioms KPZ.Response.Coordinates.Nest.Clear.paired
+#print axioms KPZ.Response.Coordinates.Nest.EndsNear.replacement
+#print axioms KPZ.Response.Coordinates.Nest.discover
+#print axioms KPZ.Response.Coordinates.Nest.Discovered.retained

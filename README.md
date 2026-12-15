@@ -20,7 +20,7 @@ James Stephens directed the work.  [Theorem 1.1](https://github.com/jameshstephe
 - [x] Prove the [pressure limit](KPZ/Pressure.lean) and bound its [inverse scale](KPZ/Quadratic.lean) by $v\sqrt{s}$ (§17).
 - [x] Prove [Theorem 18.1](KPZ/Gain/Theorem.lean), including both power bounds for β and angular width, both mean deficits and variances, and a joint exponential moment.  The [resampling bound](KPZ/Gain/Resampling.lean) uses [finite labels](KPZ/Range/Letters.lean) and [row replacement](KPZ/Gain/RowsHidden.lean).
 - [x] Prove the [passage field limit](KPZ/Intrinsic/FieldLimit.lean) (Theorem 19.4), [equilibrium bounds](KPZ/Intrinsic/Stationary.lean) (Proposition 20.1), [stationarity of the limiting profile](KPZ/Profiles/Theorem.lean) (Proposition 20.2), and [spatial mixing](KPZ/Mixing/Theorem.lean) (Theorem 21.1).
-- [ ] Prove the meeting and exchange estimates (§§22–30).  Lean proves [association](KPZ/Response/PoissonHarris.lean), [meeting for one start](KPZ/Intrinsic/Meeting.lean), [the cost of inserting extra rings](KPZ/Delay/RingCost.lean), [integrated truncation](KPZ/Response/IntegratedError.lean), [disjoint occurrence](KPZ/Response/ColorPaths.lean), and a [second-moment bound for $T_N$](KPZ/Response/AnnulusTheorem.lean).  Lean bounds [late encounters](KPZ/Response/LateTheorem.lean) and [mergers](KPZ/Response/LateMerger.lean) and proves [shell estimates under swaps](KPZ/Response/HorizonTheorem.lean), [weighted encounter bounds across interior cuts](KPZ/Encounter/Theorem.lean), [meeting in a fixed cylinder](KPZ/Response/CylinderMeeting.lean), and [dyadic matching under the row tests](KPZ/Matching/Theorem.lean).  The [conditional cylinder estimate](KPZ/NestCylinder/Theorem.lean) and [weighted failure bound](KPZ/Response/NestReduction.lean) address separate steps of §29.  [Local exchange](KPZ/Encounter/Local.lean) follows from [multiscale meeting](KPZ/Response/MeetingInput.lean).
+- [ ] Prove the meeting and exchange estimates (§§22–30).  Lean proves [association](KPZ/Response/PoissonHarris.lean), [meeting for one start](KPZ/Intrinsic/Meeting.lean), [the cost of inserting extra rings](KPZ/Delay/RingCost.lean), [integrated truncation](KPZ/Response/IntegratedError.lean), [disjoint occurrence](KPZ/Response/ColorPaths.lean), and a [second-moment bound for $T_N$](KPZ/Response/AnnulusTheorem.lean).  Lean bounds [late encounters](KPZ/Response/LateTheorem.lean) and [mergers](KPZ/Response/LateMerger.lean) and proves [shell estimates under swaps](KPZ/Response/HorizonTheorem.lean), [weighted encounter bounds across interior cuts](KPZ/Encounter/Theorem.lean), [meeting in a fixed cylinder](KPZ/Response/CylinderMeeting.lean), and [dyadic matching under the row tests](KPZ/Matching/Theorem.lean).  The [conditional cylinder test](KPZ/NestCylinder/Theorem.lean) detects failures on a [finite mesh](KPZ/NestTests/Theorem.lean).  Lean proves [regularity across scales](KPZ/Response/NestRegular.lean), [retention of a prescribed path segment](KPZ/NestReplace/Theorem.lean), and [persistence of failures under replacement](KPZ/NestTransport/Retained.lean).  [Local exchange](KPZ/Encounter/Local.lean) follows from [multiscale meeting](KPZ/Response/MeetingInput.lean).
 - [ ] Identify the stationary spatial law as Brownian (§§31–32).  Lean proves the [variance lower bound](KPZ/Delay/Theorem.lean).  Local exchange implies a [positive variance rate and Brownian limits](KPZ/Brownian/FromLocal.lean).
 - [ ] Identify the flat maximum of each limiting field (§§33–36).  For a Brownian profile limit, Lean proves [invariance under linear drift](KPZ/TiltLaw/Invariant.lean), [quadratic current and cost](KPZ/TiltLaw/Current.lean), [normalization to variance two](KPZ/Drift/ZoomPair.lean), and [coupling on separated intervals](KPZ/Spatial/Theorem.lean).  Lean proves [tightness](KPZ/ReferenceCompact/Tight.lean), [subsequential approximation](KPZ/ReferenceCompact/Approximation.lean), [the limiting field laws and quadratic shape](KPZ/ReferenceCompact/Theorem.lean), and [spatial coupling](KPZ/ReferenceSpatial/Theorem.lean) for exponential fields.  The [flat exponential limit and reference law](KPZ/Triangle/Limit.lean) follow from a [finite determinant](KPZ/Schur/Formula.lean) and [Laguerre asymptotics](KPZ/LaguerreEdge/Theorem.lean).  Lean proves the [gap comparison](KPZ/Jump/Gap/Theorem.lean), a [moving-gap estimate](KPZ/Jump/Control/Theorem.lean), and the [averaged comparison](KPZ/Jump/Theorem.lean) for one output height and finitely many input heights.
 - [x] Prove [Proposition 37.1 on the pressure error](KPZ/Slabs/Pressure.lean) and deduce [regular variation of β](KPZ/Slabs/Pressure.lean) and the [coefficient](KPZ/Slabs/Rate.lean) from the field comparison and GOE tail.
@@ -266,6 +266,10 @@ flowchart TD
     oneSystem["Proved · §29<br/>Confinement after changing<br/>one path segment"]:::proved
     nestGrid["Proved · §29<br/>Packing and second moments<br/>on the grid of cylinders"]:::proved
     nestSlice["Proved · §29<br/>Conditional failure bound<br/>on an absolute interval"]:::proved
+    nestMesh["Proved · §29<br/>Finite tests on a<br/>dyadic mesh of intervals"]:::proved
+    nestRegular["Proved · §29<br/>Regularity across scales<br/>before and after replacement"]:::proved
+    nestReplace["Proved · §29<br/>Score bounds and retention<br/>of a prescribed segment"]:::proved
+    nestTransport["Proved · §29<br/>Detection and persistence<br/>of a failed test"]:::proved
     nestFrequency["Proved · §29<br/>Failure frequency under<br/>conditional probability bounds"]:::proved
     nestTransfer["Proved · §29<br/>From absolute clocks to<br/>weighted failure estimates"]:::proved
     nested["Open · §29<br/>Rare failed meetings on<br/>many nested scales"]:::pending
@@ -575,8 +579,10 @@ flowchart TD
     stripPaths --> cylinder
     bulkOptions & shellGlobal --> oneSystem
     coarseMoment --> nestGrid
-    cylinder --> nestSlice
-    nestGrid & nestSlice & nestFrequency --> nested
+    cylinder --> nestSlice --> nestMesh
+    shellGlobal --> nestRegular --> nestReplace
+    nestMesh & nestReplace --> nestTransport
+    nestGrid & nestTransport & nestFrequency --> nested
     oneSystem & nested & nestTransfer --> localGeometry
     bandTail --> shellControl --> shellBounds --> shellRange --> shellLocal
     coarseGain --> shortRows
