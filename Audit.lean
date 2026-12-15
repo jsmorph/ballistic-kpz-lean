@@ -1300,3 +1300,7 @@ end
 #print axioms KPZ.ClockPath.PoissonFamily.normalized_law
 #print axioms KPZ.ClockPath.PoissonFamily.speed_limit
 #print axioms KPZ.ClockPath.flat_poisson
+#print axioms KPZ.ClockPath.history_stopped
+#print axioms KPZ.ClockPath.PoissonFamily.adapted
+#print axioms KPZ.ClockPath.PoissonFamily.adapted_eq
+#print axioms KPZ.ClockPath.PoissonFamily.adapted_solves

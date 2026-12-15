@@ -769,6 +769,8 @@ For any [family of independent rate-one Poisson processes](KPZ/ClockPath/Poisson
 
 The [solution](KPZ/ClockPath/Solution.lean) is measurable as a function of the count record.  Every process obeying the update rule on that space agrees with it simultaneously at all sites and times almost surely.  The [one-point limit](KPZ/ClockPath/General.lean) uses one pair of constants for all such probability spaces and every deterministic choice of the observation site at each time.
 
+Stopping the count record at $t$ leaves each finite-box history at $t$ unchanged.  Right continuity gives a short interval on which all counts in the box are constant.  The [stopped solution](KPZ/ClockPath/Adapted.lean) is adapted to the natural filtration of the site counts and agrees with the original solution at all times on one event of probability one.
+
 ## Kernel replay
 
 A fresh checkout of [the process theorem](https://github.com/jsmorph/ballistic-kpz-lean/commit/d6693bdb17a694223ad95b4369853ea74c4f57be) passed all 23,660 build jobs and all 1,224 explicit axiom reports.  I compared the 31 PaperLib and 194 TauCeti files with their recorded hashes.
@@ -780,6 +782,8 @@ I stopped the first replay attempts as memory use grew and isolated two costly r
 The 23,670-job build passed.  The [axiom audit](Audit.lean) checked 34,402 declarations in 2,389 KPZ modules.  All 1,244 explicit reports list the same three axioms.
 
 `lake env lean --run Replay.lean` checked 107,483 declarations for 16 target theorems on one core.  The run took 6 minutes 40 seconds and used 8.6 GiB of peak resident memory.
+
+After adding adaptedness, the build passed 23,672 jobs and the audit checked 34,415 project declarations in 2,390 modules.  All 1,248 reports used the same three axioms.  Replay checked 107,501 declarations for 18 targets in 6 minutes 24 seconds.
 
 ## Gaussian matrix edge
 
