@@ -1,5 +1,12 @@
-import MathlibExt.Probability.StrassenCoupling
+import MathlibExt
 
 #print axioms MathlibExt.Probability.StrassenCouplingWanted.IsUpperSet
 #print axioms MathlibExt.Probability.StrassenCouplingWanted.forall_isUpperSet_sum_le_iff_exists_coupling
 #print axioms MathlibExt.Probability.StrassenCouplingWanted.strassen_coupling_finite_poset
+#print axioms ProbabilityTheory.cdfQuantile
+#print axioms ProbabilityTheory.cdfQuantile_mem
+#print axioms ProbabilityTheory.cdfQuantile_le_iff
+#print axioms ProbabilityTheory.cdfQuantile_monoOn
+#print axioms ProbabilityTheory.measurable_cdfQuantile
+#print axioms ProbabilityTheory.map_cdfQuantile_restrict_Icc
+#print axioms MathlibExt.Probability.SkorokhodRepresentationWanted.skorokhod_representation
