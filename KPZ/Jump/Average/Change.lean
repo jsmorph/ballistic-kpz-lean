@@ -61,13 +61,14 @@ def Stable (θ : Params) (M d δ : ℝ) (w : Sample) :=
   Regular M d δ w.2.1 ∧
     Modulus.Endpoints 0 θ.t.val θ.t.property M (20*d) δ w.2.2.2 ∧
     Modulus.Endpoints 0 θ.s.val θ.s.property M (20*d) δ w.2.2.1 ∧
-    ∀ i, |θ.z i+w.1| ≤ M
+    (∀ j, |θ.x j| ≤ M) ∧ ∀ i, |θ.z i+w.1| ≤ M
 
-theorem Stable.future (h : Stable θ M d δ w₀) (hs : Cut M d x S) (hδ : 0 ≤ δ) :
-    |future θ (Icc (-M) M) w₀ - future θ S w₀| ≤ 2*δ ∧
-      (future θ (Icc (-M) M) w₀ ≠ future θ S w₀ →
-        Competitive M (10*δ) x θ.t 0 (w₀.2.1.1,w₀.2.2.2)) :=
-  hs.change hδ h.1.output h.1.tracks h.2.1 (by rw [abs_zero];exact zero_le_one.trans hs.size)
+theorem Stable.future (h : Stable θ M d δ w₀) (hs : Cut M d x S) (hδ : 0 ≤ δ)
+    (j : Fin θ.n) :
+    |future θ (Icc (-M) M) w₀ j - future θ S w₀ j| ≤ 2*δ ∧
+      (future θ (Icc (-M) M) w₀ j ≠ future θ S w₀ j →
+        Competitive M (10*δ) x θ.t (θ.x j) (w₀.2.1.1,w₀.2.2.2)) :=
+  hs.change hδ h.1.output h.1.tracks h.2.1 (h.2.2.2.1 j)
 
 theorem Stable.past (h : Stable θ M d δ w₀) (hs : Cut M d x S) (hδ : 0 ≤ δ)
     (i : Fin θ.m) :
@@ -79,7 +80,7 @@ theorem Stable.past (h : Stable θ M d δ w₀) (hs : Cut M d x S) (hδ : 0 ≤ 
     rw [ContinuousMap.neg_apply,ContinuousMap.neg_apply,neg_sub_neg,abs_sub_comm]
     exact h.1.input _ _ ha hb hab
   have hg := hs.change hδ ho (g := -w₀.2.1.1) (fun v _ => by
-    rw [sub_self,abs_zero];linarith) h.2.2.1 (h.2.2.2 i)
+    rw [sub_self,abs_zero];linarith) h.2.2.1 (h.2.2.2.2 i)
   simp only [Average.past,neg_sub_neg,ne_eq,neg_inj]
   rw [abs_sub_comm]
   exact hg

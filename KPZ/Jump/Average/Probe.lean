@@ -2,6 +2,7 @@ module
 
 public import KPZ.Jump.Fixed.Controls
 public import KPZ.Flat.Cancel
+public import KPZ.Jump.Vector
 
 @[expose] public section
 
@@ -24,13 +25,15 @@ namespace Average
 open Fixed
 
 structure Params where
+  n : ℕ
   m : ℕ
   s : Time
   t : Time
-  l : ℝ
+  α : Fin n → ℝ
+  x : Fin n → ℝ
   β : Fin m → ℝ
   z : Fin m → ℝ
-  balanced : l + ∑ i, β i = 0
+  balanced : (∑ j, α j) + ∑ i, β i = 0
 
 abbrev Sample := ℝ × Duo × Passage × Passage
 
@@ -45,11 +48,11 @@ def value (r : Time) (S : Set ℝ) (w : Pair) (y : ℝ) := sSup (offer r w y '' 
 def past (θ : Params) (S : Set ℝ) (w : Sample) (i : Fin θ.m) :=
   -value θ.s S (-w.2.1.1,w.2.2.1) (θ.z i+w.1)
 
-def future (θ : Params) (S : Set ℝ) (w : Sample) :=
-  value θ.t S (w.2.1.2,w.2.2.2) 0
+def future (θ : Params) (S : Set ℝ) (w : Sample) (j : Fin θ.n) :=
+  value θ.t S (w.2.1.2,w.2.2.2) (θ.x j)
 
 def probe (θ : Params) (S T : Set ℝ) (w : Sample) :=
-  character θ.l θ.β (future θ T w) (past θ S w)
+  vectorCharacter θ.α θ.β (future θ T w) (past θ S w)
 
 def mean (θ : Params) (ρ : ProbabilityMeasure ℝ) (μ : Measure Duo) (P Q : FieldLaw)
     (S T : Set ℝ) := ∫ w, probe θ S T w ∂law ρ μ P Q
@@ -67,17 +70,17 @@ variable {P Q₀ : FieldLaw} {ρ : ProbabilityMeasure ℝ} {μ μ' : Measure Duo
 
 theorem continuous_probe (θ : Params) (hs : IsCompact S) (ht : IsCompact T₀) :
     Continuous (probe θ S T₀) := by
-  refine (continuous_character θ.l θ.β).comp (f := fun w : Sample =>
+  refine (continuous_vectorCharacter θ.α θ.β).comp (f := fun w : Sample =>
     (future θ T₀ w,past θ S w)) ?_
   exact Continuous.prodMk
-    (continuous_value θ.t ht (continuous_snd.fst.snd.prodMk continuous_snd.snd.snd)
+    (continuous_pi fun j => continuous_value θ.t ht (continuous_snd.fst.snd.prodMk continuous_snd.snd.snd)
       continuous_const)
     (continuous_pi fun i => (continuous_value θ.s hs
       (continuous_snd.fst.fst.neg.prodMk continuous_snd.snd.fst)
       (continuous_const.add continuous_fst)).neg)
 
 @[simp] theorem norm_probe (θ : Params) (S T : Set ℝ) (w : Sample) :
-    ‖probe θ S T w‖ = 1 := norm_character _ _ _ _
+    ‖probe θ S T w‖ = 1 := norm_vectorCharacter _ _ _ _
 
 theorem integrable_probe (θ : Params) (hs : IsCompact S) (ht : IsCompact T₀)
     (μ₀ : Measure Sample) [IsFiniteMeasure μ₀] : Integrable (probe θ S T₀) μ₀ :=
@@ -92,7 +95,7 @@ theorem value_eq {f g : Line} (he : EqOn f g S) (τ : Time) (F : Passage) (y : �
 theorem probe_eq {v w : Duo} (hi : EqOn v.1 w.1 S) (ho : EqOn v.2 w.2 T₀)
     (θ : Params) (W : ℝ) (Z : Passage × Passage) :
     probe θ S T₀ (W,v,Z) = probe θ S T₀ (W,w,Z) := by
-  refine congrArg₂ (character θ.l θ.β) (value_eq ho _ _ _) ?_
+  refine congrArg₂ (vectorCharacter θ.α θ.β) (funext fun j => value_eq ho _ _ _) ?_
   exact funext fun i => congrArg Neg.neg (value_eq (f := -v.1) (g := -w.1)
     (fun x hx => congrArg Neg.neg (hi hx)) _ _ _)
 

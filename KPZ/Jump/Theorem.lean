@@ -37,11 +37,11 @@ theorem Average.from_time (hU : 1 ≤ U) (hτ : τ.val ≤ 1/U^120) :
 
 /-- The balanced character comparison is uniform over past and future
 durations in compact subintervals of the positive times. -/
-theorem averaged (hp : Normalized σ P) (hq : Normalized σ Q₀)
+theorem averaged_many (hp : Normalized σ P) (hq : Normalized σ Q₀)
     (hs : Spatial.OutputBound σ P) (hs' : Spatial.OutputBound σ Q₀)
-    (had : Flat.Adjoint σ Q₀) : Averaged σ P Q₀ := by
-  intro m l β z hl ρ hρ a b ha ε hε
-  obtain ⟨C,_,hr⟩ := Average.rate hp hq hs hs' had hρ l β z hl ha b
+    (had : Flat.Adjoint σ Q₀) : AveragedMany σ P Q₀ := by
+  intro n m α x β z hl ρ hρ a b ha ε hε
+  obtain ⟨C,_,hr⟩ := Average.rate hp hq hs hs' had hρ α x β z hl ha b
   obtain ⟨R,hR⟩ := eventually_atTop.1 hr
   let U := max 1 (max R (C/ε))
   have hU : 1 ≤ U := le_max_left _ _
@@ -59,6 +59,19 @@ theorem averaged (hp : Normalized σ P) (hq : Normalized σ Q₀)
   rw [hg.short_time]
   field_simp
   linarith only [hc]
+
+theorem pairing_one (σ : LineLaw) (νstep νpast νfuture : FieldLaw)
+    (ρ : ProbabilityMeasure ℝ) (τ s t : Time) (l : ℝ) (β z : Fin m → ℝ) :
+    pairingMany σ νstep νpast νfuture ρ τ s t (fun _ : Fin 1 => l) (fun _ => 0) β z =
+      pairing σ νstep νpast νfuture ρ τ s t l β z := by
+  simp [pairingMany,vectorIntegrand,vectorCharacter,pairing,integrand,character]
+
+theorem averaged (hp : Normalized σ P) (hq : Normalized σ Q₀)
+    (hs : Spatial.OutputBound σ P) (hs' : Spatial.OutputBound σ Q₀)
+    (had : Flat.Adjoint σ Q₀) : Averaged σ P Q₀ := by
+  intro m l β z hl
+  simpa only [pairing_one] using averaged_many hp hq hs hs' had
+    (fun _ : Fin 1 => l) (fun _ => 0) β z (by simpa using hl)
 
 end
 end KPZ.Jump

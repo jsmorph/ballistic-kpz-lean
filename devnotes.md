@@ -782,9 +782,12 @@ The [fixed-unit limit](KPZ/PointSource/Units.lean) follows from [continuity of d
 - [x] Identify finite events for packed TASEP with simultaneous completion of rectangular targets.
 - [x] Use the one-wedge distribution formula to identify the point-source limit.
 - [x] Prove the finite-wedge characterization for every subsequential limit of the exponential field.
-- [ ] Compare the distributions at several output positions for Brownian input.
-- [ ] Transfer the finite-wedge characterization to the deposition field.
-- [ ] Identify the flat Airy process and the joint law over starting points and times.
+- [x] Compare the distributions at several output positions for Brownian input.
+- [x] Transfer the finite-wedge characterization to the deposition field.
+- [x] Identify the limiting flat transition for each subsequential field law.
+- [ ] Prove joint tightness and convergence of the flat profile with the field along convergent subsequences.
+- [ ] Identify the flat Airy₁ process.
+- [ ] Prove uniqueness of the joint field law over starting points and times.
 
 ### Exponential last-passage times and TASEP
 
@@ -807,6 +810,12 @@ At unit time the [site-dependent translation](KPZ/AiryTwo/Kernel.lean) adds $x^2
 Each peak at lattice position $p$ and height $a$ contributes a starting cell $((c-a+p)/2,(c-a-p)/2)$, where $c$ is the lattice height at zero.  [Reconstruction from occupation counts](KPZ/Corner/Peaks.lean) shows that a cell is a required jump precisely when it lies above one of the starting cells in the product order.  Taking the maximum over the sources commutes with taking the larger predecessor time.  The [last-cell equations](KPZ/Corner/Multiple.lean) therefore hold for their maximum in the same exponential environment.
 
 The [scaled start and end coordinates](KPZ/Corner/Peaks/Space.lean) converge with both layers moving.  The [two rounding errors](KPZ/Corner/Peaks/Time.lean) change the threshold by at most $4/n$.  [Convergence for moving pairs](KPZ/Corner/Translate.lean) and continuity of finite maxima give [the joint CDF for one finite-wedge input](KPZ/Corner/Peaks/Cdf.lean).  The [reference field theorem](KPZ/Corner/Landscape.lean) combines those laws with independent increments and metric composition.  Uniqueness of a law with those properties remains open in this development.
+
+### Deposition transitions
+
+For [several terminal positions](KPZ/Jump/Vector.lean) the Fourier weights on the two profiles sum to zero.  A vertical shift cancels in the product of the two characters.  The [mixed difference](KPZ/Jump/Average/Mixed.lean) vanishes unless at least one past and one future position have competing paths through the same interval.  [Summing over these pairs](KPZ/Jump/Average/Joint.lean) changes the constant in the error bound.  The [comparison](KPZ/Jump/Average/Compare.lean) still costs at most $Cu^{-134}$ per replacement of a time interval of length $u^{-120}$.
+
+The [endpoint argument](KPZ/Transition/Endpoints.lean) gives equality in law of the Brownian input and the full output line.  The [conditional laws](KPZ/Transition/Conditional.lean) therefore agree for almost every input.  [Tents](KPZ/Transition/Wedges.lean) approximate each finite wedge within that set of inputs, and [small Brownian inputs](KPZ/Transition/Flat.lean) approximate zero.  Every [subsequential deposition limit](KPZ/Transition/Deposition.lean) satisfies the same three conditions as the reference field.  Uniqueness still requires control of several inputs evolving through one realization of the field.
 
 ## Fixed units for the flat marginal
 
@@ -862,7 +871,7 @@ The finite TASEP comparison passed 23,738 build jobs.  The audit checked 34,706 
 
 The Airy₂ version passed 24,626 build jobs.  The audit checked 34,858 declarations in 2,425 KPZ modules and 4,614 in 489 Armstrong library modules including the local import list.  All 1,295 reports used only the permitted axioms.
 
-The GitHub checkout reproduced all 1,295 reports byte for byte.  The kernel replay checked 113,969 declarations for 30 targets in 4 minutes 6 seconds.  The finite-wedge build then passed 24,660 jobs with 35,060 project declarations and 1,304 reports.
+The GitHub checkout reproduced all 1,295 reports byte for byte.  The kernel replay checked 113,969 declarations for 30 targets in 4 minutes 6 seconds.  The finite-wedge build then passed 24,660 jobs with 35,060 project declarations and 1,304 reports.  A second checkout reproduced these reports, and the kernel replay checked 114,152 declarations for 32 targets in 3 minutes 56 seconds.  The deposition transfer build passed 24,680 jobs with 35,141 project declarations and 1,313 reports.
 
 ## Gaussian matrix edge
 

@@ -1360,3 +1360,12 @@ end
 #print axioms KPZ.Corner.Peaks.cdf
 #print axioms KPZ.ReferenceCompact.directed_landscape
 #print axioms KPZ.ReferenceCompact.exists_directed_landscape
+#print axioms KPZ.Jump.averaged_many
+#print axioms KPZ.Transition.agreement
+#print axioms KPZ.Transition.Agreement.conditional
+#print axioms KPZ.Transition.Agreement.wedge_at
+#print axioms KPZ.Transition.Agreement.flat
+#print axioms KPZ.Transition.transfer
+#print axioms KPZ.Transition.subsequence
+#print axioms KPZ.Transition.directed_landscape
+#print axioms KPZ.Transition.compactness

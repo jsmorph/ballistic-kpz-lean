@@ -26,7 +26,7 @@ variable {P Q₀ : FieldLaw} {ρ : ProbabilityMeasure ℝ} {μ μ' : Measure Duo
     {S T₀ : Set ℝ} {θ : Params}
 
 def weight (θ : Params) (σ : LineLaw) (P : FieldLaw) (u M x : ℝ) :=
-  chance σ P M (10*fluct u) x θ.t 0
+  ∑ j, chance σ P M (10*fluct u) x θ.t (θ.x j)
 
 structure Estimates (θ : Params) (σ : LineLaw) (P Q : FieldLaw)
     (ρ : ProbabilityMeasure ℝ) (u K M : ℝ) : Prop where
@@ -34,33 +34,43 @@ structure Estimates (θ : Params) (σ : LineLaw) (P Q : FieldLaw)
   brownian : Brownian.Law σ 2
   forward : Controls σ P θ.t u K M
   backward : Controls σ Q θ.s u K M
+  terminal : ∀ j, |θ.x j| ≤ K
   inside : ∀ᵐ W ∂(ρ : Measure ℝ), ∀ i, |θ.z i+W| ≤ K
   average : ∀ x i, avgChance σ Q ρ M (10*fluct u) x θ.s (θ.z i) ≤ 1/u^68
   total : (∑ i ∈ Finset.range (count M (gapSize u)),
-    weight θ σ P u M (center M (gapSize u) i)) ≤ u^4
+    weight θ σ P u M (center M (gapSize u) i)) ≤ θ.n*u^4
 
 theorem estimates (hp : Normalized σ P) (hq : Normalized σ Q₀)
-    (hρ : Averaging ρ) {m : ℕ} (l : ℝ) (β z : Fin m → ℝ) (hl : l + ∑ i, β i = 0)
+    (hρ : Averaging ρ) {n m : ℕ} (α x : Fin n → ℝ) (β z : Fin m → ℝ)
+    (hl : (∑ j, α j) + ∑ i, β i = 0)
     (ha : 0 < a) (b : ℝ) :
     ∀ᶠ u : ℝ in atTop, ∃ K M : ℝ, ∀ s t : Time, s.val ∈ Icc a b → t.val ∈ Icc a b →
-      Estimates ⟨m,s,t,l,β,z,hl⟩ σ P Q₀ ρ u K M := by
+      Estimates ⟨n,m,s,t,α,x,β,z,hl⟩ σ P Q₀ ρ u K M := by
   obtain ⟨C,hC,hb,hc⟩ := hρ
-  let K := 1+C+∑ i, |z i|
-  have hK : 1 ≤ K := by
-    unfold K
-    linarith only [hC,Finset.sum_nonneg (s := Finset.univ) (f := fun i => |z i|)
-      (fun _ _ => abs_nonneg _)]
+  let K := 1+C+(∑ i, |z i|)+∑ j, |x j|
+  have h₁ : 0 ≤ ∑ i, |z i| := by positivity
+  have h₂ : 0 ≤ ∑ j, |x j| := by positivity
+  have hK : 1 ≤ K := by unfold K; linarith
   have hz (i) : |z i| + C ≤ K := by
     have hi : |z i| ≤ ∑ j, |z j| :=
       Finset.single_le_sum (f := fun j => |z j|) (fun _ _ => abs_nonneg _) (Finset.mem_univ i)
-    unfold K; linarith only [hi]
+    unfold K; linarith only [hi,h₂]
+  have hx (j) : |x j| ≤ K := by
+    have hi : |x j| ≤ ∑ i, |x i| :=
+      Finset.single_le_sum (f := fun i => |x i|) (fun _ _ => abs_nonneg _) (Finset.mem_univ j)
+    unfold K; linarith only [hi,hC,h₁]
   filter_upwards [controls hp hq ha b hK,eventually_ge_atTop (20:ℝ),
     Force.averaged_chance hq hC hc hb,Force.chance_sum hp.brownian P] with u hu hu' hv hw
   obtain ⟨M,hM⟩ := hu
   refine ⟨K,M,fun s t hs ht => ?_⟩
   have hi := (hM s hs).2
   have hj := (hM t ht).1
-  refine ⟨hu',hp.brownian,hj,hi,?_,?_,hw _ hj.size hj.small t 0⟩
+  refine ⟨hu',hp.brownian,hj,hi,hx,?_,?_,?_⟩
+  case refine_3 =>
+    unfold weight
+    rw [Finset.sum_comm]
+    simpa using (Finset.sum_le_sum (s := Finset.univ)
+      (fun j _ => hw _ hj.size hj.small t (x j)))
   · filter_upwards [hb] with W hW i
     exact (abs_add_le _ _).trans ((add_le_add le_rfl hW).trans (hz i))
   intro x i
@@ -85,7 +95,8 @@ theorem Estimates.stable (h : Estimates θ σ P Q₀ ρ u K M) [IsProbabilityMea
   rw [show 12*error u = 10*error u+(error u+error u) by ring]
   apply ((hr.pull h₁).and (h₃.and h₄)).eventually
   filter_upwards [h₀.quasiMeasurePreserving.ae h.inside] with w hw hg
-  exact ⟨hg.1,hg.2.1,hg.2.2,fun i => (hw i).trans h.forward.inside⟩
+  exact ⟨hg.1,hg.2.1,hg.2.2,fun j => (h.terminal j).trans h.forward.inside,
+    fun i => (hw i).trans h.forward.inside⟩
 
 end Average
 

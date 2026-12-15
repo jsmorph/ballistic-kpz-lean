@@ -86,7 +86,7 @@ The dependency check uses [Lean’s traversal of constants](https://github.com/l
 | [Smooth shifts of the directed landscape](https://github.com/zianyan233/directed-landscape-smooth-shift-singularity/blob/607d9d6bf77a4eed88071f76d85bc489d2c1b619/README.md) | Singularity for the field with an added smooth potential. |
 | [Das, He, and Tao, half-space KPZ](https://github.com/sayan-pq/hskpz_bulk/blob/6d381fc4ce64cb8b6afee6690399498ccf7abdd1/README.md) | The Airy sheet and convergence of the half-space KPZ sheet.  The model for §34 uses exponential vertex weights. |
 
-## Point-source comparison in §40
+## Process and field limits in §40
 
 The Airy conventions come from Konstantin Matetski, Jeremy Quastel, and Daniel Remenik, [*The KPZ fixed point*, §4.4](https://arxiv.org/pdf/1701.00018#page=26), and Jeremy Quastel and Daniel Remenik, [*Airy processes and variational problems*, equations (1.19)–(1.21)](https://arxiv.org/pdf/1301.0750#page=7).  I consulted [Fan and Seppäläinen’s queueing argument](https://msp.org/pmp/2020/1-1/pmp-v1-n1-p03-s.pdf) for the coupling of stationary profiles.
 
@@ -99,6 +99,10 @@ The [reference field theorem](KPZ/Corner/Landscape.lean) uses Armstrong’s defi
 The [extended Airy₂ kernel](KPZ/AiryTwo/Defs.lean), [conjugation](KPZ/AiryTwo/Kernel.lean), and [Fredholm series](KPZ/AiryTwo/Fredholm.lean) adapt Armstrong’s [off-site calculation](vendor/kpz-directed-landscape/KPZDirectedLandscape/KPZFixedPoint/SingleWedge/OffSite.lean) and [Fredholm expansion](vendor/kpz-directed-landscape/KPZDirectedLandscape/Frozen/Defs/MqrCdf.lean) to several distinct observation sites.  They use [admissibility](vendor/kpz-directed-landscape/KPZDirectedLandscape/KPZFixedPoint/Domains/Admissibility.lean) and [diagonal conjugation](vendor/kpz-directed-landscape/KPZDirectedLandscape/Fredholm/Conjugation/Diagonal.lean).  The [two-branch formula](KPZ/AiryTwo/Branch.lean) uses his [vertical Airy integral](vendor/kpz-directed-landscape/KPZDirectedLandscape/Airy/Vertical/Ai.lean) and [Fourier compatibility](vendor/kpz-directed-landscape/KPZDirectedLandscape/Airy/KernelTransform/FourierCompatibility.lean), together with Mathlib’s `Lp.inner_fourier_eq` and `fourierIntegral_gaussian`.
 
 The comparison with PaperLib used its [Airy process definitions](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Probability/SpinGlassConformalKPZ/KPZSpaces.lean#L907-L972) and [TASEP corner growth](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Probability/SpinGlassConformalKPZ/TASEPCornerGrowth.lean#L1415-L1428).
+
+The [adjacent-slice uniqueness argument](https://github.com/cjanjigi/KPZ/blob/a53033792dac607210b2eeed332135701c603dbc/PathLaws/LastPassage/ContinuumLandscapeLawUniqueness.lean) assumes equality in law of an entire time slice.  The [analysis of fixed-point uniqueness](https://github.com/AbelCz/kpz-fixed-point-uniqueness/blob/6e8b0f1b0608af2047f21e365bf9ef4602ec0edc/README.md) discusses a weaker characterization.  Our [transition result](KPZ/Transition/Deposition.lean) identifies the output law for each finite wedge.
+
+The joint-law work uses the two-drift comparison in [Dauvergne and Zhang, Proposition 3.11](https://arxiv.org/pdf/2412.13032v3#page=21) and the queue construction of [Wai-Tong Fan and Timo Seppäläinen](https://msp.org/pmp/2020/1-1/pmp-v1-n1-p03-s.pdf) for exponential last-passage percolation.
 
 ## Background on the result
 

@@ -49,12 +49,12 @@ theorem Estimates.move (h : Estimates θ σ P Q₀ ρ u K M)
   have hd := mean_marginal (he.2.mono Subset.rfl (subset_univ _) le_rfl)
     ρ P Q₀ θ hs.compact hs.compact
   rw [norm_sub_rev]
-  exact (compare_four h₁ h₂ hb hc hd).trans (movement_cost θ hu measureReal_nonneg)
+  exact (compare_four h₁ h₂ hb hc hd).trans (movement_cost θ hu (Finset.sum_nonneg fun _ _ => measureReal_nonneg))
 
 include hr in
 theorem Estimates.sum (h : Estimates θ σ P Q₀ ρ u K M) :
     ‖reading θ ρ P Q₀ M (Γ.law (count M (gapSize u))) -
-      reading θ ρ P Q₀ M (Γ.law 0)‖ ≤ 2*coefficient θ*(1/u^134) := by
+      reading θ ρ P Q₀ M (Γ.law 0)‖ ≤ (θ.n+1)*coefficient θ*(1/u^134) := by
   let f := fun i => reading θ ρ P Q₀ M (Γ.law i)
   let n := count M (gapSize u)
   have hn := count_gap (le_trans (by norm_num) h.large) h.forward.size h.forward.small

@@ -35,18 +35,19 @@ theorem input_law (σ : LineLaw) (ν P Q : FieldLaw) (τ : Time) (M : ℝ) :
 
 theorem input_eq (hM : 1 ≤ M) (W : ℝ) (w : Triple)
     (hi : ∀ i, Captured θ.s M (θ.z i+W) (-w.1.1,w.2.1))
-    (ho : Captured θ.t M 0 (Profiles.update τ w.1,w.2.2)) :
-    integrand τ θ.s θ.t θ.l θ.β θ.z W w =
+    (ho : ∀ j, Captured θ.t M (θ.x j) (Profiles.update τ w.1,w.2.2)) :
+    vectorIntegrand τ θ.s θ.t θ.α θ.x θ.β θ.z W w =
       probe θ (Icc (-M) M) (Icc (-M) M) (W,input τ M w) := by
   let d := w.1.1 (-M-2)
   have hM' : -M ≤ M := by linarith
-  have hf : Profiles.evolve θ.t (Profiles.evolve τ w.1,w.2.2) 0 =
-      localOutput θ.t (-M) M (Profiles.evolve τ w.1,w.2.2) 0 :=
-    ho.output (g := Profiles.evolve τ w.1) (c := Profiles.evolve τ w.1 0) (by simp)
   have ht : future θ (Icc (-M) M) (W,input τ M w) =
-      Profiles.evolve θ.t (Profiles.evolve τ w.1,w.2.2) 0 - d := by
+      fun j => Profiles.evolve θ.t (Profiles.evolve τ w.1,w.2.2) (θ.x j) - d := by
+    funext j
+    have hf : Profiles.evolve θ.t (Profiles.evolve τ w.1,w.2.2) (θ.x j) =
+        localOutput θ.t (-M) M (Profiles.evolve τ w.1,w.2.2) (θ.x j) :=
+      (ho j).output (g := Profiles.evolve τ w.1) (c := Profiles.evolve τ w.1 0) (by simp)
     rw [hf,sub_eq_add_neg]
-    exact local_shift hM' θ.t 0 (f := rebase (Profiles.evolve τ w.1) d)
+    exact local_shift hM' θ.t (θ.x j) (f := rebase (Profiles.evolve τ w.1) d)
       (fun _ _ => sub_eq_add_neg _ _) _
   have hs : past θ (Icc (-M) M) (W,input τ M w) =
       fun i => -Profiles.evolve θ.s (-w.1.1,w.2.1) (θ.z i+W) - d := by
@@ -58,14 +59,15 @@ theorem input_eq (hM : 1 ≤ M) (W : ℝ) (w : Triple)
     rw [local_shift hM' θ.s _ he]
     ring
   rw [probe,ht,hs]
-  exact (Flat.character_sub θ.balanced _ (fun i =>
+  exact (vectorCharacter_sub θ.balanced
+    (fun j => Profiles.evolve θ.t (Profiles.evolve τ w.1,w.2.2) (θ.x j)) (fun i =>
     -Profiles.evolve θ.s (-w.1.1,w.2.1) (θ.z i+W)) d).symm
 
 theorem input_agree (h : Normalized σ ν) (τ : Time)
     (hp : Controls σ P θ.t u K M) (hq : Controls σ Q₀ θ.s u K M) (W : ℝ)
-    (hz : ∀ i, |θ.z i+W| ≤ K) :
-    Except ((σ.prod ν).prod (Q₀.prod P) : Measure Triple) (θ.m*error u + error u)
-      (fun w => integrand τ θ.s θ.t θ.l θ.β θ.z W w =
+    (hx : ∀ j, |θ.x j| ≤ K) (hz : ∀ i, |θ.z i+W| ≤ K) :
+    Except ((σ.prod ν).prod (Q₀.prod P) : Measure Triple) (θ.m*error u + θ.n*error u)
+      (fun w => vectorIntegrand τ θ.s θ.t θ.α θ.x θ.β θ.z W w =
         probe θ (Icc (-M) M) (Icc (-M) M) (W,input τ M w)) := by
   have hl : MeasurePreserving (fun w : Triple => (-w.1.1,w.2.1))
       ((σ.prod ν).prod (Q₀.prod P) : Measure Triple) (σ.prod Q₀) :=
@@ -75,8 +77,9 @@ theorem input_agree (h : Normalized σ ν) (τ : Time)
     (Flat.update_law h τ).prod measurePreserving_snd
   have hi := all_except (S := Finset.univ) (P := fun (i : Fin θ.m) (w : Triple) =>
     Captured θ.s M (θ.z i+W) (-w.1.1,w.2.1)) (fun i _ => (hq.capture _ (hz i)).pull hl)
-  simp only [Finset.card_univ,Fintype.card_fin,Finset.mem_univ,forall_true_left] at hi
-  have ho := (hp.capture 0 (by rw [abs_zero];exact zero_le_one.trans hp.large)).pull hr
+  have ho := all_except (S := Finset.univ) (P := fun (j : Fin θ.n) (w : Triple) =>
+    Captured θ.t M (θ.x j) (Profiles.update τ w.1,w.2.2)) (fun j _ => (hp.capture _ (hx j)).pull hr)
+  simp only [Finset.card_univ,Fintype.card_fin,Finset.mem_univ,forall_true_left] at hi ho
   exact (hi.and ho).imp (fun w hw => input_eq hp.size W w hw.1 hw.2)
 
 end Average

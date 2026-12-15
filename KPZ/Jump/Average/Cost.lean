@@ -23,9 +23,9 @@ namespace Average
 open Fixed
 
 def loss (θ : Params) (u a : ℝ) :=
-  48*error u + sensitivity θ*fluct u^2*(θ.m*(a*(1/u^68)+error u))
+  48*error u + sensitivity θ*fluct u^2*(θ.m*(a*(1/u^68)+θ.n*error u))
 
-def coefficient (θ : Params) := 200 + 2*θ.m*sensitivity θ + 4*θ.m
+def coefficient (θ : Params) := 200 + 2*θ.m*(θ.n+1)*sensitivity θ + 4*(θ.m+θ.n)
 
 theorem coefficient_pos (θ : Params) : 0 < coefficient θ := by
   have hs := sensitivity_nonneg θ
@@ -42,22 +42,22 @@ theorem movement_cost (θ : Params) (hu : 1 ≤ u) (ha : 0 ≤ a) :
   have hv : fluct u^2 ≤ 1 :=
     pow_le_one₀ (fluct_pos hp).le ((one_div_le_one_div_of_le zero_lt_one
       (one_le_pow₀ hu)).trans (by norm_num))
-  have h₀ : 0 ≤ (θ.m:ℝ) := by positivity
   have hi := mul_le_mul_of_nonneg_left hv
-    (show 0 ≤ 2*θ.m*sensitivity θ*error u by positivity)
+    (show 0 ≤ 2*θ.m*θ.n*sensitivity θ*error u by positivity)
   have hj : fluct u^2*(1/u^68) = 1/u^138 := by unfold fluct;ring
   calc
-    _ = 132*error u + 2*θ.m*sensitivity θ*error u*fluct u^2 +
+    _ = 132*error u + 2*θ.m*θ.n*sensitivity θ*error u*fluct u^2 +
         2*θ.m*sensitivity θ*a*(fluct u^2*(1/u^68)) := by unfold loss;ring
-    _ ≤ 132*error u + 2*θ.m*sensitivity θ*error u*1 +
+    _ ≤ 132*error u + 2*θ.m*θ.n*sensitivity θ*error u*1 +
         2*θ.m*sensitivity θ*a*(1/u^138) := by rw [hj];gcongr
     _ ≤ _ := by
       unfold coefficient
-      linarith only [he, mul_nonneg h₀ he.le,
-        show 0 ≤ (200+4*θ.m)*a*(1/u^138) by positivity]
+      linarith only [he,
+        show 0 ≤ (4*(θ.m+θ.n) + 2*θ.m*sensitivity θ)*error u by positivity,
+        show 0 ≤ (200+4*(θ.m+θ.n)+2*θ.m*θ.n*sensitivity θ)*a*(1/u^138) by positivity]
 
 theorem endpoint_cost (θ : Params) (hu : 1 ≤ u) :
-    2*(θ.m*error u+error u) + 4*error u + 2*error u + 2*(θ.m*error u+error u) ≤
+    2*(θ.m*error u+θ.n*error u) + 4*error u + 2*error u + 2*(θ.m*error u+θ.n*error u) ≤
       coefficient θ*(1/u^134) := by
   have hp := zero_lt_one.trans_le hu
   have hs := sensitivity_nonneg θ
@@ -66,19 +66,19 @@ theorem endpoint_cost (θ : Params) (hu : 1 ≤ u) :
     one_div_le_one_div_of_le (by positivity) (pow_le_pow_right₀ hu (by decide : 134 ≤ 240))
   apply le_trans _ (mul_le_mul_of_nonneg_left hi (coefficient_pos θ).le)
   unfold coefficient
-  linarith only [he,show 0 ≤ (θ.m:ℝ)*sensitivity θ*error u by positivity]
+  linarith only [he,show 0 ≤ (θ.m:ℝ)*(θ.n+1)*sensitivity θ*error u by positivity]
 
 theorem sum_cost (θ : Params) (hu : 1 ≤ u) (hn : (n:ℝ) ≤ u^74)
-    {f : ℕ → ℝ} (hf : ∑ i ∈ Finset.range n, f i ≤ u^4) :
+    {f : ℕ → ℝ} (hf : ∑ i ∈ Finset.range n, f i ≤ θ.n*u^4) :
     (∑ i ∈ Finset.range n, coefficient θ*(error u + f i*(1/u^138))) ≤
-      2 * coefficient θ * (1/u^134) := by
+      (θ.n+1) * coefficient θ * (1/u^134) := by
   have hp := zero_lt_one.trans_le hu
   rw [← Finset.mul_sum,Finset.sum_add_distrib,← Finset.sum_mul,Finset.sum_const,
     Finset.card_range,nsmul_eq_mul]
   have hi : u^74*error u ≤ 1/u^134 := by
     rw [error,show u^74*(1/u^240) = 1/u^166 by field_simp]
     exact one_div_le_one_div_of_le (by positivity) (pow_le_pow_right₀ hu (by decide))
-  have hj : u^4*(1/u^138) = 1/u^134 := by field_simp
+  have hj : θ.n*u^4*(1/u^138) = θ.n*(1/u^134) := by field_simp
   have ha := (mul_le_mul_of_nonneg_right hn (error_pos hp).le).trans hi
   have hb := (mul_le_mul_of_nonneg_right hf (by positivity : 0 ≤ 1/u^138)).trans_eq hj
   exact (mul_le_mul_of_nonneg_left (add_le_add ha hb) (coefficient_pos θ).le).trans_eq (by ring)

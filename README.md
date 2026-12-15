@@ -22,12 +22,12 @@ Lean 4.36.0 and Mathlib v4.36.0 check [`KPZ.theorem_1_1`](KPZ/Theorem.lean) with
 - [x] [Passage field limit](KPZ/Intrinsic/FieldLimit.lean), [stationarity](KPZ/Profiles/Theorem.lean), and [spatial mixing](KPZ/Mixing/Theorem.lean) (§§19–21).
 - [x] [Multiscale meeting](KPZ/Response/NestTheorem.lean) and [local exchange](KPZ/Encounter/Local.lean) (§§22–30).
 - [x] [Variance lower bound](KPZ/Delay/Theorem.lean), [positive variance rate](KPZ/Brownian/FromLocal.lean), and [Brownian profile limit](KPZ/Profiles/Canonical.lean) (§§31–32).
-- [x] [Flat exponential limit](KPZ/Triangle/Limit.lean) and [identification of the flat maximum](KPZ/Flat/Comparison.lean) (§§33–36).  [Finite starting sites](KPZ/Flat/Sources.lean) give equality in law of a full column.  Section 40 includes the [point-source comparison](KPZ/Flat/Rows.lean) and the [finite-wedge laws for exponential passage times](KPZ/Corner/Peaks/Cdf.lean).
+- [x] [Flat exponential limit](KPZ/Triangle/Limit.lean) and [identification of the flat maximum](KPZ/Flat/Comparison.lean) (§§33–36).  [Finite starting sites](KPZ/Flat/Sources.lean) give equality in law of a full column.
 - [x] [Pressure error and regular variation](KPZ/Slabs/Pressure.lean) (§37).
 - [x] [Second derivative under a tilt](KPZ/ResponseTilt/Limit.lean), [Gaussian response asymptotic](KPZ/Response/Asymptotic.lean), and [doubling estimate](KPZ/Response/Doubling.lean) (§§38–39).
 - [x] [Scale limits](KPZ/OnePoint/Coefficient.lean), [fixed coefficient](KPZ/ResponseTilt/Theorem.lean) $a^3=\kappa V_*^2/8$, [integer thresholds](KPZ/OnePoint/Distribution.lean), [standard deviation units](KPZ/OnePoint/Deviation.lean), [fixed units for the flat marginal](KPZ/OnePoint/Units.lean), and [Theorem 1.1 for independent Poisson clocks](KPZ/ClockPath/General.lean).
 
-In §40, Lean proves [convergence of the point-source profile to Airy₂](KPZ/PointSource/Airy.lean) on compact spatial intervals in both intrinsic and fixed units.  The [Fredholm series](KPZ/AiryTwo/Fredholm.lean) uses the [extended Airy₂ kernel](KPZ/AiryTwo/Branch.lean).  Every subsequential limit of the [exponential reference field](KPZ/Corner/Landscape.lean) satisfies [the directed-landscape conditions](vendor/kpz-directed-landscape/KPZDirectedLandscape/Frozen/Defs/IsDLLaw.lean).  The flat Airy₁ process limit and convergence of the joint deposition field remain open.
+In §40, Lean proves [convergence of the point-source profile to Airy₂](KPZ/PointSource/Airy.lean) on compact spatial intervals in both intrinsic and fixed units.  The [Fredholm series](KPZ/AiryTwo/Fredholm.lean) uses the [extended Airy₂ kernel](KPZ/AiryTwo/Branch.lean).  Every subsequential limit of the [deposition field](KPZ/Transition/Deposition.lean) or the [exponential reference field](KPZ/Corner/Landscape.lean) satisfies [the directed-landscape conditions](vendor/kpz-directed-landscape/KPZDirectedLandscape/Frozen/Defs/IsDLLaw.lean).  The flat Airy₁ process limit and convergence of the joint deposition field remain open.
 
 ## Proof dependencies
 
@@ -700,7 +700,7 @@ flowchart TD
 
 ## The joint limit in §40
 
-[Finite TASEP events](KPZ/Corner/Peaks/Event.lean) and [Armstrong’s finite-wedge formula](vendor/kpz-directed-landscape/KPZDirectedLandscape/KPZFixedPoint/Representation/FiniteWedgeCdf.lean) identify the output laws of the reference field.  Identifying the joint field requires uniqueness.
+[Finite TASEP events](KPZ/Corner/Peaks/Event.lean) and [Armstrong’s finite-wedge formula](vendor/kpz-directed-landscape/KPZDirectedLandscape/KPZFixedPoint/Representation/FiniteWedgeCdf.lean) identify the output laws of the reference field.  The [comparison for Brownian input](KPZ/Transition/Endpoints.lean) transfers these laws to deposition for [each finite wedge](KPZ/Transition/Wedges.lean) and [flat input](KPZ/Transition/Flat.lean).  The joint law for several inputs on the same field still requires a uniqueness proof.
 
 ```mermaid
 flowchart TD
@@ -713,8 +713,11 @@ flowchart TD
     airyTwo["Proved · §40<br/>Point-source Airy₂ limit"]:::goal
     several["Proved · Exponential weights<br/>Several starting peaks and targets"]:::proved
     referenceDL["Proved · Reference field<br/>Independent increments, composition,<br/>and all finite-wedge distributions"]:::proved
-    vector["Open · Joint transition law<br/>for a Brownian input profile"]:::pending
-    allWedges["Open · Deposition limits<br/>All finite-wedge distributions"]:::pending
+    vector["Proved · Joint law of a Brownian<br/>input and the output profile"]:::proved
+    allWedges["Proved · Deposition limits<br/>All finite-wedge distributions"]:::proved
+    flatTransition["Proved · Equality in law<br/>of the flat output profiles"]:::proved
+    flatProfile["Open · Local uniform convergence<br/>of the flat height profile"]:::pending
+    airyOne["Open · Flat Airy₁ law"]:::pending
     uniqueDL["Open · Uniqueness of the joint law"]:::pending
     fieldDL["Open · Joint directed-landscape limit<br/>for ballistic deposition"]:::pending
     lastCell & particleRate --> positionPassage
@@ -723,7 +726,8 @@ flowchart TD
     lastCell & particleRate & expScaling --> several
     several --> referenceDL
     referenceDL & vector --> allWedges
-    allWedges & uniqueDL --> fieldDL
+    vector --> flatTransition --> flatProfile --> airyOne
+    allWedges & uniqueDL & flatProfile --> fieldDL
     classDef pending fill:#ffffff,stroke:#53606d,color:#253241,stroke-dasharray:4 3
     classDef proved fill:#e0f2eb,stroke:#21705a,color:#123c31,stroke-width:2px
     classDef goal fill:#183858,stroke:#183858,color:#ffffff,stroke-width:2px
