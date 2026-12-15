@@ -14,6 +14,7 @@ public import KPZ.ClockPath.Theorem
 public import KPZ.CurrentDerivatives.Theorem
 public import KPZ.Delay.Uniform.Theorem
 public import KPZ.EndpointMoments.Theorem
+public import KPZ.EnvelopeBoxes.Theorem
 public import KPZ.GapMove.Theorem
 public import KPZ.Horizon.Monotone
 public import KPZ.Horizon.Theorem
@@ -26,6 +27,9 @@ public import KPZ.Lower.Exact
 public import KPZ.Matching.Theorem
 public import KPZ.OnePoint.Distribution
 public import KPZ.Panels.CutPrice
+public import KPZ.RealMotion.Fixed
+public import KPZ.RealMotion.ScaledMotion
+public import KPZ.RealMotion.Slabs
 public import KPZ.RegularLoss.Standard
 public import KPZ.Response.LateMerger
 public import KPZ.Response.MarkedChange
@@ -37,6 +41,7 @@ public import KPZ.StationaryLimit.Theorem
 public import KPZ.StationaryTests.Theorem
 public import KPZ.StripMoments.Theorem
 public import KPZ.ThreeJump.Formal
+public import KPZ.TimeDelay.Theorem
 public import KPZ.Transition.Output
 public import KPZ.Unpinned.Comparison
 public import KPZ.Unpinned.Theorem

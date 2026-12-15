@@ -1546,3 +1546,11 @@ end
 #print axioms KPZ.Fields.Contact.proposition_18_5
 #print axioms KPZ.SlabGraph.slab
 #print axioms KPZ.SlabGraph.gain_limit
+#print axioms KPZ.EnvelopeBoxes.lemma_18_3
+#print axioms KPZ.TimeDelay.comparison
+#print axioms KPZ.TimeDelay.sharp_delay
+#print axioms KPZ.TimeDelay.lemma_18_4
+#print axioms KPZ.RealMotion.fixed
+#print axioms KPZ.RealMotion.centered_exact
+#print axioms KPZ.RealMotion.slabs
+#print axioms KPZ.RealMotion.scaled_motion

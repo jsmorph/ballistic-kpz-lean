@@ -361,6 +361,10 @@ The [box bounds](KPZ/BoxBounds/Maximum.lean) in Lemma 17.5 compare all pairs of 
 
 For [Lemma 18.2](KPZ/StripMoments/Theorem.lean) use $n=\lceil t\rceil$ steps of duration $t/n$.  The [change of law](KPZ/StripMoments/Comparison.lean) applies to the exceptional event for the local shape estimates.  Its dependence on the strip location affects the minimum duration.  The [moment constant](KPZ/StripMoments/Norm.lean) depends only on the success probability and the order.  Rounding a real interval inward to lattice sites can lose two units of width.
 
+[Lemma 18.3](KPZ/EnvelopeBoxes/Theorem.lean) includes the exponential moment of the supremum over all real subintervals in a box.  For the [measurability proof](KPZ/EnvelopeBoxes/Supremum.lean), a countable set of cuts includes the boundary at the minimum duration.  Right continuity of the three incoming clocks at each site gives the same supremum almost surely.
+
+For [Lemma 18.4](KPZ/TimeDelay/Theorem.lean), [parabolic bounds](KPZ/TimeDelay/Compare.lean) at durations $s$ and $Ls$ give coefficients $k$ and $K/L$ for $(x-y)^2/s$.  Choosing $L\ge K/k$ leaves an error $C\log^2 N$ in units of $a_s$ for every pair.  Each marginal has its own exceptional set of measure at most $N^{-10}$.  When $\alpha\le 1/3$, the proof uses [landscape convergence](KPZ/Landscape.lean) at fixed scales, a [compact window](KPZ/TimeDelay/Compact.lean), and waiting to compare real times to integers.  When $\alpha>1/3$, the [cone estimate](KPZ/TimeDelay/Cone.lean) absorbs the fluctuation error into the larger envelope.  This proof uses later results in §§33 and 40.
+
 [Proposition 18.5](KPZ/ScaleContact/Theorem.lean) follows from the upper growth of $\beta$ and Lemma 19.7.  The [envelope ratio](KPZ/ScaleContact/Ratio.lean) is at most $C\sqrt{t/s}$.  At any dyadic time with $a_s\le A\beta(s)$ the favorable event gives a return at time $s$ inside a band of radius $R W_s$ with cost at most $-a_s$.
 
 ## Pressure
@@ -470,6 +474,8 @@ Under the upper growth bound, the small-tilt estimate and the event with $H=1$ g
 The real-time cost $Z$ is [the attained minimum of the largest portion cost](KPZ/HeightMoments/Minimum.lean) over returning paths.  The proof compares the supremum over rational cuts and the final time with the supremum for any monotone extension of the accumulated score.  Rounding the cuts [costs at most twice the speed](KPZ/HeightMoments/Approximation.lean).  The resulting [joint exponential estimate](KPZ/HeightMoments/Joint.lean) controls $Z$ and the absolute deviation from $vt$ of any measurable score between the vertical and free scores.  [The upper bounds](KPZ/HeightMoments/Upper.lean) hold for every real $t\ge1$ and every natural moment order.
 
 ## Passage fields
+
+[Proposition 19.2](KPZ/RealMotion/Fixed.lean) allows $1\le u\le\sqrt t$ on a fixed interval.  The [slab bound](KPZ/RealMotion/Slabs.lean) uses a measurable variable determined by the clocks inside the slab.  Countably many tests and [right limits](KPZ/RealMotion/Closure.lean) give simultaneous bounds at all real cuts.  The [motion estimate at these cuts](KPZ/RealMotion/ScaledMotion.lean) allows both fixed and free endpoints, with excess at most $\beta(h\vee1)$ on a portion of duration $h$.  The draft uses the interpolated envelope $a_{h\vee1}$.
 
 [Lemma 19.7](KPZ/Response/Unfavorable/Envelope.lean) holds at every real center for all sufficiently large real durations.  The [free-end event](KPZ/Response/Unfavorable/Events.lean) requires strict loss for every path from the prescribed interval.  Subdividing time and applying Harris’s inequality to the [cell deficits](KPZ/Response/Unfavorable/Cell.lean) gives a positive lower probability.  [Interpolation](KPZ/Response/Unfavorable/Interpolated.lean) compares the dyadic envelope with the pressure scale.
 
