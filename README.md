@@ -4,10 +4,10 @@ James Stephens directed the research draft.  [Theorem 1.1](https://github.com/ja
 
 ## Status
 
-Lean 4.36.0 and Mathlib v4.36.0 check [`KPZ.theorem_1_1`](KPZ/Theorem.lean) without hypotheses.  Its [statement](KPZ/OnePoint.lean) uses the infinite-line height and the Gaussian matrix definition of the limit law.  [`KPZ.flat_asymptotics`](KPZ/Theorem.lean#L17) includes the mean expansion, variance asymptotic, and absolute moments of all real orders $p\ge 0$.  The [axiom audit](Audit.lean) found only `propext`, `Classical.choice`, and `Quot.sound`.  The [source register](SOURCES.md) lists outside materials and adaptations.
+Lean 4.36.0 and Mathlib v4.36.0 check [`KPZ.theorem_1_1`](KPZ/Theorem.lean) without hypotheses.  Its [statement](KPZ/OnePoint.lean) uses the infinite-line height and the Gaussian matrix definition of the limit law.  [`KPZ.flat_asymptotics`](KPZ/Theorem.lean#L17) includes the mean expansion, variance asymptotic, and absolute moments of all real orders $p\ge 0$.  [`KPZ.ClockPath.flat_poisson`](KPZ/ClockPath/General.lean) applies on any probability space with the stated clocks and evolution.  The [axiom audit](Audit.lean) and [kernel replay](Replay.lean) found only `propext`, `Classical.choice`, and `Quot.sound`.  The [source register](SOURCES.md) lists outside materials and adaptations.
 
-- [x] [Independent rate-one Poisson processes](KPZ/ClockPath/Counts.lean) and [right-continuous histories](KPZ/ClockPath/Right.lean).
-- [x] [Path formula](KPZ/Deposition.lean), [duality in law](KPZ/Height.lean), and [stabilization and the update at every ring](KPZ/ClockPath/DynamicsLeft.lean) (§2).
+- [x] [Independent rate-one Poisson processes](KPZ/ClockPath/Counts.lean) and [their joint law](KPZ/ClockPath/Poisson.lean).
+- [x] [Path formula](KPZ/Deposition.lean), [duality](KPZ/Height.lean), [updates at every ring](KPZ/ClockPath/Dynamics.lean), and [pathwise uniqueness](KPZ/ClockPath/Uniqueness.lean) (§2).
 - [x] [Path depth](KPZ/Depth.lean), finite moments, and convergence to the speed [in probability and in $L^1$](KPZ/LawOfLargeNumbers.lean) and [almost surely at all sites](KPZ/ClockPath/StrongLaw.lean).
 - [x] [Gaussian matrix normalization and uniqueness of the edge law](KPZ/GOE.lean).
 - [x] [GOE matrix limit](KPZ/GOE/Limit.lean), positive variance, finite moments, and the logarithmic right tail.
@@ -25,14 +25,14 @@ Lean 4.36.0 and Mathlib v4.36.0 check [`KPZ.theorem_1_1`](KPZ/Theorem.lean) with
 - [x] [Flat exponential limit](KPZ/Triangle/Limit.lean) and [identification of the flat maximum](KPZ/Flat/Comparison.lean) (§§33–36).
 - [x] [Pressure error and regular variation](KPZ/Slabs/Pressure.lean) (§37).
 - [x] [Second derivative under a tilt](KPZ/ResponseTilt/Limit.lean), [Gaussian response asymptotic](KPZ/Response/Asymptotic.lean), and [doubling estimate](KPZ/Response/Doubling.lean) (§§38–39).
-- [x] [Scale limits](KPZ/OnePoint/Coefficient.lean), [fixed coefficient](KPZ/ResponseTilt/Theorem.lean) $a^3=\kappa V_*^2/8$, [integer thresholds](KPZ/OnePoint/Distribution.lean), [standard deviation units](KPZ/OnePoint/Deviation.lean), and [Theorem 1.1 on one probability space](KPZ/ClockPath/Theorem.lean).
+- [x] [Scale limits](KPZ/OnePoint/Coefficient.lean), [fixed coefficient](KPZ/ResponseTilt/Theorem.lean) $a^3=\kappa V_*^2/8$, [integer thresholds](KPZ/OnePoint/Distribution.lean), [standard deviation units](KPZ/OnePoint/Deviation.lean), and [Theorem 1.1 for independent Poisson clocks](KPZ/ClockPath/General.lean).
 
 ## Proof dependencies
 
 ```mermaid
 flowchart TD
     clocks["Proved · §2<br/>Independent Poisson histories"]:::proved
-    clockProcess["Proved · §2<br/>Right-continuous clocks and<br/>all-time height dynamics"]:::proved
+    clockProcess["Proved · §2<br/>Poisson clocks and<br/>unique height evolution"]:::proved
     paths["Proved · §2<br/>Path formula, duality,<br/>depth bound, and moments"]:::proved
     box["Proved · §2<br/>Hitting times in finite boxes<br/>and on the infinite line"]:::proved
     speed["Proved · §2<br/>Law of large numbers<br/>1 ≤ v ≤ 3e"]:::proved
@@ -387,7 +387,7 @@ flowchart TD
     tiltDerivative["Proved · §39<br/>Second derivative equals<br/>the covariance limit"]:::proved
     response["Proved · §39<br/>Response asymptotic and<br/>continuum covariance D²/2"]:::proved
     coefficient["Proved · §39<br/>Fixed coefficient a³ = κ V∗² / 8<br/>and transfer of all moments"]:::proved
-    target["Proved · Theorem 1.1<br/>Flat GOE limit at scale ∛t<br/>with all moments on one process"]:::goal
+    target["Proved · Theorem 1.1<br/>Flat GOE limit at scale ∛t<br/>with all fixed moments"]:::goal
 
 
     clocks --> paths
@@ -699,3 +699,5 @@ flowchart TD
 ## Build
 
 `lake exe cache get && lake build && lake env lean Audit.lean`
+
+`lake env lean --run Replay.lean` rechecks the main theorems and their dependencies in an empty Lean kernel environment.

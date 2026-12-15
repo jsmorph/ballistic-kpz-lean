@@ -84,14 +84,17 @@ theorem toll_uses (hg : FrameAt g c) (u : Fin g.rows) (s : Bool) (A B : ℝ) :
     exact wallRate_uses c (by rw [abs_le]; omega) ω η he
   rw [toll,toll,hx,hy,gate_uses hg u s _ ω η he,gate_uses hg u (!s) _ ω η he]
 
-structure Clear (c : Setup) (u : Fin g.rows) (s : Bool) (A B H : ℝ) (ω : Inputs) : Prop where
-  upper : H ≤ A
-  below : toll c u s A B ω < H
+def Clear (c : Setup) (u : Fin g.rows) (s : Bool) (A B H : ℝ) (ω : Inputs) : Prop :=
+  H ≤ A ∧ toll c u s A B ω < H
 
 namespace Clear
 
 variable (h : Clear c u s A B H ω)
 include h
+
+theorem upper : H ≤ A := h.1
+
+theorem below : toll c u s A B ω < H := h.2
 
 theorem nonneg : 0 ≤ H := (toll_nonneg _ _ _ _ _ _).trans h.below.le
 

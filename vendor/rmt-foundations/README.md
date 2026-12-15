@@ -1,6 +1,6 @@
 # Le Chen’s order-one Tracy–Widom tail proof
 
-[Le Chen, *rmt-foundations*, version 0.2.0](https://doi.org/10.5281/zenodo.23539485), revision [11ad927a9ff0bc7eee8648333dd8e81769603cd0](https://github.com/chenle02/rmt-foundations-lean/blob/11ad927a9ff0bc7eee8648333dd8e81769603cd0/CITATION.cff).  The [Apache 2.0 license](LICENSE), [attributions](NOTICE), [compact-spectral license](compact-spectral-LICENSE), [Tau Ceti license](TauCeti-LICENSE), and [citation metadata](CITATION.cff) come from that revision.
+[Le Chen, *rmt-foundations*, version 0.2.0](https://doi.org/10.5281/zenodo.23539486), revision [11ad927a9ff0bc7eee8648333dd8e81769603cd0](https://github.com/chenle02/rmt-foundations-lean/blob/11ad927a9ff0bc7eee8648333dd8e81769603cd0/CITATION.cff).  The [Apache 2.0 license](LICENSE), [attributions](NOTICE), [compact-spectral license](compact-spectral-LICENSE), [Tau Ceti license](TauCeti-LICENSE), and [citation metadata](CITATION.cff) come from that revision.
 
 The 22 modules below form the transitive imports of the sharp order-one right-tail result, including the result itself.  Each path is relative to `RMTFoundations/` in both trees.
 

@@ -21,13 +21,15 @@ theorem measurable_H (i : ℤ) : Measurable (Function.uncurry (H i)) :=
 @[simp] theorem H_zero (i : ℤ) (ξ : Timeline) : H i 0 ξ = 0 := by
   simp [H,history_zero le_rfl,empty,height,evolve]
 
+theorem depth_ae : ∀ᵐ ξ ∂process, ∀ n : ℕ, ∀ i, FiniteDepth (reverse (history n ξ)) i := by
+  refine ae_all_iff.mpr fun n => ?_
+  have hp := ((reverse_clocks n).comp (history_law n)).quasiMeasurePreserving.ae
+    (finite_depth n)
+  simpa only [Function.comp_apply,NNReal.coe_natCast] using hp
+
 theorem dynamics_ae : ∀ᵐ ξ ∂process, Dynamics (fun t => history t ξ) := by
-  have hd (n : ℕ) : ∀ᵐ ξ ∂process, ∀ i, FiniteDepth (reverse (history n ξ)) i := by
-    have hp := ((reverse_clocks n).comp (history_law n)).quasiMeasurePreserving.ae
-      (finite_depth n)
-    simpa only [Function.comp_apply,NNReal.coe_natCast] using hp
   filter_upwards [regular_history,simple_ae history exact_history regular_history,
-    ae_all_iff.mpr hd] with ξ hr hs hd
+    depth_ae] with ξ hr hs hd
   exact dynamics hr hs hd
 
 def view (i : ℤ) (t : ℝ≥0) (ξ : Timeline) := relabel (Equiv.addRight i) (history t ξ)

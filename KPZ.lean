@@ -1,5 +1,6 @@
 module
 
+public import KPZ.ClockPath.General
 public import KPZ.ClockPath.Theorem
 public import KPZ.InteriorDifferentiability
 public import KPZ.Intrinsic.FieldLimit

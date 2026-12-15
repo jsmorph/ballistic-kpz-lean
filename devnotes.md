@@ -761,6 +761,26 @@ Translation invariance transfers [Theorem 1.1](KPZ/ClockPath/Theorem.lean) to an
 
 The extended build passed 23,660 jobs.  The audit found 34,316 declarations in 2,384 KPZ modules.  All 1,224 explicit reports listed the same three axioms.
 
+## Clock reconstruction and pathwise uniqueness
+
+The [first disagreement](KPZ/ClockPath/Uniqueness.lean) between two right-continuous solutions at a site must occur at a ring.  At least one neighbor disagreed earlier.  Iteration gives paths of unbounded depth by the next integer time, contradicting the almost-sure depth bound.  The argument is simultaneous in all sites, times, and proposed solutions.
+
+For any [family of independent rate-one Poisson processes](KPZ/ClockPath/Poisson.lean), sorting a finite list of observation times and summing the independent increments determines the joint law of the counts.  [Reconstruction](KPZ/ClockPath/Reconstruct.lean) reads each dyadic bin from the differences of counts at its endpoints.  An independent past supplies the negative-time bins of the two-sided process.  Histories after zero use only bins at nonnegative times.  Agreement at rational times and right continuity recover all the counts on a single event of probability one.
+
+The [solution](KPZ/ClockPath/Solution.lean) is measurable as a function of the count record.  Every process obeying the update rule on that space agrees with it simultaneously at all sites and times almost surely.  The [one-point limit](KPZ/ClockPath/General.lean) uses one pair of constants for all such probability spaces and every deterministic choice of the observation site at each time.
+
+## Kernel replay
+
+A fresh checkout of [the process theorem](https://github.com/jsmorph/ballistic-kpz-lean/commit/d6693bdb17a694223ad95b4369853ea74c4f57be) passed all 23,660 build jobs and all 1,224 explicit axiom reports.  I compared the 31 PaperLib and 194 TauCeti files with their recorded hashes.
+
+The [replay program](Replay.lean) follows constants in types and values from each target theorem.  It rejects unsafe and partial dependencies and permits only `propext`, `Classical.choice`, and `Quot.sound`.  It calls the Lean kernel on that set in import order, starting with an empty environment at trust level zero.  It then checks that every dependency is present and each target is a theorem.
+
+I stopped the first replay attempts as memory use grew and isolated two costly reductions.  In [joining paths](KPZ/Junction/Join.lean), comparing the meeting points by reflexivity caused the kernel to unfold both path selections.  Each point now equals the chosen vertex by a separate application of one projection lemma.  In the [toll estimate](KPZ/Sharp/Transit/Toll.lean), checking the constructor of `Clear` required reducing a large inequality.  The definition now uses the conjunction of the same two inequalities.
+
+The 23,670-job build passed.  The [axiom audit](Audit.lean) checked 34,402 declarations in 2,389 KPZ modules.  All 1,244 explicit reports list the same three axioms.
+
+`lake env lean --run Replay.lean` checked 107,483 declarations for 16 target theorems on one core.  The run took 6 minutes 40 seconds and used 8.6 GiB of peak resident memory.
+
 ## Gaussian matrix edge
 
 The [PaperLib proof](vendor/formal-papers/README.md) uses $N^{{2}/{3}}(λ_{\max}-2)$ for a normalized Hermitian matrix of size $N=m+1$.  The [upper triangular coordinates](KPZ/GOE/Sample.lean) of a full array of independent standard normals have the product Gaussian law.  Multiplying each diagonal entry by $\sqrt 2$ gives the matrix in the draft.  [Complexification and scaling](KPZ/GOE/Spectrum.lean) identify its spectral maximum with $\sqrt N$ times the largest eigenvalue in PaperLib.

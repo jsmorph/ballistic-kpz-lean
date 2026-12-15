@@ -2,6 +2,7 @@
 Copyright (c) 2026 Scott Armstrong and Ahmed Bou-Rabee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Scott Armstrong, Ahmed Bou-Rabee
+Modified for Lean 4.36 to use the global names tsum_add and tsum_le_tsum.
 -/
 module
 

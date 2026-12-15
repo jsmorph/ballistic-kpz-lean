@@ -71,6 +71,9 @@ private theorem join_abs {x y r h k X Y : ℝ}
   rw [abs_le] at hx hy hr hh hk
   constructor <;> linarith
 
+private theorem cut_point (c : Setup) (P : ℕ) (z : Point) (s : Bool) (w : Vertex) (ω : Inputs) :
+    (c.cut P z s w ω).point = w := rfl
+
 theorem join (ha : c.Ready P z s ω a) (hb : c.Ready P y (!s) ω b) (hp : 0 < P)
     (hx : |c.column b.point-c.column a.point|+16 ≤ c.row b.point-c.row a.point)
     (ht : 3*(c.row b.point-c.row a.point) ≤ (P:ℤ)) :
@@ -84,7 +87,8 @@ theorem join (ha : c.Ready P z s ω a) (hb : c.Ready P y (!s) ω b) (hp : 0 < P)
   have hv' : c.Arm P y (!s) ω w := ⟨hv,by rw [abs_lt]; omega⟩
   obtain ⟨q,p,hq,hq',hu⟩ := c.along_arm (ha.arm hp) hw' (c.height_lt hw₁).le
   obtain ⟨r,t,hr,hr',hu'⟩ := c.along_arm hv' (hb.arm hp) (c.height_lt hw₂).le
-  have e : (c.cut P z s w ω).point = (c.cut P y (!s) w ω).point := rfl
+  have e : (c.cut P z s w ω).point = (c.cut P y (!s) w ω).point :=
+    (cut_point c P z s w ω).trans (cut_point c P y (!s) w ω).symm
   have hchange := c.switch_arm hw' hv
   have hjoin := ((hq.append (Follows.change c ω e)).append hr).relabel
     (a' := a) (b' := b) rfl rfl

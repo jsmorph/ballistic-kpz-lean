@@ -1,0 +1,63 @@
+import Lean.Replay
+import Lean.Util.Path
+
+open Lean
+
+private def targets : Array Name :=
+  #[`KPZ.theorem_1_1, `KPZ.flat_asymptotics, `KPZ.flat_cdf, `KPZ.deviation_limit,
+    `KPZ.theorem_39_1, `KPZ.height_coefficient, `KPZ.ClockPath.flat_process,
+    `KPZ.ClockPath.count_independent, `KPZ.ClockPath.increment_law, `KPZ.ClockPath.count_increments,
+    `KPZ.ClockPath.unique_ae, `KPZ.ClockPath.poisson_count, `KPZ.ClockPath.PoissonFamily.solves,
+    `KPZ.ClockPath.PoissonFamily.unique_solution_ae, `KPZ.ClockPath.PoissonFamily.path_law,
+    `KPZ.ClockPath.flat_poisson]
+
+private def dependencies (env : Kernel.Environment) : IO (Std.HashMap Name ConstantInfo) := do
+  let mut todo := targets
+  let mut selected : Std.HashMap Name ConstantInfo := {}
+  while !todo.isEmpty do
+    let n := todo.back!
+    todo := todo.pop
+    if selected.contains n then continue
+    let some ci := env.find? n | throw <| IO.userError s!"Missing declaration {n}"
+    if ci.isUnsafe || ci.isPartial then throw <| IO.userError s!"Nonlogical dependency {n}"
+    if let .axiomInfo _ := ci then
+      unless [`propext, `Classical.choice, `Quot.sound].contains n do
+        throw <| IO.userError s!"Unexpected axiom {n}"
+      IO.println s!"Allowed axiom {n}"
+    selected := selected.insert n ci
+    for d in ci.getUsedConstantsAsSet do
+      unless selected.contains d do todo := todo.push d
+    if let .inductInfo info := ci then todo := todo ++ info.all.toArray
+  return selected
+
+def main (args : List String) : IO Unit := do
+  initSearchPath (← findSysroot)
+  let env ← importModules #[{module := `KPZ}] {}
+  let selected ← dependencies env.toKernelEnv
+  IO.println s!"Replaying {selected.size} declarations in an empty environment"
+  (← IO.getStdout).flush
+  let mut checked := (← mkEmptyEnvironment).toKernelEnv
+  let mut total : Nat := 0
+  let mut remain := selected
+  for mod in env.allImportedModuleNames do
+    let some idx := env.getModuleIdx? mod | throw <| IO.userError s!"No index for {mod}"
+    let mut decls : Std.HashMap Name ConstantInfo := {}
+    for name in env.header.moduleData[idx.toNat]!.constNames do
+      let some ci := remain[name]? | continue
+      remain := remain.erase name
+      decls := decls.insert name ci
+    if decls.isEmpty then continue
+    if args.contains "--verbose" then
+      IO.println s!"{total}/{selected.size} {mod} {decls.size}"
+      (← IO.getStdout).flush
+    checked ← checked.replay decls
+    if (total + decls.size) / 10000 > total / 10000 then
+      IO.println s!"Checked {total + decls.size} declarations through {mod}"
+      (← IO.getStdout).flush
+    total := total + decls.size
+  if !remain.isEmpty then throw <| IO.userError s!"{remain.size} declarations missing"
+  for (name,_) in selected do
+    unless (checked.find? name).isSome do throw <| IO.userError s!"Missing {name}"
+  for n in targets do
+    let some (.thmInfo _) := checked.find? n | throw <| IO.userError s!"Missing theorem {n}"
+    IO.println s!"Replayed {n}"
