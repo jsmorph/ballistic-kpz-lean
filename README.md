@@ -4,7 +4,7 @@ James Stephens directed the work.  [Theorem 1.1](https://github.com/jameshstephe
 
 ## Status
 
-[Theorem 1.1](KPZ/OnePoint.lean) remains open.  [The conditional proof](KPZ/Flat/Comparison.lean) uses four open inputs, the [GOE matrix limit](KPZ/GOE/Identification.lean), [local exchange](KPZ/Response/LocalExchange.lean), the [reference process](KPZ/Reference/Law.lean), and the [averaged comparison](KPZ/Jump/Pairing.lean).  Checkmarks identify results verified in Lean.  The [source register](SOURCES.md) records outside work and adaptations.
+[Theorem 1.1](KPZ/OnePoint.lean) remains open.  [The conditional proof](KPZ/Flat/Comparison.lean) uses three open inputs, the [GOE matrix limit](KPZ/GOE/Identification.lean), [local exchange](KPZ/Response/LocalExchange.lean), and the [reference process](KPZ/Reference/Law.lean).  Checkmarks identify results verified in Lean.  The [source register](SOURCES.md) records outside work and adaptations.
 
 - [x] Construct the [Poisson clock law](KPZ/Clocks.lean) for each interval and prove [independence across disjoint site sets](KPZ/Independence.lean).
 - [x] Prove the [path formula](KPZ/Deposition.lean) and [stabilization and duality in law](KPZ/Height.lean) (§2).
@@ -22,9 +22,9 @@ James Stephens directed the work.  [Theorem 1.1](https://github.com/jameshstephe
 - [x] Prove the [passage field limit](KPZ/Intrinsic/FieldLimit.lean) (Theorem 19.4), [equilibrium bounds](KPZ/Intrinsic/Stationary.lean) (Proposition 20.1), [stationarity of the limiting profile](KPZ/Profiles/Theorem.lean) (Proposition 20.2), and [spatial mixing](KPZ/Mixing/Theorem.lean) (Theorem 21.1).
 - [ ] Prove the meeting and exchange estimates (§§22–30).  Lean proves [association](KPZ/Response/PoissonHarris.lean), [meeting for one start](KPZ/Intrinsic/Meeting.lean), [the cost of inserting extra rings](KPZ/Delay/RingCost.lean), [integrated truncation](KPZ/Response/IntegratedError.lean), [disjoint occurrence](KPZ/Response/ColorPaths.lean), and a [second-moment bound for $T_N$](KPZ/Response/AnnulusTheorem.lean).  Lean also verifies [expected late encounter mass](KPZ/Response/LateTheorem.lean), [the merger probability estimate](KPZ/Response/LateMerger.lean), and [simultaneous changes to four rows](KPZ/ShortRows/Theorem.lean).  The [paired trial argument](KPZ/Response/LocalTrials.lean) requires [five local estimates](KPZ/Response/LocalExchange.lean).
 - [ ] Identify the stationary spatial law as Brownian (§§31–32).  Lean proves the [variance lower bound](KPZ/Delay/Theorem.lean).  Local exchange implies a [positive variance rate and Brownian limits](KPZ/Brownian/FromLocal.lean).
-- [ ] Identify the flat maximum of each limiting field (§§33–36).  For a Brownian profile limit, Lean proves [invariance under linear drift](KPZ/TiltLaw/Invariant.lean), [quadratic current and cost](KPZ/TiltLaw/Current.lean), [normalization to variance two](KPZ/Drift/ZoomPair.lean), and [coupling on separated intervals](KPZ/Spatial/Theorem.lean).  The [lattice approximation](KPZ/Reference/Approximation.lean) and field estimates imply the reference [adjoint](KPZ/Reference/Convergence.lean), [current](KPZ/Reference/Current.lean), and [transfer of the flat lattice limit](KPZ/Reference/FlatScale.lean).  Lean proves the [gap comparison](KPZ/Jump/Gap/Theorem.lean), a [moving-gap estimate](KPZ/Jump/Control/Theorem.lean), and the [reduction to averaged tests](KPZ/Flat/Endpoints.lean).
+- [ ] Identify the flat maximum of each limiting field (§§33–36).  For a Brownian profile limit, Lean proves [invariance under linear drift](KPZ/TiltLaw/Invariant.lean), [quadratic current and cost](KPZ/TiltLaw/Current.lean), [normalization to variance two](KPZ/Drift/ZoomPair.lean), and [coupling on separated intervals](KPZ/Spatial/Theorem.lean).  The [lattice approximation](KPZ/Reference/Approximation.lean) and field estimates imply the reference [adjoint](KPZ/Reference/Convergence.lean), [current](KPZ/Reference/Current.lean), and [transfer of the flat lattice limit](KPZ/Reference/FlatScale.lean).  Lean proves the [gap comparison](KPZ/Jump/Gap/Theorem.lean), a [moving-gap estimate](KPZ/Jump/Control/Theorem.lean), and the [averaged comparison](KPZ/Jump/Theorem.lean) for one output height and finitely many input heights.
 - [x] Prove [Proposition 37.1 on the pressure error](KPZ/Slabs/Pressure.lean) and deduce [regular variation of β](KPZ/Slabs/Pressure.lean) and the [coefficient](KPZ/Slabs/Rate.lean) from the field comparison and GOE tail.
-- [ ] Prove the Gaussian response asymptotic and doubling estimate (§§38–39).  Lean derives [joint convergence](KPZ/GaussianLimits/Theorem.lean), [doubling](KPZ/Response/Doubling.lean), and [the asymptotic](KPZ/Response/Asymptotic.lean) from the four open inputs.
+- [ ] Prove the Gaussian response asymptotic and doubling estimate (§§38–39).  Lean derives [joint convergence](KPZ/GaussianLimits/Theorem.lean), [doubling](KPZ/Response/Doubling.lean), and [the asymptotic](KPZ/Response/Asymptotic.lean) from the three open inputs.
 - [x] Deduce the [fixed coefficient](KPZ/FixedCoefficient.lean) $a^3=\kappa V_*^2/8$ and transfer all moments from the intrinsic limit, regular variation, monotonicity, and the response estimates.
 
 ## Proof dependencies
@@ -248,6 +248,7 @@ flowchart TD
     coarseMoment["Proved · §27<br/>Conditional moments<br/>and projection of counts"]:::proved
     annulusTests["Proved · §27<br/>Detection of disjoint paths<br/>on good scales"]:::proved
     momentCharge["Proved · §27<br/>Second moment of T_N and<br/>weighted exceptional events"]:::proved
+    shellBounds["Proved · §28<br/>Passage estimates over<br/>bounded dyadic windows"]:::proved
     shellControl["Proved · §28<br/>Bounds uniform under<br/>the shell swaps"]:::proved
     localGeometry["Open · §§28–29<br/>Geometric estimates for<br/>the original and changed rows"]:::pending
     lateMeeting["Proved · §27<br/>Polynomial decay of expected<br/>late encounter mass"]:::proved
@@ -284,6 +285,8 @@ flowchart TD
     refKernels["Proved · §34<br/>Point-to-point formula and<br/>comparison with tilted inputs"]:::proved
     refField["Open · §34<br/>Field laws, compact moments,<br/>and quadratic shape"]:::pending
     refDecay["Proved · §34<br/>Uniform quadratic decay<br/>from field and shape bounds"]:::proved
+    vertical["Proved · §34<br/>Independent exponential<br/>increments along a column"]:::proved
+    rains["Proved · §34<br/>Exponential moment identity<br/>for two initial rates"]:::proved
     refApprox["Open · §34<br/>Local exponential lattice limit<br/>and lower mean bound"]:::pending
     refJoint["Conditional proof · §34<br/>Joint profile convergence<br/>and reversal in law"]:::conditional
     refCurrent["Conditional proof · §34<br/>Bounds for Lipschitz drifts<br/>and mean current tp²/4"]:::conditional
@@ -296,7 +299,7 @@ flowchart TD
     compositionLaw["Proved · §36<br/>Composition of independent<br/>layers in law"]:::proved
     gapMoments["Proved · §35<br/>Clipped gap moments against<br/>bounded output tests"]:::proved
     gapLaw["Proved · Proposition 35.2<br/>Comparison across a gap<br/>in total variation"]:::proved
-    telescope["Conditional proof · §36<br/>Zero-sum tests from the<br/>averaged comparison"]:::conditional
+    telescope["Proved · §36<br/>Zero-sum tests from the<br/>averaged comparison"]:::proved
     slide["Proved · §35<br/>Comparison of marginals<br/>as the gap moves"]:::proved
     reflection["Proved · §35<br/>Brownian reflection<br/>and oscillation bounds"]:::proved
     gapControl["Proved · §35<br/>Profile difference bound<br/>across the moving gap"]:::proved
@@ -304,7 +307,7 @@ flowchart TD
     fixedMod["Proved · §36<br/>Uniform localization and<br/>modulus for fixed slabs"]:::proved
     fixedPair["Proved · §36<br/>Truncation error at the two<br/>ends of the interpolation"]:::proved
     shiftEvent["Proved · §36<br/>Near-extremum probability<br/>averaged over the shift"]:::proved
-    pairTests["Open · §36<br/>Averaged comparison<br/>of stationary pairs"]:::pending
+    pairTests["Proved · §36<br/>Averaged comparison<br/>for one output height"]:::proved
     pinTests["Proved · §36<br/>Zero-sum tests determine<br/>the pinned joint law"]:::proved
     flatZero["Proved · §36<br/>From stationary pairs<br/>to flat initial data"]:::proved
     comparison["Conditional proof · §§33–36<br/>Law of the flat maximum<br/>of a limiting kernel"]:::conditional
@@ -519,8 +522,8 @@ flowchart TD
     paired --> opportunity
     annulusTests --> momentCharge
     meeting --> lateMeeting
-    lateMeeting & momentCharge & shellControl --> localGeometry
-    bandTail --> shellControl
+    lateMeeting & momentCharge & shellBounds --> localGeometry
+    bandTail --> shellControl --> shellBounds
     coarseGain --> shortRows
     shortRows & forceLoop --> rowChoice
     localGeometry --> witnessData
@@ -565,6 +568,7 @@ flowchart TD
     driftCubic --> quadraticCost --> normalizeLaw
     cellLaw --> adjoint --> refMean
     cellLaw --> refInput --> refKernels
+    cellLaw --> vertical --> rains --> refApprox
     refField --> refDecay
     refKernels & refMean & refApprox & refDecay --> refJoint
     refJoint & reflection & driftBound --> refCurrent

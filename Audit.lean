@@ -1063,3 +1063,13 @@ end
 #print axioms KPZ.Matching.Outlet.compare
 #print axioms KPZ.Jump.Fixed.controls
 #print axioms KPZ.Jump.Average.base_approx
+#print axioms KPZ.Response.Coordinates.Shell.Tested.estimate
+#print axioms KPZ.Response.Coordinates.Shell.comparisons
+#print axioms KPZ.Jump.Average.Estimates.sum
+#print axioms KPZ.Jump.Average.rate
+#print axioms KPZ.Jump.averaged
+#print axioms KPZ.Reference.column_law
+#print axioms KPZ.Reference.vertical_transform
+#print axioms KPZ.Reference.tilt_rows
+#print axioms KPZ.Reference.wedge_transform
+#print axioms KPZ.Reference.process_transform

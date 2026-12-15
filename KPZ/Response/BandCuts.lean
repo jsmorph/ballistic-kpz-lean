@@ -44,7 +44,7 @@ theorem cuts_countable (h : S.Countable) : (cuts S).Countable := by
     rw [cutLevels]
     exact ih.union (ih.biUnion fun _ _ => ih.biUnion fun _ _ => Set.countable_range _)
 
-private theorem cut_mem (ha : a ∈ cuts S) (hb : b ∈ cuts S) (m j : ℕ) :
+theorem cut_mem (ha : a ∈ cuts S) (hb : b ∈ cuts S) (m j : ℕ) :
     Range.cut (duration a b) m j + a ∈ cuts S := by
   obtain ⟨p,hp⟩ := Set.mem_iUnion.mp ha
   obtain ⟨q,hq⟩ := Set.mem_iUnion.mp hb
