@@ -475,6 +475,10 @@ The real-time cost $Z$ is [the attained minimum of the largest portion cost](KPZ
 
 ## Passage fields
 
+The [strong centered estimate](KPZ/EnvelopeMarks/Tail.lean) treats every $1/4<\xi<1/2$.  In [the resampling argument](KPZ/EnvelopeMarks/Resampling.lean), concavity of the power $2\xi$ controls the sum of squares of the slab weights.  The [comparison of $\beta(t)$ with $t^{1/3}$](KPZ/EnvelopeMarks/Growth.lean) gives a negative exponent $(1-4\xi)/3$ in the number of slabs.
+
+For [Lemma 19.1](KPZ/SharpMean/Theorem.lean), [one split](KPZ/SharpMean/Step.lean) bounds twice the mean at $(t,x)$ by the mean at $(2t,2x)$ plus an error.  The [sum along this ray](KPZ/SharpMean/Telescope.lean) gives the bound in any fixed interior cone at every real $t\ge1$.  This argument uses the pressure-scale form of Proposition 19.2 and the fixed units from §40.
+
 [Proposition 19.2](KPZ/RealMotion/Fixed.lean) allows $1\le u\le\sqrt t$ on a fixed interval.  The [slab bound](KPZ/RealMotion/Slabs.lean) uses a measurable variable determined by the clocks inside the slab.  Countably many tests and [right limits](KPZ/RealMotion/Closure.lean) give simultaneous bounds at all real cuts.  The [motion estimate at these cuts](KPZ/RealMotion/ScaledMotion.lean) allows both fixed and free endpoints, with excess at most $\beta(h\vee1)$ on a portion of duration $h$.  The draft uses the interpolated envelope $a_{h\vee1}$.
 
 [Lemma 19.7](KPZ/Response/Unfavorable/Envelope.lean) holds at every real center for all sufficiently large real durations.  The [free-end event](KPZ/Response/Unfavorable/Events.lean) requires strict loss for every path from the prescribed interval.  Subdividing time and applying Harris’s inequality to the [cell deficits](KPZ/Response/Unfavorable/Cell.lean) gives a positive lower probability.  [Interpolation](KPZ/Response/Unfavorable/Interpolated.lean) compares the dyadic envelope with the pressure scale.

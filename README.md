@@ -21,7 +21,7 @@ The checklist tracks the proof of Theorem 1.1 and related results.  Some interme
 - [x] [Shape separation and polynomial variance growth](KPZ/ShapeSeparation.lean) (§§7–16).
 - [x] [Pressure limit](KPZ/Pressure.lean), [inverse scale bound](KPZ/Quadratic.lean), [exponential moments](KPZ/EndpointMoments/Theorem.lean), [speed bound on subpaths](KPZ/Avoidance/Theorem.lean), [centered moments](KPZ/Baseline/Theorem.lean), [signed barriers](KPZ/Barrier/Continuous/Theorem.lean), [box estimates](KPZ/BoxBounds/Maximum.lean), [continuity in probability](KPZ/BoxBounds/Continuity.lean), and [slab fluctuations](KPZ/SlabGraph/Theorem.lean) (§17).
 - [x] [Power bounds on height and width, mean deficits, and variances](KPZ/Gain/Theorem.lean), [strip moments](KPZ/StripMoments/Theorem.lean), [box estimates](KPZ/EnvelopeBoxes/Theorem.lean), [time comparison](KPZ/TimeDelay/Theorem.lean), and [confined return paths](KPZ/ScaleContact/Theorem.lean) (§18).
-- [x] [Shape bounds](KPZ/RealMotion/Slabs.lean), [motion at all real cuts](KPZ/RealMotion/ScaledMotion.lean), [passage field limit](KPZ/Intrinsic/FieldLimit.lean), [favorable and unfavorable intervals](KPZ/Response/Unfavorable/Envelope.lean), [stationarity](KPZ/Profiles/Theorem.lean), and [spatial mixing](KPZ/Mixing/Theorem.lean) (§§19–21).
+- [x] [Mean error](KPZ/SharpMean/Theorem.lean), [shape bounds](KPZ/RealMotion/Slabs.lean), [motion at all real cuts](KPZ/RealMotion/ScaledMotion.lean), [passage field limit](KPZ/Intrinsic/FieldLimit.lean), [favorable and unfavorable intervals](KPZ/Response/Unfavorable/Envelope.lean), [stationarity](KPZ/Profiles/Theorem.lean), and [spatial mixing](KPZ/Mixing/Theorem.lean) (§§19–21).
 - [x] [Multiscale meeting](KPZ/Response/NestTheorem.lean) and [local exchange](KPZ/Encounter/Local.lean) (§§22–30).
 - [x] [Finite-time and stationary variance increments](KPZ/Delay/Uniform/Theorem.lean) (Theorem 25.1), [positive variance rate](KPZ/Brownian/FromLocal.lean), [equivalence of the lattice tests](KPZ/StationaryTests/Theorem.lean) (Propositions 20.3 and 31.1), and [Brownian limit with mixed moments](KPZ/StationaryLimit/Theorem.lean) (Theorem 32.1).
 - [x] [Regular variation and the GOE scale](KPZ/RegularLoss/Standard.lean) $a^3=V_*^2/(16\chi)$ (Theorem 33.1), [reverse transition, current derivatives, and operator equality](KPZ/Unpinned/Comparison.lean), [jump identity](KPZ/ThreeJump/Formal.lean), [gap movement](KPZ/GapMove/Theorem.lean), [flat exponential limit](KPZ/Triangle/Limit.lean), and [identification of the flat maximum](KPZ/Flat/Comparison.lean) (§§33–36).
@@ -752,6 +752,8 @@ flowchart TD
     stripMoments["Proved · Lemma 18.2<br/>All finite moments in vertical strips<br/>for any positive exponent"]:::proved
     envelopeBoxes["Proved · Lemma 18.3<br/>Exponential moments of the<br/>continuum box supremum"]:::proved
     timeDelay["Proved · Lemma 18.4<br/>Longer duration with<br/>an O(log² N) error"]:::proved
+    strongTail["Proved · §18.9<br/>Centered tails for every<br/>exponent between ¼ and ½"]:::proved
+    sharpMean["Proved · Lemma 19.1<br/>Mean error in any interior cone<br/>at every real duration t ≥ 1"]:::proved
     realShape["Proved · Proposition 19.2<br/>Fixed intervals and all pairs<br/>in a slab, in pressure units"]:::proved
     realMotion["Proved · §§19.3 and 19.5<br/>Localization and motion at all cuts<br/>for excess at most β"]:::proved
     confinedReturn["Proved · Proposition 18.5<br/>Envelope growth and a<br/>confined return at time s"]:::proved
@@ -801,6 +803,8 @@ flowchart TD
     boxBounds & interpolated --> envelopeBoxes
     regularLoss & confinedReturn & fieldDL --> timeDelay
     baseline --> realShape --> realMotion
+    units & baseline --> strongTail
+    realShape & strongTail --> sharpMean
     interpolated --> localForcing --> confinedReturn
     referenceDL & unpinned & currentDerivatives --> referenceBounds
     referenceBounds --> gapMovement

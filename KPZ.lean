@@ -36,6 +36,7 @@ public import KPZ.Response.MarkedChange
 public import KPZ.Response.Unfavorable.Envelope
 public import KPZ.ScaleContact.Theorem
 public import KPZ.Separation.Factors
+public import KPZ.SharpMean.Theorem
 public import KPZ.SlabGraph.Theorem
 public import KPZ.StationaryLimit.Theorem
 public import KPZ.StationaryTests.Theorem

@@ -1554,3 +1554,7 @@ end
 #print axioms KPZ.RealMotion.centered_exact
 #print axioms KPZ.RealMotion.slabs
 #print axioms KPZ.RealMotion.scaled_motion
+#print axioms KPZ.EnvelopeMarks.strong_tail
+#print axioms KPZ.EnvelopeMarks.strong_uniform
+#print axioms KPZ.SharpMean.uniform
+#print axioms KPZ.SharpMean.sharp_mean
