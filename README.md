@@ -27,7 +27,7 @@ Lean 4.36.0 and Mathlib v4.36.0 check [`KPZ.theorem_1_1`](KPZ/Theorem.lean) with
 - [x] [Second derivative under a tilt](KPZ/ResponseTilt/Limit.lean), [Gaussian response asymptotic](KPZ/Response/Asymptotic.lean), and [doubling estimate](KPZ/Response/Doubling.lean) (§§38–39).
 - [x] [Scale limits](KPZ/OnePoint/Coefficient.lean), [fixed coefficient](KPZ/ResponseTilt/Theorem.lean) $a^3=\kappa V_*^2/8$, [integer thresholds](KPZ/OnePoint/Distribution.lean), [standard deviation units](KPZ/OnePoint/Deviation.lean), [fixed units for the flat marginal](KPZ/OnePoint/Units.lean), and [Theorem 1.1 for independent Poisson clocks](KPZ/ClockPath/General.lean).
 
-For §40, [the point-source profiles](KPZ/PointSource.lean) in deposition and exponential last passage have the same limit in law on compact intervals.  The Airy process identities and the joint directed-landscape limit remain open.
+For §40, the [point-source deposition profile](KPZ/PointSource/Wedge.lean) and the exponential last-passage profile have the same limit in law on compact intervals in [intrinsic](KPZ/PointSource.lean) and [fixed units](KPZ/PointSource/Units.lean).  The Airy process identities and the joint directed-landscape limit remain open.
 
 ## Proof dependencies
 

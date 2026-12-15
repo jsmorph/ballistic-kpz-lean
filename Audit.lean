@@ -1316,3 +1316,9 @@ end
 #print axioms KPZ.PointSource.deposit_limit
 #print axioms KPZ.PointSource.exponential_limit
 #print axioms KPZ.point_source
+#print axioms KPZ.Profiles.tendsto_dilation
+#print axioms KPZ.PointSource.kernel_ae
+#print axioms KPZ.PointSource.profile_grid
+#print axioms KPZ.PointSource.profile_law
+#print axioms KPZ.PointSource.change_units
+#print axioms KPZ.PointSource.fixed

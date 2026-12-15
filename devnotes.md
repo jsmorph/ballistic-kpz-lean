@@ -769,6 +769,12 @@ After restoring the pin and subtracting $n$, the [maximum converges](KPZ/Flat/Pe
 
 The Gaussian covariance determines the [stationary profile limit](KPZ/Profiles/Canonical.lean) for the whole sequence.  Its variance rate $4\sqrt3$ in pressure units gives the factors $12^{1/6}$ for distance and $12^{1/3}$ for height.  For every positive duration, [both point-source profiles](KPZ/PointSource.lean) converge in distribution in $C(\mathbb R)$ to the same law.  The proof compares every subsequential limit with a fixed limit of exponential last passage.  The common law describes one spatial profile at a time.
 
+[The first version](https://github.com/jsmorph/ballistic-kpz-lean/commit/5e9cac3d474224da1e9b4ae241b911adf61c8a4f) used the seed kernel $L$ in the point-source statement.  The [deposition direction](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/kpz.tex#L7529-L7537) requires $K_{s,t}(i,j)=L_{-t,-s}(j,i)$.  The corrected proof uses [the reversed field](KPZ/Spatial/Layer.lean), whose subsequential limit has the same law by reversal invariance.  This correction affects the extension in §40.  Theorem 1.1 uses flat initial data and the [height reversal identity](KPZ/Height.lean).
+
+The [finite-time proof](KPZ/PointSource/Wedge.lean) starts from zero at one site and $-\infty$ elsewhere and applies the deposition update in every finite box.  The supremum of the results equals the score on reversed histories almost surely, simultaneously for all pairs of sites at each fixed time.  Replacing unreachable values by zero before centering and interpolating gives the profile at time one of the scaled deposition field.
+
+The [fixed-unit limit](KPZ/PointSource/Units.lean) follows from [continuity of dilation](KPZ/Profiles/Rescale.lean) in both parameters and the profile.  It includes the continuous process obtained by adding $y^2$ to the centered and scaled height.  The scales use the same $a$ and $V_*$ as the flat one-point theorem.
+
 - [x] Compare finite sets of starting sites at one endpoint.
 - [x] Prove convergence for a single starting site and all endpoints at one time.
 - [ ] Identify the Airy process marginals and the joint law over starting points and times.
@@ -820,6 +826,8 @@ The build with fixed units passed 23,674 jobs.  The audit checked 34,421 declara
 Replaying the fixed-unit version checked 107,507 declarations for 19 targets in 3 minutes 44 seconds.  On the arbitrary-clock version, the Lean kernel also accepted a 1,343,942,307-byte export of the 16 proof terms and their dependencies in 10 minutes 26 seconds.
 
 The build with the point-source profile passed 23,688 jobs.  The audit checked 34,493 declarations in 2,398 KPZ modules and produced 1,260 axiom reports.
+
+The corrected point-source version passed 23,694 build jobs and 1,266 explicit axiom reports.  The audit checked 34,540 declarations in 2,401 KPZ modules.
 
 ## Gaussian matrix edge
 

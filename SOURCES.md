@@ -86,6 +86,12 @@ The dependency check uses [Lean’s traversal of constants](https://github.com/l
 | [Smooth shifts of the directed landscape](https://github.com/zianyan233/directed-landscape-smooth-shift-singularity/blob/607d9d6bf77a4eed88071f76d85bc489d2c1b619/README.md) | Singularity for the field with an added smooth potential. |
 | [Das, He, and Tao, half-space KPZ](https://github.com/sayan-pq/hskpz_bulk/blob/6d381fc4ce64cb8b6afee6690399498ccf7abdd1/README.md) | The Airy sheet and convergence of the half-space KPZ sheet.  The model for §34 uses exponential vertex weights. |
 
+## Point-source comparison in §40
+
+The Airy conventions come from Konstantin Matetski, Jeremy Quastel, and Daniel Remenik, [*The KPZ fixed point*, §4.4](https://arxiv.org/pdf/1701.00018#page=26), and Jeremy Quastel and Daniel Remenik, [*Airy processes and variational problems*, equations (1.19)–(1.21)](https://arxiv.org/pdf/1301.0750#page=7).  I consulted [Fan and Seppäläinen’s queueing argument](https://msp.org/pmp/2020/1-1/pmp-v1-n1-p03-s.pdf) for the coupling of stationary profiles.
+
+I reviewed the [finite-wedge TASEP limit](https://github.com/scottnarmstrong/KPZ-directed-landscape/blob/9facc8a2301391f391fdee6c0897e3b1c270164c/lean/KPZDirectedLandscape/KPZFixedPoint/Representation/FiniteWedgeCdf.lean), [one-wedge calculation](https://github.com/scottnarmstrong/KPZ-directed-landscape/blob/9facc8a2301391f391fdee6c0897e3b1c270164c/lean/KPZDirectedLandscape/KPZFixedPoint/SingleWedge/OffSite.lean), and [attempt counts](https://github.com/scottnarmstrong/KPZ-directed-landscape/blob/9facc8a2301391f391fdee6c0897e3b1c270164c/lean/KPZDirectedLandscape/TASEP/Generator/Rates2.lean) in Armstrong’s development.  The comparison with PaperLib used its [Airy process definitions](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Probability/SpinGlassConformalKPZ/KPZSpaces.lean#L907-L972) and [TASEP corner growth](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Probability/SpinGlassConformalKPZ/TASEPCornerGrowth.lean#L1415-L1428).
+
 ## Background on the result
 
 Jeremy Quastel’s [*The KPZ Fixed Point*](https://epubs.siam.org/doi/10.1137/25M1805643) gives the universality conjecture.  Mathew D. Penrose’s [*Growth and roughness of the interface for ballistic deposition*](https://arxiv.org/abs/math/0608540) and Timothy Sudijono’s [*A Linear Variance Bound for Ballistic Deposition*](https://arxiv.org/abs/2609.24056) give context for the variance assertion.

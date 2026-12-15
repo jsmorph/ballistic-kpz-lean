@@ -19,7 +19,7 @@ variable {ρ : ProbabilityMeasure Profile} {κ : ℕ → ℕ} {A₀ W₀ : Curve
   {σ : LineLaw} {P Q : FieldLaw}
 
 def deposition (n : ℕ) :=
-  Intrinsic.law n ((12:ℝ)^(1/6:ℝ)*spatialWidth n) (cubeScale 12 * beta n)
+  Spatial.layerLaw n ((12:ℝ)^(1/6:ℝ)*spatialWidth n) (cubeScale 12 * beta n)
 
 theorem comparison (hQ : Laws.Limit Q) (ha : Reference.Approximation Q)
     (hp : Normalized σ P) (ho : Spatial.OutputBound σ P) (hs : Flat.Growth σ)
@@ -48,7 +48,7 @@ theorem deposit_limit (hQ : Laws.Limit Q) (ha : Reference.Approximation Q)
   have hp := zoom_normalized hρ hl hb standard_pos
   have hs := Flat.zoom_sublinear standard_pos (Profiles.sublinear hρ hl)
   have he := comparison hQ ha hp (Spatial.output hρ hl hb standard_pos) hs τ s x
-  have ht := zoom_kernel hl standardRate
+  have ht := Spatial.layer_limit hl standard_pos
   rw [ell_standard_sq,ell_standard] at ht
   rw [← he]
   exact ⟨φ,ProbabilityMeasure.tendsto_map_of_tendsto_of_continuous _ _ ht
