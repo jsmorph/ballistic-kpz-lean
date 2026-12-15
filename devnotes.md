@@ -975,7 +975,7 @@ I cloned [4585fdc](https://github.com/jsmorph/ballistic-kpz-lean/tree/4585fdc3af
 
 `lake build KPZ.Theorem KPZ.ClockPath.General` passed 23,541 jobs without warnings in 34 minutes 22 seconds on four cores.  Lean imported 2,632 repository modules for [Theorem 1.1](KPZ/Theorem.lean) and 14 more for [arbitrary Poisson clocks](KPZ/ClockPath/General.lean).  These targets exclude §40 and the second row of Proposition 3.1.
 
-For a separate test I stated the result with Mathlib imports alone.  The statement specifies the Poisson increments, right continuity, flat initial heights, update at a ring, and the Gaussian matrix law.  A second file imports the statement and the clock model.  Lean checked existence of the clocks, almost sure pathwise uniqueness, the speed limit, convergence in law, integrability and convergence of moments, and the mean and variance asymptotics.
+The [separate statement](verification/StatementCheck.lean) imports only Mathlib.  It specifies the Poisson increments, right continuity, flat initial heights, update at a ring, and Gaussian matrix law.  The [proof](verification/ProveStatement.lean) imports that statement and the clock model.  Lean checked existence of the clocks, almost sure pathwise uniqueness, the speed limit, convergence in law, integrability and convergence of moments, and the mean and variance asymptotics.
 
 I ran a copy of the [replay program](Replay.lean) with `KPZ.Theorem` as the import and `KPZ.theorem_1_1` as the sole target.  The kernel checked 107,191 declarations from 4,771 modules in 6 minutes 24 seconds on one core.  This includes 26,722 declarations from 2,270 KPZ modules.  The proof uses `propext`, `Classical.choice`, and `Quot.sound`.
 

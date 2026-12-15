@@ -12,6 +12,8 @@ The [build instructions](#build) cover Theorem 1.1 with the Poisson clock model,
 
 ## Verification
 
+A [separate statement of Theorem 1.1](verification/StatementCheck.lean) imports only Mathlib.  [Its proof](verification/ProveStatement.lean) establishes existence of the clocks and derives the limit laws for every family of independent rate-one Poisson clocks.
+
 Lean 4.36.0 with Mathlib v4.36.0 built the project in a [clean checkout of 4585fdc](https://github.com/jsmorph/ballistic-kpz-lean/tree/4585fdc3afbc2dea30367ba32f85220b0119723f).  `leanchecker --fresh` rechecked the [clock model](KPZ/ClockPath/General.lean) and its imports.  The [axiom audit](Audit.lean) found only `propext`, `Classical.choice`, and `Quot.sound`.  [Kernel replay](Replay.lean) checked 118,563 declarations for 116 results, including Theorems 1.1 and 40.1.  [Theorem 1.1 alone](devnotes.md#clean-checkout-of-theorem-11) required 107,191 declarations.
 
 [Nanoda 0.4.17](https://github.com/ammkrn/nanoda_lib/tree/4c544ed4099c8227f07d5de77ad1e69fb0740a27) checked 108,836 declarations for 16 results, including Theorem 1.1, at [d9e7564](https://github.com/jsmorph/ballistic-kpz-lean/tree/d9e75640c8f8cf8f995889ce8e1edbfcfbb04b02).  It reported zero type errors and [one error printing the axioms](devnotes.md#kernel-replay).  The journal gives the [commands and export hashes for 4585fdc](devnotes.md#independent-checks-of-the-exported-proofs).
@@ -832,6 +834,14 @@ Theorem 1.1 and the right-continuous clock model use these targets.
 lake exe cache get
 lake build KPZ.Theorem KPZ.ClockPath.General
 lake env leanchecker --fresh KPZ.ClockPath.General
+```
+
+The [separate verification](#verification) uses the same build.
+
+```sh
+lake env lean --root=verification -o .lake/StatementCheck.olean verification/StatementCheck.lean
+LEAN_PATH="$PWD/.lake" lake env lean --root=verification \
+  -o .lake/ProveStatement.olean verification/ProveStatement.lean
 ```
 
 Theorem 1.1 uses the first row of Proposition 3.1.  The second row has a separate target, `lake build KPZ.Folded.Fourteen`.
