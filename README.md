@@ -19,9 +19,9 @@ James Stephens directed the work.  [Theorem 1.1](https://github.com/jameshstephe
 - [x] Prove [shape separation and polynomial variance growth](KPZ/ShapeSeparation.lean) (Theorems 8.1 and 16.1).  The proof uses the [penalty approximation](KPZ/MeshComparison.lean), [improvement at a sharp change](KPZ/Separation/Factors.lean), and [comparison at two periods](KPZ/Recovery/Sequence.lean).
 - [x] Prove the [pressure limit](KPZ/Pressure.lean) and bound its [inverse scale](KPZ/Quadratic.lean) by $v\sqrt{s}$ (§17).
 - [x] Prove [Theorem 18.1](KPZ/Gain/Theorem.lean), including both power bounds for β and angular width, both mean deficits and variances, and a joint exponential moment.  The [resampling bound](KPZ/Gain/Resampling.lean) uses [finite labels](KPZ/Range/Letters.lean) and [row replacement](KPZ/Gain/RowsHidden.lean).
-- [ ] Complete the [stationary profile limit](KPZ/Profiles/Sequence.lean) (§20).  Lean proves [Theorem 19.4 on passage fields](KPZ/Intrinsic/FieldLimit.lean), [Proposition 20.1](KPZ/Intrinsic/Stationary.lean), [a lower bound on equilibrium increments](KPZ/Profiles/Lower.lean), and [Theorem 21.1 on spatial mixing](KPZ/Mixing/Theorem.lean).
-- [ ] Prove the meeting and exchange estimates (§§22–30).  Lean proves [association](KPZ/Response/PoissonHarris.lean), [the single-start meeting and common endpoint bounds](KPZ/Intrinsic/Meeting.lean), [integrated truncation](KPZ/Response/IntegratedError.lean), [disjoint occurrence for separated paths](KPZ/Response/ColorPaths.lean), and [local conditioning on a high score](KPZ/Response/BandPreparation.lean).  The [paired trial reduction](KPZ/Response/LocalTrials.lean) requires [five local estimates](KPZ/Response/LocalExchange.lean).
-- [ ] Identify the stationary spatial law as Brownian (§§31–32).
+- [x] Prove the [passage field limit](KPZ/Intrinsic/FieldLimit.lean) (Theorem 19.4), [equilibrium bounds](KPZ/Intrinsic/Stationary.lean) (Proposition 20.1), [stationarity of the limiting profile](KPZ/Profiles/Theorem.lean) (Proposition 20.2), and [spatial mixing](KPZ/Mixing/Theorem.lean) (Theorem 21.1).
+- [ ] Prove the meeting and exchange estimates (§§22–30).  Lean proves [association](KPZ/Response/PoissonHarris.lean), [the single-start meeting and common endpoint bounds](KPZ/Intrinsic/Meeting.lean), [integrated truncation](KPZ/Response/IntegratedError.lean), [disjoint occurrence for separated paths](KPZ/Response/ColorPaths.lean), and [a common ring for paths above a threshold under local conditioning](KPZ/Response/BandCommon.lean).  The [paired trial reduction](KPZ/Response/LocalTrials.lean) requires [five local estimates](KPZ/Response/LocalExchange.lean).
+- [ ] Identify the stationary spatial law as Brownian (§§31–32).  Lean derives the [conditional mean](KPZ/Brownian/Mean.lean) from a bound on mixed price correlations, then proves [convergence of quadratic variation](KPZ/Mixing/Quadratic.lean).
 - [ ] Identify the flat maximum of each limiting field (§§33–36).  Lean derives [convergence for real times](KPZ/Slabs/Limit.lean) and the [standardized law with moments](KPZ/Slabs/Pressure.lean) from this identification.
 - [x] Prove [Proposition 37.1 on the pressure error](KPZ/Slabs/Pressure.lean) and deduce [regular variation of β](KPZ/Slabs/Pressure.lean) and the [coefficient](KPZ/Slabs/Rate.lean) from the field comparison and GOE tail.
 - [ ] Prove the Gaussian response asymptotic and doubling estimate (§§38–39).  Lean derives [doubling](KPZ/Response/Doubling.lean) and the [asymptotic](KPZ/Response/Asymptotic.lean) using [Gaussian price comparison](KPZ/Response/Replacement.lean), joint convergence, the drift formula, stationarity, and height moments.  The [reduction](KPZ/Response/ExchangeReduction.lean) derives mixed correlations from paired trials and the joint limits using the proved centered tails.
@@ -219,11 +219,12 @@ flowchart TD
     fieldLimit["Proved · Theorem 19.4<br/>Passage fields at the<br/>interpolated scales"]:::proved
     slabsLaw["Proved · §19<br/>Independence of disjoint<br/>time slabs in the limit"]:::proved
     pinLower["Proved · §20<br/>First absolute moment of a<br/>stationary increment from below"]:::proved
-    fields["Open · §20<br/>Invariance of the profile<br/>under the limiting field"]:::pending
+    fields["Proved · Proposition 20.2<br/>Invariance of the profile<br/>under the limiting field"]:::proved
     disjointClock["Proved · §27<br/>Disjoint occurrence for<br/>Poisson count arrays"]:::proved
     disjointPaths["Proved · §27<br/>Product bound for<br/>separated paths"]:::proved
     bandTail["Proved · §27<br/>Exponential bound on excess<br/>over a time interval"]:::proved
     bandTest["Proved · §27<br/>Threshold selection and<br/>a local conditioning test"]:::proved
+    commonRing["Proved · §27<br/>A shared ring for paths<br/>in overlapping intervals"]:::proved
     forceLoop["Proved · §30<br/>Local loop gain and<br/>density bound"]:::proved
     harris["Proved · §22<br/>Poisson association and<br/>comparison after path exposure"]:::proved
     insertion["Proved · §26<br/>Poisson insertion and<br/>integrated generator identity"]:::proved
@@ -241,6 +242,8 @@ flowchart TD
     usable["Proved · §23<br/>Bounded displacement and<br/>saving on half the panels"]:::proved
     probe["Proved · §23<br/>Covariance bound for<br/>local score increases"]:::proved
     exchange["Open · §§22–30<br/>Meeting and exchange estimates"]:::pending
+    meanTest["Conditional proof · §32<br/>Conditional mean from mixed<br/>price correlations"]:::conditional
+    variation["Conditional proof · §31<br/>Covariance and quadratic variation<br/>from the conditional mean"]:::conditional
     brownian["Open · §§31–32<br/>Brownian spatial law<br/>and variance rate V∗"]:::pending
 
     clocks --> paths & box
@@ -374,7 +377,7 @@ flowchart TD
     cutGap & firstMoment --> escape --> increments --> fields
     increments & deficitMean --> pinLower --> tightProfile --> fields
     fieldLimit --> tightProfile
-    coding & pinLower --> mixing --> fields
+    coding & pinLower --> mixing --> variation
     clocks & scores --> gridField
     cutGap & centerInd & local --> endpointMotion
     endpointMotion --> shapeAll --> localizeAll --> perturb --> geodesics --> coercive --> freeTerminal --> fieldLimit --> fields
@@ -395,11 +398,13 @@ flowchart TD
     bins & localWeights --> paired --> opportunity --> localTrials --> exchange
     orderCouple & bins --> conditionClocks
     conditionClocks & local --> forceLoop --> localTrials
-    bins --> disjointClock --> disjointPaths --> bandTest --> localTrials
+    bins --> disjointClock --> disjointPaths --> bandTest --> commonRing --> localTrials
     forceLoop & bandTail --> bandTest
     shapeAll & disjointClock --> bandTail
     clipping --> localTrials
-    fields & localWeights & selection & early --> exchange --> brownian
+    fields & localWeights & selection & early --> exchange
+    fields & exchange --> meanTest --> variation --> brownian
+    exchange --> brownian
 
     matrix["Proved<br/>GOE matrix model and<br/>uniqueness of any edge limit"]:::proved
     edge["Open · External<br/>GOE matrix convergence<br/>to the Fredholm distribution"]:::pending

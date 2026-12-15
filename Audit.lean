@@ -862,3 +862,17 @@ end
 #print axioms KPZ.Response.Coordinates.Band.estimate
 #print axioms KPZ.Response.Coordinates.Band.width_growth
 #print axioms KPZ.Response.Coordinates.Band.prepare
+#print axioms KPZ.Profiles.continuous_profiles
+#print axioms KPZ.Profiles.subsequence
+#print axioms KPZ.Response.Coordinates.Band.encounter_change
+#print axioms KPZ.Response.Coordinates.Band.common.paths
+#print axioms KPZ.Mixing.regular
+#print axioms KPZ.Mixing.limit_mixing
+#print axioms KPZ.Mixing.MeanTest.orthogonal
+#print axioms KPZ.Mixing.MeanTest.cov
+#print axioms KPZ.Mixing.quadratic_variation
+#print axioms KPZ.Brownian.boxes_test
+#print axioms KPZ.Brownian.threshold
+#print axioms KPZ.Brownian.MaxTest.mean_test
+#print axioms KPZ.Brownian.product_limit
+#print axioms KPZ.Brownian.SmallMixed.mean_test

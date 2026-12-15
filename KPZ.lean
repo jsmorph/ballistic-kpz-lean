@@ -16,7 +16,7 @@ public import KPZ.GOE.Reduction
 public import KPZ.Separation.Factors
 public import KPZ.Intrinsic.Stationary
 public import KPZ.Intrinsic.FieldLimit
-public import KPZ.Profiles.Increment
-public import KPZ.Mixing.Theorem
-public import KPZ.Mixing.MeanTest
-public import KPZ.Response.BandPreparation
+public import KPZ.Profiles.Theorem
+public import KPZ.Mixing.Quadratic
+public import KPZ.Brownian.Mean
+public import KPZ.Response.BandCommon
