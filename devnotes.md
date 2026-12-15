@@ -907,6 +907,18 @@ For any real scale, [clock monotonicity](KPZ/FlatProfile/Rounding.lean) bounds t
 
 On a compact set of ordered time pairs, the time gaps have a positive minimum.  A [joint reachability bound](KPZ/Landscape/Reach.lean) controls all interpolation corners of the field and all lattice points of the point-source profile over a compact interval.  It applies to every spatial scale $W(t)=o(t)$.
 
+### Verification plan for the joint limit
+
+The [draft, §40](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/kpz.tex#L13860-L14010) requires convergence of the whole field on compact sets with $s<t$.  The [two Lean theorems](KPZ/JointLimit.lean) take both limiting profiles from one realization of the field.  At [4585fdc](https://github.com/jsmorph/ballistic-kpz-lean/tree/4585fdc3afbc2dea30367ba32f85220b0119723f) both passed [kernel replay](Replay.lean) with `propext`, `Classical.choice`, and `Quot.sound`.
+
+- [x] Trace convergence along the full sequence.  [Subsequence extraction](KPZ/Transition/Deposition.lean) gives agreement for finite initial data.  [Reconstruction](KPZ/Reconstruction/Theorem.lean) and [uniqueness](KPZ/Landscape/Unique.lean) identify every limit.  [Real scales](KPZ/FlatProfile/RealTime.lean) use the same law.
+- [ ] Check the [common clocks](KPZ/Intervals/Process.lean) at every integer cut against the [point-source kernel](KPZ/PointSource/Wedge.lean).  In [the interpolated field](KPZ/FlatProfile/RealGrid.lean), the reverse passage problem has coordinates $(y,-t,x,-s)$.  Check centering after the zero convention and the [reachability bound](KPZ/Landscape/Reach.lean) on compact sets.
+- [ ] Expand the joint statement in the compact-open topology of [continuous fields](vendor/kpz-directed-landscape/KPZDirectedLandscape/Frozen/Defs/Field.lean) and two continuous profiles.  Check the [flat maximum](KPZ/Profiles/Transfer.lean), the point-source row plus $y^2$, and the [Airy₁](KPZ/AiryOne/Law.lean) and [Airy₂](KPZ/PointSource/Airy.lean) conventions.  Verify that $c=4^{1/3}a$ and $b=2c^2/V_*$ give the same law as the intrinsic units.
+- [ ] Compare the [finite-wedge characterization](vendor/kpz-directed-landscape/KPZDirectedLandscape/Frozen/Defs/IsDLLaw.lean) with [Dauvergne and Zhang, Theorem 1.3](https://arxiv.org/pdf/2412.13032v3#page=5).  Check the distribution formula for rational wedges, independence on disjoint intervals, order under composition, and addition of a constant.  Single wedges recover values at rational coordinates.  Continuity determines the field.
+- [ ] Compare this identification with the [Airy-sheet definition of Dauvergne, Ortmann, and Virág](https://arxiv.org/pdf/1812.00309#page=5).  [Geometry](KPZ/Geodesics/Theorem.lean) gives an attained maximum and [slab independence](KPZ/Reconstruction/Sheets.lean) allows adjacent intervals.  The remaining comparison concerns the law of the whole sheet at a fixed time gap.
+
+`JointLimit.unique` proves uniqueness among joint limits by convergence of the [exponential reference fields](KPZ/ReferenceCompact/Model.lean).  A theorem equating the finite-wedge and Airy-sheet definitions would have a different statement.
+
 ## Lattice tests and the jump identity
 
 - [x] Establish the two equivalences in Propositions 20.3 and 31.1 before using Theorem 32.1.
