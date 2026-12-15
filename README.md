@@ -4,7 +4,7 @@ This repository formalizes [Theorem 1.1](https://github.com/jameshstephens/balli
 
 The [source register](SOURCES.md) credits proof ideas and Lean code, with file inventories, revisions, and licenses.  The proof uses [PaperLib’s GOE edge limit](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Probability/RandomMatrixUniversality/GOEEdgeLimit.lean#L922-L930), [Le Chen’s right-tail asymptotic](https://github.com/chenle02/rmt-foundations-lean/blob/11ad927a9ff0bc7eee8648333dd8e81769603cd0/RMTFoundations/TracyWidom/TW1SharpRightTail.lean#L74-L81), and [Scott Armstrong’s library for random fields](https://github.com/scottnarmstrong/KPZ-directed-landscape/tree/9facc8a2301391f391fdee6c0897e3b1c270164c/lean/KPZDirectedLandscape/FieldProbability).  It adapts the [point-to-line argument of Bisi and Zygouras](https://arxiv.org/abs/1711.05120v2).
 
-The [annotated paper (PDF)](ballistic-kpz-lean.pdf) links statements in the draft to Lean declarations at the earlier commit [4585fdc](https://github.com/jsmorph/ballistic-kpz-lean/tree/4585fdc3afbc2dea30367ba32f85220b0119723f).  Pages 3–4 index differences in scope and proof.
+The [annotated paper (PDF)](ballistic-kpz-lean.pdf) links statements in the draft to Lean declarations at [commit 5dde107](https://github.com/jsmorph/ballistic-kpz-lean/tree/5dde10778c981b5c36a15f22b2460f0c0ee62db4).  Pages 3–4 index differences in scope and proof.
 
 The [development journal](devnotes.md) describes the [clock construction](devnotes.md#clock-law), the [comparison with exponential last-passage percolation](devnotes.md#reference-process), and the [proof that the scale factor converges](devnotes.md#fixed-coefficient).
 

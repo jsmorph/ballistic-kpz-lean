@@ -2,7 +2,7 @@
 
 The [research draft](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/kpz.tex) and [problem statement](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/problem.md) give the model and the proof strategy.  [James Stephens](https://github.com/jameshstephens/ballistic-kpz/blob/664382426b3d587ce6ba779cafcf1d474cdbab50/README.md#authorship-and-review) directed the work and attributes the draft to 6.3 Astra.  He reports checking only the statement of the flat one-point law.  The draft describes the proof as under review.  Section and theorem numbers follow revision `6643824`.
 
-The [annotated paper](ballistic-kpz-lean.pdf) pairs the [later manuscript at c0ef0b5](https://github.com/jameshstephens/ballistic-kpz/blob/c0ef0b579ea1127906e2c0c5180c341d0b1e575e/kpz.tex) with [Lean sources at 4585fdc](https://github.com/jsmorph/ballistic-kpz-lean/tree/4585fdc3afbc2dea30367ba32f85220b0119723f).  The two manuscript revisions state Theorem 1.1 identically.
+The [annotated paper](ballistic-kpz-lean.pdf) pairs the [later manuscript at c0ef0b5](https://github.com/jameshstephens/ballistic-kpz/blob/c0ef0b579ea1127906e2c0c5180c341d0b1e575e/kpz.tex) with [Lean sources at 5dde107](https://github.com/jsmorph/ballistic-kpz-lean/tree/5dde10778c981b5c36a15f22b2460f0c0ee62db4).  The two manuscript revisions state Theorem 1.1 identically.
 
 ## Adapted and imported Lean code
 
