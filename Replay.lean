@@ -16,7 +16,9 @@ private def targets : Array Name :=
     `KPZ.PointSource.airy_two, `KPZ.PointSource.airy_two_fixed, `KPZ.AiryTwo.extended_eq,
     `KPZ.ReferenceCompact.directed_landscape, `KPZ.ReferenceCompact.exists_directed_landscape,
     `KPZ.Transition.directed_landscape, `KPZ.Transition.compactness,
-    `KPZ.Transition.Agreement.flat]
+    `KPZ.Transition.Agreement.flat,
+    `KPZ.FlatProfile.intrinsic, `KPZ.FlatProfile.compactness, `KPZ.FlatProfile.fixed, `KPZ.Stationary.unique,
+    `KPZ.Horizon.output_limit, `KPZ.JointLaw.Branch.survival]
 
 private def dependencies (env : Kernel.Environment) : IO (Std.HashMap Name ConstantInfo) := do
   let mut todo := targets

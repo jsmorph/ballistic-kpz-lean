@@ -1369,3 +1369,16 @@ end
 #print axioms KPZ.Transition.subsequence
 #print axioms KPZ.Transition.directed_landscape
 #print axioms KPZ.Transition.compactness
+#print axioms KPZ.Stationary.unique
+#print axioms KPZ.JointLaw.Branch.survival
+#print axioms KPZ.Horizon.shifted_law
+#print axioms KPZ.Horizon.upper_eq
+#print axioms KPZ.Horizon.pair_sublinear
+#print axioms KPZ.Horizon.output_limit
+#print axioms KPZ.FlatProfile.joint_limit
+#print axioms KPZ.FlatProfile.joint_intrinsic
+#print axioms KPZ.FlatProfile.compactness
+#print axioms KPZ.FlatProfile.intrinsic
+#print axioms KPZ.FlatProfile.layers
+#print axioms KPZ.FlatProfile.fixed
+#print axioms KPZ.FlatProfile.joint_fixed

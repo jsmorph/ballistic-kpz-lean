@@ -785,8 +785,11 @@ The [fixed-unit limit](KPZ/PointSource/Units.lean) follows from [continuity of d
 - [x] Compare the distributions at several output positions for Brownian input.
 - [x] Transfer the finite-wedge characterization to the deposition field.
 - [x] Identify the limiting flat transition for each subsequential field law.
-- [ ] Prove joint tightness and convergence of the flat profile with the field along convergent subsequences.
+- [x] Prove joint tightness and convergence of the flat profile with the field along convergent subsequences.
 - [ ] Identify the flat Airy₁ process.
+- [x] Prove uniqueness of the stationary marginal at a fixed slope.
+- [x] Bound the probability that three Brownian paths stay ordered up to a tolerance.
+- [ ] Prove invariance of a pair of coupled Brownian profiles with different drifts.
 - [ ] Prove uniqueness of the joint field law over starting points and times.
 
 ### Exponential last-passage times and TASEP
@@ -816,6 +819,16 @@ The [scaled start and end coordinates](KPZ/Corner/Peaks/Space.lean) converge wit
 For [several terminal positions](KPZ/Jump/Vector.lean) the Fourier weights on the two profiles sum to zero.  A vertical shift cancels in the product of the two characters.  The [mixed difference](KPZ/Jump/Average/Mixed.lean) vanishes unless at least one past and one future position have competing paths through the same interval.  [Summing over these pairs](KPZ/Jump/Average/Joint.lean) changes the constant in the error bound.  The [comparison](KPZ/Jump/Average/Compare.lean) still costs at most $Cu^{-134}$ per replacement of a time interval of length $u^{-120}$.
 
 The [endpoint argument](KPZ/Transition/Endpoints.lean) gives equality in law of the Brownian input and the full output line.  The [conditional laws](KPZ/Transition/Conditional.lean) therefore agree for almost every input.  [Tents](KPZ/Transition/Wedges.lean) approximate each finite wedge within that set of inputs, and [small Brownian inputs](KPZ/Transition/Flat.lean) approximate zero.  Every [subsequential deposition limit](KPZ/Transition/Deposition.lean) satisfies the same three conditions as the reference field.  Uniqueness still requires control of several inputs evolving through one realization of the field.
+
+### Joint limits along subsequences
+
+The [grid identity](KPZ/FlatProfile/Capture.lean) relates the interpolated maximum over a bounded starting interval to the height at each site.  Localization makes the truncation error vanish on compact intervals of terminal positions.  The [joint limit](KPZ/FlatProfile/Joint.lean) uses one field for both profiles.  The [flat profile](KPZ/FlatProfile/Intrinsic.lean) has the same limit law on every subsequence, so the flat marginal converges along the full sequence.  [Dilation of the field](KPZ/FlatProfile/Dilation.lean) transfers both results to [fixed units](KPZ/FlatProfile/Units.lean).
+
+### Stationary profiles and joint uniqueness
+
+For a stationary input of slope $p$, the [shape estimate](KPZ/Stationary/Parabola.lean) confines every maximizing start near $pt/2$ at long times.  [Comparing ordered starts](KPZ/Stationary/Order.lean) bounds the increments by those from Brownian inputs of slopes $p-δ$ and $p+δ$.  The [finite-dimensional comparison](KPZ/Stationary/Bounds.lean) reverses the sign at negative positions to preserve the order.  Sending $δ$ to zero proves [uniqueness at one slope](KPZ/Stationary/Uniqueness.lean).
+
+For two slopes, the [queue identity](KPZ/Horizon/Lattice.lean) yields an [invariant pair of lattice profiles](KPZ/Horizon/Chain.lean).  A [moving supremum](KPZ/Horizon/Supremum.lean) controls the [upper profile in the scaling limit](KPZ/Horizon/Output.lean).  For the [three-path survival estimate](KPZ/JointLaw/Brownian/Survival.lean), a Vandermonde martingale bounds the contribution from separated terminal positions.  A Gaussian small-gap estimate handles the other terminal positions by iteration over dyadic time intervals.
 
 ## Fixed units for the flat marginal
 

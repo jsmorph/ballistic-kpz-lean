@@ -27,7 +27,7 @@ Lean 4.36.0 and Mathlib v4.36.0 check [`KPZ.theorem_1_1`](KPZ/Theorem.lean) with
 - [x] [Second derivative under a tilt](KPZ/ResponseTilt/Limit.lean), [Gaussian response asymptotic](KPZ/Response/Asymptotic.lean), and [doubling estimate](KPZ/Response/Doubling.lean) (§§38–39).
 - [x] [Scale limits](KPZ/OnePoint/Coefficient.lean), [fixed coefficient](KPZ/ResponseTilt/Theorem.lean) $a^3=\kappa V_*^2/8$, [integer thresholds](KPZ/OnePoint/Distribution.lean), [standard deviation units](KPZ/OnePoint/Deviation.lean), [fixed units for the flat marginal](KPZ/OnePoint/Units.lean), and [Theorem 1.1 for independent Poisson clocks](KPZ/ClockPath/General.lean).
 
-In §40, Lean proves [convergence of the point-source profile to Airy₂](KPZ/PointSource/Airy.lean) on compact spatial intervals in both intrinsic and fixed units.  The [Fredholm series](KPZ/AiryTwo/Fredholm.lean) uses the [extended Airy₂ kernel](KPZ/AiryTwo/Branch.lean).  Every subsequential limit of the [deposition field](KPZ/Transition/Deposition.lean) or the [exponential reference field](KPZ/Corner/Landscape.lean) satisfies [the directed-landscape conditions](vendor/kpz-directed-landscape/KPZDirectedLandscape/Frozen/Defs/IsDLLaw.lean).  The flat Airy₁ process limit and convergence of the joint deposition field remain open.
+In §40, Lean proves [convergence of the point-source profile to Airy₂](KPZ/PointSource/Airy.lean) on compact spatial intervals in both intrinsic and fixed units.  The [Fredholm series](KPZ/AiryTwo/Fredholm.lean) uses the [extended Airy₂ kernel](KPZ/AiryTwo/Branch.lean).  Every subsequential limit of the [deposition field](KPZ/Transition/Deposition.lean) or the [exponential reference field](KPZ/Corner/Landscape.lean) satisfies [the directed-landscape conditions](vendor/kpz-directed-landscape/KPZDirectedLandscape/Frozen/Defs/IsDLLaw.lean).  At integer times the flat profile converges in [intrinsic](KPZ/FlatProfile/Intrinsic.lean) and [fixed](KPZ/FlatProfile/Units.lean) units.  Along each converging field subsequence, the field and both profiles converge jointly.  The Airy₁ identification and uniqueness of the joint field law remain open.
 
 ## Proof dependencies
 
@@ -716,7 +716,14 @@ flowchart TD
     vector["Proved · Joint law of a Brownian<br/>input and the output profile"]:::proved
     allWedges["Proved · Deposition limits<br/>All finite-wedge distributions"]:::proved
     flatTransition["Proved · Equality in law<br/>of the flat output profiles"]:::proved
-    flatProfile["Open · Local uniform convergence<br/>of the flat height profile"]:::pending
+    flatProfile["Proved · Local uniform convergence<br/>of the flat height profile"]:::proved
+    profilesJoint["Proved · Joint subsequential limits<br/>Field, flat profile, and point source"]:::proved
+    slopeUnique["Proved · Stationary profile<br/>at one slope is Brownian with drift"]:::proved
+    queue["Proved · Invariant pair on the lattice<br/>and convergence of the maxima"]:::proved
+    horizon["Open · Joint stationarity<br/>at two slopes"]:::pending
+    triple["Proved · Survival bound<br/>for three Brownian paths"]:::proved
+    bracket["Open · Bounds on increments<br/>by tilted stationary profiles"]:::pending
+    branch["Open · Separation estimate<br/>for two starting profiles"]:::pending
     airyOne["Open · Flat Airy₁ law"]:::pending
     uniqueDL["Open · Uniqueness of the joint law"]:::pending
     fieldDL["Open · Joint directed-landscape limit<br/>for ballistic deposition"]:::pending
@@ -727,7 +734,11 @@ flowchart TD
     several --> referenceDL
     referenceDL & vector --> allWedges
     vector --> flatTransition --> flatProfile --> airyOne
-    allWedges & uniqueDL & flatProfile --> fieldDL
+    flatProfile & depositionRow & allWedges --> profilesJoint
+    slopeUnique & queue --> horizon
+    horizon & triple & bracket --> branch
+    branch & allWedges --> uniqueDL
+    profilesJoint & uniqueDL --> fieldDL
     classDef pending fill:#ffffff,stroke:#53606d,color:#253241,stroke-dasharray:4 3
     classDef proved fill:#e0f2eb,stroke:#21705a,color:#123c31,stroke-width:2px
     classDef goal fill:#183858,stroke:#183858,color:#ffffff,stroke-width:2px
