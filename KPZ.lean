@@ -3,6 +3,7 @@ module
 public import KPZ.ClockPath.Adapted
 public import KPZ.ClockPath.General
 public import KPZ.ClockPath.Theorem
+public import KPZ.Corner.Passage
 public import KPZ.InteriorDifferentiability
 public import KPZ.Intrinsic.FieldLimit
 public import KPZ.Local.Common

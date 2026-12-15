@@ -777,7 +777,17 @@ The [fixed-unit limit](KPZ/PointSource/Units.lean) follows from [continuity of d
 
 - [x] Compare finite sets of starting sites at one endpoint.
 - [x] Prove convergence for a single starting site and all endpoints at one time.
-- [ ] Identify the Airy process marginals and the joint law over starting points and times.
+- [x] Identify finite events for packed TASEP with simultaneous completion of rectangular targets.
+- [ ] Use the one-wedge distribution formula to identify the point-source limit.
+- [ ] Identify the flat Airy process and the joint law over starting points and times.
+
+### Exponential last-passage times and TASEP
+
+Particle $k$ starts at $-k-1$ for $0\le k<N$.  Cell $(m,k)$ records its jump to $m-k$.  [The recurrence](KPZ/Corner/Recurrence.lean) uses the larger of the two predecessor times and the exponential weight at $(m+k-1,m)$ in the reference field.  The first cell uses the weight at $(-1,0)$, which the centered reference kernel excludes.
+
+For a finite down-set $D$, let $p_D(t)$ be the probability that all its cells have finished by time $t$.  Partitioning according to the [last cell](KPZ/Corner/Last.lean) and integrating out [its independent weight](KPZ/Corner/Independent.lean) gives
+$p_D'(t)=\sum_{x\in\max D}(p_{D\setminus\{x\}}(t)-p_D(t)).$
+The [particle generator](KPZ/Corner/Particle.lean) gives the same equation by summing over the label of the last jump attempt.  Both probabilities start at zero for nonempty $D$.  [Uniqueness](KPZ/Corner/Unique.lean) follows by induction on $D$ with integrating factor $e^{|\max D|t}$.  Taking a [union of rectangles](KPZ/Corner/Rectangle.lean) proves [the joint event identity](KPZ/Corner/Passage.lean).
 
 ## Fixed units for the flat marginal
 
@@ -827,7 +837,9 @@ Replaying the fixed-unit version checked 107,507 declarations for 19 targets in 
 
 The build with the point-source profile passed 23,688 jobs.  The audit checked 34,493 declarations in 2,398 KPZ modules and produced 1,260 axiom reports.
 
-The corrected point-source version passed 23,694 build jobs and 1,266 explicit axiom reports.  The audit checked 34,540 declarations in 2,401 KPZ modules.
+The corrected point-source version passed 23,694 build jobs and 1,266 explicit axiom reports.  The audit checked 34,540 declarations in 2,401 KPZ modules.  The GitHub checkout reproduced the audit byte for byte.  The kernel replay checked 107,623 dependencies for 23 targets in 3 minutes 39 seconds.
+
+The finite TASEP comparison passed 23,738 build jobs.  The audit checked 34,706 declarations in 2,413 KPZ modules and produced 1,275 axiom reports.
 
 ## Gaussian matrix edge
 

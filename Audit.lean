@@ -1322,3 +1322,12 @@ end
 #print axioms KPZ.PointSource.profile_law
 #print axioms KPZ.PointSource.change_units
 #print axioms KPZ.PointSource.fixed
+#print axioms KPZ.Corner.Solves.unique
+#print axioms KPZ.Corner.last_integral
+#print axioms KPZ.Corner.completion_solves
+#print axioms KPZ.Corner.particle_solves
+#print axioms KPZ.Corner.independent_corner
+#print axioms KPZ.Corner.arrival_solves
+#print axioms KPZ.Corner.particle_passage
+#print axioms KPZ.Corner.position_passage
+#print axioms KPZ.Corner.moving
