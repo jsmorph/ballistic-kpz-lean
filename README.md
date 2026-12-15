@@ -727,8 +727,8 @@ flowchart TD
     airyOne["Open · Flat Airy₁ law"]:::pending
     generalInput["Proved · Transition laws<br/>for continuous inputs with localized maxima"]:::proved
     insert["Open · Exchange of short intervals<br/>for several tilted inputs"]:::pending
-    endpoints["Open · Limits at both ends<br/>of the exchange interval"]:::pending
-    reconstruct["Open · Recovery of the field<br/>from coupled tilted inputs"]:::pending
+    endpoints["Proved · Limits at both ends<br/>of the exchange interval"]:::proved
+    reconstruct["Proved · Recovery of the field<br/>from coupled tilted inputs"]:::proved
     uniqueDL["Open · Uniqueness of the joint law"]:::pending
     fieldDL["Open · Joint directed-landscape limit<br/>for ballistic deposition"]:::pending
     lastCell & particleRate --> positionPassage
@@ -743,8 +743,7 @@ flowchart TD
     horizon & triple & bracket --> branch
     allWedges --> generalInput
     branch & generalInput --> insert
-    insert --> endpoints
-    endpoints & reconstruct --> uniqueDL
+    insert & endpoints & reconstruct --> uniqueDL
     profilesJoint & uniqueDL --> fieldDL
     classDef pending fill:#ffffff,stroke:#53606d,color:#253241,stroke-dasharray:4 3
     classDef proved fill:#e0f2eb,stroke:#21705a,color:#123c31,stroke-width:2px

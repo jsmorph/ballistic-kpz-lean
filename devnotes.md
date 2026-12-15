@@ -793,7 +793,8 @@ The [fixed-unit limit](KPZ/PointSource/Units.lean) follows from [continuity of d
 - [x] Bound increments between those of profiles with large positive and negative drifts.
 - [x] Extend the finite-wedge comparison to continuous inputs with localized maxima.
 - [ ] Exchange a short interval when several tilted inputs use the same field.
-- [ ] Pass to the endpoints of the exchange interval.
+- [x] Pass to the endpoints of the exchange interval.
+- [x] Reconstruct the field law from joint observations of several tilted inputs.
 - [ ] Prove uniqueness of the joint field law over starting points and times.
 
 ### Exponential last-passage times and TASEP
@@ -837,6 +838,14 @@ For two slopes, the [queue identity](KPZ/Horizon/Lattice.lean) yields an [invari
 The [stationary pair](KPZ/Horizon/Stationary.lean) evolves through one reference field.  [Stationary uniqueness](KPZ/Horizon/Theorem.lean) identifies the upper marginal after subtracting its slope.  For any normalized field, comparing the gains at several slopes bounds the location of maximizing starts at the ends of a spatial interval.  Monge inequalities extend the [increment bounds](KPZ/Bracket/Theorem.lean) to the whole interval with failure probability at most $C e^{-r}$ for radius $r$.
 
 For [continuous data with localized maxima](KPZ/Transition/Output.lean), restricting to successive finite subsets of a dense sequence produces a decreasing sequence of joint lower-orthant events.  Their intersection gives the distribution function for the full input.
+
+### Endpoints and reconstruction
+
+The [exchange argument](KPZ/Exchange/Local.lean) tests finitely many tilts of one Brownian path.  The linear terms in the [Fourier expansion](KPZ/Exchange/Character.lean) depend on one transition at a time.  Bounding the quadratic error requires a comparison near the maximizing positions.  The [Brownian estimate](KPZ/JointLaw/Brownian/Combined.lean) allows dependence between the two auxiliary profiles for the final time interval.
+
+The [endpoint limit](KPZ/ExchangeLimit/Endpoints.lean) compares the two orders of intervals of lengths $t$ and $e^{-3n}$.  With summable failure probabilities, the longer evolution uses starts inside $[-e^n,e^n]$.  On that interval the [short evolution](KPZ/ExchangeLimit/Window.lean) changes heights by a quantity tending to zero.
+
+To [isolate starting points](KPZ/Reconstruction/Isolate.lean) $x_i$, assign height $-n x_j^2$ to every $x_j$ and tilt the $i$th input by $2n x_i$.  After subtracting $n x_i^2$, the penalty for $x_j$ is $n(x_j-x_i)^2$.  The joint output law thus determines each sheet.  [Independence and metric composition](KPZ/Reconstruction/Theorem.lean) recover all joint field evaluations by partitioning time at their endpoints.
 
 ## Fixed units for the flat marginal
 

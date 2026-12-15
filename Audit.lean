@@ -1388,3 +1388,13 @@ end
 #print axioms KPZ.Horizon.monotone
 #print axioms KPZ.Horizon.stationary
 #print axioms KPZ.Horizon.marginal
+#print axioms KPZ.ExchangeLimit.first
+#print axioms KPZ.ExchangeLimit.last
+#print axioms KPZ.ExchangeLimit.agreement
+#print axioms KPZ.Reconstruction.Agreement.sheets
+#print axioms KPZ.Reconstruction.Agreement.joint
+#print axioms KPZ.Reconstruction.equal
+#print axioms KPZ.Exchange.Safe.surrogate_eq
+#print axioms KPZ.Exchange.test_linearPart
+#print axioms KPZ.Exchange.comparison
+#print axioms KPZ.JointLaw.Branch.conditions_bound

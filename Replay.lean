@@ -20,7 +20,9 @@ private def targets : Array Name :=
     `KPZ.FlatProfile.intrinsic, `KPZ.FlatProfile.compactness, `KPZ.FlatProfile.fixed, `KPZ.Stationary.unique,
     `KPZ.Horizon.output_limit, `KPZ.JointLaw.Branch.survival,
     `KPZ.Bracket.sandwich, `KPZ.Bracket.coupled, `KPZ.Transition.Agreement.output,
-    `KPZ.Horizon.stationary, `KPZ.Horizon.marginal]
+    `KPZ.Horizon.stationary, `KPZ.Horizon.marginal,
+    `KPZ.ExchangeLimit.agreement, `KPZ.Reconstruction.equal,
+    `KPZ.JointLaw.Branch.conditions_bound]
 
 private def dependencies (env : Kernel.Environment) : IO (Std.HashMap Name ConstantInfo) := do
   let mut todo := targets
